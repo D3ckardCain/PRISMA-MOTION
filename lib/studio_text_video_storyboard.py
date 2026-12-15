@@ -52,6 +52,11 @@ def availability() -> dict[str, Any]:
     if selected and selected in installed:
         result["available"] = True
         return result
+    qwen = next((name for name in installed if isinstance(name, str)
+                 and name.casefold() == "qwen3:4b"), None)
+    if qwen and not selected:
+        result.update(available=True, model=qwen, selection="auto_detected")
+        return result
     gemma = next((name for name in installed if isinstance(name, str)
                   and name.partition(":")[0].casefold() == "gemma4"), None)
     if gemma:
@@ -60,7 +65,7 @@ def availability() -> dict[str, Any]:
     if selected:
         result["requirements"].append(f"El modelo seleccionado «{selected}» no aparece instalado en Ollama.")
     else:
-        result["requirements"].append("No hay un modelo local configurado y Ollama no informa un modelo Gemma 4 instalado.")
+        result["requirements"].append("No hay un modelo local configurado. Instala Qwen 3 4B o un modelo Gemma 4 compatible.")
     return result
 
 
@@ -239,8 +244,7 @@ def propose(original: str, requested_duration: object, requirements: object) -> 
         "Escribe para cada escena una indicación visual concreta y filmable, y llena dialogue_text solo con palabras habladas literales copiadas del encargo. "
         "No inventes diálogo. Si el encargo no proporciona palabras exactas, deja dialogue_text vacío. Nunca pongas audio o diálogo dentro de la descripción visual. "
         "Extrae también texto marcado como Audio: «...» aunque no forme parte de la acción visual. "
-        "No incluyas Audio, diálogo, voz, sincronización, letras, subtítulos, carteles, logos, postales ni collages dentro de la descripción visual. "
-        "Para una persona hablando, describe un plano medio con rostro de tamaño natural, persona centrada, fondo simple y encuadre idéntico entre escenas; nunca un primer plano de la boca. "
+        "Respeta los sujetos, lugares, acciones, encuadres y formato del encargo. Evita imponer personas, estudios o encuadres que el usuario no haya pedido. "
         "La regla de copiar citas solo aplica a la descripción visual; dialogue_text debe conservar literalmente el texto hablado. "
         "Sugiere orden y roles de plano; la propuesta es editable y nunca ejecuta el generador. "
         "Reparte toda la duración entre escenas, cada una dentro del máximo técnico por solicitud Wan. " + duration_note
@@ -256,7 +260,7 @@ def propose(original: str, requested_duration: object, requirements: object) -> 
     method = "ollama_local_json_schema"
     try:
         response = studio.local_request(config["ollama_url"], "/api/chat", {
-            "model": model, "stream": False, "keep_alive": 0, "format": schema,
+            "model": model, **({"think": False} if model.casefold().startswith("qwen3:") else {}), "stream": False, "keep_alive": 0, "format": schema,
             "options": options, "messages": messages,
         }, timeout=240)
     except urllib.error.HTTPError as error:
@@ -270,7 +274,7 @@ def propose(original: str, requested_duration: object, requirements: object) -> 
         ]
         try:
             response = studio.local_request(config["ollama_url"], "/api/chat", {
-                "model": model, "stream": False, "keep_alive": 0, "format": "json",
+                "model": model, **({"think": False} if model.casefold().startswith("qwen3:") else {}), "stream": False, "keep_alive": 0, "format": "json",
                 "options": options, "messages": fallback_messages,
             }, timeout=240)
             method = "ollama_local_json_mode_validated"
@@ -298,7 +302,7 @@ def propose(original: str, requested_duration: object, requirements: object) -> 
                           "num_predict": min(8192, max(options["num_predict"], 4096))}
         try:
             response = studio.local_request(config["ollama_url"], "/api/chat", {
-                "model": model, "stream": False, "keep_alive": 0, "format": "json",
+                "model": model, **({"think": False} if model.casefold().startswith("qwen3:") else {}), "stream": False, "keep_alive": 0, "format": "json",
                 "options": repair_options,
                 "messages": [{"role": "system", "content": repair_system}, messages[1]],
             }, timeout=240)
