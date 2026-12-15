@@ -130,6 +130,11 @@ def create_editor_router(body):
         from lib.studio_text_video_brief import save_brief
         return invoke(save_brief, pid, await body(request, 16000))
 
+    @router.post('/{pid}/text-to-video/prompt-preview')
+    async def text_video_prompt_preview(pid: str, request: Request):
+        from lib.studio_text_video_scenes import preview_prompt
+        return invoke(preview_prompt, pid, await body(request, 12000))
+
     @router.post('/{pid}/text-to-video', status_code=202)
     async def text_to_video(pid: str, request: Request):
         from starlette.concurrency import run_in_threadpool
