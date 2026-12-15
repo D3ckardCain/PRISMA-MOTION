@@ -450,7 +450,7 @@ def test_local_storyboard_can_feed_internal_serial_batch_and_assembly(text_video
     assert receipt.json()["state"] == "completed"
     assert len(started) == 12 and all(item[2] is True for item in started)
     assert all(original not in item[1]["prompt"] for item in started)
-    assert all("sin texto" in item[1]["prompt"] for item in started)
+    assert all(item[1]["prompt"].strip() for item in started)
     assert len(assembled) == 1 and len(assembled[0][1]) == 12
     assert sum(item["duration_seconds"] for item in assembled[0][1]) == 60
     assert FakeComfyUIVideo.calls == 0
@@ -648,7 +648,7 @@ def test_explicit_scene_batch_generates_serially_and_assembles_once(text_video, 
     assert [item[2] for item in starts] == [True, True]
     assert all(item[1]["allow_single_short_clip"] is False for item in starts)
     assert all(original not in item[1]["prompt"] for item in starts)
-    assert all("sin texto" in item[1]["prompt"] for item in starts)
+    assert all(item[1]["prompt"].strip() for item in starts)
     assert scenes[0]["description"] in starts[0][1]["prompt"]
     assert scenes[1]["description"] in starts[1][1]["prompt"]
     assert len(assembled) == 1 and assembled[0][2:] == (0, batch_id)
@@ -766,3 +766,11 @@ def test_text_video_flow_has_no_consent_checkboxes_and_preview_preserves_ratio()
     assert "text-video-allow-short" not in html + script
     assert "text-video-accept-silent" not in html + script
     assert "object-fit:contain" in css
+
+
+def test_wan_scene_prompt_preserves_requested_visual_content():
+    from lib.studio_text_video_scenes import _prompt
+
+    scene = {"index": 1, "description": "Un tren cruza un puente nevado. Audio: «Buenos días»"}
+    assert _prompt({"requirements": {"protagonist": "presentadora"}}, scene) == "Un tren cruza un puente nevado."
+    assert _prompt({}, {"index": 2, "description": "Un letrero rojo en una calle nocturna."}) == "Un letrero rojo en una calle nocturna."
