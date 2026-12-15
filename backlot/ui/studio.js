@@ -569,6 +569,18 @@ function renderTextVideoScenes(brief,{open=false}={}){
     title.textContent='Escena '+(index+1)+(scene.shot_role?' · '+roles[scene.shot_role]:'')+' · '+Number(scene.duration_seconds||0).toFixed(3)+' s';
     status.className='text-video-scene-status';status.textContent='Propuesta del análisis local';head.append(title,status);card.append(head);
     const description=document.createElement('p');description.className='text-video-scene-description';description.textContent=scene.description||'El análisis no propuso una descripción para esta escena.';card.append(description);
+    const preview=document.createElement('details'),previewTitle=document.createElement('summary'),previewText=document.createElement('pre');
+    previewTitle.textContent='Ver prompt enviado a Wan';previewText.style.whiteSpace='pre-wrap';
+    preview.append(previewTitle,previewText);card.append(preview);
+    preview.addEventListener('toggle',async()=>{
+      if(!preview.open||preview.dataset.loaded==='true'||preview.dataset.loading==='true')return;
+      const pid=state.pid;if(!pid)return;
+      preview.dataset.loading='true';previewText.textContent='Cargando…';
+      const result=await tryApi(textVideoRoot(pid)+'/prompt-preview',{method:'POST',body:{index:index+1,description:String(scene.description||'')}});
+      preview.dataset.loading='false';
+      if(result.__error){previewText.textContent='No se pudo consultar el prompt: '+result.__error;return}
+      previewText.textContent=result.prompt;preview.dataset.loaded='true';
+    });
     const dialogueLabel=document.createElement('label');dialogueLabel.className='text-video-scene-dialogue-label';dialogueLabel.textContent='Texto hablado';
     const dialogue=document.createElement('textarea');dialogue.className='text-video-scene-dialogue';dialogue.dataset.sceneField='dialogue_text';dialogue.maxLength=1000;dialogue.rows=2;dialogue.placeholder='Vacío si esta escena no lleva voz';dialogue.value=textVideoSceneDialogue(scene,index,segments.length,brief?.original_request||'');dialogueLabel.append(dialogue);card.append(dialogueLabel);
     const duration=document.createElement('input');duration.type='hidden';duration.dataset.sceneField='duration_seconds';duration.value=String(scene.duration_seconds||'');card.append(duration);
