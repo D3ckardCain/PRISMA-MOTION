@@ -270,33 +270,24 @@ def status(pid: str, batch_id: str) -> dict:
 
 
 def _prompt(brief: dict, scene: dict) -> str:
-    # Extrae audio y sincronización labial de storyboards guardados anteriormente.
-    description = re.sub(r"""(?is)\b(?:audio|texto\s+hablado|di[aá]logo|voz)\s*(?:[:：—-]\s*)?['"“‘].*?['"”’]""", "", scene["description"])
-    description = re.sub(r"(?i)movimientos? de labios[^.]*\.?", "", description)
-    description = re.sub(r"(?i)sincronizados? con la voz[^.]*\.?", "", description)
-    description = re.sub(r"(?i)audio\s*:[^.]*\.?", "", description)
-    # Wan T2V solo recibe instrucciones visuales. El encargo original puede
-    # incluir diálogo/audio y no debe convertirse en texto, carteles o bocas.
-    parts = [
-        "Vídeo cinematográfico fotorrealista vertical 9:16. Plano medio estable, "
-        "persona encuadrada de cintura/pecho hacia arriba y centrada, rostro de "
-        "tamaño natural, misma persona, ropa, iluminación y fondo de estudio en "
-        "todas las escenas. Mantener composición y distancia de cámara; sin "
-        "primerísimos planos, sin bocas exageradas, sin texto, letras, subtítulos, "
-        "carteles, logotipos, postales, collage ni pantalla dividida. "
-        "Representar solo la acción visual descrita.",
-        f"Escena {scene['index']}: {description.strip()}",
-    ]
-    requirements = brief.get("requirements", {})
-    for label, key in (("Persona", "protagonist"), ("Acción", "action"),
-                       ("Lugar", "place"), ("Apariencia", "appearance")):
-        value = requirements.get(key, "").strip()
-        if value:
-            parts.append(f"{label}: {value}")
-    prompt = "\n".join(parts)
-    if len(prompt) > clips.MAX_PROMPT_CHARS:
-        raise ValueError(f"La escena {scene['index']} supera el límite de prompt de Wan")
-    return prompt
+    # Dialogue is synthesized separately. Preserve the visual instructions of
+    # this scene without adding a fixed subject, setting or camera framing.
+    description = re.sub(
+        r"""(?is)\b(?:audio|texto\s+hablado|di[aá]logo|voz)\s*(?:[:：—-]\s*)?['"“‘«].*?['"”’»]""",
+        "", scene["description"],
+    ).strip()
+    if not description or len(description) > clips.MAX_PROMPT_CHARS or "\x00" in description:
+        raise ValueError(f"La escena {scene['index']} no contiene un prompt visual válido")
+    return description
+
+
+def preview_prompt(pid: str, data: dict) -> dict:
+    get_brief(pid)  # Validate project access through the existing brief loader.
+    if not isinstance(data, dict) or set(data) != {"description", "index"}:
+        raise ValueError("Se requiere la descripción y el número de escena")
+    if not isinstance(data["description"], str) or type(data["index"]) is not int or not 1 <= data["index"] <= 200:
+        raise ValueError("Descripción o número de escena no válido")
+    return {"prompt": _prompt({}, data)}
 
 
 def _run(pid: str, batch_id: str, record_path: Path) -> None:
