@@ -9,7 +9,7 @@ except ImportError:
     from hyperframes_staging import identity
 
 ROOT=Path(__file__).resolve().parents[1]
-MODEL_ROOT=Path('C:/OPENMONTAJE-IA/DESCARGAS_MODELOS')
+MODEL_ROOT=Path(os.environ.get('OPENMONTAGE_MODELS_ROOT','I:/PESOS/OPENMONTAGE-IA/DESCARGAS_MODELOS'))
 CACHE=ROOT/'.runtime/voice-resources/verified-files.json'
 SHARED=ROOT/'.backlot/studio/voice_resources.json'
 QUALIFICATIONS=ROOT/'.runtime/chatterbox/qualifications.json'
