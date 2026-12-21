@@ -55,7 +55,7 @@ def executable(name):
 
 def portable_roots():
     roots=[studio.REPO_ROOT,*map(Path,studio.settings().get('resource_roots',[]))]
-    if os.name=='nt':roots.extend([Path('C:/OPENMONTAJE-IA'),Path('D:/OPENMONTAJE-IA')])
+    if os.name=='nt':roots.extend([Path('C:/OPENMONTAGE-IA'),Path('C:/OPENMONTAJE-IA'),Path('D:/OPENMONTAGE-IA'),Path('D:/OPENMONTAJE-IA'),Path('I:/PESOS/OPENMONTAGE-IA'),Path('I:/PESOS/OPENMONTAJE-IA')])
     return roots
 
 
