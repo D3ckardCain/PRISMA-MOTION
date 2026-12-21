@@ -7,7 +7,7 @@ from lib import studio_editor as editor
 from lib.model_languages import binding, QWEN
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_ROOT = Path('C:/OPENMONTAJE-IA/DESCARGAS_MODELOS')
+MODEL_ROOT = Path(__import__('os').environ.get('OPENMONTAGE_MODELS_ROOT', 'I:/PESOS/OPENMONTAGE-IA/DESCARGAS_MODELOS'))
 HASH_CACHE = ROOT / '.runtime/qwen-tts/verified-models.json'
 PROFILES = {
     'voice-design': dict(folder='Qwen--Qwen3-TTS-12Hz-1.7B-VoiceDesign', model_type='voice_design',
