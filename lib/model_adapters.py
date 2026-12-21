@@ -128,9 +128,15 @@ def model_candidates(family):
     result=[]
     for root in studio.settings()['resource_roots']:
         root=Path(root)
-        for folder in relatives:
-            result.extend([root/'DESCARGAS_MODELOS'/folder,root/'OPENMONTAJE-IA'/'DESCARGAS_MODELOS'/folder,root/folder])
-            if root.name==folder:result.append(root)
+        roots=[root]
+        for name in ('OPENMONTAGE-IA','OPENMONTAJE-IA'):
+            roots.append(root/name)
+            roots.append(root/name/'ComfyUI'/'models')
+        roots.append(root/'ComfyUI'/'models')
+        for base in roots:
+            for folder in relatives:
+                result.extend([base/'DESCARGAS_MODELOS'/folder,base/folder])
+                if base.name==folder:result.append(base)
     return list(dict.fromkeys(result))
 
 
