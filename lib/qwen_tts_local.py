@@ -1,5 +1,6 @@
 """Strict variant/resource checks and editable request plans; never load weights."""
 import json
+import os
 from copy import deepcopy
 from pathlib import Path
 from lib.hyperframes_staging import identity
@@ -7,7 +8,20 @@ from lib import studio_editor as editor
 from lib.model_languages import binding, QWEN
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_ROOT = Path(__import__('os').environ.get('OPENMONTAGE_MODELS_ROOT', 'I:/PESOS/OPENMONTAGE-IA/DESCARGAS_MODELOS'))
+def _model_root():
+    configured = os.environ.get('OPENMONTAGE_MODELS_ROOT')
+    if configured:
+        return Path(configured)
+    candidates = [Path(value) for value in (
+        'I:/PESOS/OPENMONTAGE-IA/DESCARGAS_MODELOS',
+        'I:/PESOS/OPENMONTAJE-IA/DESCARGAS_MODELOS',
+        'C:/OPENMONTAGE-IA/DESCARGAS_MODELOS',
+        'C:/OPENMONTAJE-IA/DESCARGAS_MODELOS',
+    )]
+    return next((path for path in candidates if path.is_dir()), candidates[0])
+
+
+MODEL_ROOT = _model_root()
 HASH_CACHE = ROOT / '.runtime/qwen-tts/verified-models.json'
 PROFILES = {
     'voice-design': dict(folder='Qwen--Qwen3-TTS-12Hz-1.7B-VoiceDesign', model_type='voice_design',
