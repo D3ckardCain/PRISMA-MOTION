@@ -101,8 +101,11 @@ def _resolve_models_root() -> Path:
         candidates.extend(
             Path(value)
             for value in (
+                r"I:\PESOS\OPENMONTAGE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
+                r"I:\PESOS\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
                 r"D:\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
                 r"D:\OPENMONTAGE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
+                r"C:\OPENMONTAGE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
                 r"C:\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
             )
         )
