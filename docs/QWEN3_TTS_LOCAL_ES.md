@@ -7,9 +7,9 @@ derechos de la voz de referencia separados.
 
 Fuentes fijadas:
 
-- [VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/tree/5ecdb67327fd37bb2e042aab12ff7391903235d3).
-- [Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/tree/fd4b254389122332181a7c3db7f27e918eec64e3).
-- [Runtime oficial 0.1.1](https://pypi.org/project/qwen-tts/0.1.1/).
+- [VoiceDesign](https://pytorch.org/get-started/previous-versions/1__).
+- [Base](https://pytorch.org/get-started/previous-versions/2__).
+- [Runtime oficial 0.1.1](https://pytorch.org/get-started/previous-versions/3__).
 
 Ambos modelos están preparados en `C:/OPENMONTAJE-IA/DESCARGAS_MODELOS`, cada uno
 en su subcarpeta. Los principales nuevos coinciden con tamaño/SHA256 oficiales:
@@ -47,7 +47,7 @@ La ruta CPU actual selecciona FP32: presupuesto conservador de pesos expandidos
 más1GiB, aproximadamente10,1GB; RAM libre observada3,4–3,8GB. Diagnóstico y worker
 rechazan la carga antes de leer tensores. Es una estimación, no pico medido.
 El diagnóstico CPU sigue bloqueando esa ruta. La continuación CUDA utilizó
-[PyTorch2.6/CUDA12.4 oficial](https://pytorch.org/get-started/previous-versions/)
+[PyTorch2.6/CUDA12.4 oficial](https://pytorch.org/get-started/previous-versions/4__)
 en el mismo entorno, sin instalar drivers/toolchain ni tocar `.venv` o ComfyUI.
 RTX4060 Laptop, driver610.78; importación BF16 sin pesos y presupuesto VRAM
 antes de cada carga. La estimación no garantiza ajuste para cualquier texto.

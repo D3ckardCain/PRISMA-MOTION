@@ -43,7 +43,7 @@ class _Redirect(urllib.request.HTTPRedirectHandler):
 
 def _open(url,offset):
     if not _allowed_url(url):raise ValueError('Fuente de descarga no admitida')
-    headers={'User-Agent':'OpenMontage-candidate-download/1','Accept-Encoding':'identity'}
+    headers={'User-Agent':'Prisma Motion-candidate-download/1','Accept-Encoding':'identity'}
     if offset:headers['Range']='bytes='+str(offset)+'-'
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),_Redirect())
     return opener.open(urllib.request.Request(url,headers=headers),timeout=30)

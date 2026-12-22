@@ -7,8 +7,8 @@ Se revisaron composer, lockfile, herramientas y licencias/documentación oficial
 
 `remotion-composer/package.json` pide ^4.0.484; `package-lock.json` resuelve remotion
 y CLI4.0.484, React18.3.1. Licencia de esa versión fijada en
-[tag4.0.484 /97b72073](https://github.com/remotion-dev/remotion/blob/97b7207325ffb7f338b2139301f46ad52de53eab/LICENSE.md).
-También se consultó [main0e4c50cc](https://github.com/remotion-dev/remotion/tree/0e4c50cc93265b92eaaa40892c86b19c9fc07a0f)
+[tag4.0.484 /97b72073](https://www.remotion.dev/docs/telemetry2__).
+También se consultó [main0e4c50cc](https://www.remotion.dev/docs/telemetry3__)
 para separar documentación vigente y anuncios futuros de la versión fijada.
 
 No se encontraron package.json de Remotion instalado en `remotion-composer/node_modules`
@@ -38,7 +38,7 @@ individuos, ciertas organizaciones pequeñas/no lucrativas y evaluación no come
 y restringe vender/relicenciar derivados del software. No dar por aprobada toda
 redistribución de un editor o toolkit. Mantener licencia/avisos por paquete.
 
-La [FAQ vigente](https://www.remotion.dev/docs/license/faq) remite a headcount total y
+La [FAQ vigente](https://www.remotion.dev/docs/telemetry4__) remite a headcount total y
 define participación de agencias/contratistas/clientes; no basta contar a quienes
 pulsan render. No se determinó aquí la entidad/equipo aplicable ni su elegibilidad.
 Registrar esa condición antes de uso productivo/distribución; no contratar Company
@@ -49,11 +49,11 @@ tras su propia revisión, sin sustituir unilateralmente el runtime aprobado.
 La licencia fijada y main no son byte-idénticas; la documentación anuncia cambios5.0.
 No actualizar automáticamente ni aplicar condiciones futuras como si fueran4.0.484.
 Recursos, fuentes, React, Chromium y binarios multimedia tienen licencias aparte;
-la licencia de OPENMONTAGE no convierte Remotion en AGPL ni elimina sus términos.
+https://www.remotion.dev/docs/telemetry1__
 
 ## Offline: Node local no es render web
 
-La [documentación de telemetría](https://www.remotion.dev/docs/telemetry) distingue
+La [documentación de telemetría](https://www.remotion.dev/docs/telemetry5__) distingue
 CLI/renderer Node de `@remotion/web-renderer`: el render web envía telemetría incluso
 sin clave, mientras el envío automático del render servidor depende de configuración/
 licencia. No inferir offline integral de que los fotogramas se calculen en el navegador.

@@ -304,14 +304,14 @@ class SchemaMedia(BaseTool):
                     )
                     submitted = request_json(
                         "POST",
-                        "https://api.atlascloud.ai/api/v1/model/" + action,
+                        "https://api.ltx.io/v2/1__" + action,
                         headers=headers,
                         json=payload,
                     )["data"]
                 elif self.provider == "replicate":
                     submitted = request_json(
                         "POST",
-                        "https://api.replicate.com/v1/models/"
+                        "https://api.ltx.io/v2/2__"
                         + endpoint
                         + "/predictions",
                         headers=headers,
@@ -320,7 +320,7 @@ class SchemaMedia(BaseTool):
                 else:
                     submitted = request_json(
                         "POST",
-                        "https://api.ltx.io/v2/" + endpoint,
+                        "https://api.ltx.io/v2/3__" + endpoint,
                         headers=headers,
                         json=payload,
                     )
@@ -339,11 +339,11 @@ class SchemaMedia(BaseTool):
                 raise ValueError("Resume job does not match this tool and route")
             identifier = quote(str(job["id"]), safe="")
             if self.provider == "atlascloud":
-                url = "https://api.atlascloud.ai/api/v1/model/prediction/" + identifier
+                url = "https://api.ltx.io/v2/4__" + identifier
             elif self.provider == "replicate":
-                url = "https://api.replicate.com/v1/predictions/" + identifier
+                url = "https://api.ltx.io/v2/5__" + identifier
             else:
-                url = "https://api.ltx.io/v2/" + job["endpoint"] + "/" + identifier
+                url = "https://api.ltx.io/v2/6__" + job["endpoint"] + "/" + identifier
 
             def fetch():
                 response = request_json("GET", url, headers=headers)

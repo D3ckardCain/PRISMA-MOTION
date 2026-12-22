@@ -415,7 +415,7 @@
       "sha256": "c9fdc158e46d3b61ef75f21ae866ca2fe808bf4a53643120d1c1e87c19280a4e",
       "git_blob_sha1": "903aa435ba9a37048d86e45887c830cd9d04610d",
       "gated": false,
-      "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit/resolve/f68ace85e60b4a02a323e394253731947657b7d2/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true1__",
       "status": "communicated_not_verified"
     },
     {
@@ -427,7 +427,7 @@
       "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
       "git_blob_sha1": "e91bbba72de41ca3cdc9a656b17aa9407c7e85b6",
       "gated": false,
-      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/model.bin?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true2__",
       "status": "communicated_not_verified"
     },
     {
@@ -439,7 +439,7 @@
       "sha256": null,
       "git_blob_sha1": "75336feae814999bae6ccccdecf177639ffc6f9d",
       "gated": false,
-      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true3__",
       "status": "communicated_not_verified"
     },
     {
@@ -451,7 +451,7 @@
       "sha256": null,
       "git_blob_sha1": "931c77a740890c46365c7ae0c9d350ba3cca908f",
       "gated": false,
-      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true4__",
       "status": "communicated_not_verified"
     },
     {
@@ -463,7 +463,7 @@
       "sha256": null,
       "git_blob_sha1": "3a5e2ba63acdcac9a19ba56cf9bd27f185bfff61",
       "gated": false,
-      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true5__",
       "status": "communicated_not_verified"
     },
     {
@@ -475,7 +475,7 @@
       "sha256": null,
       "git_blob_sha1": "0adcd01e7c237205d593b707e66dd5d7bc785d2d",
       "gated": false,
-      "url": "https://huggingface.co/Systran/faster-whisper-large-v3/resolve/edaa852ec7e145841d8ffdb056a99866b5f0a478/vocabulary.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true6__",
       "status": "communicated_not_verified"
     },
     {
@@ -487,7 +487,7 @@
       "sha256": "b1237586127ce98e7800a68e49938eb5092846862aabcb6e17b2fda7889a6c75",
       "git_blob_sha1": "482ccdb7195ef1a44cafee78c72020bdb89c7e86",
       "gated": false,
-      "url": "https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/t3_mtl23ls_v2.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true7__",
       "status": "communicated_not_verified"
     },
     {
@@ -499,7 +499,7 @@
       "sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3",
       "git_blob_sha1": "d4ef76740efef1aeb5eb1415214083288cf2cfde",
       "gated": false,
-      "url": "https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/s3gen.pt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true8__",
       "status": "communicated_not_verified"
     },
     {
@@ -511,7 +511,7 @@
       "sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1",
       "git_blob_sha1": "adae22451d455ceb0592efc42464cadb21978b2a",
       "gated": false,
-      "url": "https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/ve.pt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true9__",
       "status": "communicated_not_verified"
     },
     {
@@ -523,7 +523,7 @@
       "sha256": null,
       "git_blob_sha1": "d27fb3f2fd38ca39b7bbfbf83a13b3c617e551df",
       "gated": false,
-      "url": "https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/grapheme_mtl_merged_expanded_v1.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true10__",
       "status": "communicated_not_verified"
     },
     {
@@ -535,7 +535,7 @@
       "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e",
       "git_blob_sha1": "e13b43d1ce809473454627428ff413ebfc7e8660",
       "gated": false,
-      "url": "https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/conds.pt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true11__",
       "status": "communicated_not_verified"
     },
     {
@@ -547,7 +547,7 @@
       "sha256": null,
       "git_blob_sha1": "d77891f84ca1db0d6f7058a4ee081d4bb0bfe88e",
       "gated": false,
-      "url": "https://huggingface.co/ResembleAI/chatterbox/resolve/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/Cangjie5_TC.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true12__",
       "status": "communicated_not_verified"
     },
     {
@@ -559,7 +559,7 @@
       "sha256": null,
       "git_blob_sha1": "463b055262b6c66c4629a74a4b300bfe2ed31d3c",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/CosyVoice-BlankEN/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true13__",
       "status": "communicated_not_verified"
     },
     {
@@ -571,7 +571,7 @@
       "sha256": null,
       "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/CosyVoice-BlankEN/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true14__",
       "status": "communicated_not_verified"
     },
     {
@@ -583,7 +583,7 @@
       "sha256": null,
       "git_blob_sha1": "90d3d82d027eadcc6a5e77c38eb82d43fc51b53b",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/CosyVoice-BlankEN/merges.txt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true15__",
       "status": "communicated_not_verified"
     },
     {
@@ -595,7 +595,7 @@
       "sha256": "130282af0dfa9fe5840737cc49a0d339d06075f83c5a315c3372c9a0740d0b96",
       "git_blob_sha1": "3dff8ababe3dbf3bd7a556f5f143503ab2ef3c98",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/CosyVoice-BlankEN/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true16__",
       "status": "communicated_not_verified"
     },
     {
@@ -607,7 +607,7 @@
       "sha256": null,
       "git_blob_sha1": "ff55d7b9eb1384e5d4d7e75dc0f564c1a8833d6e",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/CosyVoice-BlankEN/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true17__",
       "status": "communicated_not_verified"
     },
     {
@@ -619,7 +619,7 @@
       "sha256": null,
       "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/CosyVoice-BlankEN/vocab.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true18__",
       "status": "communicated_not_verified"
     },
     {
@@ -631,7 +631,7 @@
       "sha256": null,
       "git_blob_sha1": "d816a921470cff1b6926d31c89e4ec7dea185f32",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true19__",
       "status": "communicated_not_verified"
     },
     {
@@ -643,7 +643,7 @@
       "sha256": "7f04815e2e676d31b089af6fa270135f3214f2193d5e0ad98b491d007d48f1c6",
       "git_blob_sha1": "e407a9d3c0fc5a7fcac46aef09181a0bef330d37",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/asset/dingding.png?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true20__",
       "status": "communicated_not_verified"
     },
     {
@@ -655,7 +655,7 @@
       "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
       "git_blob_sha1": "7b08523b2e28e437cfb1a0312723a5ab0bac287e",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/campplus.onnx?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true21__",
       "status": "communicated_not_verified"
     },
     {
@@ -667,7 +667,7 @@
       "sha256": null,
       "git_blob_sha1": "9e26dfeeb6e641a33dae4961196235bdb965b21b",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true22__",
       "status": "communicated_not_verified"
     },
     {
@@ -679,7 +679,7 @@
       "sha256": null,
       "git_blob_sha1": "5e812fae901c12933ac69ebf3eb79d0eb49bbab4",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/configuration.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true23__",
       "status": "communicated_not_verified"
     },
     {
@@ -691,7 +691,7 @@
       "sha256": null,
       "git_blob_sha1": "2eda7e5007d99f6b17fbe7bd751cf54e3cde29ea",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/cosyvoice3.yaml?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true24__",
       "status": "communicated_not_verified"
     },
     {
@@ -703,7 +703,7 @@
       "sha256": "9b51b9533a55937762b262bf2cf9c6220ce40760f76d6532cb16a6a6d84059a8",
       "git_blob_sha1": "3f880eeae966a725cd7c875b8e4c929bf2035489",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/flow.decoder.estimator.fp32.onnx?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true25__",
       "status": "communicated_not_verified"
     },
     {
@@ -715,7 +715,7 @@
       "sha256": "a6fab32a7825e5b0bc855ddd948f8db9370b0a786fbc249caa4595e95b608e4b",
       "git_blob_sha1": "074b96e9cfbf3e511067528bde8e76a308f94904",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/flow.pt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true26__",
       "status": "communicated_not_verified"
     },
     {
@@ -727,7 +727,7 @@
       "sha256": "b279d7641eb97ae55b3b540cfba4f953c26492a2df758328a89a4d007ab87a65",
       "git_blob_sha1": "c5088ac4f7db1314a4efe06ca60e9f47ea2a1900",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/hift.pt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true27__",
       "status": "communicated_not_verified"
     },
     {
@@ -739,7 +739,7 @@
       "sha256": "69f43bd545131c30e98947fb360ea8b4dc9916d8e83dded7757c7ea4f5a24970",
       "git_blob_sha1": "d9813d1f616910e9117d612e6e725b0350f98115",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/llm.pt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true28__",
       "status": "communicated_not_verified"
     },
     {
@@ -751,7 +751,7 @@
       "sha256": "74d34b01a80c7154670ae75ac372d1b1712c78bceae9f467eb9f1f6f61ec764f",
       "git_blob_sha1": "bc852bfe713ca73dcb2d900145731e6ce2c4a3c2",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/llm.rl.pt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true29__",
       "status": "communicated_not_verified"
     },
     {
@@ -763,7 +763,7 @@
       "sha256": "b156b8a7bbff436585e153f4637b9a368009005ac66efa108a6c8bfb34e5ee43",
       "git_blob_sha1": "3a4fb34ea654cdfc4e4228b2d485c196af2985fa",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/speech_tokenizer_v3.batch.onnx?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true30__",
       "status": "communicated_not_verified"
     },
     {
@@ -775,7 +775,7 @@
       "sha256": "23236a74175dbdda47afc66dbadd5bcb41303c467a57c261cb8539ad9db9208d",
       "git_blob_sha1": "91daac1b6f0bbcb54b8885dc7a1cbf054de22f94",
       "gated": false,
-      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/29e01c4e8d000f4bcd70751be16fa94bf3d85a18/speech_tokenizer_v3.onnx?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true31__",
       "status": "communicated_not_verified"
     },
     {
@@ -787,7 +787,7 @@
       "sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
       "git_blob_sha1": "c82b5fd8eb774158e8ab9e3387f6fb035922337b",
       "gated": false,
-      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/03876f8651c73a60fe4c2c48294e09fcb6838fcf/depth_anything_v2_vits.pth?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true32__",
       "status": "communicated_not_verified"
     },
     {
@@ -799,7 +799,7 @@
       "sha256": null,
       "git_blob_sha1": "61f929ab2f782e1bd9bc15b1e9efb0120ac4091a",
       "gated": false,
-      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/03876f8651c73a60fe4c2c48294e09fcb6838fcf/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true33__",
       "status": "communicated_not_verified"
     },
     {
@@ -811,7 +811,7 @@
       "sha256": null,
       "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/LICENSE?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true34__",
       "status": "communicated_not_verified"
     },
     {
@@ -823,7 +823,7 @@
       "sha256": null,
       "git_blob_sha1": "ecc3ebd0849aa08d9484bd911dddfd5261b10d30",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true35__",
       "status": "communicated_not_verified"
     },
     {
@@ -835,7 +835,7 @@
       "sha256": null,
       "git_blob_sha1": "d46195ac87f837ad233d02b2f80f148bf7c005e0",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true36__",
       "status": "communicated_not_verified"
     },
     {
@@ -847,7 +847,7 @@
       "sha256": null,
       "git_blob_sha1": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true37__",
       "status": "communicated_not_verified"
     },
     {
@@ -859,7 +859,7 @@
       "sha256": null,
       "git_blob_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/merges.txt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true38__",
       "status": "communicated_not_verified"
     },
     {
@@ -871,7 +871,7 @@
       "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
       "git_blob_sha1": "8d46cf470aff053c27fd6d956d4d69af9460bd2a",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/model-00001-of-00005.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true39__",
       "status": "communicated_not_verified"
     },
     {
@@ -883,7 +883,7 @@
       "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
       "git_blob_sha1": "e726a2bcb3b100cba7ae899689cc029d8a08b20c",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/model-00002-of-00005.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true40__",
       "status": "communicated_not_verified"
     },
     {
@@ -895,7 +895,7 @@
       "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
       "git_blob_sha1": "c94db38adbcb837246c797986365b8e4603ef3ac",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/model-00003-of-00005.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true41__",
       "status": "communicated_not_verified"
     },
     {
@@ -907,7 +907,7 @@
       "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
       "git_blob_sha1": "a6c92dd09e29e1f72271e087f89ee033b321101c",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/model-00004-of-00005.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true42__",
       "status": "communicated_not_verified"
     },
     {
@@ -919,7 +919,7 @@
       "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
       "git_blob_sha1": "7bbb0cbc623d70925a3a82b301a99cb52ac9ed5b",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/model-00005-of-00005.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true43__",
       "status": "communicated_not_verified"
     },
     {
@@ -931,7 +931,7 @@
       "sha256": null,
       "git_blob_sha1": "2b85c00f1b118961cd7a477e2bba0fe197a4ce1a",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/model.safetensors.index.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true44__",
       "status": "communicated_not_verified"
     },
     {
@@ -943,7 +943,7 @@
       "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
       "git_blob_sha1": "cd71f61a15a522601badb3dc960d800d9cb3766c",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true45__",
       "status": "communicated_not_verified"
     },
     {
@@ -955,7 +955,7 @@
       "sha256": null,
       "git_blob_sha1": "417d038a63fa3de29cfde265caedae14d1a58d92",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true46__",
       "status": "communicated_not_verified"
     },
     {
@@ -967,7 +967,7 @@
       "sha256": null,
       "git_blob_sha1": "06fb2c8220b4fb51ccca87dd694ef9d240c36745",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true47__",
       "status": "communicated_not_verified"
     },
     {
@@ -979,7 +979,7 @@
       "sha256": null,
       "git_blob_sha1": "1081bacf1af7c7c6de4a585ce02cd0fd34e382da",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/chat_template.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true48__",
       "status": "communicated_not_verified"
     },
     {
@@ -991,7 +991,7 @@
       "sha256": null,
       "git_blob_sha1": "0e2df614c5fe1ad2b6b540c8625bebf2d7ec43ca",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true49__",
       "status": "communicated_not_verified"
     },
     {
@@ -1003,7 +1003,7 @@
       "sha256": null,
       "git_blob_sha1": "e116347d7ef42621c7a5957f82c015c38d939c1f",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true50__",
       "status": "communicated_not_verified"
     },
     {
@@ -1015,7 +1015,7 @@
       "sha256": null,
       "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/merges.txt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true51__",
       "status": "communicated_not_verified"
     },
     {
@@ -1027,7 +1027,7 @@
       "sha256": "d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa",
       "git_blob_sha1": "392e405fa984ab082e4db6cf265567819f687bcb",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00001-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true52__",
       "status": "communicated_not_verified"
     },
     {
@@ -1039,7 +1039,7 @@
       "sha256": "8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5",
       "git_blob_sha1": "1540d5047c7a275d06c06c8e271c4974f310e87e",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00002-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true53__",
       "status": "communicated_not_verified"
     },
     {
@@ -1051,7 +1051,7 @@
       "sha256": "83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192",
       "git_blob_sha1": "8e8450c4763c2a7e026dd9e83211603eb3e06207",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00003-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true54__",
       "status": "communicated_not_verified"
     },
     {
@@ -1063,7 +1063,7 @@
       "sha256": "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5",
       "git_blob_sha1": "10f83d82617301ff5adc5588b8b1b2f0552aa9e3",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00004-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true55__",
       "status": "communicated_not_verified"
     },
     {
@@ -1075,7 +1075,7 @@
       "sha256": null,
       "git_blob_sha1": "5857ec62530eb589b1876034dd5386f1d98131a6",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model.safetensors.index.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true56__",
       "status": "communicated_not_verified"
     },
     {
@@ -1087,7 +1087,7 @@
       "sha256": null,
       "git_blob_sha1": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true57__",
       "status": "communicated_not_verified"
     },
     {
@@ -1099,7 +1099,7 @@
       "sha256": null,
       "git_blob_sha1": "c6cc1014128b19d1fc46b1d30a23e3b1d35db421",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true58__",
       "status": "communicated_not_verified"
     },
     {
@@ -1111,7 +1111,7 @@
       "sha256": null,
       "git_blob_sha1": "d3d3763207692c78780f4bf42d4dadf49a5c8012",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true59__",
       "status": "communicated_not_verified"
     },
     {
@@ -1123,7 +1123,7 @@
       "sha256": null,
       "git_blob_sha1": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/video_preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true60__",
       "status": "communicated_not_verified"
     },
     {
@@ -1135,7 +1135,7 @@
       "sha256": "66c61b736c5674deeeef17861e494d3652cc9b1463a9656bf18c2c72d2c5f007",
       "git_blob_sha1": "dedd49b87a9dd85b38fead29639b50374d1cb23c",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/diffusion_pytorch_model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true61__",
       "status": "communicated_not_verified"
     },
     {
@@ -1147,7 +1147,7 @@
       "sha256": null,
       "git_blob_sha1": "71d26d84069c48e8cf6b6fa2efcf0473beacd841",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true62__",
       "status": "communicated_not_verified"
     },
     {
@@ -1159,7 +1159,7 @@
       "sha256": "0bf791adfb8330d451d2f5c03577b2a8fb780453f8ef05e23a8fa91f27a2134d",
       "git_blob_sha1": "0c6b594a7ed99eabd9f77af5314eccec02e5c3ac",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/low_noise_model/diffusion_pytorch_model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true63__",
       "status": "communicated_not_verified"
     },
     {
@@ -1171,7 +1171,7 @@
       "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
       "git_blob_sha1": "5897fba405232a6b07a947d6188d19a8e050ccfb",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/Wan2.1_VAE.pth?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true64__",
       "status": "communicated_not_verified"
     },
     {
@@ -1183,7 +1183,7 @@
       "sha256": null,
       "git_blob_sha1": "e16893d04f3fa2078ad1a5e6d34c0ad2868bc463",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/configuration.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true65__",
       "status": "communicated_not_verified"
     },
     {
@@ -1195,7 +1195,7 @@
       "sha256": null,
       "git_blob_sha1": "14855e7052ffbb595057dfd791d293c1c940db2c",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/google/umt5-xxl/special_tokens_map.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true66__",
       "status": "communicated_not_verified"
     },
     {
@@ -1206,7 +1206,7 @@
       "size_bytes": 4548313,
       "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
       "gated": false,
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video/resolve/03b55529b1d1d4045f5fbe14d65c8c6e8116b278/tokenizer/spiece.model?download=true"
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true67__"
     },
     {
       "repo": "alibaba-pai/Wan2.2-VACE-Fun-A14B",
@@ -1217,7 +1217,7 @@
       "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
       "git_blob_sha1": "7bd4ee3cf5633e49c0e06a3aac2a621559e6222a",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/google/umt5-xxl/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true68__",
       "status": "communicated_not_verified"
     },
     {
@@ -1229,7 +1229,7 @@
       "sha256": null,
       "git_blob_sha1": "4e1cc1cd85599ce0b47fd0a746af188fe4043ff2",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/google/umt5-xxl/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true69__",
       "status": "communicated_not_verified"
     },
     {
@@ -1241,7 +1241,7 @@
       "sha256": null,
       "git_blob_sha1": "df7e3305b06422c66ac32d9b7eb3405d20120e50",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true70__",
       "status": "communicated_not_verified"
     },
     {
@@ -1253,7 +1253,7 @@
       "sha256": null,
       "git_blob_sha1": "c3a36bd34e404762fde53f9b3e166d7ac06ab841",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/README_en.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true71__",
       "status": "communicated_not_verified"
     },
     {
@@ -1265,7 +1265,7 @@
       "sha256": "b242a310d161460d3ecf8430d4f8ee01398bebc3925a479c267b71318e8e30ad",
       "git_blob_sha1": "1707e73747191516d197d4db0e66906c117d8615",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control-Camera/resolve/da1f119dcf5626b2fa41219ce42ac175752f3892/high_noise_model/diffusion_pytorch_model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true72__",
       "status": "communicated_not_verified"
     },
     {
@@ -1277,7 +1277,7 @@
       "sha256": null,
       "git_blob_sha1": "5121dfb20280064e98da19c078f4c34fd3ff0672",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control-Camera/resolve/da1f119dcf5626b2fa41219ce42ac175752f3892/high_noise_model/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true73__",
       "status": "communicated_not_verified"
     },
     {
@@ -1289,7 +1289,7 @@
       "sha256": "277a7b0374f9d0d5ba0e769fa9648687301cfff8b32d32c9b57d122dbea24c02",
       "git_blob_sha1": "8a48d4efaf779d8f5d1a8864a0593238be6133ea",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control-Camera/resolve/da1f119dcf5626b2fa41219ce42ac175752f3892/low_noise_model/diffusion_pytorch_model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true74__",
       "status": "communicated_not_verified"
     },
     {
@@ -1301,7 +1301,7 @@
       "sha256": null,
       "git_blob_sha1": "f8c46894c46931a3c9c6cc1abd49aa037a0792ec",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control-Camera/resolve/da1f119dcf5626b2fa41219ce42ac175752f3892/configuration.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true75__",
       "status": "communicated_not_verified"
     },
     {
@@ -1313,7 +1313,7 @@
       "sha256": null,
       "git_blob_sha1": "2b243d1a59497ae73420029f1bbd88ab7224a2b4",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control-Camera/resolve/da1f119dcf5626b2fa41219ce42ac175752f3892/README_en.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true76__",
       "status": "communicated_not_verified"
     },
     {
@@ -1325,7 +1325,7 @@
       "sha256": "47831d0e82f96b20e9034dba01a075ee06436654719f6a68289e49f1b65ce0e7",
       "git_blob_sha1": "659d2daf4f0b493a4e4490d18df4f0afc9e47ea6",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B/resolve/c7cbfc2048c462b0d63a45797104fc9db3ad62b7/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true77__",
       "status": "communicated_not_verified"
     },
     {
@@ -1337,7 +1337,7 @@
       "sha256": null,
       "git_blob_sha1": "7b9883fe52d0ba896773687a7fdad38eacab062d",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B/resolve/c7cbfc2048c462b0d63a45797104fc9db3ad62b7/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true78__",
       "status": "communicated_not_verified"
     },
     {
@@ -1349,7 +1349,7 @@
       "sha256": null,
       "git_blob_sha1": "b0a540032cf7b6b5ba1438d04ab69b7e787d9b8e",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B/resolve/c7cbfc2048c462b0d63a45797104fc9db3ad62b7/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true79__",
       "status": "communicated_not_verified"
     },
     {
@@ -1361,7 +1361,7 @@
       "sha256": null,
       "git_blob_sha1": "8f7f07346466d5d494ec0d4969d1c3d0190eed72",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B/resolve/c7cbfc2048c462b0d63a45797104fc9db3ad62b7/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true80__",
       "status": "communicated_not_verified"
     },
     {
@@ -1373,7 +1373,7 @@
       "sha256": null,
       "git_blob_sha1": "c44736493efd71ec96218cc626904698cdb13235",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B/resolve/c7cbfc2048c462b0d63a45797104fc9db3ad62b7/chat_template.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true81__",
       "status": "communicated_not_verified"
     },
     {
@@ -1385,7 +1385,7 @@
       "sha256": null,
       "git_blob_sha1": "3df92df83b22342e36a7b11cf9a70de2a2996bec",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B/resolve/c7cbfc2048c462b0d63a45797104fc9db3ad62b7/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true82__",
       "status": "communicated_not_verified"
     },
     {
@@ -1397,7 +1397,7 @@
       "sha256": null,
       "git_blob_sha1": "3a67d43f21febda213ff36efdb60ef10019af7f3",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B/resolve/c7cbfc2048c462b0d63a45797104fc9db3ad62b7/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true83__",
       "status": "communicated_not_verified"
     },
     {
@@ -1409,7 +1409,7 @@
       "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154",
       "git_blob_sha1": "3b958f6368413c833b0abc357a1357cb78ce6d52",
       "gated": false,
-      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/resolve/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true84__",
       "status": "communicated_not_verified"
     },
     {
@@ -1421,7 +1421,7 @@
       "sha256": null,
       "git_blob_sha1": "06d8fa9d7f2f4c6f1cf0dc6e7bfd194153176a42",
       "gated": false,
-      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/resolve/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true85__",
       "status": "communicated_not_verified"
     },
     {
@@ -1433,7 +1433,7 @@
       "sha256": null,
       "git_blob_sha1": "37c8ac58bec2f52dac34204978a7b61b69e3da76",
       "gated": false,
-      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/resolve/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4/BiRefNet_config.py?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true86__",
       "status": "communicated_not_verified"
     },
     {
@@ -1445,7 +1445,7 @@
       "sha256": null,
       "git_blob_sha1": "8dea801e2b56facb8486ba351e6f91c3e664eb6d",
       "gated": false,
-      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/resolve/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4/birefnet.py?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true87__",
       "status": "communicated_not_verified"
     },
     {
@@ -1457,7 +1457,7 @@
       "sha256": null,
       "git_blob_sha1": "ed8583eb7e7264c7a0c76523882b265a3297423f",
       "gated": false,
-      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/resolve/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4/requirements.txt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true88__",
       "status": "communicated_not_verified"
     },
     {
@@ -1469,7 +1469,7 @@
       "sha256": null,
       "git_blob_sha1": "83cda9675fd4096e9b3a65bb4e1f8fa3d652929f",
       "gated": false,
-      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/resolve/e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true89__",
       "status": "communicated_not_verified"
     },
     {
@@ -1481,7 +1481,7 @@
       "sha256": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21",
       "git_blob_sha1": "317b6cd0fbfe94835c9b7b3096b97597ae4294dd",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true90__",
       "status": "communicated_not_verified"
     },
     {
@@ -1493,7 +1493,7 @@
       "sha256": null,
       "git_blob_sha1": "5a7f6206a1e488c54316e1f594311dd47a03a41b",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true91__",
       "status": "communicated_not_verified"
     },
     {
@@ -1505,7 +1505,7 @@
       "sha256": null,
       "git_blob_sha1": "5cb45d963917ed130ce46a93204b349cbec21131",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true92__",
       "status": "communicated_not_verified"
     },
     {
@@ -1517,7 +1517,7 @@
       "sha256": null,
       "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/special_tokens_map.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true93__",
       "status": "communicated_not_verified"
     },
     {
@@ -1529,7 +1529,7 @@
       "sha256": null,
       "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true94__",
       "status": "communicated_not_verified"
     },
     {
@@ -1541,7 +1541,7 @@
       "sha256": null,
       "git_blob_sha1": "ed97a84add5f9b2091e756765ad3ba087a345e17",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true95__",
       "status": "communicated_not_verified"
     },
     {
@@ -1553,7 +1553,7 @@
       "sha256": null,
       "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/vocab.txt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true96__",
       "status": "communicated_not_verified"
     },
     {
@@ -1565,7 +1565,7 @@
       "sha256": null,
       "git_blob_sha1": "14c920e1b2effe7cc8f522a2be907758f828c9f1",
       "gated": false,
-      "url": "https://huggingface.co/IDEA-Research/grounding-dino-base/resolve/12bdfa3120f3e7ec7b434d90674b3396eccf88eb/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true97__",
       "status": "communicated_not_verified"
     },
     {
@@ -1577,7 +1577,7 @@
       "sha256": "4f38ce741c6b71188fe2b3419a55e11917a8a7b321ae2e63c61da0191b0ebad7",
       "git_blob_sha1": "506555692eda0415f1991709be3c90bf14264eba",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true98__",
       "status": "communicated_not_verified"
     },
     {
@@ -1589,7 +1589,7 @@
       "sha256": null,
       "git_blob_sha1": "b6ddc8da42783bb08019a4d330a9622f1696efdd",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true99__",
       "status": "communicated_not_verified"
     },
     {
@@ -1601,7 +1601,7 @@
       "sha256": null,
       "git_blob_sha1": "d0193716e8eda9731eade78c9bdaea0c2ccd6212",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true100__",
       "status": "communicated_not_verified"
     },
     {
@@ -1613,7 +1613,7 @@
       "sha256": null,
       "git_blob_sha1": "85cd7be3568df661ad536b6ab20d59b08ba079ae",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true101__",
       "status": "communicated_not_verified"
     },
     {
@@ -1625,7 +1625,7 @@
       "sha256": null,
       "git_blob_sha1": "ad0bcbeb288f0d1373d88e0762e66357f55b8311",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true102__",
       "status": "communicated_not_verified"
     },
     {
@@ -1637,7 +1637,7 @@
       "sha256": null,
       "git_blob_sha1": "44784bc58d4cb18d3549ad71e062efcf032d9ef5",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true103__",
       "status": "communicated_not_verified"
     },
     {
@@ -1649,7 +1649,7 @@
       "sha256": null,
       "git_blob_sha1": "94a2f4fd50e976bda926c700291522ea1a79323f",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/vocab.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true104__",
       "status": "communicated_not_verified"
     },
     {
@@ -1661,7 +1661,7 @@
       "sha256": null,
       "git_blob_sha1": "b8869617ef8dfd0f04d421cf59b83ca662c363ad",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/configuration_florence2.py?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true105__",
       "status": "communicated_not_verified"
     },
     {
@@ -1673,7 +1673,7 @@
       "sha256": null,
       "git_blob_sha1": "90208540137fcf518aa92186e58ac964213c6420",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/modeling_florence2.py?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true106__",
       "status": "communicated_not_verified"
     },
     {
@@ -1685,7 +1685,7 @@
       "sha256": null,
       "git_blob_sha1": "dcb745103fcc4c35345d3ed1afe5002173f449d2",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/processing_florence2.py?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true107__",
       "status": "communicated_not_verified"
     },
     {
@@ -1697,7 +1697,7 @@
       "sha256": null,
       "git_blob_sha1": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/LICENSE?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true108__",
       "status": "communicated_not_verified"
     },
     {
@@ -1709,7 +1709,7 @@
       "sha256": null,
       "git_blob_sha1": "2d280f3b83cfba0f37ab9fd242c754065675dd9f",
       "gated": false,
-      "url": "https://huggingface.co/microsoft/Florence-2-large/resolve/21a599d414c4d928c9032694c424fb94458e3594/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true109__",
       "status": "communicated_not_verified"
     },
     {
@@ -1721,7 +1721,7 @@
       "sha256": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
       "git_blob_sha1": "aff60bf4990ccd2fc9de54afb14d8bd3580cdf8a",
       "gated": false,
-      "url": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true110__",
       "status": "communicated_not_verified"
     },
     {
@@ -1733,7 +1733,7 @@
       "sha256": null,
       "git_blob_sha1": "c8cd2a20e58a738f44f267ae19f9568ff1095698",
       "gated": false,
-      "url": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true111__",
       "status": "communicated_not_verified"
     },
     {
@@ -1745,7 +1745,7 @@
       "sha256": null,
       "git_blob_sha1": "2e52d8e8492b5c496ae04c37bfa09760469fb18b",
       "gated": false,
-      "url": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true112__",
       "status": "communicated_not_verified"
     },
     {
@@ -1757,7 +1757,7 @@
       "sha256": null,
       "git_blob_sha1": "8d6368f7e735fbe4781bf6e956b7c6ad0586df80",
       "gated": false,
-      "url": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/special_tokens_map.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true113__",
       "status": "communicated_not_verified"
     },
     {
@@ -1769,7 +1769,7 @@
       "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
       "git_blob_sha1": "16d02f7b98cf1fe1ee9bf04143543b2f188f2788",
       "gated": false,
-      "url": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true114__",
       "status": "communicated_not_verified"
     },
     {
@@ -1781,7 +1781,7 @@
       "sha256": null,
       "git_blob_sha1": "d97c5412159422c3b56fbc99076b1dcc25dd7856",
       "gated": false,
-      "url": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true115__",
       "status": "communicated_not_verified"
     },
     {
@@ -1793,7 +1793,7 @@
       "sha256": null,
       "git_blob_sha1": "51f163598c3995137b033afdde373bd25b0c6821",
       "gated": false,
-      "url": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true116__",
       "status": "communicated_not_verified"
     },
     {
@@ -1805,7 +1805,7 @@
       "sha256": "d907ea45e4e4b9db163382a6674f6218b3c59566fe06d77f4055c208b4e87ed1",
       "git_blob_sha1": "797860cda83940c2341be4a4986ff0c9684c4037",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/pytorch_model.bin?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true117__",
       "status": "communicated_not_verified"
     },
     {
@@ -1817,7 +1817,7 @@
       "sha256": null,
       "git_blob_sha1": "93359f73052bad5dc918b1d53c1c75e89fd6a257",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true118__",
       "status": "communicated_not_verified"
     },
     {
@@ -1829,7 +1829,7 @@
       "sha256": null,
       "git_blob_sha1": "ba941101cd3e90b113db16712f4a20372268e767",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true119__",
       "status": "communicated_not_verified"
     },
     {
@@ -1841,7 +1841,7 @@
       "sha256": "d8f7c76ed2a5e0822be39f0a4f95a55eb19c78f4593ce609e2edbc2aea4d380a",
       "git_blob_sha1": "742688c85a5bef9e7b79b4861bf5f9e41a86dea3",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/sentencepiece.bpe.model?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true120__",
       "status": "communicated_not_verified"
     },
     {
@@ -1853,7 +1853,7 @@
       "sha256": null,
       "git_blob_sha1": "c6c3195f9bb7856df9a3fdd0252bcf99ff209f5d",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/special_tokens_map.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true121__",
       "status": "communicated_not_verified"
     },
     {
@@ -1865,7 +1865,7 @@
       "sha256": null,
       "git_blob_sha1": "c0acb40bd22d2a992d273bb6a2b1c99c37613e4f",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true122__",
       "status": "communicated_not_verified"
     },
     {
@@ -1877,7 +1877,7 @@
       "sha256": null,
       "git_blob_sha1": "380e263bf4efc45fa72251fb19336a9593307bc4",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/vocab.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true123__",
       "status": "communicated_not_verified"
     },
     {
@@ -1889,7 +1889,7 @@
       "sha256": null,
       "git_blob_sha1": "98b99edb1de68441bb0c87a9645c8f2e35ea34d0",
       "gated": false,
-      "url": "https://huggingface.co/facebook/m2m100_418M/resolve/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true124__",
       "status": "communicated_not_verified"
     },
     {
@@ -1901,7 +1901,7 @@
       "sha256": "3a2026366188c8c68598edbbff92f8d11590a08e0ae2e6775544e7b07d6a5e11",
       "git_blob_sha1": "2d98cb6ea8e6f7c2dce6d7a88def7404169340a0",
       "gated": false,
-      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true125__",
       "status": "communicated_not_verified"
     },
     {
@@ -1913,7 +1913,7 @@
       "sha256": null,
       "git_blob_sha1": "969c65410a736e4a3922f968b3481b2418aba786",
       "gated": false,
-      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true126__",
       "status": "communicated_not_verified"
     },
     {
@@ -1925,7 +1925,7 @@
       "sha256": null,
       "git_blob_sha1": "e368b292e2ad5232aae2a3e45f4761097e5fc216",
       "gated": false,
-      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true127__",
       "status": "communicated_not_verified"
     },
     {
@@ -1937,7 +1937,7 @@
       "sha256": null,
       "git_blob_sha1": "7acffca89b7dd12e0ebcd085c7181c91cae6575c",
       "gated": false,
-      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/processor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true128__",
       "status": "communicated_not_verified"
     },
     {
@@ -1949,7 +1949,7 @@
       "sha256": null,
       "git_blob_sha1": "a10a554cf61e38108756650018d5781ae9675c1d",
       "gated": false,
-      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true129__",
       "status": "communicated_not_verified"
     },
     {
@@ -1961,7 +1961,7 @@
       "sha256": null,
       "git_blob_sha1": "8a31c60ee8ce7b81b999061d3a233845cf8bd033",
       "gated": false,
-      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true130__",
       "status": "communicated_not_verified"
     },
     {
@@ -1973,7 +1973,7 @@
       "sha256": null,
       "git_blob_sha1": "50c4a1414566a843f671af136996f343309910dc",
       "gated": false,
-      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true131__",
       "status": "communicated_not_verified"
     },
     {
@@ -1985,7 +1985,7 @@
       "sha256": null,
       "git_blob_sha1": "65508aaa821a61e4e1e98a05abe9e67254e59a5e",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true132__",
       "status": "communicated_not_verified"
     },
     {
@@ -1997,7 +1997,7 @@
       "sha256": null,
       "git_blob_sha1": "71dc811700b6aa9274d3697ee7d4fb2d5375e766",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/added_tokens.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true133__",
       "status": "communicated_not_verified"
     },
     {
@@ -2009,7 +2009,7 @@
       "sha256": null,
       "git_blob_sha1": "98b2b9d2f85a5c6c6b6c70ecf74e41d4b7d5d849",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/chat_template.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true134__",
       "status": "communicated_not_verified"
     },
     {
@@ -2021,7 +2021,7 @@
       "sha256": null,
       "git_blob_sha1": "6a01472ec2a0595b85ac601a4e99efdcaa1ff108",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true135__",
       "status": "communicated_not_verified"
     },
     {
@@ -2033,7 +2033,7 @@
       "sha256": null,
       "git_blob_sha1": "eace9aa6d392fd94dbe0c90825074c53fd7ecd4a",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/generation_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true136__",
       "status": "communicated_not_verified"
     },
     {
@@ -2045,7 +2045,7 @@
       "sha256": null,
       "git_blob_sha1": "69503b13f727ba3812b6803e97442a6de05ef5eb",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/merges.txt?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true137__",
       "status": "communicated_not_verified"
     },
     {
@@ -2057,7 +2057,7 @@
       "sha256": "7c88a90e78f567460b2369a0369cc4dafbfda5607c9cb090b30fa4437b0282f2",
       "git_blob_sha1": "27a1b8c2f57a6a3ff466e6ba56797390a663add6",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/model-00001-of-00002.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true138__",
       "status": "communicated_not_verified"
     },
     {
@@ -2069,7 +2069,7 @@
       "sha256": "cf3d0958a8240f71054a6812038f2a6bfbe2e5124573a3b363f6b120c9a52657",
       "git_blob_sha1": "f6bb3458057bd255bdd62f02d9e17a1c5446970f",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/model-00002-of-00002.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true139__",
       "status": "communicated_not_verified"
     },
     {
@@ -2081,7 +2081,7 @@
       "sha256": null,
       "git_blob_sha1": "9401d792de4308a3844189f61673670dc8c09349",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/model.safetensors.index.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true140__",
       "status": "communicated_not_verified"
     },
     {
@@ -2093,7 +2093,7 @@
       "sha256": null,
       "git_blob_sha1": "9b5b2a5a98428bac8ba0257a59bc74da5d826e5c",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true141__",
       "status": "communicated_not_verified"
     },
     {
@@ -2105,7 +2105,7 @@
       "sha256": null,
       "git_blob_sha1": "093f7dbbd52805fca7e747f569d2c7906227499a",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/processor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true142__",
       "status": "communicated_not_verified"
     },
     {
@@ -2117,7 +2117,7 @@
       "sha256": null,
       "git_blob_sha1": "2b5aee28d56c0e9d89ff6bc70818fba986a90ca9",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/special_tokens_map.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true143__",
       "status": "communicated_not_verified"
     },
     {
@@ -2129,7 +2129,7 @@
       "sha256": null,
       "git_blob_sha1": "a4005d1cf3170a31600a5c96f95768166cbc2b28",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true144__",
       "status": "communicated_not_verified"
     },
     {
@@ -2141,7 +2141,7 @@
       "sha256": null,
       "git_blob_sha1": "2661b13c7723be9ecaa2fb8ae13009d52b23efa7",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true145__",
       "status": "communicated_not_verified"
     },
     {
@@ -2153,7 +2153,7 @@
       "sha256": null,
       "git_blob_sha1": "0ad5ecc2035b7031b88afb544ee95e2d49baa484",
       "gated": false,
-      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct/resolve/be92141c8d0ceb98596a923c308ac2bbb4a7c466/vocab.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true146__",
       "status": "communicated_not_verified"
     },
     {
@@ -2165,7 +2165,7 @@
       "sha256": "e4be07ca25d67aaf3461ef87fbb5ad8762f602a5efa620aea9dc250ac2747a9d",
       "git_blob_sha1": "337e4e444b26504af9bac46740bb0794478f4b3f",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control/resolve/297be6d520f54908e124be0298e2317ee50ffdf4/high_noise_model/diffusion_pytorch_model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true147__",
       "status": "communicated_not_verified"
     },
     {
@@ -2177,7 +2177,7 @@
       "sha256": "d82bc21cd703e089eee4f6fabc25e90ebbd00965623fdc5e83d46d01dbeac2c3",
       "git_blob_sha1": "4e80faeebfaca49476bf2b39f64610f26ce31bb8",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control/resolve/297be6d520f54908e124be0298e2317ee50ffdf4/low_noise_model/diffusion_pytorch_model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true148__",
       "status": "communicated_not_verified"
     },
     {
@@ -2189,7 +2189,7 @@
       "sha256": null,
       "git_blob_sha1": "498e3d45ebf95a1ddab62059e1ccfabf7757330c",
       "gated": false,
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control/resolve/297be6d520f54908e124be0298e2317ee50ffdf4/high_noise_model/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true149__",
       "status": "communicated_not_verified"
     },
     {
@@ -2201,7 +2201,7 @@
       "sha256": null,
       "git_blob_sha1": "c2ebeb135fa7cacb1f28bcf8876418fb192097b6",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true150__",
       "status": "communicated_not_verified"
     },
     {
@@ -2213,7 +2213,7 @@
       "sha256": null,
       "git_blob_sha1": "b088ed1ca75a47f37fdf089b3fa6685573a90441",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true151__",
       "status": "communicated_not_verified"
     },
     {
@@ -2225,7 +2225,7 @@
       "sha256": null,
       "git_blob_sha1": "d64db5cb6ceecfb2c7f0929427dc5f48bc4b7f37",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/configuration.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true152__",
       "status": "communicated_not_verified"
     },
     {
@@ -2237,7 +2237,7 @@
       "sha256": "5fb54febf10b729a6da7da222625d6ecaedde78becda01efbc13f6bebaeb6d43",
       "git_blob_sha1": "9df3c69fa8dd2c1dc5879fb7118f1770f5a39d32",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/diffusion_pytorch_model-00001-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true153__",
       "status": "communicated_not_verified"
     },
     {
@@ -2249,7 +2249,7 @@
       "sha256": "922928094d8ea9b075888d473b7f9bf80ec60852eb83934079141b161a186f01",
       "git_blob_sha1": "cb96fdc871c163273d7c2ff02b2edd227a2e4e1b",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/diffusion_pytorch_model-00002-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true154__",
       "status": "communicated_not_verified"
     },
     {
@@ -2261,7 +2261,7 @@
       "sha256": "017fab8d2845976c9555df841765255118552fbad3e6760629342b47c36c24fc",
       "git_blob_sha1": "a26abca4f529cd4d2922c9c64ec4d7eee006cc2a",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/diffusion_pytorch_model-00003-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true155__",
       "status": "communicated_not_verified"
     },
     {
@@ -2273,7 +2273,7 @@
       "sha256": "5c194909066b8d7ed91f2c214389aa7ec7f25c60e3dd10ba8f607daf4f5cc6c0",
       "git_blob_sha1": "7de54691de38d2edca6edf039c51558db62bab80",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/diffusion_pytorch_model-00004-of-00004.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true156__",
       "status": "communicated_not_verified"
     },
     {
@@ -2285,7 +2285,7 @@
       "sha256": null,
       "git_blob_sha1": "19911493bddf2cfc9545748f8d83c3eb0f571a1a",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/diffusion_pytorch_model.safetensors.index.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true157__",
       "status": "communicated_not_verified"
     },
     {
@@ -2297,7 +2297,7 @@
       "sha256": null,
       "git_blob_sha1": "1df5d4fb4cd81b831b55c3aa704876bd4ba72cd9",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/wav2vec2-large-xlsr-53-english/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true158__",
       "status": "communicated_not_verified"
     },
     {
@@ -2309,7 +2309,7 @@
       "sha256": null,
       "git_blob_sha1": "286a0a7f69dcc39088e0914a81dff869274a2092",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/wav2vec2-large-xlsr-53-english/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true159__",
       "status": "communicated_not_verified"
     },
     {
@@ -2321,7 +2321,7 @@
       "sha256": "6144f8464c6aaa220dd57c5a2ad4039b5710dcf8ee6e67057675f76597c19875",
       "git_blob_sha1": "95e0a44b4bdd8239f5ce17b8175664a51b246dcd",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/wav2vec2-large-xlsr-53-english/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true160__",
       "status": "communicated_not_verified"
     },
     {
@@ -2333,7 +2333,7 @@
       "sha256": null,
       "git_blob_sha1": "bb3285bc209d674e3f88646bdfd327bfe43b60da",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/wav2vec2-large-xlsr-53-english/preprocessor_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true161__",
       "status": "communicated_not_verified"
     },
     {
@@ -2345,7 +2345,7 @@
       "sha256": null,
       "git_blob_sha1": "25bc39604f72700b3b8e10bd69bb2f227157edd1",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/wav2vec2-large-xlsr-53-english/special_tokens_map.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true162__",
       "status": "communicated_not_verified"
     },
     {
@@ -2357,7 +2357,7 @@
       "sha256": null,
       "git_blob_sha1": "4dd7d2c834b617437934374ef0adaccd100853ac",
       "gated": false,
-      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B/resolve/dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b/wav2vec2-large-xlsr-53-english/vocab.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true163__",
       "status": "communicated_not_verified"
     },
     {
@@ -2369,7 +2369,7 @@
       "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
       "git_blob_sha1": "efa387326985d203594f4b672e25f973525f377c",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true164__",
       "status": "communicated_not_verified"
     },
     {
@@ -2381,7 +2381,7 @@
       "sha256": null,
       "git_blob_sha1": "2c2c027c574a85c0d5a5d48e3cfed1a8a051ff9d",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true165__",
       "status": "communicated_not_verified"
     },
     {
@@ -2393,7 +2393,7 @@
       "sha256": null,
       "git_blob_sha1": "7474784d52d29a8d370e1d6bbd6044a7af61e3e8",
       "gated": false,
-      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/README.md?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true166__",
       "status": "communicated_not_verified"
     },
     {
@@ -2405,7 +2405,7 @@
       "sha256": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843",
       "git_blob_sha1": "df84ce34881c5701a29e09badd8c96f5c17bd214",
       "gated": false,
-      "url": "https://huggingface.co/yzd-v/DWPose/resolve/1a7144101628d69ee7a3768d1ee3a094070dc388/dw-ll_ucoco_384.onnx?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true167__",
       "status": "communicated_not_verified"
     },
     {
@@ -2417,7 +2417,7 @@
       "sha256": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411",
       "git_blob_sha1": "d6ff7914feb199e342967b877f8b2ea3179db915",
       "gated": false,
-      "url": "https://huggingface.co/yzd-v/DWPose/resolve/1a7144101628d69ee7a3768d1ee3a094070dc388/yolox_l.onnx?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true168__",
       "status": "communicated_not_verified"
     },
     {
@@ -2429,7 +2429,7 @@
       "sha256": "f1b358ca24093b93a106183b98a3dea6e8ed09f3b43ea7251eb2c81e7b4575f6",
       "git_blob_sha1": "61676a762324e8d35386ac23ad0afd392fb31be7",
       "gated": false,
-      "url": "https://huggingface.co/smartywu/big-lama/resolve/05cb2be7f8dbe6ca7c6e78f4fc827a4b2baaa4a9/big-lama.zip?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true169__",
       "status": "communicated_not_verified"
     },
     {
@@ -2441,7 +2441,7 @@
       "sha256": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808",
       "git_blob_sha1": "b9ade7cc27d1ac3a73e439a3aa521e0dc107cf00",
       "gated": false,
-      "url": "https://huggingface.co/onnx-community/silero-vad/resolve/e71cae966052b992a7eca6b17738916ce0eca4ec/onnx/model.onnx?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true170__",
       "status": "communicated_not_verified"
     },
     {
@@ -2453,7 +2453,7 @@
       "sha256": null,
       "git_blob_sha1": "0bf5e90cac691b999d4a35044f97167d7bbbf0b9",
       "gated": false,
-      "url": "https://huggingface.co/onnx-community/silero-vad/resolve/e71cae966052b992a7eca6b17738916ce0eca4ec/LICENSE?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true171__",
       "status": "communicated_not_verified"
     },
     {
@@ -2465,7 +2465,7 @@
       "sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
       "git_blob_sha1": "295bf8c5f879ae1c9b51986a824e4c0f70d9eb42",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/model.safetensors?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true172__",
       "status": "communicated_not_verified"
     },
     {
@@ -2477,7 +2477,7 @@
       "sha256": null,
       "git_blob_sha1": "c06d5b49495f044e6380e68a60538be17a6bd5d1",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true173__",
       "status": "communicated_not_verified"
     },
     {
@@ -2489,7 +2489,7 @@
       "sha256": null,
       "git_blob_sha1": "f7640f94e81bb7f4f04daf1668850b38763a13d9",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/modules.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true174__",
       "status": "communicated_not_verified"
     },
     {
@@ -2501,7 +2501,7 @@
       "sha256": null,
       "git_blob_sha1": "b974b349cb2d419ada11181750a733ff82f291ad",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/config_sentence_transformers.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true175__",
       "status": "communicated_not_verified"
     },
     {
@@ -2513,7 +2513,7 @@
       "sha256": null,
       "git_blob_sha1": "5fd10429389515d3e5cccdeda08cae5fea1ae82e",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/sentence_bert_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true176__",
       "status": "communicated_not_verified"
     },
     {
@@ -2525,7 +2525,7 @@
       "sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
       "git_blob_sha1": "c8feb62b21a4f391c3e71d1e37218c14f19e88d2",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true177__",
       "status": "communicated_not_verified"
     },
     {
@@ -2537,7 +2537,7 @@
       "sha256": null,
       "git_blob_sha1": "3c1b565ae10a15a1d0c31096f834af2fd9359e91",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer_config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true178__",
       "status": "communicated_not_verified"
     },
     {
@@ -2549,7 +2549,7 @@
       "sha256": null,
       "git_blob_sha1": "2ea7ad0e45a9d1d1591782ba7e29a703d0758831",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/special_tokens_map.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true179__",
       "status": "communicated_not_verified"
     },
     {
@@ -2561,7 +2561,7 @@
       "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
       "git_blob_sha1": "7a3f40a75f870bc1f21700cd414dc2acc431583c",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/sentencepiece.bpe.model?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true180__",
       "status": "communicated_not_verified"
     },
     {
@@ -2573,7 +2573,7 @@
       "sha256": null,
       "git_blob_sha1": "d1514c3162bbe87b343f565fadc62e6c06f04f03",
       "gated": false,
-      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/1_Pooling/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true181__",
       "status": "communicated_not_verified"
     },
     {
@@ -2585,7 +2585,7 @@
       "sha256": "53cdc8b481a7394bb108f96d0fb3432b0a8f392e22c7d18f06dbb2d42b8b25f9",
       "git_blob_sha1": "70970b17a11e2d0a8826b487f71aa60be6243f85",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.pdiparams?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true182__",
       "status": "communicated_not_verified"
     },
     {
@@ -2597,7 +2597,7 @@
       "sha256": null,
       "git_blob_sha1": "c3e40e467fb1cba73ac21a844bdcd03137392ff4",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true183__",
       "status": "communicated_not_verified"
     },
     {
@@ -2609,7 +2609,7 @@
       "sha256": null,
       "git_blob_sha1": "89550cda19e4cebea8807bbbc632a8980bbc8880",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.yml?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true184__",
       "status": "communicated_not_verified"
     },
     {
@@ -2621,7 +2621,7 @@
       "sha256": null,
       "git_blob_sha1": "c8a5c7f08d842283b702ab8b248dccddc3c844b0",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true185__",
       "status": "communicated_not_verified"
     },
     {
@@ -2633,7 +2633,7 @@
       "sha256": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
       "git_blob_sha1": "5e6d602681aa10f3660406dd7ec0ba48268d56e4",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/inference.pdiparams?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true186__",
       "status": "communicated_not_verified"
     },
     {
@@ -2645,7 +2645,7 @@
       "sha256": null,
       "git_blob_sha1": "6cd678f39460a27372f8fe570e4e12e7a383418f",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/inference.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true187__",
       "status": "communicated_not_verified"
     },
     {
@@ -2657,7 +2657,7 @@
       "sha256": null,
       "git_blob_sha1": "579d10695d2dd6e85c5ecba02d151ae5c077aa49",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/inference.yml?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true188__",
       "status": "communicated_not_verified"
     },
     {
@@ -2669,7 +2669,7 @@
       "sha256": null,
       "git_blob_sha1": "4fc190d78e4425094b31a2d3a4744a3623d00b50",
       "gated": false,
-      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json?download=true189__",
       "status": "communicated_not_verified"
     }
   ],

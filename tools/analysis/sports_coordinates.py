@@ -23,7 +23,7 @@ def worker(raw=None):
     python = python_path()
     if not python.is_file():
         raise ValueError('SPORTS_RUNTIME_MISSING: ' + INSTALL)
-    with tempfile.TemporaryDirectory(prefix='openmontage-sports-') as cache:
+    with tempfile.TemporaryDirectory(prefix='prisma-motion-sports-') as cache:
         env = dict(os.environ, MPLBACKEND='Agg', MPLCONFIGDIR=cache)
         try:
             process = subprocess.run([str(python), '-I', '-B', str(WORKER)] + ([] if raw is not None else ['doctor']),

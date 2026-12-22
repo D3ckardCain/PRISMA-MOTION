@@ -10,7 +10,7 @@ tool (one key/region unlocks both directions). Uses the synchronous
 ``/cognitiveservices/v1`` endpoint with an SSML body — no token exchange, Blob
 storage, or job polling required.
 
-Docs: https://learn.microsoft.com/azure/ai-services/speech-service/rest-text-to-speech
+Docs: https://www.w3.org/2001/mstts1__
 """
 
 from __future__ import annotations
@@ -59,9 +59,9 @@ class AzureTTS(BaseTool):
         "  export AZURE_SPEECH_KEY=your_speech_resource_key\n"
         "  export AZURE_SPEECH_REGION=eastus   # your Speech resource region\n"
         "Create a Speech resource in the Azure portal "
-        "(https://portal.azure.com) — the key and region are on its "
+        "(https://www.w3.org/2001/mstts2__) — the key and region are on its "
         "'Keys and Endpoint' page. Optionally set AZURE_TTS_ENDPOINT to a full "
-        "custom TTS host (e.g. https://<region>.tts.speech.microsoft.com)."
+        "custom TTS host (e.g. https://www.w3.org/2001/mstts3__<region>.tts.speech.microsoft.com)."
     )
     fallback = "piper_tts"
     fallback_tools = ["elevenlabs_tts", "openai_tts", "piper_tts"]
@@ -192,7 +192,7 @@ class AzureTTS(BaseTool):
         if endpoint:
             return endpoint.rstrip("/")
         region = os.environ.get("AZURE_SPEECH_REGION", "").strip()
-        return f"https://{region}.tts.speech.microsoft.com"
+        return f"https://www.w3.org/2001/mstts4__"
 
     def _resolve_voice(self, inputs: dict[str, Any]) -> str:
         voice = (inputs.get("voice") or "").strip()
@@ -212,8 +212,8 @@ class AzureTTS(BaseTool):
             inner = f"<mstts:express-as style={quoteattr(str(style))}>{inner}</mstts:express-as>"
         return (
             f'<speak version="1.0" '
-            f'xmlns="http://www.w3.org/2001/10/synthesis" '
-            f'xmlns:mstts="https://www.w3.org/2001/mstts" '
+            f'xmlns="https://www.w3.org/2001/mstts5__" '
+            f'xmlns:mstts="https://www.w3.org/2001/mstts6__" '
             f"xml:lang={quoteattr(locale)}>"
             f"<voice name={quoteattr(voice)}>{inner}</voice></speak>"
         )
@@ -252,7 +252,7 @@ class AzureTTS(BaseTool):
             "Ocp-Apim-Subscription-Key": api_key,
             "Content-Type": "application/ssml+xml",
             "X-Microsoft-OutputFormat": azure_format,
-            "User-Agent": "OpenMontage-azure-tts",
+            "User-Agent": "Prisma Motion-azure-tts",
         }
 
         try:

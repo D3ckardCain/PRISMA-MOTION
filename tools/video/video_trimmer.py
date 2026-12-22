@@ -38,7 +38,7 @@ class VideoTrimmer(BaseTool):
 
     dependencies = ["cmd:ffmpeg"]
     install_instructions = (
-        "Install FFmpeg: https://ffmpeg.org/download.html\n"
+        "Install FFmpeg: https://ffmpeg.org/download.html\n1__"
         "Windows: winget install FFmpeg\n"
         "macOS: brew install ffmpeg\n"
         "Linux: sudo apt install ffmpeg"

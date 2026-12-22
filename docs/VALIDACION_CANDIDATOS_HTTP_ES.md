@@ -13,7 +13,7 @@ ni de todo archivo ajeno a ese alcance. No se atribuye un commit solo por PID.
 
 Original `edit-173e7bc16d1e` conservado. Copia independiente
 `edit-qa107-6281c8a744`, con assets copiados y sin heredar renders antiguos:
-[abrir copia](http://127.0.0.1:4750/studio?edit=edit-qa107-6281c8a744#library).
+[abrir copia](http://127.0.0.1:4750/media/edit-qa107-6281c8a744/assets/editor-renders/18311b3980ac412b9518d64ef5adc1bc/montage.mp41__).
 No se ejecutan suites ya aprobadas. Operaciones por HTTP real, sin TestClient,
 mock del backend o nueva inferencia:
 
@@ -66,7 +66,7 @@ protocolo1/clip_candidates y revisión32 de la copia. No se repiten candidatos,
 undo o pruebas previamente aprobados. El bloqueo físico anterior queda resuelto.
 
 Nuevo intento `18311b3980ac412b9518d64ef5adc1bc` **completed/current**:
-[MP4 local](http://127.0.0.1:4750/media/edit-qa107-6281c8a744/assets/editor-renders/18311b3980ac412b9518d64ef5adc1bc/montage.mp4).
+[MP4 local](http://127.0.0.1:4750/media/edit-qa107-6281c8a744/assets/editor-renders/18311b3980ac412b9518d64ef5adc1bc/montage.mp42__).
 4566153bytes, SHA256
 `a53526f1870e43d3b02ca0b03c9d29a8c9176ed7e9ee9caf6325d0a84f4bd466`.
 

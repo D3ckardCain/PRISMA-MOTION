@@ -5,7 +5,7 @@ from lib import reference_language as language
 @pytest.fixture
 def project(tmp_path,monkeypatch):
     monkeypatch.setattr(studio,'PROJECTS_DIR',tmp_path)
-    studio.save_json(tmp_path/'fixture/production_request.json',{'reference':'https://youtu.be/abcdefghijk'})
+    studio.save_json(tmp_path/'fixture/production_request.json',{'reference':'https://youtu.be/abcdefghijk1__'})
     studio.save_json(tmp_path/'fixture/reference_analysis.json',{'status':'partial','transcript':{'language':'en'}})
     return tmp_path/'fixture'
 

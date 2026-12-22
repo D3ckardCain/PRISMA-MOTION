@@ -25,7 +25,7 @@ class Transport:
   host=urlsplit(url).hostname
   if urlsplit(url).scheme!='https':raise Unavailable('HTTPS obligatorio')
   if host not in {'www.uefa.com','compstats.uefa.com','comp.uefa.com','match.uefa.com','matchstats.uefa.com','standings.uefa.com'}:raise Unavailable('Host ajeno a los servicios UEFA permitidos')
-  headers={'User-Agent':'OpenMontageFootball/0.4','Cache-Control':'no-cache','Pragma':'no-cache','Accept-Language':'en'}
+  headers={'User-Agent':'PrismaMotionFootball/0.4','Cache-Control':'no-cache','Pragma':'no-cache','Accept-Language':'en'}
   if key:headers['x-api-key']=key
   try:
    with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=25) as r:
@@ -66,11 +66,11 @@ class UEFA:
   return compare(self,competition,edition,names,metrics,phase)
  def context(self,competition):
   if competition not in COMPETITIONS:raise Unavailable('Competicion no soportada')
-  page='https://www.uefa.com/'+COMPETITIONS[competition]+'/history/'
+  page='https://standings.uefa.com/1__'+COMPETITIONS[competition]+'/history/'
   try:reply=self.transport.get(page)
   except Unavailable as exc:
    if 'HTTP 404' not in str(exc):raise
-   page='https://www.uefa.com/'+COMPETITIONS[competition]+'/'
+   page='https://standings.uefa.com/2__'+COMPETITIONS[competition]+'/'
    reply=self.transport.get(page)
   if not isinstance(reply.data,str):raise Unavailable('Configuracion UEFA no HTML')
   def one(name,numeric=False):
@@ -107,8 +107,8 @@ class UEFA:
     if key in seen:raise Unavailable('Paginacion duplicada o datos cambiantes; repetir la consulta')
     seen.add(key)
     if include_sources:
-     if '_openmontage_source' in item:raise Unavailable('Colision de metadatos de procedencia')
-     rows.append({**item,'_openmontage_source':dict(source)})
+     if '_prisma_motion_source' in item:raise Unavailable('Colision de metadatos de procedencia')
+     rows.append({**item,'_prisma_motion_source':dict(source)})
     else:rows.append(item)
    if self.pause:time.sleep(self.pause)
   raise Unavailable('Limite de paginas alcanzado; no se publica una lista parcial como completa')
@@ -163,7 +163,7 @@ class UEFA:
    if team_id is not None and str(item.get('teamId'))!=str(team_id):raise Unavailable('El servicio ignoro el filtro de equipo')
    if not isinstance(profile,dict):raise Unavailable('Perfil mal formado')
    if profile.get('id') and str(profile['id'])!=str(item.get('playerId') if entity=='player' else item.get('teamId')):raise Unavailable('ID de perfil incompatible')
-   rows.append({'id':str(item.get('playerId') if entity=='player' else item.get('teamId')),'team_id':str(item['teamId']) if item.get('teamId') else None,'nombre':profile.get('internationalName'),'fuente_estadisticas':item.get('_openmontage_source'),'estadisticas':{m:values.get(m) for m in metrics},'metricas_no_disponibles':missing,'posicion':item.get('rank')})
+   rows.append({'id':str(item.get('playerId') if entity=='player' else item.get('teamId')),'team_id':str(item['teamId']) if item.get('teamId') else None,'nombre':profile.get('internationalName'),'fuente_estadisticas':item.get('_prisma_motion_source'),'estadisticas':{m:values.get(m) for m in metrics},'metricas_no_disponibles':missing,'posicion':item.get('rank')})
   return self.pack(ctx,{**scope,'entidad':entity,'metricas':metrics,'orden':order,'teamId':team_id},rows,requests,'ranking')
  def prepare_named_query(self, competition, edition, phase='TOURNAMENT'):
   from functools import partial
@@ -354,7 +354,7 @@ class UEFA:
  def historical(self,competition,entity,metric):
   if entity not in ('players','teams'):raise Unavailable('Entidad historica invalida')
   ctx=self.context(competition)
-  root='https://www.uefa.com/'+COMPETITIONS[competition]+'/history/rankings/'
+  root='https://standings.uefa.com/3__'+COMPETITIONS[competition]+'/history/rankings/'
   menu=self.transport.get(root);dom=DOM()
   if not isinstance(menu.data,str):raise Unavailable('Indice historico no HTML')
   dom.feed(menu.data)
@@ -380,7 +380,7 @@ class UEFA:
     if not name or not value or not rank:raise Unavailable('Fila historica incompleta')
     image=row.first('pk-avatar') if entity=='players' else row.first('pk-badge')
     src=image.attrs.get('src','') if image else ''
-    pattern=r'https://img\.uefa\.com/imgml/TP/players/\d+/history/(\d+)\.jpg' if entity=='players' else r'https://img\.uefa\.com/imgml/TP/teams/logos/\d+x\d+/(\d+)\.png'
+    pattern=r'https://standings.uefa.com/4__)\.jpg' if entity=='players' else r'https://standings.uefa.com/5__)\.png'
     found=re.fullmatch(pattern,src)
     if not found:raise Unavailable('ID historico ausente o formato cambiado')
     eid=found[1]
@@ -521,7 +521,7 @@ class UEFA:
   return dict(fuente='UEFA',competicion=competition,edicion=edition,teamId=str(team_id),inscripciones=r.data,url=r.url,consultado_utc=r.retrieved_at,advertencia='Inscripciones de UEFA en esta edicion, no toda la plantilla contractual del club.')
  def standings(self,competition,edition,phase='TOURNAMENT'):
   ctx=self.context(competition);scope=self.scope(ctx,edition,phase)
-  r=self.api(ctx,'https://standings.uefa.com/','v1/standings',scope)
+  r=self.api(ctx,'https://standings.uefa.com/6__','v1/standings',scope)
   if not isinstance(r.data,list):raise Unavailable('Clasificacion no estructurada')
   for group in r.data:
    if not isinstance(group,dict) or not isinstance(group.get('group'),dict) or not isinstance(group.get('items'),list):raise Unavailable('Grupo de clasificacion mal formado')

@@ -400,7 +400,7 @@ montage-specific fields live in `metadata`:
       "format": "mp4",
       "provider": "pexels",
       "license": "Pexels License (free, no attribution required)",
-      "original_url": "https://www.pexels.com/video/12345",
+      "original_url": "https://www.pexels.com/video/123451__",
       "subtype": "stock",
       "generation_summary": "Retrieved via CLIP rank for slot 'raindrop on asphalt slow motion...'. Score 0.38."
     },

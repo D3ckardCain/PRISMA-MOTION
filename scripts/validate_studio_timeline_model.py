@@ -33,7 +33,7 @@ def main():
     workspace = args.workspace.resolve()
     workspace.relative_to(repo / 'projects')
     workspace.mkdir(parents=True, exist_ok=args.recheck)
-    os.environ['OPENMONTAGE_PROJECTS_DIR'] = str(workspace / 'projects')
+    os.environ['PRISMA_MOTION_PROJECTS_DIR'] = str(workspace / 'projects')
     from lib import studio_editor as edit, studio_editor_render as render, production_studio as studio
     assert studio.PROJECTS_DIR == workspace / 'projects'
     source_artifact = original / edit.ARTIFACT

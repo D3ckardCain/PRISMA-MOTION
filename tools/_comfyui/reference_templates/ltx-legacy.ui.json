@@ -35,7 +35,7 @@
         "models": [
           {
             "name": "t5xxl_fp16.safetensors",
-            "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors?download=true",
+            "url": "https://comfyanonymous.github.io/ComfyUI_examples/ltxv/1__",
             "directory": "text_encoders"
           }
         ]
@@ -89,7 +89,7 @@
         "models": [
           {
             "name": "ltx-video-2b-v0.9.safetensors",
-            "url": "https://huggingface.co/Lightricks/LTX-Video/resolve/main/ltx-video-2b-v0.9.safetensors?download=true",
+            "url": "https://comfyanonymous.github.io/ComfyUI_examples/ltxv/2__",
             "directory": "checkpoints"
           }
         ]
@@ -568,7 +568,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "🛈 [Learn more about this workflow](https://comfyanonymous.github.io/ComfyUI_examples/ltxv/)"
+        "🛈 [Learn more about this workflow](https://comfyanonymous.github.io/ComfyUI_examples/ltxv/3__)"
       ],
       "color": "#222",
       "bgcolor": "#000"

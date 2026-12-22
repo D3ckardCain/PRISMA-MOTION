@@ -33,7 +33,7 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_SEARCH_URL = "https://catalog.archives.gov/api/v2/search"
+_SEARCH_URL = "https://catalog.archives.gov/id/{naid}1__"
 _LICENSE = "Public domain (U.S. federal government work)"
 
 
@@ -111,7 +111,7 @@ class NARASource:
         title = item.get("title", "") or ""
         description = item.get("scopeAndContentNote", "") or ""
         source_tags = f"{title} {description}".strip()
-        source_url = f"https://catalog.archives.gov/id/{naid}"
+        source_url = f"https://catalog.archives.gov/id/{naid}2__"
 
         # Look for digital objects
         objects = item.get("objects", []) or []

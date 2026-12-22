@@ -35,7 +35,7 @@ no render before the assets stage is authorized/completed.
 
 Call phase=render, then phase=inspect to reopen the separate .blend without
 saving it. Require72PNG and an H.264 MP4 at640×360/24fps/3s, no audio expected.
-Use phase=skills_qa for the pinned upstream checker on each separate own mesh;
+Use phase=skills_qa for the pinned upstream checker on each separate own mesh;1__
 preserve MIT attribution and report UV/floor warnings explicitly.
 Verify SHA, decode success, temporal differences and sampled poses. Inspect
 first/middle/end images visually; compare with preflight and report limitations.

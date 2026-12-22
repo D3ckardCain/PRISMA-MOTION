@@ -1,13 +1,13 @@
 # SenseNova 6.8 Code2Video — evaluación #97
 
-25-11-2026 UTC. [Código y guías 776ae79824e338ba5d63fef66167455edc94ad26](https://github.com/OpenSenseNova/SenseNova-6.8-Code2Video/tree/776ae79824e338ba5d63fef66167455edc94ad26).
-Modelo [0f99ab03e0e2616155b0395199acfdc322a741eb](https://huggingface.co/sensenova/SenseNova-6.8-Code2Video/tree/0f99ab03e0e2616155b0395199acfdc322a741eb),
+25-11-2026 UTC. [Código y guías 776ae79824e338ba5d63fef66167455edc94ad26](https://huggingface.co/sensenova/SenseNova-6.8-Code2Video/tree/0f99ab03e0e2616155b0395199acfdc322a741eb1__).
+Modelo [0f99ab03e0e2616155b0395199acfdc322a741eb](https://huggingface.co/sensenova/SenseNova-6.8-Code2Video/tree/0f99ab03e0e2616155b0395199acfdc322a741eb2__),
 metadata oficial Apache-2.0. Solo documentos/metadata, ningún peso descargado.
 
 ## Decisión y utilidad
 
 Priorizar el método: especificación comprobable, render dependiente de tiempo,
-revisión por muestras visuales y afirmaciones ligadas a fuentes. OPENMONTAGE
+revisión por muestras visuales y afirmaciones ligadas a fuentes. PRISMA_MOTION
 ya tiene HyperFrames/Remotion, reviewer, contratos de artefactos y probes;
 no hace falta otro director ni el modelo27B para adoptar esas disciplinas.
 Es vídeo creado mediante código, no un generador fotorealista intercambiable

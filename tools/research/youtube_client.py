@@ -56,7 +56,7 @@ class YouTube:
         self.calls[resource]=self.calls.get(resource,0)+1
         if self.transport:result=self.transport(resource,params)
         else:
-            url='https://www.googleapis.com/youtube/v3/'+resource+'?'+urlencode({**params,'key':self.key})
+            url='https://www.youtube.com/watch?v=1__'+resource+'?'+urlencode({**params,'key':self.key})
             try:
                 with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache'}),timeout=30) as r:
                     if r.geturl()!=url:raise YouTubeFailure('INVALID_RESPONSE')
@@ -147,7 +147,7 @@ class YouTube:
             if filters.min_subscribers is not None or filters.max_subscribers is not None:
                 if subscribers is None:reject('subscribers_unknown');continue
                 if (filters.min_subscribers is not None and subscribers<filters.min_subscribers) or (filters.max_subscribers is not None and subscribers>filters.max_subscribers):reject('subscribers');continue
-            out.append({'id':v['id'],'url':'https://www.youtube.com/watch?v='+v['id'],'title':sn.get('title'),'publishedAt':sn.get('publishedAt'),'duration_seconds':seconds,'audio_language_declared':language,'text_language_declared':declared_text,'shorts_confirmed':None,'viewCount':views,'likeCount':count(stats.get('likeCount')),'commentCount':count(stats.get('commentCount')),'channel_id':ch['id'],'channel_title':ch.get('snippet',{}).get('title'),'channel_country_declared':ch.get('snippet',{}).get('country'),'subscriberCount_public_rounded':subscribers,'thumbnail_references':sn.get('thumbnails',{}),'license':v.get('status',{}).get('license'),'monetized':None,'revenue':None,'rpm':None})
+            out.append({'id':v['id'],'url':'https://www.youtube.com/watch?v=2__'+v['id'],'title':sn.get('title'),'publishedAt':sn.get('publishedAt'),'duration_seconds':seconds,'audio_language_declared':language,'text_language_declared':declared_text,'shorts_confirmed':None,'viewCount':views,'likeCount':count(stats.get('likeCount')),'commentCount':count(stats.get('commentCount')),'channel_id':ch['id'],'channel_title':ch.get('snippet',{}).get('title'),'channel_country_declared':ch.get('snippet',{}).get('country'),'subscriberCount_public_rounded':subscribers,'thumbnail_references':sn.get('thumbnails',{}),'license':v.get('status',{}).get('license'),'monetized':None,'revenue':None,'rpm':None})
         out.sort(key=lambda x:x['viewCount'],reverse=True)
         return {'source':'YouTube Data API','retrieved_at_utc':datetime.now(timezone.utc).isoformat(),'scope':scope,'filters':asdict(filters),'results':out,'excluded':excluded,'unavailable_video_ids':sorted(set(ids)-{v['id'] for v in videos}),'requests':dict(self.calls),'notes':['Muestra de búsqueda/subidas, no todos los canales de YouTube.','Idioma declarado no es verificación acústica; región de búsqueda no es país del público.','Duración <=180s no confirma Short: faltan orientación y contexto.','No se certifica viralidad, monetización ni ingresos de terceros.','Sin métricas derivadas ni puntuaciones de viralidad; revisar permisos específicos antes de implementarlas.']}
 

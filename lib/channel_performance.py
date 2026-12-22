@@ -59,7 +59,7 @@ def import_csv(csv_text):
         if clicks is not None and clicks>impressions:raise ValueError('Clicks supera impressions')
         average=_seconds(raw['average_view_duration_seconds'],'average_view_duration_seconds')
         duration=_seconds(raw['video_duration_seconds'],'video_duration_seconds')
-        rows.append({'video_id':identifier,'video_url':'https://www.youtube.com/watch?v='+identifier,
+        rows.append({'video_id':identifier,'video_url':'https://www.youtube.com/watch?v=1__'+identifier,
             'period_start':start.isoformat(),'period_end':end.isoformat(),
             'impressions':impressions,'clicks':clicks,'views':views,
             'average_view_duration_seconds':average,'video_duration_seconds':duration,

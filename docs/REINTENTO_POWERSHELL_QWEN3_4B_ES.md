@@ -49,8 +49,8 @@ variante, descarga incorrecta ni origen físico del problema.
   Contadores de escritura no disponibles. No se han restablecido contadores.
 
 [Microsoft explica el evento153 como timeout/reintento de una petición de
-almacenamiento](https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-data-corruption-and-disk-errors#event-id-153-the-io-operation-at-logical-block-address-123456-for-disk-2-was-retried).
-[La clase de contadores documenta ReadLatencyMax en milisegundos](https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-storagereliabilitycounter).
+almacenamiento](https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-storagereliabilitycounter1__).
+[La clase de contadores documenta ReadLatencyMax en milisegundos](https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-storagereliabilitycounter2__).
 Estos datos respaldan problemas de latencia/reintentos en la ruta de E/S de E:;
 no distinguen por sí solos medio,puerto/cable USB,controlador/driver o carga.
 Tampoco prueban que esos reintentos expliquen la huella distinta.

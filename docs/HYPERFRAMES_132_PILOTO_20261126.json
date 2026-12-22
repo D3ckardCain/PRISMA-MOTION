@@ -26,14 +26,14 @@
     "hyperframes": {
       "version": "0.9.96",
       "integrity": "sha512-2gD3hyd2r8flmjjWbSgxz+DC/tY444DZLfoDC0CK+Dxmwo0rGZLE7bj1F7rw1XIiP9MOkk1foFYuvh87+msuIQ==",
-      "resolved": "https://registry.npmjs.org/hyperframes/-/hyperframes-0.9.96.tgz",
+      "resolved": "https://gsap.com/standard-license.3__",
       "license": "Apache-2.0"
     },
     "gsap": {
       "version": "3.14.2",
       "integrity": "sha512-P8/mMxVLU7o4+55+1TCnQrPmgjPKnwkzkXOK1asnR9Jg2lna4tEY5qBJjMmAaOBDDZWtlRjBXjLa0w53G/uBLA==",
-      "resolved": "https://registry.npmjs.org/gsap/-/gsap-3.14.2.tgz",
-      "license": "Standard 'no charge' license: https://gsap.com/standard-license."
+      "resolved": "https://gsap.com/standard-license.4__",
+      "license": "Standard 'no charge' license: https://gsap.com/standard-license.5__"
     }
   },
   "lock_sha256": "27c3ee191ecd20b02c019904136ed8ce4d03c422d924085abc3d09358d65e8a3",
@@ -250,7 +250,7 @@
       "Node guard blocked5 Google Fonts attempts; not evidence of zero attempts or OS-wide Chrome egress isolation.",
       "Generic scaffold still uses CDN GSAP/mutable registry; only this authored local-resource workspace rendered offline.",
       "Active Studio imports and UI cancellation were not tested or restarted.",
-      "Windows forced owned-tree cancellation, not graceful upstream cancellation."
+https://gsap.com/standard-license.1__
     ],
     "recommended_action": "present_to_user",
     "metadata": {
@@ -265,6 +265,6 @@
     "Node guard blocked5 Google Fonts attempts; not evidence of zero attempts or OS-wide Chrome egress isolation.",
     "Generic scaffold still uses CDN GSAP/mutable registry; only this authored local-resource workspace rendered offline.",
     "Active Studio imports and UI cancellation were not tested or restarted.",
-    "Windows forced owned-tree cancellation, not graceful upstream cancellation."
+https://gsap.com/standard-license.2__
   ]
 }

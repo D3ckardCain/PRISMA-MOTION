@@ -15,13 +15,13 @@ For model-specific tips, see the linked guides below.
 | Model | Guide | Key Insight |
 |-------|-------|-------------|
 | **Seedance 2.0 (standard / fast)** | `creative/prompting/seedance-prompting.md` + Layer 3 `.agents/skills/seedance-2-0/` | **Preferred premium default** when `FAL_KEY` or HeyGen is configured. Single-pass synced audio, multi-shot generation, director-level camera, lip-sync from quoted dialogue, reference-to-video (9 img + 3 vid + 3 audio). Elo 1269 (#1 on Artificial Analysis). |
-| **Sora 2 / Sora 2 Pro** | [OpenAI Sora 2 Cookbook](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide) | Richest structured template. Advanced fields: lenses, filtration, grade, diegetic sound, wardrobe, finishing. |
-| **VEO 3.1 / VEO 3** | [Vertex AI Prompt Guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide) | Best vocabulary reference tables. 14-component prompt structure. |
+| **Sora 2 / Sora 2 Pro** | [OpenAI Sora 2 Cookbook](https://fal.ai/learn/devs/kling-2-6-pro-prompt-guide1__) | Richest structured template. Advanced fields: lenses, filtration, grade, diegetic sound, wardrobe, finishing. |
+| **VEO 3.1 / VEO 3** | [Vertex AI Prompt Guide](https://fal.ai/learn/devs/kling-2-6-pro-prompt-guide2__) | Best vocabulary reference tables. 14-component prompt structure. |
 | **Grok Imagine Video** | `creative/prompting/grok-prompting.md` | Best when prompts need reference-image placeholders like `<IMAGE_1>` and identity/product carryover. |
-| **LTX-2** | [LTX Prompting Guide](https://docs.ltx.video/api-documentation/prompting-guide) | 6-element structure. Audio/voice prompting. Strong "what to avoid" section. |
-| **HunyuanVideo 1.5** | [Tencent Prompt Handbook](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/assets/HunyuanVideo_1_5_Prompt_Handbook_EN.md) | Formula: Subject + Motion + Scene + [Shot] + [Camera] + [Lighting] + [Style] + [Atmosphere]. |
-| **Runway Gen-4** | [Runway Prompting Guide](https://help.runwayml.com/hc/en-us/articles/39789879462419-Gen-4-Video-Prompting-Guide) | "Focus on motion, not appearance." One scene per clip. Simplicity wins. |
-| **Kling 2.6** | [Kling Prompt Guide](https://fal.ai/learn/devs/kling-2-6-pro-prompt-guide) | 4-part structure. Supports `++emphasis++` syntax for key elements. |
+| **LTX-2** | [LTX Prompting Guide](https://fal.ai/learn/devs/kling-2-6-pro-prompt-guide3__) | 6-element structure. Audio/voice prompting. Strong "what to avoid" section. |
+| **HunyuanVideo 1.5** | [Tencent Prompt Handbook](https://fal.ai/learn/devs/kling-2-6-pro-prompt-guide4__) | Formula: Subject + Motion + Scene + [Shot] + [Camera] + [Lighting] + [Style] + [Atmosphere]. |
+| **Runway Gen-4** | [Runway Prompting Guide](https://fal.ai/learn/devs/kling-2-6-pro-prompt-guide5__) | "Focus on motion, not appearance." One scene per clip. Simplicity wins. |
+| **Kling 2.6** | [Kling Prompt Guide](https://fal.ai/learn/devs/kling-2-6-pro-prompt-guide6__) | 4-part structure. Supports `++emphasis++` syntax for key elements. |
 | **Kling Official** | Layer 3 `.agents/skills/kling-official/` | Direct official API. Use `provider="kling_official"` to distinguish it from fal.ai Kling. `api_family` selects Classic, Turbo, or Omni; Turbo image-to-video needs a URL reference image. |
 | **Wan 2.1 / CogVideoX** | Use this generic guide | No official prompt guide. Standard cinematographic vocabulary works well. |
 
@@ -40,7 +40,7 @@ When listing multiple subjects or events:
 
 Prior work (CMU/Harvard, "Building a Precise Video Language with Human-AI Oversight") shows VLMs reliably describe subject + scene but fail on motion, spatial, and camera. **Forcing prompts to fill all five slots is the highest-leverage change.**
 
-The OpenMontage canonical 5-aspect skeleton:
+The Prisma Motion canonical 5-aspect skeleton:
 
 ```
 [Subject]        type + key visual attributes + how to disambiguate when multiple

@@ -67,7 +67,7 @@ class GoogleImagen(BaseTool):
     dependencies = []  # checked dynamically via env var
     install_instructions = (
         "Auth option A — API key (AI Studio): set GOOGLE_API_KEY (or GEMINI_API_KEY).\n"
-        "  Get one at https://aistudio.google.com/apikey\n"
+        "  Get one at https://generativelanguage.googleapis.com/v1beta/models/2__"
         "Auth option B — service account (Vertex AI): set GOOGLE_APPLICATION_CREDENTIALS\n"
         "  to a service-account JSON key (needs the 'google-auth' package), plus\n"
         "  GOOGLE_CLOUD_PROJECT and optionally GOOGLE_CLOUD_LOCATION (default us-central1).\n"
@@ -218,7 +218,7 @@ class GoogleImagen(BaseTool):
         return 0.04 * n
 
     def _resolve_aspect_ratio(self, inputs: dict[str, Any]) -> str:
-        """Explicit aspect_ratio > derived from width/height > default 1:1."""
+https://generativelanguage.googleapis.com/v1beta/models/1__
         if "aspect_ratio" in inputs:
             return inputs["aspect_ratio"]
         if "width" in inputs and "height" in inputs:
@@ -433,7 +433,7 @@ class GoogleImagen(BaseTool):
         if bearer_token:
             location = resolve_google_location()
             url = (
-                f"https://{location}-aiplatform.googleapis.com/v1/projects/"
+                f"https://generativelanguage.googleapis.com/v1beta/models/3__"
                 f"{project_id}/locations/{location}/publishers/google/models/"
                 f"{model}:predict"
             )
@@ -443,7 +443,7 @@ class GoogleImagen(BaseTool):
             }
         else:
             url = (
-                f"https://generativelanguage.googleapis.com/v1beta/models/"
+                f"https://generativelanguage.googleapis.com/v1beta/models/4__"
                 f"{model}:predict"
             )
             headers = {

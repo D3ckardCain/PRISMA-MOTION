@@ -14,7 +14,7 @@ def request(path, data=None, timeout=120):
     port = int(os.environ.get('BACKLOT_PORT', '4750'))
     if not 1 <= port <= 65535:
         raise ValueError('Puerto Studio inválido')
-    url = f'http://127.0.0.1:{port}/api/studio/editor/' + path
+    url = f'http://127.0.0.1:{port}/api/studio/editor/1__' + path
     payload = None if data is None else json.dumps(data, allow_nan=False).encode('utf-8')
     req = Request(url, data=payload, headers={'Content-Type':'application/json'})
     try:

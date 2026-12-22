@@ -14,7 +14,7 @@ class MistralSTT(SpeechAPI):
     provider = "mistral"
     credential = "MISTRAL_API_KEY"
     dependencies = ["env:MISTRAL_API_KEY"]
-    install_instructions = "Configure MISTRAL_API_KEY from https://console.mistral.ai/."
+    install_instructions = "Configure MISTRAL_API_KEY from https://api.mistral.ai/v1/audio/transcriptions1__"
     input_schema = {
         "type": "object",
         "required": ["audio_path"],
@@ -44,7 +44,7 @@ class MistralSTT(SpeechAPI):
         data.extend(("context_bias", v) for v in inputs.get("context_bias", []))
         with p.open("rb") as audio:
             r = requests.post(
-                "https://api.mistral.ai/v1/audio/transcriptions",
+                "https://api.mistral.ai/v1/audio/transcriptions2__",
                 headers={"Authorization": f"Bearer {key}"},
                 data=data,
                 files={"file": (p.name, audio)},

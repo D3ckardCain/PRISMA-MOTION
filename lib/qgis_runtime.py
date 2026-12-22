@@ -45,5 +45,5 @@ def launch_options(executable, profiles):
     profiles = Path(profiles).resolve()
     env = environment(executable)
     profiles.mkdir(parents=True, exist_ok=True)
-    return ([str(executable), '--profiles-path', str(profiles), '--profile', 'openmontage',
+    return ([str(executable), '--profiles-path', str(profiles), '--profile', 'Prisma Motion',
              '--noplugins', '--noversioncheck'], {'env': env})

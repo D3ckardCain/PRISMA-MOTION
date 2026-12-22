@@ -47,7 +47,7 @@ def ranking_urls(tournament):
     if competition == 'euro_2024' and phase == 'qualifying':
         slug = 'clasificacion_eurocopa'
     edition = str(year).replace('-', '_')
-    base = f'https://as.com/resultados/futbol/{slug}/{edition}/ranking/jugadores/'
+    base = f'https://as.com/resultados/futbol/{slug}/{edition}/ranking/jugadores/1__'
     return {metric: base + slug + '/' for metric, slug in RANKINGS.items()}
 DEFAULT_METRICS = ('goals', 'assists', 'shots')
 

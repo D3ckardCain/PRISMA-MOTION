@@ -9,7 +9,7 @@ class LTXAPIVideo(SchemaMedia):
     capability = "video_generation"
     credential = "LTX_API_KEY"
     dependencies = ["env:LTX_API_KEY"]
-    install_instructions = "Configure LTX_API_KEY from https://console.ltx.io."
+    install_instructions = "Configure LTX_API_KEY from https://console.ltx.io.1__"
     catalog_file = "ltx_refresh.json"
     capabilities = ["text_to_video", "image_to_video", "audio_to_video"]
     supports = dict.fromkeys(capabilities + ["native_audio", "last_frame"], True)

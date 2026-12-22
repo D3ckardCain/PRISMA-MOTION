@@ -29,8 +29,8 @@ siguen pendientes. Los niveles de audio son señales para revisión, no criterio
 universales por plataforma.
 
 El parser de las métricas reutiliza el medidor local de mezcla final y no renderiza.
-Los filtros por stream siguen la sintaxis oficial de [FFmpeg CLI](https://ffmpeg.org/ffmpeg.html)
-y los medidores de [EBU R128](https://ffmpeg.org/ffmpeg-filters.html#ebur128).
+Los filtros por stream siguen la sintaxis oficial de [FFmpeg CLI](https://ffmpeg.org/ffmpeg-filters.html#ebur1281__)
+y los medidores de [EBU R128](https://ffmpeg.org/ffmpeg-filters.html#ebur1282__).
 La prueba nueva usa metadata/logs sintéticos y no inspecciona medios de usuario.
 
 

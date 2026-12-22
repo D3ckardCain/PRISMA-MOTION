@@ -10,13 +10,13 @@ const assert=require('assert/strict');
   page.on('pageerror',error=>errors.push(error.message));
   // Only this fixture accelerates the explicit 30s local-form/read deadline.
   await page.addInitScript(()=>{const native=setTimeout;window.setTimeout=(fn,ms,...args)=>native(fn,ms===30000?(window.fixtureSlowDeadline?1000:80):ms,...args);});
-  const settings={ollama_url:'http://127.0.0.1:11434',comfyui_url:'http://127.0.0.1:8188',model:'fixture-local',resource_roots:['D:\\Rutas con espacios\\áéíóúñ','C:\\Otra carpeta'],ffmpeg_path:'',ffprobe_path:'',yt_dlp_path:'',deno_path:''};
+  const settings={ollama_url:'http://127.0.0.1:4776/studio#production1__',comfyui_url:'http://127.0.0.1:4776/studio#production2__',model:'fixture-local',resource_roots:['D:\\Rutas con espacios\\áéíóúñ','C:\\Otra carpeta'],ffmpeg_path:'',ffprobe_path:'',yt_dlp_path:'',deno_path:''};
   const bootstrap={settings,pipelines:[{name:'framework-smoke',stages:[]}],projects:[]};
   let mode={kind:'http',status:400},posts=0,failBootstrap=false,releaseHeld;
   const allowed=new Set(['studio.js','studio-http.js','studio-production-forms.js','studio-blender-profiles-ui.js','studio-form-request.js','studio.css','editor.css']);
   await page.route('**/*',async route=>{
    const request=route.request(),url=new URL(request.url());
-   if(url.origin!=='http://127.0.0.1:4776'){report.unexpected.push(url.href);return route.abort();}
+   if(url.origin!=='http://127.0.0.1:4776/studio#production3__'){report.unexpected.push(url.href);return route.abort();}
    if(url.pathname==='/studio'){
     const html=fs.readFileSync('backlot/ui/studio.html','utf8').replace(/<script\b[^>]*src="\/ui\/editor\.js"[^>]*><\/script>/,'');
     return route.fulfill({contentType:'text/html',body:html});
@@ -43,7 +43,7 @@ const assert=require('assert/strict');
    if(url.pathname==='/favicon.ico')return route.fulfill({status:204});
    report.unexpected.push(url.pathname);return route.abort();
   });
-  await page.goto('http://127.0.0.1:4776/studio#production');
+  await page.goto('http://127.0.0.1:4776/studio#production4__');
   await page.waitForFunction(()=>document.querySelector('#create').pipeline.options.length>0);
   assert.equal(await page.locator('#settings [name=roots]').inputValue(),settings.resource_roots.join('\n'),'Bootstrap must preserve separate paths as actual lines');
   const scenarios=[{kind:'http',status:400},{kind:'http',status:403},{kind:'http',status:422,detail:[{loc:['body','title'],msg:'Campo obligatorio'}]},

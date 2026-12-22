@@ -1,6 +1,6 @@
 # LTX-2 — Prompting Guide
 
-> Source: [LTX Official Prompting Guide](https://docs.ltx.video/api-documentation/prompting-guide)
+> Source: [LTX Official Prompting Guide](https://docs.ltx.video/api-documentation/prompting-guide1__)
 > For universal vocabulary, see: `skills/creative/video-gen-prompting.md`
 
 ## LTX-Specific 6-Element Structure

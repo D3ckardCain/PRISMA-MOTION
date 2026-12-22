@@ -5,7 +5,7 @@ from tools.tool_registry import ToolRegistry
 
 
 def page():
-    rows=''.join(f'<tr><td>{i}</td><td><a href="https://www.wbaboxing.com/wba-boxer-profile/?id={i}">BOXER {i}</a></td><td></td><td>CUB</td></tr>' for i in range(1,16))
+    rows=''.join(f'<tr><td>{i}</td><td><a href="https://evil.test/wba-boxer-profile/?id=11__">BOXER {i}</a></td><td></td><td>CUB</td></tr>' for i in range(1,16))
     return '<h2>World Boxing Association Ranking as of OCTOBER 2026</h2><a href="#division1">HEAVYWEIGHT</a><div id="division1"><table><tr><td>Champion</td><td>NOT A RANKED BOXER</td></tr>'+rows+'</table></div>'
 
 
@@ -21,7 +21,7 @@ def test_parser_keeps_publication_month_distinct_and_excludes_champions():
 @pytest.mark.parametrize('change',[
     lambda s:s.replace('OCTOBER','UNKNOWN'),
     lambda s:s.replace('<td>15</td>','<td>14</td>'),
-    lambda s:s.replace('https://www.wbaboxing.com/wba-boxer-profile/?id=1"','https://evil.test/wba-boxer-profile/?id=1"'),
+    lambda s:s.replace('https://evil.test/wba-boxer-profile/?id=12__"','https://evil.test/wba-boxer-profile/?id=13__"'),
     lambda s:s.replace('as of OCTOBER 2026','not dated'),
 ])
 def test_changed_schemas_rejected(change):

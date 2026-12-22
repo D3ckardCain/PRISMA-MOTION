@@ -9,7 +9,7 @@ sin instalar skill, adoptar instrucciones externas, delegar agentes o ejecutar s
 
 Reutilizar tres métodos: biblia visual con identidades/versiones, voz antes de
 cerrar duración de plano y retomas limitadas al ámbito invalidado. No introducir
-Ruby ni otro director. OPENMONTAGE ya tiene character_design/scene_plan, checkpoints,
+Ruby ni otro director. PRISMA_MOTION ya tiene character_design/scene_plan, checkpoints,
 decision_log, recibos persistentes y pistas de audio. `lib/scene_audio_preview.py`
 verifica duración/hash y mezcla narración/música; `lib/agent_conversation.py` evita
 repetir una herramienta sin recibo verificable. No confundir esa infraestructura
@@ -22,19 +22,19 @@ no todo el proyecto. Reusar una toma exige compatibilidad y evidencia, no solo n
 
 ## Fuentes, licencia y requisitos
 
-[README](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/README.md),
-[SKILL](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/skills/make-an-anime/SKILL.md):
+[README](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/LICENSE2__),
+[SKILL](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/LICENSE3__):
 generación pagada Fal, GPT Image, H3/Seedance y ElevenLabs voz/música/SFX. Sus gates,
 defaults de proveedor e instrucciones de subagentes no se incorporan a esta sesión.
 Su setup instala paquetes por proyecto. Ruby>=3.2/Bundler, FFmpeg/ImageMagick,
 Python3, Node>=22.12 y Chrome; VFX opcional Swift5.9/macOS14 no aplica a Windows.
 
-[Gemfile](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/skills/make-an-anime/scripts/Gemfile)
+[Gemfile](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/LICENSE4__)
 incluye excon~1.7/json~3/rake~13.4;
-[package](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/skills/make-an-anime/scripts/package.json)
+[package](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/LICENSE5__)
 p5^2.3.3/puppeteer-core^25.16.0 y requirements NumPy2/Pillow11–12.
 Rangos no prueban una instalación reproducible o compatibilidad efectiva Windows.
-[LICENSE MIT](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/LICENSE):
+[LICENSE MIT](https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/LICENSE6__):
 conservar avisos al adaptar código; no otorga derechos sobre modelos/voces/fuentes,
 personajes reales ni ejemplos. No copiar historias, identidades o aprobaciones.
 
@@ -57,5 +57,5 @@ deben estar presentes y licenciados antes de pruebas con egreso bloqueado.
 | P1 | Reutilización trazable | E05: recibo con inputs/seed/proveedor real y motivo de reutilización; no tratar FORCE o archivo presente como nueva generación ni aprobación |
 | P2 | Revisión diferenciada | E11: continuidad/cámara/contacto/audio con evidencia futura por plano, separada de schema/ffprobe; cero certificados derivados de ejemplos |
 
-Bloqueo de ejecutar upstream: proveedores pagados y VFX macOS. No bloquea contratos
+https://github.com/makevoid/claude-make-an-anime/blob/adc1a76eb4e77df47f42160c2c166350a76ad849/LICENSE1__
 neutrales. Sin inferencia, voz, imágenes, render o modificaciones de configuración.

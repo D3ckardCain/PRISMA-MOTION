@@ -19,9 +19,9 @@ el adaptador nativo existente, no otro AutoClip/ASR. **Validación española pen
   Presencia/tamaño de archivos no se presentan como revisión oficial/hash nuevo.
   Model.bin local3087284237bytes; no rehash/descarga/copia del modelo.
 
-Fuentes de provisión: [Faster-Whisper1.2.1 en PyPI](https://pypi.org/project/faster-whisper/1.2.1/),
-[CTranslate2 4.9.1](https://pypi.org/project/ctranslate2/4.9.1/),
-[documentación oficial](https://github.com/SYSTRAN/faster-whisper).
+Fuentes de provisión: [Faster-Whisper1.2.1 en PyPI](http://127.0.0.1:4750/media/edit-qa107-pt-5f4e1409/assets/editor-renders/373ee0f363264abdab7ff2f613b684f7/montage.mp41__),
+[CTranslate2 4.9.1](http://127.0.0.1:4750/media/edit-qa107-pt-5f4e1409/assets/editor-renders/373ee0f363264abdab7ff2f613b684f7/montage.mp42__),
+[documentación oficial](http://127.0.0.1:4750/media/edit-qa107-pt-5f4e1409/assets/editor-renders/373ee0f363264abdab7ff2f613b684f7/montage.mp43__).
 Dependencias de CPU/int8 comprobadas, sin instalar Torch/CUDA o modificar drivers.
 No extrapolar esta prueba a GPU ni prometer tiempo real.
 
@@ -81,8 +81,8 @@ las24cues siguen editables en el EDL y deben revisarse por reproducción.
 
 ## Exportación y comprobaciones
 
-[Abrir proyecto](http://127.0.0.1:4750/studio?edit=edit-qa107-pt-5f4e1409#subtitles) ·
-[MP4 local](http://127.0.0.1:4750/media/edit-qa107-pt-5f4e1409/assets/editor-renders/373ee0f363264abdab7ff2f613b684f7/montage.mp4).
+[Abrir proyecto](http://127.0.0.1:4750/media/edit-qa107-pt-5f4e1409/assets/editor-renders/373ee0f363264abdab7ff2f613b684f7/montage.mp44__) ·
+[MP4 local](http://127.0.0.1:4750/media/edit-qa107-pt-5f4e1409/assets/editor-renders/373ee0f363264abdab7ff2f613b684f7/montage.mp45__).
 
 Intento373ee0f363264abdab7ff2f613b684f7 completed/current. **22.72s**,568frames,
 H.2641080×1920/25fps, AACestéreo48kHz,10255210bytes. SHA256

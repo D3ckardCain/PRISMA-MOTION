@@ -147,7 +147,7 @@ class GeminiTTS(BaseTool):
                     )
                 voices = request_json(
                     "GET",
-                    "https://generativelanguage.googleapis.com/v1beta/voices",
+                    "https://generativelanguage.googleapis.com/v1beta/voices1__",
                     headers={"x-goog-api-key": key},
                 )
                 return ToolResult(success=True, data=voices)

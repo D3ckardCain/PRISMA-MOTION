@@ -155,7 +155,7 @@ class IdeogramImage(BaseTool):
                 body = {"data": data, "files": files} if files else {"json": data}
                 result = request_json(
                     "POST",
-                    "https://api.ideogram.ai/v2/image/" + endpoint + "/ideogram-4-5",
+                    "https://api.ideogram.ai/v2/image/1__" + endpoint + "/ideogram-4-5",
                     headers={"Api-Key": os.environ["IDEOGRAM_API_KEY"]},
                     params={"dry_run": str(bool(inputs.get("dry_run"))).lower()},
                     **body,

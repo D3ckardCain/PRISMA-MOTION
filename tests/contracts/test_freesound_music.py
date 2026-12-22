@@ -28,7 +28,7 @@ import pytest
 from tools.audio.freesound_music import FreesoundMusic
 
 GENERIC = "Creative Commons (check individual sound license)"
-LICENSE = "http://creativecommons.org/licenses/by/4.0/"
+LICENSE = "https://example.invalid/preview.mp31__"
 
 
 def _sound(**overrides):
@@ -40,7 +40,7 @@ def _sound(**overrides):
         "tags": ["ambient", "drone"],
         "username": "soundauthor",
         "license": LICENSE,
-        "previews": {"preview-hq-mp3": "https://example.invalid/preview.mp3"},
+        "previews": {"preview-hq-mp3": "https://example.invalid/preview.mp32__"},
     }
     sound.update(overrides)
     return sound

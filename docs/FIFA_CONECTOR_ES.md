@@ -34,10 +34,10 @@ Cada resultado contiene URLs, hora UTC, alcance y advertencias. Un expediente gu
 
 ## Fuentes primarias
 
-- https://api.fifa.com/api/v3/seasons?IdCompetition=17&count=100
-- https://api.fifa.com/api/v3/seasons/255711
-- https://api.fifa.com/api/v3/competitions/teams/255711
-- https://fdh-api.fifa.com/v1/stats/season/255711/players.json
+- https://fdh-api.fifa.com/v1/stats/season/255711/players.json1__
+- https://fdh-api.fifa.com/v1/stats/season/255711/players.json2__
+- https://fdh-api.fifa.com/v1/stats/season/255711/players.json3__
+- https://fdh-api.fifa.com/v1/stats/season/255711/players.json4__
 
 41 pruebas locales pasaron al incorporar identificación y comparativas, cubriendo también el directorio deportivo, UEFA y su capa de consulta. El workflow de conectores incluye ahora las nuevas pruebas para Windows y Linux.
 

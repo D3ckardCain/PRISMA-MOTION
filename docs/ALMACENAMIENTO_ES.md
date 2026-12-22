@@ -24,7 +24,7 @@ ese disco no se mueven ni se modifican. No se realizó ninguna migración sobre 
 discos del usuario; las pruebas utilizan archivos pequeños en carpetas temporales.
 
 La configuración de almacenamiento permanece en .backlot/storage.json junto a la
-app. OPENMONTAGE_PROJECTS_DIR, cuando existe, tiene prioridad para el disco de
+app. PRISMA_MOTION_PROJECTS_DIR, cuando existe, tiene prioridad para el disco de
 trabajo y se informa en el diagnóstico. La guía general se completará al validar
 el flujo completo y estabilizar todas las opciones del panel.
 

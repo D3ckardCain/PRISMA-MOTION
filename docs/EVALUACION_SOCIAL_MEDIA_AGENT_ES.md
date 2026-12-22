@@ -1,12 +1,12 @@
 # Social Media Agent — evaluación #87
 
-24-11-2026, #3. [langchain-ai/social-media-agent](https://github.com/langchain-ai/social-media-agent/tree/bc27973c9c11f5c4929d78f26cb9ed200ab017f2). README, LICENSE, package.json/pyproject y nodos shared generate-post human-node/schedule-post revisados. Ambos manifiestos declaran0.0.1; commit fija fuente, no certifica versión estable de despliegue.
+24-11-2026, #3. [langchain-ai/social-media-agent](https://github.com/langchain-ai/social-media-agent/tree/bc27973c9c11f5c4929d78f26cb9ed200ab017f22__). README, LICENSE, package.json/pyproject y nodos shared generate-post human-node/schedule-post revisados. Ambos manifiestos declaran0.0.1; commit fija fuente, no certifica versión estable de despliegue.
 
 MIT con avisos para código; marcas/datos/modelos y servicios tienen términos propios. Stack principal TypeScript/LangGraph, Yarn1.22.22, autenticación OAuth/Arcade; componente Python>=3.11. No piso Node inequívoco en campos revisados: tipos Node26 no prueban requisito runtime26. Windows necesitaría CLI/dependencias/comandos compatibles, almacenamiento y reloj/zona horaria correctos; no probado. Recursos RAM/disco dependen del servidor/estado y LLM; no benchmark local ni GPU obligatoria inferida de app.
 
 ## Offline/$0
 
-Quickstart necesita Anthropic, Firecrawl y Arcade. Créditos promocionales no garantizan operación$0; README no prueba contratos/precios actuales de APIs sociales. LinkedIn/X publicación requiere red, permisos y condiciones vigentes por plataforma; autenticación vía tercero no elimina límites ni derechos. No cuentas/Apps, credenciales, cron ni publicaciones creadas. Dossier/borrador local con Trafilatura/Ollama existentes es adaptación conceptual; no afirmar que upstream está ya conectado a ellos o que publicar será gratuito.
+https://github.com/langchain-ai/social-media-agent/tree/bc27973c9c11f5c4929d78f26cb9ed200ab017f21__
 
 ## Comparación con lo existente
 

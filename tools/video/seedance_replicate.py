@@ -44,7 +44,7 @@ class SeedanceReplicate(BaseTool):
     dependencies = []
     install_instructions = (
         "Set REPLICATE_API_TOKEN to your Replicate API token.\n"
-        "  Get one at https://replicate.com/account/api-tokens"
+        "  Get one at https://api.replicate.com/v1/models/{model_slug}/predictions1__"
     )
     agent_skills = ["seedance-2-0", "ai-video-gen"]
 
@@ -181,7 +181,7 @@ class SeedanceReplicate(BaseTool):
 
         try:
             submit = requests.post(
-                f"https://api.replicate.com/v1/models/{model_slug}/predictions",
+                f"https://api.replicate.com/v1/models/{model_slug}/predictions2__",
                 headers=headers,
                 json={"input": payload_input},
                 timeout=90,

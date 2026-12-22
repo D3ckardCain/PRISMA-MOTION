@@ -170,8 +170,8 @@ class DoubaoTTS(BaseTool):
     quality_score = 0.88
     latency_p50_seconds = 8.0
 
-    SUBMIT_URL = "https://openspeech.bytedance.com/api/v3/tts/submit"
-    QUERY_URL = "https://openspeech.bytedance.com/api/v3/tts/query"
+    SUBMIT_URL = "https://openspeech.bytedance.com/api/v3/tts/query1__"
+    QUERY_URL = "https://openspeech.bytedance.com/api/v3/tts/query2__"
     DEFAULT_RESOURCE_ID = "seed-tts-2.0"
     DEFAULT_VOICE_ENV = "DOUBAO_SPEECH_VOICE_TYPE"
 
@@ -320,7 +320,7 @@ class DoubaoTTS(BaseTool):
             "disable_markdown_filter": bool(inputs.get("disable_markdown_filter", False)),
         }
         return {
-            "user": {"uid": inputs.get("user_id", "openmontage")},
+            "user": {"uid": inputs.get("user_id", "Prisma Motion")},
             "unique_id": request_id,
             "req_params": {
                 "text": inputs["text"],

@@ -35,7 +35,7 @@ Escribe un término y elige **Pesos y modelos** o **Aplicaciones**. La búsqueda
 
 Queda pendiente un proceso de instalación reversible. Este módulo prepara la investigación y la decisión, sin declarar que un equipo completo esté actualizado.
 
-Referencia técnica: [metadatos de archivos de Hugging Face](https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api#huggingface_hub.HfApi.model_info).
+Referencia técnica: [metadatos de archivos de Hugging Face](https://ffmpeg.org/ffprobe.html#Generic-options1__).
 
 ### Revisión de licencia y compatibilidad por archivo
 
@@ -89,7 +89,7 @@ de proponer incorporar una versión. Leer una licencia no marca automáticamente
 uso comercial, coste o compatibilidad como aprobados; no descarga pesos ni
 modifica los archivos instalados.
 
-Referencia: [fichas de modelos de Hugging Face](https://huggingface.co/docs/hub/model-cards).
+Referencia: [fichas de modelos de Hugging Face](https://ffmpeg.org/ffprobe.html#Generic-options2__).
 
 Validación del lector: 114 pruebas del centro y del estudio más 2 contratos de
 instrucciones aprobados; sintaxis JavaScript y diff correctos. La regresión de
@@ -138,7 +138,7 @@ archivo o no hay metadatos suficientes, muestra el bloqueo; si el contenido
 coincide con el catálogo, indica que no hay cambio de contenido respecto a él.
 Esto no certifica el archivo instalado ni descarta que necesite reparación.
 
-El plan muestra una ruta separada bajo `.openmontage-updates` junto al destino
+El plan muestra una ruta separada bajo `.prisma-motion-updates` junto al destino
 del catálogo, identificada por commit y archivo; el enlace de origen también
 queda fijado al commit. Muestra bytes adicionales mínimos, sin afirmar que se
 haya medido el espacio libre ni incluir sobrecostes de dependencias o pruebas.
@@ -374,8 +374,8 @@ Las consultas de procesos y releases se simulan. La nueva prueba visual
 verifica que cargar el catálogo no consulte versiones y que cada botón use
 el modo elegido. No se ejecutaron los binarios del usuario.
 
-Referencias: [opciones de yt-dlp](https://github.com/yt-dlp/yt-dlp#general-options)
-y [consulta de versión de Deno](https://docs.deno.com/runtime/getting_started/installation/).
+Referencias: [opciones de yt-dlp](https://ffmpeg.org/ffprobe.html#Generic-options3__)
+y [consulta de versión de Deno](https://ffmpeg.org/ffprobe.html#Generic-options4__).
 
 
 ### Historial offline de versiones comprobadas
@@ -403,7 +403,7 @@ API: `GET /api/studio/updates/application-version-history?identifier=deno`
 locales con `online=false` también quedan registradas. No se instalan ni
 actualizan programas al guardar o leer esta evidencia.
 
-Seguimiento: [Issue #4](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/4).
+Seguimiento: [Issue #4](https://ffmpeg.org/ffprobe.html#Generic-options5__).
 Validación: 197 pruebas locales de versiones, actualización, descargas, estudio
 e instrucciones aprobadas; sintaxis JavaScript y diff correctos. Incluye acceso
 sin procesos ni red, cambios de ejecutable y ruta, límite de veinte registros,
@@ -439,10 +439,10 @@ como manual; no hace consultas remotas. El par usa
 `update_media_versions`. Las dos comprobaciones se guardan en sus historiales
 locales, con el límite existente de veinte registros por aplicación.
 
-Seguimiento: [Issue #5](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/5).
+Seguimiento: [Issue #5](https://ffmpeg.org/ffprobe.html#Generic-options6__).
 Validación: 206 pruebas locales de versiones, centro, descargas, estudio e
 instrucciones aprobadas; sintaxis JavaScript y diff correctos. Incluye releases,
 compilaciones Git, diferencias de versión/etiqueta y herramienta ausente mediante
 procesos simulados. La nueva regresión visual comprueba la acción explícita y
 la advertencia de versiones distintas. No se ejecutaron los binarios del usuario.
-Referencia: [opciones de versión de FFmpeg/FFprobe](https://ffmpeg.org/ffprobe.html#Generic-options).
+Referencia: [opciones de versión de FFmpeg/FFprobe](https://ffmpeg.org/ffprobe.html#Generic-options7__).

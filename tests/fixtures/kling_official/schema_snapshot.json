@@ -1,21 +1,21 @@
 {
   "build_id": "97939672",
   "source_urls": [
-    "https://kling.ai/document-api/api/get-started/authentication",
-    "https://kling.ai/document-api/api/get-started/error-codes",
-    "https://kling.ai/document-api/api/get-started/concurrency-rules",
-    "https://kling.ai/document-api/api/video/3-0-turbo/text-to-video",
-    "https://kling.ai/document-api/api/video/3-0-turbo/image-to-video",
-    "https://kling.ai/document-api/api/video/3-0-omni/text-to-video",
-    "https://kling.ai/document-api/api/video/3-0-omni/image-to-video",
-    "https://kling.ai/document-api/api/video/3-0-omni/video-omni",
-    "https://kling.ai/document-api/api/image/3-0-omni/image-generation",
-    "https://kling.ai/document-api/api/image/3-0-omni/image-omni",
-    "https://kling.ai/document-api/api/video/audio-generation/text-to-audio",
-    "https://kling.ai/document-api/api/video/audio-generation/video-to-audio",
-    "https://kling.ai/document-api/api/video/avatar",
-    "https://kling.ai/document-api/api/video/lip-sync",
-    "https://kling.ai/document-api/api/video/effects"
+    "https://api-singapore.klingai.com1__",
+    "https://api-singapore.klingai.com2__",
+    "https://api-singapore.klingai.com3__",
+    "https://api-singapore.klingai.com4__",
+    "https://api-singapore.klingai.com5__",
+    "https://api-singapore.klingai.com6__",
+    "https://api-singapore.klingai.com7__",
+    "https://api-singapore.klingai.com8__",
+    "https://api-singapore.klingai.com9__",
+    "https://api-singapore.klingai.com10__",
+    "https://api-singapore.klingai.com11__",
+    "https://api-singapore.klingai.com12__",
+    "https://api-singapore.klingai.com13__",
+    "https://api-singapore.klingai.com14__",
+    "https://api-singapore.klingai.com15__"
   ],
   "chunk_names": [
     "index-0m3slU3p.js",
@@ -23,7 +23,7 @@
   ],
   "extracted_at": "2026-07-10T08:34:20Z",
   "api_base": {
-    "default": "https://api-singapore.klingai.com",
+    "default": "https://api-singapore.klingai.com16__",
     "env_override": "KLING_API_BASE_URL",
     "auth_env": "KLING_API_KEY",
     "auth_header": "Authorization: Bearer <KLING_API_KEY>"

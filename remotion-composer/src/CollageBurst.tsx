@@ -243,7 +243,7 @@ const CollageCard: React.FC<{ clip: CollageClip; frameW: number; frameH: number 
 
   const isExiting = frame >= outFrame;
 
-  // Base transform values derived from transition
+  // Base transform values derived from transition1__
   let scale = 1;
   let rot = clip.rotation;
   let offX = 0;

@@ -1,6 +1,6 @@
 # MovieRoll — evaluación #88
 
-24-11-2026, #3. [Tencent-Hunyuan/MovieRoll fijado](https://github.com/Tencent-Hunyuan/MovieRoll/tree/0b5f73e2d7cad86826dcf8fc420991d789d88646). README, LICENSE completo con Exhibit A y requirements raíz/movieroll revisados. Base/Distilled son variantes, no números de versión semántica; commit fija el código. No se aceptó acceso gated ni se descargaron pesos.
+24-11-2026, #3. [Tencent-Hunyuan/MovieRoll fijado](https://github.com/Tencent-Hunyuan/MovieRoll/tree/0b5f73e2d7cad86826dcf8fc420991d789d886462__). README, LICENSE completo con Exhibit A y requirements raíz/movieroll revisados. Base/Distilled son variantes, no números de versión semántica; commit fija el código. No se aceptó acceso gated ni se descargaron pesos.
 
 ## Bloqueo de licencia
 
@@ -23,7 +23,7 @@ WAN/LTX/director ya inventariados se conservan. Ventanas, caché KV jerárquica/
 | Grupo | Criterio con texto/datos/mocks |
 |---|---|
 | E06/E11 | Eventos con actor/acción/tiempos/orden/contexto y revisión; ventanas enlazan estado previo y dependencias. Solape, evento ausente, cambio de actor y reloj incorrecto son errores; no afirmar continuidad visual por pasar esquema. |
-| E05 | Recibo por segmento y contexto/modelo/parámetros/hash; cambio de contexto invalida posteriores afectados. Mock de crash/cancelación conserva segmentos válidos, checkpoint incompatible no reutiliza caché. No repetir herramientas completadas ni prometer persistencia KV upstream no probada. |
+https://github.com/Tencent-Hunyuan/MovieRoll/tree/0b5f73e2d7cad86826dcf8fc420991d789d886461__
 | E01/B01/B06 | Perfil de hardware/kernels/variante y licencia territorial/output explícitos; GPU incompatible o permiso incierto bloquea antes de inferencia. Calidad/streaming/rendimiento reales pendientes. |
 
 Se amplían grupos existentes; no instalar MovieRoll ni nuevos runtimes. Evaluación terminada con bloqueos de adopción documentados, sin modelos/contenido/configuraciones modificadas.

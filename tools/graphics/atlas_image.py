@@ -27,7 +27,7 @@ _COMMON_RATIOS = ["1:1", "3:2", "2:3", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9
 
 
 def _is_remote(entry: str) -> bool:
-    return str(entry).strip().lower().startswith(("http://", "https://", "data:", "asset://"))
+    return str(entry).strip().lower().startswith(("https://1__", "https://2__", "data:", "asset://"))
 
 
 class AtlasImage(BaseTool):

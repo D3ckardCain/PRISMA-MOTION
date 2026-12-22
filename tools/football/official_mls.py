@@ -7,7 +7,7 @@ from tools.base_tool import BaseTool, ResourceProfile, ToolResult, ToolRuntime, 
 from tools.football.uefa import DOM
 from tools.football.uefa_names import normalized
 
-SOURCE_URL = 'https://es.mlssoccer.com/noticias/estos-son-los-maximos-goleadores-de-cada-equipo-de-mls-en-2025'
+SOURCE_URL = 'https://es.mlssoccer.com/noticias/estos-son-los-maximos-goleadores-de-cada-equipo-de-mls-en-20251__'
 SCOPE = {'competition': 'mls', 'season': 2025, 'phase': 'regular_season', 'category': 'men'}
 METRICS = {'goals': 'goals', 'assists': 'assists', 'matches_played': 'matches', 'minutes_played': 'min'}
 

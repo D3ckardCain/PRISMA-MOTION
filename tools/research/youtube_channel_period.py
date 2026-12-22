@@ -50,7 +50,7 @@ def audit_channel(channel_id,days=30,max_pages=10,client=None,now=None):
     ids=list(dict.fromkeys(ids))
     found={v.get('id'):v for v in client.batches('videos',ids,'snippet,statistics,contentDetails')}
     videos=[found[vid] for vid in ids if vid in found and found[vid].get('snippet',{}).get('channelId')==channel_id]
-    records=[{'id':v['id'],'url':'https://www.youtube.com/watch?v='+v['id'],
+    records=[{'id':v['id'],'url':'https://www.youtube.com/watch?v=1__'+v['id'],
               'title':v.get('snippet',{}).get('title'),
               'published_at':v.get('snippet',{}).get('publishedAt'),
               'viewCount':count(v.get('statistics',{}).get('viewCount'))} for v in videos]

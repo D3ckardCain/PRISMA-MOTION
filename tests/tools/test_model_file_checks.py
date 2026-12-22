@@ -2,7 +2,7 @@ import pytest
 from lib.model_file_checks import download_problem
 from lib import model_adapters as adapters,production_studio as studio
 
-@pytest.mark.parametrize('content',[b'<!DOCTYPE html><html>error',b'\xef\xbb\xbf <HTML>Login',b'version https://git-lfs.github.com/spec/v1\noid sha256:fixture',b'<?xml version="1.0"?><Error>denied'])
+@pytest.mark.parametrize('content',[b'<!DOCTYPE html><html>error',b'\xef\xbb\xbf <HTML>Login',b'version https://git-lfs.github.com/spec/v1\noid1__ sha256:fixture',b'<?xml version="1.0"?><Error>denied'])
 def test_failed_download_prefix_is_detected(tmp_path,content):
     path=tmp_path/'model.safetensors';path.write_bytes(content)
     assert download_problem(path)

@@ -14,10 +14,10 @@ No atribuir al beta paridad comercial o estabilidad4K por README.
 
 ## Fuentes y contrato observado
 
-[README](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/README.md),
-[MCP](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/docs/MCP.md),
-[tools.rs](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/crates/concat-mcp/src/tools.rs)
-y [rpc.rs](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/crates/concat-api/src/rpc.rs):
+[README](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml2__),
+[MCP](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml3__),
+[tools.rs](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml4__)
+y [rpc.rs](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml5__):
 stdio JSON-RPC2, initialize/discover, progreso y notifications/cancelled. Métodos
 project/timeline/edit_apply/undo/redo y export_start/status/wait/cancel existen en
 fuente; no solo nombre de función en marketing. Esto no prueba ejecución Windows.
@@ -33,16 +33,16 @@ cancelado sin status/evidencia del backend; verificarlo con fixtures y luego pro
 
 ## Licencias y requisitos
 
-[LICENSE](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/LICENSE)
-y [LICENSING](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/LICENSING.md):
-AGPL3-or-later; uso comercial no exige por sí mismo licencia comercial. Distribución,
+[LICENSE](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml6__)
+y [LICENSING](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml7__):
+https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml1__
 derivados y red de versión modificada tienen obligaciones de fuente/avisos.
 Licencia comercial alternativa no resuelve terceros, patentes de codecs o modelos.
 Slint/GPL y RobustVideoMatting/GPL, fuentes y FFmpeg separado deben inventariarse;
 README propone build development GPL compartido mientras LICENSING describe builds
 distribuidos LGPL: distinguir artefactos, no inferir build uniforme. No copiar marca.
 
-[Cargo](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml)
+[Cargo](https://github.com/jub0t/Concat/blob/281dabf2484dbe6a9654f1a103f21c5cc923a063/src/Cargo.toml8__)
 requiere Rust>=1.93; compilar necesita FFmpeg7+ development libraries, cmake/C++,
 no solo ffmpeg.exe actual. ORT usa feature download-binaries. Windowsx64 anunciado,
 ARM pausado; binario/firmas, hardware codecs y GPU efectiva no comprobados. No

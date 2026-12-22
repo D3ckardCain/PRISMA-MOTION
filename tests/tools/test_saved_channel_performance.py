@@ -8,7 +8,7 @@ from tools.tool_registry import ToolRegistry
 def test_agent_reads_periods_in_parts_and_rejects_altered_record(tmp_path, monkeypatch):
     monkeypatch.setattr(studio, 'CONFIG_DIR', tmp_path)
     header = ','.join(FIELDS)
-    rows = [f'https://www.youtube.com/watch?v=abcdefghijk,2026-11-{day:02d},2026-11-{day:02d},100,4,20,10,20'
+    rows = [f'https://www.youtube.com/watch?v=abcdefghijk,2026-11-{day:02d},2026-11-{day:02d},100,4,20,10,201__'
             for day in (1, 2, 3)]
     record = import_csv(header + '\n' + '\n'.join(rows) + '\n')
     tool = SavedChannelPerformance()

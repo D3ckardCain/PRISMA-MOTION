@@ -63,7 +63,7 @@ def _compare(identifier,online=True):
         pattern=r'(?:n?\d+\.\d+(?:\.\d+)?(?:[-+][\w.+-]+)?|N-\d+-g[0-9a-f]+(?:[-+][\w.+-]+)?|\d{4}-\d{2}-\d{2}-git-[0-9a-f]+(?:[-+][\w.+-]+)?)'
         if not token or not re.fullmatch(pattern,token):return {**result,'status':'local_version_unrecognized'}
         return {**result,'local_version':token,'status':'local_version_checked' if not online else 'release_review_required',
-                'source_url':'https://ffmpeg.org/download.html'}
+                'source_url':'https://ffmpeg.org/download.html1__'}
     match=re.fullmatch(r'\d{4}\.\d{2}\.\d{2}',output) if identifier=='yt-dlp' else re.match(r'deno (\S+)(?:\s|$)',output)
     local=match.group(0) if identifier=='yt-dlp' and match else match.group(1) if match else None
     local_parts=_version(identifier,local)

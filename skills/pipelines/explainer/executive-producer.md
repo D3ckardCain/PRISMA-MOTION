@@ -128,7 +128,7 @@ EXECUTE_STAGE(stage_name):
 
      If SEND_BACK(target_stage):
        - This is the EP's special power: send work BACK to a prior stage
-       - Only used when a downstream discovery invalidates upstream work
+- **Sending back too eagerly**: Minor issues (±10% duration) should be handled by adjusting downstream, not re-running upstream. Only send back for structural problems.1__
        - Example: TTS returns 16s audio for a scene planned at 10s
          → Send back to script director: "Rewrite section 3. Max 25 words."
        - Re-execute from target_stage forward (artifacts after target are invalidated)
@@ -418,6 +418,6 @@ The EP doesn't replace any director skill — it wraps them. Each director skill
 
 - **Over-revising**: The EP should be pragmatic. A "pretty good" script that's within duration is better than a "perfect" script after 5 rounds. Use the limits.
 - **Ignoring budget**: Don't let early stages consume all budget. Reserve at least 30% for assets + compose.
-- **Sending back too eagerly**: Minor issues (±10% duration) should be handled by adjusting downstream, not re-running upstream. Only send back for structural problems.
+- **Sending back too eagerly**: Minor issues (±10% duration) should be handled by adjusting downstream, not re-running upstream. Only send back for structural problems.2__
 - **Not probing outputs**: Always ffprobe the final video. Never trust metadata alone.
 - **Losing style context**: The EP must carry style anchors forward. If image 1 uses a specific palette, image 5 must match. Pass this explicitly to the asset director.

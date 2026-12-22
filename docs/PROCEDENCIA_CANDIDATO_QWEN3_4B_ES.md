@@ -6,7 +6,7 @@ Se encontró evidencia adicional en el flujo NTFS **Zone.Identifier**, de306byte
 del candidato de E:. Su `HostUrl` registra exactamente:
 
 ```text
-https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors
+https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true1__
 ```
 
 La revisión registrada es **5b3abca5c0dc1ecd4eaf3340868d09063fc1c965**.
@@ -23,7 +23,7 @@ no se suma a los8GB al calcular Get-FileHash del archivo principal.
 ## Misma revisión, metadatos oficiales
 
 Se consultó únicamente JSON público de la
-[revisión exacta en Hugging Face](https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders).
+[revisión exacta en Hugging Face](https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true2__).
 No se solicitó el endpoint resolve ni se descargaron pesos.
 
 | Dato | Oficial de esa revisión | Candidato, resultado ya calculado |
@@ -49,12 +49,12 @@ el mismo SHA6c671498…. Las otras variantes listadas son:
 | qwen_3_4b_fp8_mixed | 5631994051 | `72450b19758172c5a7273cf7de729d1c17e7f434a104a00167624cba94f68f15` |
 
 Ninguna coincide por tamaño/hash con el candidato de8GB/398tensores BF16.
-Fuentes: [metadatos Flux](https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B?blobs=true),
-[Z-Image-Turbo](https://huggingface.co/api/models/Comfy-Org/z_image_turbo?blobs=true),
-[Z-Image](https://huggingface.co/api/models/Comfy-Org/z_image?blobs=true).
+Fuentes: [metadatos Flux](https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true3__),
+[Z-Image-Turbo](https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true4__),
+[Z-Image](https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true5__).
 El JSON adjunto conserva revisiones completas, archivos y huellas por repositorio.
 
-También se consultó [Qwen/Qwen3-4B](https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true),
+También se consultó [Qwen/Qwen3-4B](https://huggingface.co/api/models/Qwen/Qwen3-4B?blobs=true6__),
 revisión1cfa9a7208912126459214e8b04321603b3df60c: distribuye tres shards, no este
 archivo unificado. No se comparan sus hashes como si una conversión fuera
 byte-equivalente, ni se reconstruye el modelo para intentar demostrarlo.

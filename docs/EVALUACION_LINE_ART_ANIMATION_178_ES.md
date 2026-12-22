@@ -1,6 +1,6 @@
 # EvaluaciÃ³n de Line-Art Animation #178
 
-Fecha: 2026-11-27. Fuente original fijada a [`JDhruv14/line-art-animation@c43d698913cf0ad44f984c7ae14c5348010594d3`](https://github.com/JDhruv14/line-art-animation/tree/c43d698913cf0ad44f984c7ae14c5348010594d3); no se usaron mirrors ni se ejecutÃ³ SKILL.md.
+Fecha: 2026-11-27. Fuente original fijada a [`JDhruv14/line-art-animation@c43d698913cf0ad44f984c7ae14c5348010594d3`](https://github.com/JDhruv14/line-art-animation/tree/c43d698913cf0ad44f984c7ae14c5348010594d32__); no se usaron mirrors ni se ejecutÃ³ SKILL.md.
 
 ## DecisiÃ³n
 
@@ -10,7 +10,7 @@ Reutilizar las capacidades Three.js/Remotion/HyperFrames y las guÃ­as line art
 
 ## Fuente, licencia y dependencias
 
-- `LICENSE` raÃ­z es MIT, copyright JDhruv14. No hace falta comprar API o modelo para ejecutar el cÃ³digo ya escrito; se mantienen el copyright y aviso MIT si se reutilizan partes.
+https://github.com/JDhruv14/line-art-animation/tree/c43d698913cf0ad44f984c7ae14c5348010594d31__
 - La biblioteca `lib/` declara cuatro mÃ³dulos TypeScript sin dependencias de runtime. El `package-lock.json` registra Ãºnicamente herramientas dev `vite`, `typescript` y `@types/node`; Node indicado por README/SKILL/scripts es **>=22.18** y FFmpeg. No hay garantÃ­a de compatibilidad de esa revisiÃ³n con el Node del proyecto sin probar.
 - Hallazgo reproducible en el Ã¡rbol fijado: hay `package-lock.json`, pero no `package.json`; README instruye `npm install`, `npm run dev`, `npm run typecheck` y `npm run build`. El manifiesto que definirÃ­a esos scripts no aparece en esa revisiÃ³n, asÃ­ que esos comandos quedan inconsistentes y no se ejecutaron.
 - README dice que Chrome local se encuentra automÃ¡ticamente o se selecciona con `CHROME`. `scripts/capture.ts` solo enumera rutas macOS/Linux y env `HOME` mÃ¡s `CHROME`; no busca rutas estÃ¡ndar de Chrome/Chromium de Windows. En esta plataforma necesitarÃ­a ruta explÃ­cita/validaciÃ³n de proceso, no se declara Windows listo.
@@ -24,7 +24,7 @@ El API de ejemplo `run((t, dt) => â€¦)` acumula fase/posiciÃ³n con `dt`. E
 
 La captura usa headless Chrome y CDP local, resuelve frames con exactitud nominal desde su script y FFmpeg codifica la secuencia. No se probÃ³ si Chrome instalado, permisos de puerto, fuentes, path, salida de Vite o codecs funcionan en Windows. `frames.sh` refuerza que esa ruta auxiliar requiere adaptaciÃ³n. El README â€œbuilds/renders on your own PCâ€ no es evidencia de validaciÃ³n en esta instalaciÃ³n.
 
-## ComparaciÃ³n con OPENMONTAGE
+## ComparaciÃ³n con PRISMA_MOTION
 
 | Ya hay / issue | AplicaciÃ³n sin duplicar |
 |---|---|

@@ -33,7 +33,7 @@ class PreparedLibraryDoctor(BaseTool):
             if not python.is_file():
                 raise ValueError('LIBRARY_RUNTIME_MISSING: falta el entorno aislado de ' + name)
             worker_hash = hashlib.sha256(WORKER.read_bytes()).hexdigest()
-            with tempfile.TemporaryDirectory(prefix='openmontage-library-') as cache:
+            with tempfile.TemporaryDirectory(prefix='prisma-motion-library-') as cache:
                 env = dict(os.environ, MPLBACKEND='Agg', MPLCONFIGDIR=cache,
                            HF_HOME=str(Path(cache) / 'hf'), HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
                            TORCH_HOME=str(Path(cache) / 'torch'), TF_CPP_MIN_LOG_LEVEL='3')

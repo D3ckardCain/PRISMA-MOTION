@@ -5,7 +5,7 @@ T3 es-MX verificado, recursos pequeños compartidos de D: reutilizados, diagnós
 aislado/Studio/agente preparados; todavía no hay síntesis regional operativa.
 La evaluación original conserva su alcance y no se repite.
 
-25-11-2026 UTC. Código [ab55923c27757c90cfcc407baa57dc25a7d25217](https://github.com/resemble-ai/chatterbox/tree/ab55923c27757c90cfcc407baa57dc25a7d25217),
+25-11-2026 UTC. Código [ab55923c27757c90cfcc407baa57dc25a7d25217](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e182__),
 manifiesto 0.1.7. Reutiliza inspección de `mtl_tts.py` en #96/7146443057.
 
 ## Decisión y comparación
@@ -18,7 +18,7 @@ el worker actual no acredita carga regional V3, ni controles exaggeration/cfg.
 Comparar después con Kokoro/Qwen preparados y con E16 de #63/#104, no repetir
 generación o benchmarks ya aprobados.
 
-El [README fijado](https://github.com/resemble-ai/chatterbox/blob/ab55923c27757c90cfcc407baa57dc25a7d25217/README.md)
+El [README fijado](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e183__)
 anuncia retiro/no mantenimiento desde agosto2026, mientras conserva novedades V3
 y promoción comercial contradictoria. Decisión prudente: tratar el soporte como
 incierto y no prometer mantenimiento. Turbo350M/Nano110M se anuncian en inglés;
@@ -26,11 +26,11 @@ no heredar sus etiquetas expresivas ni cifras CPU al español multilingüe.
 
 ## Recursos y licencias
 
-[Código MIT](https://github.com/resemble-ai/chatterbox/blob/ab55923c27757c90cfcc407baa57dc25a7d25217/LICENSE).
-Modelo regional [27e595bf2fe7be0533ca299d9afafcde08b7cca7](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-mx-latam/blob/27e595bf2fe7be0533ca299d9afafcde08b7cca7/README.md):
+[Código MIT](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e184__).
+Modelo regional [27e595bf2fe7be0533ca299d9afafcde08b7cca7](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e185__):
 ficha MIT, es-419/es-MX, language_id `es`; incluye T3, decoder S3Gen V3 y tokenizer.
 El T3 declarado ocupa 2.143.990.280 bytes, no el pipeline entero. Base compartida
-[5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18),
+[5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18](https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e186__),
 también ficha MIT, conserva auxiliares propios. Es metadata, no descarga ni
 verificación de pesos locales. La revisión del modelo no equivale a un loader
 Windows compatible. Perth, tokenizer/decoder y referencias de voz requieren
@@ -43,7 +43,7 @@ vacío y conservar texto original/hablado con mapa de normalización.
 
 ## Windows, offline y costo
 
-Upstream validó Python3.11/Debian11. [pyproject](https://github.com/resemble-ai/chatterbox/blob/ab55923c27757c90cfcc407baa57dc25a7d25217/pyproject.toml)
+https://huggingface.co/ResembleAI/chatterbox/tree/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e181__
 fija Torch/torchaudio2.6 para Python<3.14, Transformers5.2 y Perth desde master;
 no modificar .venv/ComfyUI para acomodarlo. Windows/CUDA/CPU, memoria pico,
 compatibilidad regional y calidad mexicana no medidos. Offline/$0 es posible

@@ -24,7 +24,7 @@ from typing import Any
 from .base import Candidate, SearchFilters
 
 
-_SEARCH_URL = "https://api.coverr.co/videos"
+_SEARCH_URL = "https://coverr.co/videos/{v.get(1__"
 _LICENSE = "Coverr License (free for commercial and personal use, no attribution required)"
 
 
@@ -108,7 +108,7 @@ class CoverrSource:
                 Candidate(
                     source=self.name,
                     source_id=str(v.get("id") or v.get("slug", "")),
-                    source_url=v.get("url", "") or f"https://coverr.co/videos/{v.get('slug', '')}",
+                    source_url=v.get("url", "") or f"https://coverr.co/videos/{v.get(2__'slug', '')}",
                     download_url=download_url,
                     kind="video",
                     width=width,

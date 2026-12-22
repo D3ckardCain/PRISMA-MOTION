@@ -5,12 +5,12 @@ require('../scripts/hyperframes_network_guard.cjs');
  const server=http.createServer((req,res)=>res.end('local'));
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  try{
-  const url=new URL(`http://127.0.0.1:${server.address().port}/`);
+  const url=new URL(`https://example.invalid/1__).port}/`);
   assert.equal(await(await fetch(url)).text(),'local');
-  for(const value of ['https://example.invalid/',new URL('https://example.invalid/'),new Request('https://example.invalid/')])
-   assert.throws(()=>fetch(value),{code:'OPENMONTAGE_OFFLINE'});
-  assert.throws(()=>dns.lookup('example.invalid',()=>{}),{code:'OPENMONTAGE_OFFLINE'});
-  assert.throws(()=>net.connect({host:'192.0.2.1',port:443}),{code:'OPENMONTAGE_OFFLINE'});
+  for(const value of ['https://example.invalid/2__',new URL('https://example.invalid/3__'),new Request('https://example.invalid/4__')])
+   assert.throws(()=>fetch(value),{code:'PRISMA_MOTION_OFFLINE'});
+  assert.throws(()=>dns.lookup('example.invalid',()=>{}),{code:'PRISMA_MOTION_OFFLINE'});
+  assert.throws(()=>net.connect({host:'192.0.2.1',port:443}),{code:'PRISMA_MOTION_OFFLINE'});
   console.log('PASS loopback HTTP and 5 external attempts blocked before I/O');
  }finally{await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1});

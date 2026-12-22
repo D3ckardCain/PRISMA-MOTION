@@ -17,11 +17,11 @@ La variante `s3_ref2va` está marcada por el publicador como “not trained”; 
 
 | Archivo | Tamaño publicado | Uso | Fuente |
 |---|---:|---|---|
-| `quantized/s3_w4a8.safetensors` | 11.4 GB | Checkpoint Sulphur-3 W4A8 con RL, candidato inicial para WanGP/H3 | [SulphurAI/Sulphur-3](https://huggingface.co/SulphurAI/Sulphur-3/blob/main/quantized/s3_w4a8.safetensors) |
-| `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | 15.7 GB | Codificador de texto H3 cuantizado; solo si el inventario local no tiene un encoder H3 compatible | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) |
-| `vae/minimax_h3_video_vae_fp16.safetensors` | 5.21 GB | VAE de video H3; solo si falta el compatible en el runtime | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors) |
-| `vae/minimax_h3_audio_vae_fp32.safetensors` | 605 MB | VAE de audio H3; solo si falta el compatible y se va a verificar el audio nativo | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors) |
-| `LICENSE` | texto pequeño | Registrar y revisar las condiciones aplicables al checkpoint derivado antes de usar o redistribuir | [Licencia de Sulphur-3](https://huggingface.co/SulphurAI/Sulphur-3/blob/main/LICENSE) |
+| `quantized/s3_w4a8.safetensors` | 11.4 GB | Checkpoint Sulphur-3 W4A8 con RL, candidato inicial para WanGP/H3 | [SulphurAI/Sulphur-3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE1__) |
+| `text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | 15.7 GB | Codificador de texto H3 cuantizado; solo si el inventario local no tiene un encoder H3 compatible | [Comfy-Org/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE2__) |
+| `vae/minimax_h3_video_vae_fp16.safetensors` | 5.21 GB | VAE de video H3; solo si falta el compatible en el runtime | [Comfy-Org/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE3__) |
+| `vae/minimax_h3_audio_vae_fp32.safetensors` | 605 MB | VAE de audio H3; solo si falta el compatible y se va a verificar el audio nativo | [Comfy-Org/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE4__) |
+| `LICENSE` | texto pequeño | Registrar y revisar las condiciones aplicables al checkpoint derivado antes de usar o redistribuir | [Licencia de Sulphur-3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE5__) |
 
 **Huella publicada de `s3_w4a8.safetensors`:** SHA-256 `6c496c746d380bc371e5b9ef0c81cbea4f107e8fba1ac3f6b7d821c4e96e9ae0`. Verificar la descarga contra este valor antes de cargarla.
 
@@ -56,7 +56,7 @@ No descargar todavía Turbo LoRA, variantes GGUF de terceros, modelos Ref2VA ni 
 
 ## Ubicación y ejecución
 
-Mantener la copia canónica bajo `C:\OPENMONTAGE-IA\DESCARGAS_MODELOS\Sulphur-3\` mientras se verifica el inventario y el hash. Después instalarla o enlazarla desde el modelo manager de WanGP, evitando una segunda copia del archivo de 11.4 GB. Las rutas concretas dentro de WanGP/ComfyUI deben salir de la instalación real; no se deben asumir en código ni cambiar los pesos existentes.
+Mantener la copia canónica bajo `C:\PRISMA_MOTION\DESCARGAS_MODELOS\Sulphur-3\` mientras se verifica el inventario y el hash. Después instalarla o enlazarla desde el modelo manager de WanGP, evitando una segunda copia del archivo de 11.4 GB. Las rutas concretas dentro de WanGP/ComfyUI deben salir de la instalación real; no se deben asumir en código ni cambiar los pesos existentes.
 
 ## Secuencia de incorporación
 
@@ -73,12 +73,12 @@ Mantener la copia canónica bajo `C:\OPENMONTAGE-IA\DESCARGAS_MODELOS\Sulphur-3\
 
 El modelo declara la MiniMax H3 Community License; no es una licencia OSI estándar. La licencia excluye EE. UU., UE, Reino Unido y Corea del Sur; contiene condiciones de uso/redistribución y restricciones para productos comerciales y servicios alojados. La aplicación debe conservar atribuciones y avisos requeridos, entregar los términos pertinentes si distribuye el modelo y no usar outputs para entrenar otro modelo no-H3. Revisar el texto vigente de la licencia antes de empaquetar/distribuir; las reglas de generación no sustituyen los derechos de autor, imagen o datos clínicos.
 
-El H3 base publica clips de 4–15 s y audio estéreo; eso no confirma por sí solo que cada ajuste Sulphur conserve todas las capacidades. Confirmar duración, audio, adherencia y consistencia en el checkpoint real. Sulphur-3 genera tomas; OPENMONTAGE debe planificar y montar el video completo.
+El H3 base publica clips de 4–15 s y audio estéreo; eso no confirma por sí solo que cada ajuste Sulphur conserve todas las capacidades. Confirmar duración, audio, adherencia y consistencia en el checkpoint real. Sulphur-3 genera tomas; PRISMA_MOTION debe planificar y montar el video completo.
 
 ## Fuentes técnicas
 
-- [Modelo y archivos Sulphur-3](https://huggingface.co/SulphurAI/Sulphur-3)
-- [Checkpoint W4A8 y SHA-256](https://huggingface.co/SulphurAI/Sulphur-3/blob/main/quantized/s3_w4a8.safetensors)
-- [Paquete de modelos H3 para ComfyUI](https://huggingface.co/Comfy-Org/MiniMax-H3)
-- [Guía de finetunes WanGP](https://github.com/deepbeepmeep/WanGP/blob/main/docs/FINETUNES.md)
-- [Licencia H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)
+- [Modelo y archivos Sulphur-3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE6__)
+- [Checkpoint W4A8 y SHA-256](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE7__)
+- [Paquete de modelos H3 para ComfyUI](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE8__)
+- [Guía de finetunes WanGP](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE9__)
+- [Licencia H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE10__)

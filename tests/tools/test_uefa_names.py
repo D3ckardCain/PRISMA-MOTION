@@ -21,7 +21,7 @@ class Client:
         self.calls.append(args)
         return {'fuente':'UEFA','registros':deepcopy(self.rows),'paginacion_agotada':True,
                 'alcance':{'competitionId':'1','seasonYear':2024,'phase':'TOURNAMENT'},
-                'consultas':[{'url':'https://compstats.uefa.com/fixture','consultado_utc':'2026-11-20'}]}
+                'consultas':[{'url':'https://compstats.uefa.com/player?player=1&batch=1__','consultado_utc':'2026-11-20'}]}
 
 
 def test_resolves_accents_preserves_zero_and_queries_once_per_comparison():
@@ -62,12 +62,12 @@ def test_real_ranking_normalization_feeds_name_resolver(monkeypatch):
     from types import SimpleNamespace
     from tools.football.uefa_live import UEFA,Reply
     client=UEFA(pause=0)
-    ctx=SimpleNamespace(competition='champions',competition_id='1',current_edition=2026,stats_url='https://compstats.uefa.com/',key='test')
+    ctx=SimpleNamespace(competition='champions',competition_id='1',current_edition=2026,stats_url='https://compstats.uefa.com/player?player=1&batch=2__',key='test')
     monkeypatch.setattr(client,'context',lambda competition:ctx)
-    monkeypatch.setattr(client,'api',lambda *args:Reply([{'name':'goals','actors':['PLAYER']}],'https://compstats.uefa.com/definitions','2026-11-20'))
+    monkeypatch.setattr(client,'api',lambda *args:Reply([{'name':'goals','actors':['PLAYER']}],'https://compstats.uefa.com/player?player=1&batch=3__','2026-11-20'))
     raw=[{'playerId':pid,'teamId':team,'player':{'id':pid,'internationalName':name},'statistics':[{'name':'goals','value':value}]}
          for pid,team,name,value in [('1','10','Kylian Mbappé','8'),('2','20','Erling Haaland','6')]]
-    monkeypatch.setattr(client,'paginate',lambda *args:(raw,[{'url':'https://compstats.uefa.com/ranking','consultado_utc':'2026-11-20'}]))
+    monkeypatch.setattr(client,'paginate',lambda *args:(raw,[{'url':'https://compstats.uefa.com/player?player=1&batch=4__','consultado_utc':'2026-11-20'}]))
     result=client.compare_players('champions',2024,['Mbappe','Haaland'],['goals'])
     assert result['ready_for_script']
     assert [row['estadisticas']['goals'] for row in result['registros']]==['8','6']
@@ -90,15 +90,15 @@ def test_pagination_attaches_correct_page_to_each_ranking_row(monkeypatch):
     data=[[{'id':'first'}],[{'id':'second'}],[]]
     def api(ctx,base,path,params):
         offset=params['offset']
-        return Reply(data[offset],f'https://compstats.uefa.com/ranking?offset={offset}',f'2026-11-20T00:00:0{offset}Z')
+        return Reply(data[offset],f'https://compstats.uefa.com/player?player=1&batch=5__',f'2026-11-20T00:00:0{offset}Z')
     monkeypatch.setattr(client,'api',api)
-    rows,queries=client.paginate(None,'https://compstats.uefa.com/','ranking',{},lambda x:x['id'],True)
-    assert rows[0]['_openmontage_source']['url'].endswith('offset=0')
-    assert rows[1]['_openmontage_source']['url'].endswith('offset=1')
-    assert '_openmontage_source' not in data[0][0]
+    rows,queries=client.paginate(None,'https://compstats.uefa.com/player?player=1&batch=6__','ranking',{},lambda x:x['id'],True)
+    assert rows[0]['_prisma_motion_source']['url'].endswith('offset=0')
+    assert rows[1]['_prisma_motion_source']['url'].endswith('offset=1')
+    assert '_prisma_motion_source' not in data[0][0]
     assert len(queries)==3
-    plain,_=client.paginate(None,'https://compstats.uefa.com/','ranking',{},lambda x:x['id'])
-    assert '_openmontage_source' not in plain[0]
+    plain,_=client.paginate(None,'https://compstats.uefa.com/player?player=1&batch=7__','ranking',{},lambda x:x['id'])
+    assert '_prisma_motion_source' not in plain[0]
 
 
 def test_collectible_card_resolves_one_name_without_inventing_portrait_or_titles():
@@ -143,7 +143,7 @@ def test_multi_metric_query_merges_batches_and_keeps_exact_provenance(selection)
         def __init__(self):
             super().__init__()
             for row in self.rows:
-                row['fuente_estadisticas'] = {'url': 'https://compstats.uefa.com/fixture',
+                row['fuente_estadisticas'] = {'url': 'https://compstats.uefa.com/player?player=1&batch=8__',
                                              'consultado_utc': '2026-11-20'}
             self.batches = []
             self.preparations = []
@@ -159,7 +159,7 @@ def test_multi_metric_query_merges_batches_and_keeps_exact_provenance(selection)
             self.batches.append((competition, edition, player_id, metrics, phase))
             if 'matches_appearance' in metrics:
                 raise UEFAHTTPError(500)
-            url = f'https://compstats.uefa.com/player?player={player_id}&batch={metrics[0]}'
+            url = f'https://compstats.uefa.com/player?player=1&batch=9__'
             team_id = next(row['team_id'] for row in self.rows if row['id'] == player_id)
             if 'cross_attempted' in metrics:
                 team_id = '999'
@@ -190,5 +190,5 @@ def test_multi_metric_query_merges_batches_and_keeps_exact_provenance(selection)
     assert row['standard_statistics']['assists']['value'] == '4'
     assert row['standard_statistics']['crosses_attempted'] is None
     assert row['standard_statistics']['aerial_duels_contested']['source_url'].startswith(
-        'https://compstats.uefa.com/player?player=1&batch=')
+        'https://compstats.uefa.com/player?player=1&batch=10__')
     assert 'Goles' in render(result.data, ['goals', 'aerialduel_total'])

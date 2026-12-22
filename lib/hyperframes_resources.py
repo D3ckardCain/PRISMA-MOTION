@@ -39,5 +39,5 @@ def stage_gsap(inspected, workspace):
         raise ValueError('Local GSAP changed during staging; do not render this workspace')
     receipt = dict(receipt, src=js.relative_to(workspace.resolve()).as_posix(),
                    attribution=attribution.relative_to(workspace.resolve()).as_posix())
-    (workspace / '.openmontage-gsap.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
+    (workspace / '.prisma-motion-gsap.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     return receipt

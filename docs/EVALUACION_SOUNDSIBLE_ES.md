@@ -1,9 +1,9 @@
 # Soundsible — #131, biblioteca y transiciones musicales
 
 Evaluación estática26-11-2026 UTC, vinculada a #3/#92. Fuente oficial fijada:
-[Arzuparreta/soundsible](https://github.com/Arzuparreta/soundsible/tree/3a6197073c3fc77c7aede995179f5cf79f8cdbef),
+[Arzuparreta/soundsible](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py3__),
 revisión `3a6197073c3fc77c7aede995179f5cf79f8cdbef`.
-[shared/version.py](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/version.py)
+[shared/version.py](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py4__)
 declara0.40.0; no equivale a versión instalada ni último binario de releases.
 
 Decisión: referencia selectiva para biblioteca, análisis rítmico y transiciones
@@ -12,14 +12,14 @@ No se ejecutó código, importó biblioteca, reprodujo audio o descargó cancion
 
 ## Licencias, costo y funcionamiento local
 
-[LICENSE](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/LICENSE)
-MIT, copyright2026Arzuparreta, exige conservar avisos al reutilizar software.
-No licencia las canciones. [LEGAL.md](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/docs/LEGAL.md)
+[LICENSE](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py5__)
+https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py1__
+No licencia las canciones. [LEGAL.md](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py6__)
 separa derechos sobre medios y términos de plataformas; una canción accesible,
 descargada o reproducible no queda autorizada para sincronizar con vídeo o monetizar.
 Usar únicamente música propia o con licencia/atribución comprobada por recurso.
 
-[README](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/README.md)
+[README](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py7__)
 describe servidor propio sin suscripción, archivos locales y fuentes YouTube/Music.
 El navegador y Windows necesitan ese servidor; no son caché autónoma offline.
 Android anuncia copias offline en alpha, no prueba Windows. Búsquedas, sugerencias,
@@ -29,30 +29,30 @@ adaptado deberá cerrar toda ruta externa y fallar sin fallback/descarga.
 
 ## Requisitos y efectos de arranque
 
-[Instalación](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/docs/INSTALL.md):
+[Instalación](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py8__):
 Python3.10+, git, FFmpeg y Node recomendado24LTS. El manifiesto
-[ui_web/package.json](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/ui_web/package.json)
+[ui_web/package.json](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py9__)
 exige `^22.22.2 || ^24.15.0 || >=26.0.0`; no sustituirlo por «cualquier Node22».
 Incluye Solid/Vite/TypeScript. run.py prepara su entorno, instala cambios de
 requirements y construye UI: **no es un doctor de lectura**. No ejecutarlo aquí.
-[requirements.txt](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/requirements.txt)
+[requirements.txt](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py10__)
 incluye NumPy, ONNX Runtime, Flask/gevent, mutagen y yt-dlp; varias versiones son
 rangos, no un entorno reproducido por esta lectura.
 
-[Desktop beta](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/docs/DESKTOP_BETA.md):
-Windows11x64/ARM64, empaqueta engine/FFmpeg/FFprobe, sin firma. La CI upstream
+[Desktop beta](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py11__):
+https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py2__
 documentada no acredita escucha, tray físico, SmartScreen o upgrades del usuario.
 No instalar binario para obtener funciones ya disponibles en nuestros motores.
 
 ## DJ beta, peso concreto y límites
 
-[AUTO_MODE.md](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/docs/AUTO_MODE.md)
+[AUTO_MODE.md](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py12__)
 describe beat grid/tonalidad/estructura, dos decks, blends/fades/echo, tempo
 limitado y corrección de ruta. Puede desplazar downbeats; confianza no garantiza
 compás correcto. Tempo variable requiere tratamiento conservador. Una parrilla
 estimada no certifica sincronía perceptiva ni mezcla final.
 
-[weights.py](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py)
+[weights.py](https://github.com/Arzuparreta/soundsible/blob/3a6197073c3fc77c7aede995179f5cf79f8cdbef/shared/dj/weights.py13__)
 fija Beat This! final0 ONNX,84249656bytes, SHA256
 `c31e46719845b8111259289885996629735ba0d2815bfcef2da4f7dc6224aa31`,
 asset `dj-model-beat-this-final0-1/beat_this-final0.onnx` del mismo repositorio.

@@ -50,12 +50,12 @@ Cola paused, lista vacía, worker_active=false y local_task_active=false.
 Cuatro registros persistentes de render/preescucha revisados sin estados activos.
 La inspección de cola declara storage/model-status, no inferencia nueva ni
 certificación de todos los procesos externos. Se identificó el cwd por lectura
-del proceso: `C:\OPENMONTAGE-IA\`; proceso servidor Python311, comando
+del proceso: `C:\PRISMA_MOTION\`; proceso servidor Python311, comando
 `-B -m backlot serve --port 4750`. No se detuvo ni se lanzó otro servidor.
 Revalidar trabajos justo antes de la futura parada si ha transcurrido tiempo.
 
 La activación se reservó manual en el plan vigente; única acción pendiente:
-Ctrl+C en su consola, esperar que termine y arrancar desde C:\OPENMONTAGE-IA:
+Ctrl+C en su consola, esperar que termine y arrancar desde C:\PRISMA_MOTION:
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m backlot serve --port 4750

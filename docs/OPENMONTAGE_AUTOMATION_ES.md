@@ -1,47 +1,30 @@
-# Preparación de OPENMONTAGE-IA
+# Ollama local sin inferencia
 
-## Operación con agentes
-El productor ejecutivo interpreta el manifiesto y coordina agentes especializados:
-investigación, guion, escenas, recursos, montaje, composición y publicación.
-La coordinación sigue las instrucciones del repositorio; no se introduce un
-orquestador Python que tome decisiones creativas. Se conservan checkpoints,
-revisiones y límites de reintentos del manifiesto. Una autorización de ejecución
-completa permite avanzar por las etapas autorizadas; publicar requiere la política
-explícita del proyecto. Un fallo bloquea la etapa: no se inventan resultados.
+Preparación del issue #27, 2026-11-23. El servicio y los pesos son locales y no requieren una API de pago. No equivale a validar al director del agente.
 
-## Herramientas integradas
-- `youtube_research`: búsqueda oficial por idioma declarado, duración, vistas y
-  suscriptores. Clave local `YOUTUBE_API_KEY`; no se guarda en GitHub. Shorts son
-  candidatos por duración. No conoce ingresos, RPM ni monetización de terceros.
-- `official_uefa_live`: consultas UEFA sin caché persistente. Cobertura beta,
-  no representa todas las ligas, FIFA, CONMEBOL ni carreras completas de entrenadores.
-- `cultural_audio_audit`: evidencia por idioma y tramo, validada en checkpoints
-  de localización desde recursos hasta publicación. El agente escucha/inspecciona;
-  el validador comprueba intervalos, cobertura y decisiones pendientes. No detecta
-  canciones por sí mismo. Variantes de idioma se ejecutan como proyectos separados.
+Se conserva el ZIP oficial Ollama v0.40.17 Windows amd64, SHA256 `3dd80f6e3a9699f2eadf4ac418f00529cee594df9557541806eda1f1f3f5588a`, coincidente con el digest del [release oficial](https://docs.ollama.com/faq1__).
 
-## Costo y modelos
-La configuración global y localización usan presupuesto predeterminado cero,
-modo de límite estricto y proveedor LLM local Ollama. Instalar y validar ese runtime
-sigue siendo necesario: la configuración no lo descarga ni lo ejecuta. El agente debe elegir solamente
-herramientas locales disponibles; no sustituirlas por servicios de pago.
-Los pesos descargados no prueban instalación ni funcionamiento. Antes de asignar
-un modelo, verificar archivos, licencia de pesos, dependencias, VRAM y una muestra
-real en el equipo destino. Ningún peso ni contenido privado entra en Actions.
+El GGUF existente Qwen3-8B-Q4_K_M (5027783488 bytes) tiene SHA256 `d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785`, coincidente con los metadatos LFS oficiales de [Qwen/Qwen3-8B-GGUF](https://docs.ollama.com/faq2__). Licencia Apache-2.0. El original se conserva; no se descarga otra copia del modelo.
 
-## Estado y límites
-Se preparan contratos y conectores, no se certifica producción audiovisual completa.
-Pendientes: detección acústica y separación de pistas conectadas al runtime local,
-pruebas GPU Windows, interfaz de configuración, integración editorial del explorador,
-conectores de fútbol restantes y prueba de un video completo. UEFA continúa como
-trabajo separado; no se considera terminado. Investigar fuentes para crear guiones
-originales: traducir un video ajeno y cambiar su miniatura no concede derechos.
+`scripts/start_local_ollama.py --executable <ruta-absoluta-ollama> --models-dir <almacén-absoluto>` arranca únicamente `serve`. Usa loopback 127.0.0.1, `OLLAMA_NO_CLOUD=1`, contexto 4096 y un modelo cargado como máximo. Variables limitadas al proceso hijo; no cambia PATH, Python ni preferencias de aplicaciones. Si ya responde un servidor, no lo reemplaza ni afirma conocer su configuración. Guarda un log nuevo y distingue solicitar nube desactivada de comprobarlo en el log.
 
-## Validación automática
-Actions ejecuta las pruebas existentes y pruebas focalizadas Linux/Windows sin
-credenciales, tráfico externo ni pesos. Las pruebas reales con GPU y APIs deben
-ser explícitas y separadas; las pruebas simuladas no certifican esas conexiones.
+El helper no importa ni ejecuta modelos. La importación independiente sigue el [Modelfile oficial](https://docs.ollama.com/faq3__), con `FROM` apuntando al GGUF local y `ollama create`. No se usa `pull`, cuantización, chat ni generate. La copia operativa queda en un almacén separado del original. [Configuración oficial sin nube](https://docs.ollama.com/faq4__).
 
-Las pruebas completas y del navegador en Linux se ejecutan en un espacio de red
-aislado: solamente loopback está activo. Así tampoco pueden salir conexiones de
-telemetría de procesos secundarios. Las instalaciones ocurren antes del aislamiento.
+Pruebas sintéticas verifican conservación de servicio existente, entorno del hijo, rutas/puerto y error de arranque; no abren modelos. La validación nativa consulta versión, tags, show y ps. Un registro de modelo no acredita inferencia, uso de herramientas, ajuste RAM/VRAM ni calidad. No se ejecuta producción, benchmark ni publicación de contenido.
+
+## Resultado nativo
+
+Importación oficial terminada correctamente como `prisma-motion-qwen3-8b:q4_k_m-local`. Tags/show identifican Qwen3 8.2B Q4_K_M, contexto operativo `num_ctx 4096` y capacidades declaradas `tools`, `thinking`, `completion`. El digest del manifiesto de Ollama es `62baa8d58c698816ef8571a2856edfed6e48372d0af5bbe85d5bb7ae328dbdeb`; es distinto de la huella del GGUF porque identifica otro objeto.
+
+Studio devuelve `ollama_ready: true` e `inference_verified: false`. Tras comprobar cola vacía e inactiva, se respaldó settings y se añadió únicamente el modelo al campo antes vacío usando la API existente. Las demás opciones se compararon y conservaron; applications.json sigue idéntico. `/api/ps` devuelve `models: []`: ningún modelo cargado. La nube desactivada se comprobó en el log del servicio. No se ejecutaron chat, generate, tool calling ni evaluaciones de rendimiento. No se afirma comprobación visual nueva del panel.
+
+
+## Presupuesto predeterminado de solicitudes
+
+El puente del agente pide por defecto `num_ctx=4096` y `num_predict=2048`, alineado
+con el contexto local configurado; un caller puede proporcionar límites mayores
+explícitos dentro de las cotas validadas. No hay selección silenciosa de modelos,
+cambio de `keep_alive` ni concurrencia adicional. Prueba sintética del payload
+comprueba estos valores sin llamar a Ollama. El impacto sobre calidad, latencia y
+RAM/VRAM real sigue pendiente de una evaluación local con modelo disponible; el
+tamaño de contexto solicitado no equivale a memoria observada.

@@ -10,7 +10,7 @@
         "sha256": "ab7216e9aba1f493781c47fabab1078eeae2ea2b1ec29e41653249b007b959c0",
         "official_sha256": null,
         "official_size": 581,
-        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/MODEL_CARD",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/en_GB-vctk-medium.onnx1__",
         "matches": true
       },
       {
@@ -19,7 +19,7 @@
         "sha256": "8cc5a7678bf893c35cb6fde5d0812fb7e2b63e1eef54db250afd525277471f2d",
         "official_sha256": null,
         "official_size": 8061,
-        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/en_GB-vctk-medium.onnx2__",
         "matches": true
       },
       {
@@ -28,7 +28,7 @@
         "sha256": "fc3d92d266b1a6c03af2a38215e0eee430ca7fb360f641d7c3dcb17c7670c0f3",
         "official_sha256": "fc3d92d266b1a6c03af2a38215e0eee430ca7fb360f641d7c3dcb17c7670c0f3",
         "official_size": 76972979,
-        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/en_GB-vctk-medium.onnx",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/en_GB-vctk-medium.onnx3__",
         "matches": true
       }
     ],

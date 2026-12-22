@@ -66,7 +66,7 @@ class InworldTTS(BaseTool):
             model = inputs.get("model_id", "inworld-tts-2")
             result = request_json(
                 "POST",
-                "https://api.inworld.ai/tts/v1/voice",
+                "https://api.inworld.ai/tts/v1/voice1__",
                 headers={"Authorization": f"Basic {key}"},
                 json={
                     "text": inputs["text"],

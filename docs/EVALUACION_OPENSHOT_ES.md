@@ -5,15 +5,15 @@ Se reutilizan #93/7146322830 y #93/7147399702, sin repetir pruebas aprobadas de 
 
 ## Fuentes fijadas y decisión
 
-[OpenShot 4.1.1](https://github.com/OpenShot/openshot-qt/tree/eead0c71dcb323f6befa7d5935daeb1bedf95cd2),
-[README](https://github.com/OpenShot/openshot-qt/blob/eead0c71dcb323f6befa7d5935daeb1bedf95cd2/README.md).
+[OpenShot 4.1.1](https://github.com/OpenShot/libopenshot-audio/blob/7504624e07ea958ba5dcff2b7c1f261b47289b2b/COPYING1__),
+[README](https://github.com/OpenShot/libopenshot-audio/blob/7504624e07ea958ba5dcff2b7c1f261b47289b2b/COPYING2__).
 Conservar además la revisión documental `37682676d836a513d6d08e763033daaddc0b1157`
 de `doc/timeline.rst` y `doc/clips.rst`; no confundirla con el release.
 Usarlo como referencia de interacción junto a Kdenlive y [Concat #67](EVALUACION_CONCAT_ES.md),
 sin incorporar otro motor ni cambiar la estructura aprobada de #92: multimedia,
 pistas inmediatamente debajo, herramientas debajo de las pistas y GitHub Dark.
 
-## Comparación con OPENMONTAGE
+## Comparación con PRISMA_MOTION
 
 `backlot/ui/editor-layout.js`, `editor.js` y `editor-time.js` ya tienen tamaños
 persistentes, arrastre/teclado de trim, split, snapping, reordenar, zoom/ajustar,
@@ -31,9 +31,9 @@ Título o cue disponible no equivale a editor lingüístico por palabra ni aline
 
 ## Licencias, Windows y operación local
 
-Aplicación GPL-3.0-or-later según README y [COPYING](https://github.com/OpenShot/openshot-qt/blob/eead0c71dcb323f6befa7d5935daeb1bedf95cd2/COPYING).
-El release usa libopenshot 1.1.1, [LGPLv3](https://github.com/OpenShot/libopenshot/blob/v1.1.1/COPYING).
-`libopenshot-audio` tiene [GPLv3](https://github.com/OpenShot/libopenshot-audio/blob/7504624e07ea958ba5dcff2b7c1f261b47289b2b/COPYING)
+Aplicación GPL-3.0-or-later según README y [COPYING](https://github.com/OpenShot/libopenshot-audio/blob/7504624e07ea958ba5dcff2b7c1f261b47289b2b/COPYING3__).
+El release usa libopenshot 1.1.1, [LGPLv3](https://github.com/OpenShot/libopenshot-audio/blob/7504624e07ea958ba5dcff2b7c1f261b47289b2b/COPYING4__).
+`libopenshot-audio` tiene [GPLv3](https://github.com/OpenShot/libopenshot-audio/blob/7504624e07ea958ba5dcff2b7c1f261b47289b2b/COPYING5__)
 en la revisión inspeccionada, no identificada como el binario exacto del instalador.
 Qt/PyQt/PySide, JUCE, codecs/build FFmpeg, fuentes e imágenes requieren su revisión
 de distribución propia. No se copia código, recursos ni binarios en esta fase.

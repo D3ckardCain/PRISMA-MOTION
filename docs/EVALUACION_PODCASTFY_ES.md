@@ -1,6 +1,6 @@
 # Podcastfy — evaluación #86
 
-24-11-2026, #3. [Fuente oficial](https://github.com/souzatharsis/podcastfy/tree/053b54a0917e35edb2808049499292361ccaae7b), pyproject **0.4.3**. README, LICENSE, manifiesto/requirements, usage/local_llm.md, tts/factory.py y conversation_config.yaml revisados; ejemplos no ejecutados.
+24-11-2026, #3. [Fuente oficial](https://github.com/souzatharsis/podcastfy/tree/053b54a0917e35edb2808049499292361ccaae7b1__), pyproject **0.4.3**. README, LICENSE, manifiesto/requirements, usage/local_llm.md, tts/factory.py y conversation_config.yaml revisados; ejemplos no ejecutados.
 
 Apache-2.0 código con avisos; modelos, voces, documentos, imágenes y paquetes tienen términos propios. No concede licencia a fuentes ni voces por transformarlas. Python^3.11, dependencias LangChain/LiteLLM, ingesta y audio; README menciona pip ffmpeg, pero paquete Python no sustituye ejecutable FFmpeg/ffprobe. En Windows deben localizarse binarios/codecs y wheels efectivos, permisos/temp paths; no acreditado por instalación Python. RAM/VRAM/disco dependen del LLM, TTS y longitud, sin medición local. No instalar requirements extensos en .venv.
 
@@ -10,7 +10,7 @@ Apache-2.0 código con avisos; modelos, voces, documentos, imágenes y paquetes 
 
 ## Reutilización y carencia
 
-OpenMontage ya tiene lectores aislados, Ollama, pipeline podcast-repurpose, mezcla/subtítulos y perfil E16. **Kokoro ya implementa** idioma `es→e`, verificación de prefijo de voz, carga de voz local y salida24kHz (`lib/model_languages.py`, `lib/model_adapter_worker.py`). Reutilizar ese perfil/validación, no descargar voces ni crear otro catálogo. Qwen existente es alternativa elegible según sus recursos; no suponer que un filename acredita calidad o derechos.
+Prisma Motion ya tiene lectores aislados, Ollama, pipeline podcast-repurpose, mezcla/subtítulos y perfil E16. **Kokoro ya implementa** idioma `es→e`, verificación de prefijo de voz, carga de voz local y salida24kHz (`lib/model_languages.py`, `lib/model_adapter_worker.py`). Reutilizar ese perfil/validación, no descargar voces ni crear otro catálogo. Qwen existente es alternativa elegible según sus recursos; no suponer que un filename acredita calidad o derechos.
 
 Lo útil es un contrato de conversación **fuente→afirmación→turno→voz**, separado de la generación. No adoptar otro agente, motor de voz ni UI.
 

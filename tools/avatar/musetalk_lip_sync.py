@@ -39,7 +39,7 @@ CUDA_RUNTIME_PYTHON = CUDA_RUNTIME_ROOT / "venv" / "Scripts" / "python.exe"
 CUDA_RUNTIME_STATE = CUDA_RUNTIME_ROOT / "setup-state.json"
 CUDA_RUNTIME_REPORT = CUDA_RUNTIME_ROOT / "cuda-compatibility-report.json"
 DEFAULT_MODELS = REPO_ROOT / "DESCARGAS_MODELOS" / "TMElyralab--MuseTalk"
-MINIMUM_VRAM_MB = 4096  # upstream README reports a Windows test at 4 GB in fp16
+            _ensure_upstream_model_layout(source, models)1__
 
 
 def _verified_cuda_runtime_python() -> Path | None:
@@ -92,7 +92,7 @@ REQUIRED_MODEL_FILES = (
 
 def _resolve_models_root() -> Path:
     """Find the registered MuseTalk download folder without moving model weights."""
-    configured = os.environ.get("OPENMONTAGE_MUSETALK_MODELS")
+    configured = os.environ.get("PRISMA_MOTION_MUSETALK_MODELS")
     if configured:
         return Path(configured)
 
@@ -101,11 +101,11 @@ def _resolve_models_root() -> Path:
         candidates.extend(
             Path(value)
             for value in (
-                r"I:\PESOS\OPENMONTAGE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
+                r"I:\PESOS\PRISMA_MOTION\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
                 r"I:\PESOS\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
                 r"D:\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
-                r"D:\OPENMONTAGE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
-                r"C:\OPENMONTAGE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
+                r"D:\PRISMA_MOTION\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
+                r"C:\PRISMA_MOTION\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
                 r"C:\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
             )
         )
@@ -128,7 +128,7 @@ _DWPOSE_CONFIG = "musetalk/utils/dwpose/rtmpose-l_8xb32-270e_coco-ubody-wholebod
 _DWPOSE_WEIGHTS = "models/dwpose/dw-ll_ucoco_384.pth"
 
 
-def _ensure_upstream_model_layout(source_dir: Path, model_dir: Path) -> None:
+            _ensure_upstream_model_layout(source, models)2__
     """Expose downloaded model files at MuseTalk's expected cwd-relative paths."""
     source_models = source_dir / "models"
     model_files = model_dir / "models"
@@ -148,13 +148,13 @@ def _ensure_upstream_model_layout(source_dir: Path, model_dir: Path) -> None:
             raise FileExistsError(f"La ruta de montaje MuseTalk ya existe y no es una carpeta válida: {source_models}")
         if os.name == "nt":
             env = os.environ.copy()
-            env["OPENMONTAGE_MUSETALK_LINK_PATH"] = str(source_models)
-            env["OPENMONTAGE_MUSETALK_TARGET_PATH"] = str(model_files)
+            env["PRISMA_MOTION_MUSETALK_LINK_PATH"] = str(source_models)
+            env["PRISMA_MOTION_MUSETALK_TARGET_PATH"] = str(model_files)
             command = (
                 "$ErrorActionPreference = 'Stop'; "
                 'New-Item -ItemType Junction '
-                '-Path "$env:OPENMONTAGE_MUSETALK_LINK_PATH" '
-                '-Target "$env:OPENMONTAGE_MUSETALK_TARGET_PATH" | Out-Null'
+                '-Path "$env:PRISMA_MOTION_MUSETALK_LINK_PATH" '
+                '-Target "$env:PRISMA_MOTION_MUSETALK_TARGET_PATH" | Out-Null'
             )
             result = subprocess.run(
                 [
@@ -292,7 +292,7 @@ def assess_musetalk(
         reasons.append("Memoria GPU disponible desconocida; no se puede validar el requisito local")
     elif gpu["total_mb"] < MINIMUM_VRAM_MB or gpu["free_mb"] < MINIMUM_VRAM_MB:
         reasons.append(
-            f"MuseTalk upstream se probó desde 4 GB VRAM en fp16; ahora hay "
+            _ensure_upstream_model_layout(source, models)3__
             f"{gpu['free_mb']} MiB libres de {gpu['total_mb']} MiB"
         )
 
@@ -308,7 +308,7 @@ def assess_musetalk(
         "cuda_torch": cuda_torch,
         "torch_cuda_build": torch_cuda_build,
         "gpu": gpu,
-        "minimum_vram_mb_upstream_test": MINIMUM_VRAM_MB,
+            _ensure_upstream_model_layout(source, models)4__
         "model_dir": str(model_dir),
         "missing_model_files": missing,
         "ffmpeg": ffmpeg,
@@ -358,9 +358,9 @@ class MuseTalkLipSync(BaseTool):
 
     def _locations(self) -> tuple[Path, Path, Path]:
         model_dir = _resolve_models_root()
-        source_dir = Path(os.environ.get("OPENMONTAGE_MUSETALK_SOURCE", str(SOURCE_DIR)))
+        source_dir = Path(os.environ.get("PRISMA_MOTION_MUSETALK_SOURCE", str(SOURCE_DIR)))
         default_python = _verified_cuda_runtime_python() or RUNTIME_PYTHON
-        python = Path(os.environ.get("OPENMONTAGE_MUSETALK_PYTHON", str(default_python)))
+        python = Path(os.environ.get("PRISMA_MOTION_MUSETALK_PYTHON", str(default_python)))
         return source_dir, python, model_dir
 
     def diagnose(self) -> dict[str, Any]:
@@ -415,7 +415,7 @@ class MuseTalkLipSync(BaseTool):
         work_root = Path(tempfile.mkdtemp(prefix="job-", dir=jobs_root))
         output_created = False
         try:
-            # Upstream calls ffmpeg through shell strings. Stage the two inputs
+            _ensure_upstream_model_layout(source, models)5__
             # under fixed, shell-safe names in the isolated runtime directory.
             staged_video = work_root / ("input-video" + video.suffix.lower())
             staged_audio = work_root / ("driving-audio" + audio.suffix.lower())
@@ -445,7 +445,7 @@ class MuseTalkLipSync(BaseTool):
             ]
             if inputs.get("use_float16", True):
                 args.append("--use_float16")
-            _ensure_upstream_model_layout(source, models)
+            _ensure_upstream_model_layout(source, models)6__
             completed = subprocess.run(
                 args, cwd=source, env=env, capture_output=True, text=True,
                 encoding="utf-8", errors="replace",

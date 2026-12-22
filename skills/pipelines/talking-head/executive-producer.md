@@ -142,7 +142,7 @@ EXECUTE_STAGE(stage_name):
 
      If SEND_BACK(target_stage):
        - This is the EP's special power: send work BACK to a prior stage
-       - Only used when a downstream discovery invalidates upstream work
+       - Only used when a downstream discovery invalidates upstream work1__
        - Example: Subtitle sync check reveals transcript has wrong timestamps
          → Send back to script director: "Re-transcribe section 3. Timestamps are off."
        - Re-execute from target_stage forward (artifacts after target are invalidated)

@@ -69,7 +69,7 @@ class ElevenLabsSoundtrack(SpeechAPI):
                 for p in paths
             ]
             r = requests.post(
-                "https://api.elevenlabs.io/v1/music/video-to-music",
+                "https://api.elevenlabs.io/v1/music/video-to-music1__",
                 headers={"xi-api-key": key},
                 data=data,
                 files=files,

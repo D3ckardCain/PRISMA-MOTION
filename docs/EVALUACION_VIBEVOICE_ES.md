@@ -18,42 +18,42 @@ inventario existente, hashes y loader; en esta fase no descargar nada.
 |---|---|---|
 | ASR7B | Who/When/What, hotwords y hasta60min/64K tokens | No significa que una hora quepa en laptop ni speaker IDs sean identidades verificadas |
 | ASR Streaming7B | Segmentos mientras llega audio;10idiomas declarados | Chunk provisional/final y continuidad de hablantes necesitan contrato propio |
-| ASR BitNet | Runtime CPU con VAE/LM cuantizados, LM1.5B distinto del7B | No mismo modelo con idéntica precisión; cifras upstream excluyen carga y usan clip~20s |
+https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e41__
 | Realtime0.5B | TTS streaming de un hablante; ES experimental | Docs todavía priorizan inglés/no extensamente probado; no calidad española uniforme |
 | TTS original1.5B | Anuncio histórico multihablante/largo | Código retirado del repositorio oficial; no instalar fork como equivalente Microsoft |
 
 ## Fuentes, licencias y requisitos
 
-[README](https://github.com/microsoft/VibeVoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/README.md),
-[ASR](https://github.com/microsoft/VibeVoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/docs/vibevoice-asr.md),
-[Streaming](https://github.com/microsoft/VibeVoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/docs/vibevoice-asr-streaming.md),
-[Realtime](https://github.com/microsoft/VibeVoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/docs/vibevoice-realtime-0.5b.md)
-y [pyproject](https://github.com/microsoft/VibeVoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/pyproject.toml):
+[README](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e43__),
+[ASR](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e44__),
+[Streaming](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e45__),
+[Realtime](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e46__)
+y [pyproject](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e47__):
 Python>=3.10, torch, Transformers>=4.51.3,<5; extra streamingtts fija4.51.3.
 Demos recomiendan contenedores CUDA/FlashAttention y FFmpeg; comandos privileged/
 net=host/--share no se ejecutan ni se trasladan a la instalación. Windows nativo
 de esa ruta no certificado por contenedores Linux. Latencia200/300ms difiere entre
 documentos y es dependiente de hardware, no SLA medido aquí.
 
-[VibeASR.cpp README](https://github.com/microsoft/VibeASR.cpp/blob/c4334009c88060f86cdbbd684b62662f710b6c20/README.md)
+[VibeASR.cpp README](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e48__)
 requiere Python>=3.9, CMake>=3.14 y GCC/Clang; Windows MSVC rechazado, MinGW recomendado.
 Tamaño total anunciado1.58GB no es pico RAM. Benchmarks incluyen i7-13700/32GB y
 acentos estándar; no extrapolar a nuestra laptop ni todo español.
 
-[Código MIT](https://github.com/microsoft/VibeVoice/blob/16fb2cb1217c9934a886e1948ffb06120caa2df5/LICENSE)
+[Código MIT](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e49__)
 y runtime CPU MIT: conservar avisos. Metadata oficial Hub consultada por HTTPS API
 solo texto, sin pesos; fija las revisiones siguientes y declara license=mit:
 
 | Artefacto oficial | Revisión de metadata |
 |---|---|
-| [ASR](https://huggingface.co/microsoft/VibeVoice-ASR/tree/d0c9efdb8d614685062c04425d91e01b6f37d944) | d0c9efdb8d614685062c04425d91e01b6f37d944 |
-| [Streaming7B](https://huggingface.co/microsoft/VibeVoice-ASR-Streaming-7B/tree/60d858b518b4e19d404af3737f848fc185b30177) |60d858b518b4e19d404af3737f848fc185b30177|
-| [BitNet](https://huggingface.co/microsoft/VibeVoice-ASR-BitNet/tree/66e78021ab8f5f06133d1ab421ba4d348bda97c9) |66e78021ab8f5f06133d1ab421ba4d348bda97c9|
-| [Realtime0.5B](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e4) |6bce5f06044837fe6d2c5d7a71a84f0416bd57e4|
+| [ASR](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e410__) | d0c9efdb8d614685062c04425d91e01b6f37d944 |
+| [Streaming7B](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e411__) |60d858b518b4e19d404af3737f848fc185b30177|
+| [BitNet](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e412__) |66e78021ab8f5f06133d1ab421ba4d348bda97c9|
+| [Realtime0.5B](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e413__) |6bce5f06044837fe6d2c5d7a71a84f0416bd57e4|
 
 Metadata MIT no inventaría todos los derechos de tokenizer/voces/dependencias o
 conversiones. Revisar textos/avisos de archivos exactos y referencias autorizadas
-antes de uso. Recomendación upstream de pruebas adicionales antes de uso comercial
+https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/tree/6bce5f06044837fe6d2c5d7a71a84f0416bd57e42__
 no se convierte por sí sola en prohibición NC del código MIT.
 
 ## $0, offline y tareas

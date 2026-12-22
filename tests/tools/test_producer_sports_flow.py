@@ -46,7 +46,7 @@ def test_producer_discovers_queries_and_designs_without_ids_or_retyping_stats(pr
     assert (path/'assets/wba.png').is_file()
     from PIL import Image
     with Image.open(path/'assets/wba.png') as image:
-        saved=json.loads(image.info['openmontage_evidence'])
+        saved=json.loads(image.info['prisma_motion_evidence'])
         assert saved==report
     assert len(calls)==1
 
@@ -68,15 +68,15 @@ def test_player_reports_use_the_same_54_fields_with_provider_evidence():
     from lib.football_statistics import add_standard_statistics
     from lib.sports_sources import FOOTBALL_STANDARD_METRICS
 
-    fifa_source = {'url': 'https://fdh-api.fifa.com/fixture', 'retrieved_at': '2026-11-20'}
+    fifa_source = {'url': 'https://www.jleague.jp/en/j1/stats/player/2025/score/search-list/1__', 'retrieved_at': '2026-11-20'}
     fifa = {'source': 'FIFA', 'type': 'player_comparison', 'queries': [fifa_source],
             'records': [{'statistics': {'Goals': {'value': 0}, 'TimePlayed': {'value': 90}}}]}
-    uefa_source = {'url': 'https://compstats.uefa.com/fixture', 'consultado_utc': '2026-11-20'}
+    uefa_source = {'url': 'https://www.jleague.jp/en/j1/stats/player/2025/score/search-list/2__', 'consultado_utc': '2026-11-20'}
     uefa = {'fuente': 'UEFA', 'tipo': 'comparativa_jugadores',
             'registros': [{'estadisticas': {'attempts_on_target': '3', 'matches_appearance': '12',
                                            'penalty_scored': '2', 'clearance_completed': '8'},
                            'fuente_estadisticas': uefa_source}]}
-    jleague_url = 'https://www.jleague.jp/en/j1/stats/player/2025/score/search-list/'
+    jleague_url = 'https://www.jleague.jp/en/j1/stats/player/2025/score/search-list/3__'
     jleague = {'source': 'J.League', 'type': 'collectible_card', 'records': [{
         'statistics': {'goals': 7, 'assists': None},
         'facts': [{'metric': 'goals', 'value': 7, 'unit': 'goals', 'source_url': jleague_url,

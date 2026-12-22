@@ -1,6 +1,6 @@
-# Recursos de System Academy: adaptación para OPENMONTAGE‑IA
+# Recursos de System Academy: adaptación para PRISMA_MOTION‑IA
 
-Revisión del catálogo de 26 recursos en [la biblioteca](https://biblioteca.systemacademy.es/recursos), sus fichas de producción, retención, nichos y herramientas, y los documentos enlazados de investigación de nichos, análisis de canales y guiones. Se revisó el contenido textual accesible de las fichas y esos tres prompts; no se validó el contenido completo de cada video ni sus promesas de resultados.
+Revisión del catálogo de 26 recursos en [la biblioteca](https://biblioteca.systemacademy.es/prompt-guiones1__), sus fichas de producción, retención, nichos y herramientas, y los documentos enlazados de investigación de nichos, análisis de canales y guiones. Se revisó el contenido textual accesible de las fichas y esos tres prompts; no se validó el contenido completo de cada video ni sus promesas de resultados.
 
 ## Lista de desarrollo
 
@@ -48,7 +48,7 @@ Cuando una verificación deja de estar vigente, el estudio y el catálogo muestr
 
 ### Observación puntual con vidIQ en Edge
 
-El 22 de noviembre de 2026 se revisó [este video de Edwin Arenas](https://www.youtube.com/watch?v=rd8TQwkQ4zs) con la extensión ya instalada. La ficha visible indicaba **80,1 mil vistas acumuladas**, **21 VPH**, **2,7 % Engagement**, **19,7× Outlier** y **40,3/100 puntuación SEO**. También mostraba etiquetas del video y canal y una gráfica histórica de vistas. Son valores mostrados por vidIQ en ese momento; VPH y puntuaciones son cálculos del proveedor y no equivalen a CTR, retención, ingresos ni crecimiento certificado del canal. La propia interfaz reservaba ciertas etiquetas y opciones para planes de pago.
+El 22 de noviembre de 2026 se revisó [este video de Edwin Arenas](https://biblioteca.systemacademy.es/prompt-guiones2__) con la extensión ya instalada. La ficha visible indicaba **80,1 mil vistas acumuladas**, **21 VPH**, **2,7 % Engagement**, **19,7× Outlier** y **40,3/100 puntuación SEO**. También mostraba etiquetas del video y canal y una gráfica histórica de vistas. Son valores mostrados por vidIQ en ese momento; VPH y puntuaciones son cálculos del proveedor y no equivalen a CTR, retención, ingresos ni crecimiento certificado del canal. La propia interfaz reservaba ciertas etiquetas y opciones para planes de pago.
 
 La página «Canales» incluye un formulario para registrar vistas, VPH, engagement, outlier y SEO del video con fecha automática y fuente «vidIQ Edge (transcripción manual)». Cada observación se añade al historial local del ID del video; no sustituye registros anteriores ni se mezcla con la respuesta oficial de YouTube. El backend local no puede acceder a la extensión de Edge ni promete extracción automática de datos privados de vidIQ. El operador introduce solo cifras que ve; los análisis periódicos siguen usando la fuente pública disponible.
 
@@ -76,7 +76,7 @@ Las lecturas repetidas reutilizan el hash calculado mientras coincidan dispositi
 
 ### Enlaces revisados
 
-- [Catálogo de recursos](https://biblioteca.systemacademy.es/recursos)
-- [Guía de investigación de nichos](https://docs.google.com/document/d/10fD6d4XAOdXnJ1HHlQNjtHLVOoky_KfwPyrCBusL0WE/edit)
-- [Guía de análisis de canales e ideas](https://docs.google.com/document/d/1XubNFRSNKhCLGNzPSqYxBeVrFChLtSTVNcMbwbYH2IE/edit)
-- [Guía de guiones](https://biblioteca.systemacademy.es/prompt-guiones)
+- [Catálogo de recursos](https://biblioteca.systemacademy.es/prompt-guiones3__)
+- [Guía de investigación de nichos](https://biblioteca.systemacademy.es/prompt-guiones4__)
+- [Guía de análisis de canales e ideas](https://biblioteca.systemacademy.es/prompt-guiones5__)
+- [Guía de guiones](https://biblioteca.systemacademy.es/prompt-guiones6__)

@@ -69,7 +69,7 @@
     "issues_found": [
       "Preview noise at 16 samples; floor back edge visible; not a seamless loop.",
       "Chrome reported one discarded playback frame; encoded file contains and decodes all 72 frames.",
-      "Three meshes pass pinned upstream render QA; no UV maps intentional for procedural materials; floor boundary intentional.",
+    "scope": "Pinned upstream checker run locally per independent mesh; no other candidate scripts executed"1__
       "Not certification of all Blender-Skills, Cycles, exports or add-on geometry operations."
     ],
     "recommended_action": "present_to_user",
@@ -193,7 +193,7 @@
     "blend_sha256": "2bb1d95a01ac199dea027f66e214d9d794e90e05ea8f01c70b68b13e9229019a"
   },
   "media": {
-    "output": "C:\\OPENMONTAGE-IA\\projects\\qa117-blender-skills-53\\renders\\blender-skills-pilot.mp4",
+    "output": "C:\\PRISMA_MOTION\\projects\\qa117-blender-skills-53\\renders\\blender-skills-pilot.mp4",
     "sha256": "bd4d905105fc4c2c9cbb70e802a15b4ae359944a5350b3f76945f48c208d877f",
     "bytes": 86319,
     "probe": {
@@ -266,7 +266,7 @@
         }
       ],
       "format": {
-        "filename": "C:\\OPENMONTAGE-IA\\projects\\qa117-blender-skills-53\\renders\\blender-skills-pilot.mp4",
+        "filename": "C:\\PRISMA_MOTION\\projects\\qa117-blender-skills-53\\renders\\blender-skills-pilot.mp4",
         "nb_streams": 1,
         "nb_programs": 0,
         "nb_stream_groups": 0,
@@ -1221,6 +1221,6 @@
     },
     "accepted_warnings": "UV maps absent intentionally for procedural materials; open floor is environmental, not a printable asset",
     "blend_saved": false,
-    "scope": "Pinned upstream checker run locally per independent mesh; no other candidate scripts executed"
+    "scope": "Pinned upstream checker run locally per independent mesh; no other candidate scripts executed"2__
   }
 }

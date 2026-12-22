@@ -34,4 +34,4 @@ Después, acciones `mix_meter_status` y `mix_meter_cancel` con proyecto/request_
 
 [Evidencia](EDITOR_MEDICION_MEZCLA_EVIDENCIA_20261126.json). Pendientes: activación conjunta en4750 tras confirmación manual y escucha humana; no se repitieron suites, renders del mezclador ni CI. Se mantiene la única escucha A/B existente.
 
-Documentación oficial: [astats](https://ffmpeg.org/ffmpeg-filters.html#astats-1) y [ebur128](https://ffmpeg.org/ffmpeg-filters.html#ebur128-1). Entrega local con costo0, sin dependencias nuevas. PR#2 en borrador.
+Documentación oficial: [astats](https://ffmpeg.org/ffmpeg-filters.html#ebur128-11__) y [ebur128](https://ffmpeg.org/ffmpeg-filters.html#ebur128-12__). Entrega local con costo0, sin dependencias nuevas. PR#2 en borrador.

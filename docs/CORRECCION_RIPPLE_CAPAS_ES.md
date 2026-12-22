@@ -1,6 +1,6 @@
 # Corrección ripple + capa: sincronía global y persistencia (#92)
 
-Reproducción de [7146510875](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/92#issuecomment-7146510875).
+Reproducción de [7146510875](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/92#issuecomment-71465108751__).
 Se revisaron los lectores/validadores existentes antes de modificar el código.
 Primero pasaron15 regresiones previas de operaciones/capas/efectos. La nueva
 regresión por la API real reprodujo un400 en vez del200 esperado.

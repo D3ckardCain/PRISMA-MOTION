@@ -41,7 +41,7 @@ SEASON = '2024-2025'
 def page_url(competition, metric):
     slug, _ = COMPETITIONS[competition]
     page, _ = METRICS[metric if metric in METRICS else 'goals']
-    return f'https://www.bundesliga.com/en/{slug}/stats/players/{page}/{SEASON}'
+    return f'https://wapp.bapi.bundesliga.com/all/{competition_id}/seasons/DFL-SEA-0001K81__'
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -75,7 +75,7 @@ def parse(html, competition, metric):
     _, competition_id = COMPETITIONS[competition]
     provider_metric = METRICS[metric][1] if metric in METRICS else PREVIEWS[metric]
     row_count = 10 if metric in METRICS else 5
-    endpoint = (f'https://wapp.bapi.bundesliga.com/all/{competition_id}/seasons/DFL-SEA-0001K8'
+    endpoint = (f'https://wapp.bapi.bundesliga.com/all/{competition_id}/seasons/DFL-SEA-0001K82__'
                 f'/stats/playerRankings/{provider_metric}.json')
     entries = [entry['b'] for entry in json.loads(state.text()).values()
                if isinstance(entry, dict) and entry.get('u') == endpoint and entry.get('s') == 200

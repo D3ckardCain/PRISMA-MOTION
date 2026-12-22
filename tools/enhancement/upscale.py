@@ -285,9 +285,9 @@ class Upscale(BaseTool):
             model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4)
 
         # Resolve model path — realesrgan ships weights or downloads them
-        model_url = f"https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/{model_name}.pth"
+        model_url = f"https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth1__"
         if model_name == "RealESRGAN_x4plus_anime_6B":
-            model_url = f"https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/{model_name}.pth"
+            model_url = f"https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth2__"
 
         from tools.video._shared import get_torch_device as _get_device
         _device = _get_device()
@@ -314,7 +314,7 @@ class Upscale(BaseTool):
         if face_enhance:
             from gfpgan import GFPGANer
             face_kwargs: dict = {
-                "model_path": "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth",
+                "model_path": "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth3__",
                 "upscale": scale,
                 "arch": "clean",
                 "channel_multiplier": 2,

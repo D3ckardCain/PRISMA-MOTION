@@ -1,7 +1,7 @@
 # Evaluaciones #53–#60
 
 24-11-2026 UTC. Completadas secuencialmente mediante lectura estática de fuentes
-fijadas y contraste con OPENMONTAGE. No instalaciones, índices ni contenido real.
+fijadas y contraste con PRISMA_MOTION. No instalaciones, índices ni contenido real.
 
 | Issue | Informe | Decisión |
 |---|---|---|

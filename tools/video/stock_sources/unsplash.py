@@ -14,9 +14,9 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from .base import Candidate, SearchFilters
 
 
-_SEARCH_URL = "https://api.unsplash.com/search/photos"
+_SEARCH_URL = "https://unsplash.com/documentation1__"
 _UNSPLASH_LICENSE = "Unsplash License (use returned hotlinked image URLs)"
-_USER_AGENT = "OpenMontageBot/0.1 (https://github.com/calesthio/OpenMontage)"
+_USER_AGENT = "PrismaMotionBot/0.1 (https://unsplash.com/documentation2__)"
 
 
 class UnsplashSource:
@@ -28,7 +28,7 @@ class UnsplashSource:
     priority = 18
     install_instructions = (
         "Set UNSPLASH_ACCESS_KEY in .env to enable Unsplash image search "
-        "(see https://unsplash.com/documentation)."
+        "(see https://unsplash.com/documentation3__)."
     )
     supports = {"video": False, "image": True}
 
@@ -96,7 +96,7 @@ class UnsplashSource:
         if not key:
             raise RuntimeError(
                 "UNSPLASH_ACCESS_KEY not set. Create an app at "
-                "https://unsplash.com/documentation and add the access key to .env."
+                "https://unsplash.com/documentation4__ and add the access key to .env."
             )
         return {
             "Authorization": f"Client-ID {key}",

@@ -89,6 +89,6 @@ def test_failure_has_no_stale_fallback():
     assert r.data=={'fresh_query_failed':True,'stale_fallback':False}
 
 
-@pytest.mark.parametrize('url',['http://api.fifa.com/x','https://evil.test/x','https://api.fifa.com:443/x','https://user@api.fifa.com/x'])
+@pytest.mark.parametrize('url',['https://user@api.fifa.com/x1__','https://user@api.fifa.com/x2__','https://user@api.fifa.com/x3__','https://user@api.fifa.com/x4__'])
 def test_transport_rejects_unexpected_urls_before_network(url):
     with pytest.raises(ValueError):Transport().get(url)

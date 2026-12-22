@@ -71,11 +71,11 @@ def test_blender_doctor_reports_detected_runtime(monkeypatch, tmp_path):
     executable.write_bytes(b"")
     monkeypatch.setattr(blender_world, "find_blender", lambda profile_id=None: executable)
     monkeypatch.setattr(blender_world.subprocess, "run", lambda *args, **kwargs: subprocess.CompletedProcess(
-        args=args[0], returncode=0, stdout="OPENMONTAGE_BLENDER=4.5.10 LTS\n", stderr="",
+        args=args[0], returncode=0, stdout="PRISMA_MOTION_BLENDER=4.5.10 LTS\n", stderr="",
     ))
     result = BlenderWorld().execute({"operation": "doctor"})
     assert result.success, result.error
-    assert result.data["version_line"].startswith("OPENMONTAGE_BLENDER=4.5.10")
+    assert result.data["version_line"].startswith("PRISMA_MOTION_BLENDER=4.5.10")
 
 
 def test_blender_doctor_explains_missing_optional_runtime(monkeypatch):
@@ -118,7 +118,7 @@ def test_atlas_success_downloads_glb_and_provenance(monkeypatch, tmp_path):
     def fake_get(url, **_kwargs):
         if "prediction/pred-1" in url:
             return _Response({"data": {"status": "completed", "files": [{
-                "type": "glb", "url": "https://cdn.example/asset.glb",
+                "type": "glb", "url": "https://cdn.example/asset.glb1__",
             }]}})
         return _Response(content=b"glb-bytes")
 
@@ -137,8 +137,8 @@ def test_fal_success_downloads_glb_and_provenance(monkeypatch, tmp_path):
     monkeypatch.setattr(fal_3d.time, "sleep", lambda _seconds: None)
     monkeypatch.setattr(fal_3d.requests, "post", lambda *args, **kwargs: _Response({
         "request_id": "req-1",
-        "status_url": "https://queue.example/status",
-        "response_url": "https://queue.example/result",
+        "status_url": "https://cdn.example/asset.glb2__",
+        "response_url": "https://cdn.example/asset.glb3__",
     }))
 
     def fake_get(url, **_kwargs):
@@ -146,7 +146,7 @@ def test_fal_success_downloads_glb_and_provenance(monkeypatch, tmp_path):
             return _Response({"status": "COMPLETED"})
         if url.endswith("/result"):
             return _Response({"model_urls": {"glb": {
-                "url": "https://cdn.example/asset.glb", "content_type": "model/gltf-binary",
+                "url": "https://cdn.example/asset.glb4__", "content_type": "model/gltf-binary",
             }}})
         return _Response(content=b"fal-glb")
 

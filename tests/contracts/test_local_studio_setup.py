@@ -16,7 +16,7 @@ SPEC.loader.exec_module(setup)
 
 @pytest.fixture
 def source(tmp_path, monkeypatch):
-    for name in ('requirements.txt', 'OPENMONTAGE_ESTUDIO.cmd', 'backlot/server.py'):
+    for name in ('requirements.txt', 'PRISMA_MOTION_ESTUDIO.cmd', 'backlot/server.py'):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('# fixture', encoding='utf-8')

@@ -26,7 +26,7 @@ def environment(profile, network_log):
         PUPPETEER_SKIP_DOWNLOAD='1',
         # Node parses backslashes as escapes inside NODE_OPTIONS on Windows.
         NODE_OPTIONS='--require="' + guard.as_posix() + '"',
-        OPENMONTAGE_HF_NETWORK_LOG=str(Path(network_log).resolve()),
+        PRISMA_MOTION_HF_NETWORK_LOG=str(Path(network_log).resolve()),
     )
     # The prepared npm layout contains GSAP beside HyperFrames. An explicit
     # override supports a different prepared layout; missing resources fail at scaffold.

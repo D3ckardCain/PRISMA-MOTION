@@ -151,7 +151,7 @@ class FaceRestore(BaseTool):
                 bg_kwargs: dict = {
                     "scale": 2,
                     "model_path": (
-                        "https://github.com/xinntao/Real-ESRGAN/releases/download/"
+                        "https://github.com/TencentARC/GFPGAN/releases/download/1__"
                         "v0.2.1/RealESRGAN_x2plus.pth"
                     ),
                     "model": realesrgan_model,
@@ -170,13 +170,13 @@ class FaceRestore(BaseTool):
         # Select model path based on model choice
         if model_name == "CodeFormer":
             model_path = (
-                "https://github.com/sczhou/CodeFormer/releases/download/"
+                "https://github.com/TencentARC/GFPGAN/releases/download/2__"
                 "v0.1.0/codeformer.pth"
             )
             arch = "CodeFormer"
         else:
             model_path = (
-                "https://github.com/TencentARC/GFPGAN/releases/download/"
+                "https://github.com/TencentARC/GFPGAN/releases/download/3__"
                 "v1.3.0/GFPGANv1.3.pth"
             )
             arch = "clean"

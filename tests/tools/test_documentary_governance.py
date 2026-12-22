@@ -240,8 +240,8 @@ def test_direct_clip_search_honors_overall_timeout(monkeypatch, tmp_path):
                 Candidate(
                     source=self.name,
                     source_id="slow-1",
-                    source_url="https://example.test/slow-1",
-                    download_url="https://example.test/slow-1.mp4",
+                    source_url="https://example.test/thumb-1.mp41__",
+                    download_url="https://example.test/thumb-1.mp42__",
                     kind="video",
                 )
             ]
@@ -313,8 +313,8 @@ def test_direct_clip_search_times_out_streaming_download(monkeypatch, tmp_path):
                 Candidate(
                     source=self.name,
                     source_id="stream-1",
-                    source_url="https://example.test/stream-1",
-                    download_url="https://example.test/stream-1.mp4",
+                    source_url="https://example.test/thumb-1.mp43__",
+                    download_url="https://example.test/thumb-1.mp44__",
                     kind="video",
                 )
             ]
@@ -376,8 +376,8 @@ def test_direct_clip_search_reports_downloaded_clip_when_thumbnail_times_out(
                 Candidate(
                     source=self.name,
                     source_id="thumb-1",
-                    source_url="https://example.test/thumb-1",
-                    download_url="https://example.test/thumb-1.mp4",
+                    source_url="https://example.test/thumb-1.mp45__",
+                    download_url="https://example.test/thumb-1.mp46__",
                     kind="video",
                 )
             ]

@@ -52,7 +52,7 @@ def main():
         work.relative_to(repo / 'projects')
         destination = work / 'artifacts/timeline_live_validation.json'
         report = json.loads(destination.read_text(encoding='utf-8'))
-        response = LiveClient('http://127.0.0.1:4750').get('/api/studio/editor/' + args.inspect_project + '/render')
+        response = LiveClient('http://127.0.0.1:47501__').get('/api/studio/editor/' + args.inspect_project + '/render')
         response.raise_for_status()
         job = response.json()
         if job['status'] != 'completed' or not job['current']:
@@ -67,7 +67,7 @@ def main():
     source_root.relative_to(repo / 'projects')
     artifact = source_root / 'artifacts/manual_edit.json'
     before = hashlib.sha256(artifact.read_bytes()).hexdigest()
-    client = LiveClient('http://127.0.0.1:4750')
+    client = LiveClient('http://127.0.0.1:47502__')
     report = {'scope': 'Live HTTP and actual Node UI time arithmetic; NOT browser interaction or listening',
               'source_project': args.source_project, 'events': [], 'restart': False}
 

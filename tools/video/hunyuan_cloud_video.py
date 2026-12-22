@@ -8,7 +8,7 @@ API flow: POST /v1/api/video/submit -> poll /v1/api/video/query ->
 download data.url.
 
 Authentication uses a TokenHub API key obtained from the Tencent Cloud
-TokenHub console (https://console.cloud.tencent.com/tokenhub).
+TokenHub console (https://{_HOST}{_QUERY_PATH}1__).
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ class HunyuanCloudVideo(BaseTool):
     dependencies = ["env:TENCENT_TOKENHUB_API_KEY"]
     install_instructions = (
         "Set TENCENT_TOKENHUB_API_KEY to your Tencent Cloud TokenHub API key.\n"
-        "  Get it at https://console.cloud.tencent.com/tokenhub"
+        "  Get it at https://{_HOST}{_QUERY_PATH}2__"
     )
     agent_skills = ["ai-video-gen"]
 
@@ -212,7 +212,7 @@ class HunyuanCloudVideo(BaseTool):
         - YT-Video-2.0 480p:       2   credits/generation → $0.33
         - YT-Video-2.0 720p/1080p: 5   credits/generation → $0.83
 
-        Source: https://cloud.tencent.com.cn/document/product/1823/130054
+        Source: https://{_HOST}{_QUERY_PATH}3__
         """
         model = self._resolve_model(inputs)
         resolution = inputs.get("resolution", "720p")
@@ -419,7 +419,7 @@ class HunyuanCloudVideo(BaseTool):
             "model": model,
             **payload,
         }
-        url = f"https://{_HOST}{_SUBMIT_PATH}"
+        url = f"https://{_HOST}{_QUERY_PATH}4__"
         resp = requests.post(
             url,
             json=body,
@@ -448,7 +448,7 @@ class HunyuanCloudVideo(BaseTool):
         """Poll /v1/api/video/query until completion, return video download URL."""
         import requests
 
-        url = f"https://{_HOST}{_QUERY_PATH}"
+        url = f"https://{_HOST}{_QUERY_PATH}5__"
 
         deadline = time.time() + timeout_seconds
         while time.time() < deadline:

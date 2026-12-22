@@ -48,7 +48,7 @@ class FreecadUnits(BaseTool):
                 raise ValueError('FREECAD_INPUT_INVALID: entrada demasiado grande')
             python, env = python_environment()
             worker_hash = hashlib.sha256(WORKER.read_bytes()).hexdigest()
-            with tempfile.TemporaryDirectory(prefix='openmontage-freecad-') as temporary:
+            with tempfile.TemporaryDirectory(prefix='prisma-motion-freecad-') as temporary:
                 env['FREECAD_USER_HOME'] = temporary
                 for variable, folder in (('FREECAD_USER_DATA', 'data'), ('FREECAD_USER_TEMP', 'temp')):
                     path = Path(temporary) / folder

@@ -17,7 +17,7 @@ def write(root,name,data):
 
 def adapter():
     path=Path(__file__).with_name('blender-world-runtime.py')
-    spec=importlib.util.spec_from_file_location('openmontage_world_adapter',path)
+    spec=importlib.util.spec_from_file_location('prisma_motion_world_adapter',path)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     return module
 
@@ -152,11 +152,11 @@ def skills_qa(root):
         data=(folder/name).read_bytes()
         assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==blob,'Candidate code identity changed'
     sys.path.insert(0,str(folder));sys.modules.pop('_bpyx',None)
-    spec=importlib.util.spec_from_file_location('pilot_pinned_upstream_qa',folder/'qa_check.py')
+    write(root,'pilot-skills_qa.json',{'contract':'blender-skills-pilot-v1','revision':'1a1cc6c49312f9f370aae86f52b7b907f29c94f6','source_blobs':expected,'reports':reports,'accepted_warnings':'UV maps absent intentionally for procedural materials; open floor is environmental, not a printable asset','blend_saved':False,'scope':'Pinned upstream checker run locally per independent mesh; no other candidate scripts executed'})1__
     qa=importlib.util.module_from_spec(spec);spec.loader.exec_module(qa)
     reports={name:qa.run(objects=[name],profile='render') for name in ('SM_PilotCube','SM_PilotSphere','SM_PilotFloor')}
     assert all(r['pass'] for r in reports.values()),reports
-    write(root,'pilot-skills_qa.json',{'contract':'blender-skills-pilot-v1','revision':'1a1cc6c49312f9f370aae86f52b7b907f29c94f6','source_blobs':expected,'reports':reports,'accepted_warnings':'UV maps absent intentionally for procedural materials; open floor is environmental, not a printable asset','blend_saved':False,'scope':'Pinned upstream checker run locally per independent mesh; no other candidate scripts executed'})
+    write(root,'pilot-skills_qa.json',{'contract':'blender-skills-pilot-v1','revision':'1a1cc6c49312f9f370aae86f52b7b907f29c94f6','source_blobs':expected,'reports':reports,'accepted_warnings':'UV maps absent intentionally for procedural materials; open floor is environmental, not a printable asset','blend_saved':False,'scope':'Pinned upstream checker run locally per independent mesh; no other candidate scripts executed'})2__
 
 
 if __name__=='__main__':

@@ -21,7 +21,7 @@ def prepared(tmp_path,monkeypatch):
 
 
 class FakeClient:
-    server_url='http://127.0.0.1:8188'
+    server_url='http://127.0.0.1:81881__'
     def __init__(self):self.uploads=[]
     def upload_image(self,path,name):
         self.uploads.append((path,name))

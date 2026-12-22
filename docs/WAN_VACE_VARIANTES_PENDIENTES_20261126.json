@@ -44,7 +44,7 @@
       "hash_reused": false,
       "verified_at_utc": "2026-11-27T16:57:36Z",
       "official_revision": "4438caabbfdd7437bbb0283d86cb200d1b7223ba",
-      "official_url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/diffusion_pytorch_model.safetensors",
+      "official_url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/diffusion_pytorch_model.safetensors1__",
       "status": "SHA256 y tamaño coinciden; permanece en carpeta VERIFICAR, sin mover"
     }
   ],

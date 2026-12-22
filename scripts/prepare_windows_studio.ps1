@@ -1,13 +1,13 @@
 # Source preparation only. No Python, dependencies, applications or models are executed.
 [CmdletBinding()]
 param(
-    [string]$Destination = 'C:\OPENMONTAGE-IA',
+    [string]$Destination = 'C:\PRISMA_MOTION',
     [string]$Revision = '',
     [string]$ArchivePath = '',
     [string]$BlenderPath = ''
 )
 $ErrorActionPreference = 'Stop'
-$repo = 'D3ckardCain/OPENMONTAGE-IA'
+$repo = 'D3ckardCain/PRISMA_MOTION'
 $branch = 'feat/local-agent-research-foundation'
 $Destination = [IO.Path]::GetFullPath($Destination)
 if (Test-Path -LiteralPath $Destination) { throw "La carpeta ya existe: $Destination. No se sobrescribe." }
@@ -22,25 +22,25 @@ if ($ArchivePath -and -not $Revision) { throw 'Un archivo local requiere Revisio
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 if (-not $Revision) {
     $ref = [uri]::EscapeDataString($branch)
-    $head = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/commits/$ref" -Headers @{ 'User-Agent' = 'OPENMONTAGE-local-setup' }
+    $head = Invoke-RestMethod -Uri "https://github.com/$repo/archive/$Revision.zip1__" -Headers @{ 'User-Agent' = 'PRISMA_MOTION-local-setup' }
     $Revision = $head.sha
 }
 if ($Revision -notmatch '^[a-fA-F0-9]{40}$') { throw 'Revision debe ser un commit SHA de 40 caracteres.' }
 $Revision = $Revision.ToLowerInvariant()
-$stage = Join-Path $parent ('.openmontage-preparacion-' + [guid]::NewGuid().ToString('N'))
+$stage = Join-Path $parent ('.prisma-motion-preparacion-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     if (-not $ArchivePath) {
         $ArchivePath = Join-Path $stage 'source.zip'
         Write-Host "Descargando codigo: $Revision"
-        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/$repo/archive/$Revision.zip" -OutFile $ArchivePath
+        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/$repo/archive/$Revision.zip2__" -OutFile $ArchivePath
     }
     $ArchivePath = [IO.Path]::GetFullPath($ArchivePath)
     $archiveHash = (Get-FileHash -LiteralPath $ArchivePath -Algorithm SHA256).Hash.ToLowerInvariant()
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip = [IO.Compression.ZipFile]::OpenRead($ArchivePath)
-    $rootName = "OPENMONTAGE-IA-$Revision"
+    $rootName = "PRISMA_MOTION-$Revision"
     $expanded = Join-Path $stage 'expanded'
     $prefix = [IO.Path]::GetFullPath($expanded) + [IO.Path]::DirectorySeparatorChar
     try {
@@ -54,7 +54,7 @@ try {
     } finally { $zip.Dispose() }
     [IO.Compression.ZipFile]::ExtractToDirectory($ArchivePath, $expanded)
     $source = Join-Path $expanded $rootName
-    foreach ($required in @('OPENMONTAGE_ESTUDIO.cmd', 'backlot/server.py', 'lib/production_studio.py', 'requirements.txt')) {
+    foreach ($required in @('PRISMA_MOTION_ESTUDIO.cmd', 'backlot/server.py', 'lib/production_studio.py', 'requirements.txt')) {
         if (-not (Test-Path -LiteralPath (Join-Path $source $required) -PathType Leaf)) { throw "Falta archivo del estudio: $required" }
     }
     if ($BlenderPath) {

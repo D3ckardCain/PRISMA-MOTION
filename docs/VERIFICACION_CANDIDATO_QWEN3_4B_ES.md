@@ -26,7 +26,7 @@ E:\OPENMONTAJE-IA\ComfyUI_windows_portable\ComfyUI\models\text_encoders\candidat
 
 SHA256 esperado:
 `6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a`.
-Referencia previamente fijada: [Comfy-Org/flux2-klein-4B, revisión5b3abca5](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders).
+Referencia previamente fijada: [Comfy-Org/flux2-klein-4B, revisión5b3abca5](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders1__).
 No se descargaron pesos ni otra copia.
 
 La lectura secuencial para SHA256 terminó con **OSError: [Errno22] Invalid argument**.

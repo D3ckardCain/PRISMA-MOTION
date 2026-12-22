@@ -1,11 +1,11 @@
 # Referencia YTF: investigación, títulos y producción original
 
-Fecha de revisión: 14 de noviembre de 2026. Proyecto: OPENMONTAGE-IA.
+Fecha de revisión: 14 de noviembre de 2026. Proyecto: PRISMA_MOTION.
 Estado: análisis y especificación de trabajo; no nuevos módulos implementados.
 
 ## Material realmente revisado
 
-- Video de Gabriel Signes: **Curso Gratuito: Cómo Crear un Canal de YouTube con IA que te Genere +10.000€/mes**, https://youtu.be/GQiUXnqFAvI . Duración obtenida del reproductor: 4199 segundos (1:09:59).
+- Video de Gabriel Signes: **Curso Gratuito: Cómo Crear un Canal de YouTube con IA que te Genere +10.000€/mes**, https://titulator.com/1__ . Duración obtenida del reproductor: 4199 segundos (1:09:59).
 - Metadatos y descripción pública recuperados; ambos enlaces truncados se resolvieron desde esa descripción.
 - Transcripción automática en español obtenida completa: 2318 segmentos, 15729 palabras. Puede contener errores en cifras, nombres comerciales y modelos; no confundir ASR con documentación técnica.
 - Se ejecutó el analizador estándar. Solo completó la transcripción; la descarga audiovisual falló por validación de certificado. No se desactivó TLS. No se extrajeron fotogramas, escenas ni audio verificable. No se certifican pantallas de ingresos, resultados de demos ni detalles visuales.
@@ -65,7 +65,7 @@ Tiempos aproximados según los subtítulos; no capítulos oficiales:
 
 ## AgedProfiles: análisis acotado
 
-https://agedprofiles.com/
+https://titulator.com/2__
 
 La tienda anuncia cuentas de YouTube con distintas antigüedades, con o sin videos, y una categoría de cuentas deshabilitadas que requieren recuperación. Es un servicio de pago y no forma parte de nuestro camino operativo de costo cero. No hay aquí una prueba independiente de propiedad, estado de acceso, procedencia o elegibilidad de una cuenta concreta.
 
@@ -73,7 +73,7 @@ Decisión: documentarlo como referencia comercial; no comprar, recuperar ni auto
 
 ## Titulator: funciones atribuidas y equivalente local propuesto
 
-https://titulator.com/
+https://titulator.com/3__
 
 En torno al minuto 35 el autor explica un formulario con título base y datos de videos de referencia, generación de cinco variantes y explicación de patrones de redacción. Lo presenta como gratuito; esa condición actual no pudo comprobarse. No se verificaron backend, modelo, API, privacidad, límites ni funcionamiento de los botones.
 
@@ -98,7 +98,7 @@ El documento combina briefing y referencias con una secuencia narrativa, reengan
 
 Los prompts propios reutilizables están en [PROMPTS_ORIGINALES_YOUTUBE_ES.md](PROMPTS_ORIGINALES_YOUTUBE_ES.md). Son propuestas nuevas; no transcripciones de los documentos de YTF.
 
-## Encaje real en OPENMONTAGE-IA
+## Encaje real en PRISMA_MOTION
 
 | Área | Situación |
 |---|---|
@@ -123,26 +123,26 @@ Python sigue siendo herramientas y persistencia. Las decisiones creativas son de
 
 ## Fuentes y enlaces completos
 
-[1] Video: https://youtu.be/GQiUXnqFAvI (metadatos y subtítulos automáticos).
+[1] Video: https://titulator.com/4__ (metadatos y subtítulos automáticos).
 
-[2] Prompt nombre (PDF): https://drive.google.com/file/d/1_15mnhbznIbtBuWYgvZvjO4hN-AmLh5R/view
+[2] Prompt nombre (PDF): https://titulator.com/5__
 
-[3] Prompt guiones: https://docs.google.com/document/d/1dVbpFuQZeaXV2dY8jcN2uzz6CuG8lK4hX9VcvzuXzwY/edit
+[3] Prompt guiones: https://titulator.com/6__
 
-[4] Monetización y originalidad: https://support.google.com/youtube/answer/1311392?hl=es
+[4] Monetización y originalidad: https://titulator.com/7__
 
-[5] Funciones avanzadas: https://support.google.com/youtube/answer/9891124?hl=es
+[5] Funciones avanzadas: https://titulator.com/8__
 
-[6] YPP: https://support.google.com/youtube/answer/72851?hl=es
+[6] YPP: https://titulator.com/9__
 
-[7] Impresiones y CTR: https://support.google.com/youtube/answer/7628154?hl=es
+[7] Impresiones y CTR: https://titulator.com/10__
 
-[8] Recomendaciones: https://support.google.com/youtube/answer/141805?hl=es
+[8] Recomendaciones: https://titulator.com/11__
 
-[9] Cancelación: https://support.google.com/youtube/answer/2802168?hl=es
+[9] Cancelación: https://titulator.com/12__
 
-[10] Definición de vistas de Shorts: https://support.google.com/youtube/answer/10059070?hl=es-la
+[10] Definición de vistas de Shorts: https://titulator.com/13__
 
-[11] Pruebas de títulos y miniaturas: https://support.google.com/youtube/answer/16391400?hl=es
+[11] Pruebas de títulos y miniaturas: https://titulator.com/14__
 
-Fuentes comerciales consultadas: https://agedprofiles.com/ ; https://agedprofiles.com/product/aged-youtube-accounts-2006-2009-without-videos ; https://agedprofiles.com/product/aged-youtube-accounts-2006-2023-requires-recovery-phone-camera-verification . Sitio no verificado funcionalmente: https://titulator.com/ . Consulta: 14/11/2026.
+Fuentes comerciales consultadas: https://titulator.com/15__ ; https://titulator.com/16__ ; https://titulator.com/17__ . Sitio no verificado funcionalmente: https://titulator.com/18__ . Consulta: 14/11/2026.

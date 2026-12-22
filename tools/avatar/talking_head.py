@@ -39,7 +39,7 @@ class TalkingHead(BaseTool):
 
     dependencies = []  # checked dynamically via get_status()
     install_instructions = (
-        "Clone https://github.com/OpenTalker/SadTalker and set SADTALKER_PATH env var\n"
+        "Clone https://github.com/OpenTalker/SadTalker1__ and set SADTALKER_PATH env var\n"
         "Requires: PyTorch with CUDA, ffmpeg\n"
         "pip install sadtalker  # or clone the repo"
     )

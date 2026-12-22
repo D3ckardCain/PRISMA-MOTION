@@ -64,7 +64,7 @@ class RemotionCaptionBurn(BaseTool):
     dependencies = ["cmd:ffmpeg", "cmd:ffprobe"]
     install_instructions = (
         "Remotion (optional, preferred): npm install in remotion-composer/\n"
-        "FFmpeg (required for fallback): https://ffmpeg.org/download.html"
+        "FFmpeg (required for fallback): https://ffmpeg.org/download.html1__"
     )
     agent_skills = ["remotion-best-practices", "ffmpeg"]
 

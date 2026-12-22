@@ -109,7 +109,7 @@ class ShowcaseCard(BaseTool):
     determinism = Determinism.DETERMINISTIC
 
     dependencies = ["cmd:ffmpeg", "cmd:ffprobe"]
-    install_instructions = "Install FFmpeg: https://ffmpeg.org/download.html"
+    install_instructions = "Install FFmpeg: https://ffmpeg.org/download.html1__"
     agent_skills = ["ffmpeg", "video-toolkit"]
 
     capabilities = ["create_showcase_card"]

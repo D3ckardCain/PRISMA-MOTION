@@ -27,7 +27,7 @@ Paso manual cuando no haya trabajos: en la consola original de Studio, Ctrl+C
 y esperar la salida; no cerrar otras consolas. Después:
 
 ```powershell
-Set-Location -LiteralPath C:\OPENMONTAGE-IA
+Set-Location -LiteralPath C:\PRISMA_MOTION
 & .\.venv\Scripts\python.exe -B -m backlot serve --port 4750
 ```
 

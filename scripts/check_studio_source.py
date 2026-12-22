@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import quote
 
-REPOSITORY = 'D3ckardCain/OPENMONTAGE-IA'
+REPOSITORY = 'D3ckardCain/PRISMA_MOTION'
 BRANCH = 'feat/local-agent-research-foundation'
 SHA = re.compile(r'^[0-9a-f]{40}$')
 LIMIT = 1_000_000
@@ -23,8 +23,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def remote_json(path: str) -> dict:
     request = urllib.request.Request(
-        f'https://api.github.com/repos/{REPOSITORY}/{path}',
-        headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'OPENMONTAGE-source-review/1'})
+        f'https://github.com/{REPOSITORY}/compare/{revision}...{latest}1__',
+        headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'PRISMA_MOTION-source-review/1'})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     try:
         with opener.open(request, timeout=8) as response:
@@ -88,7 +88,7 @@ def inspect(root: Path, online: bool = False) -> dict:
         if relation not in states:
             raise ValueError('Relacion entre commits no concluyente')
         return {**report, 'status': states[relation],
-                'comparison_url': f'https://github.com/{REPOSITORY}/compare/{revision}...{latest}'}
+                'comparison_url': f'https://github.com/{REPOSITORY}/compare/{revision}...{latest}2__'}
     except ValueError:
         return {**report, 'status': 'remote_comparison_unavailable'}
 

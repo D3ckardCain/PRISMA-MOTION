@@ -18,7 +18,7 @@ You have a render report with the final video. Your job is to prepare metadata, 
 Create platform-specific metadata:
 - **Title**: Based on the brief's title and hook
 - **Description**: Summary of the content with relevant keywords
-- **Tags**: Derived from brief's key_points
+- **Tags**: Derived from brief's key_points1__
 - **Chapters**: From script section timestamps
 
 ### Step 2: Thumbnail Concept

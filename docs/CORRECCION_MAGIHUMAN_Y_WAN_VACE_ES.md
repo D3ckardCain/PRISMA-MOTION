@@ -9,7 +9,7 @@ El índice de Base en F: ya corresponde a sus **7 fragmentos y 331 tensores**, n
 - Tamaño del índice: **27.480 bytes**.
 - Git blob oficial: `09d2c7682f035305a65c1a0d040dbec884fc532b`.
 - SHA256 calculado del JSON: `a5477affadbef4271e33c75a7b648a3f983b0e4409ca72e202ea31499d07cbce`. No se presenta como un SHA256 publicado oficialmente.
-- [Archivo oficial fijado](https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json).
+- [Archivo oficial fijado](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/diffusion_pytorch_model.safetensors1__).
 
 La descarga pequeña falló con `WinError 10013` antes de cambiar archivos. Sin cambiar permisos, se recuperaron los bytes del índice desde las cabeceras existentes y se comprobó **identidad exacta con el Git blob oficial y su tamaño antes de sustituirlo**. No se aceptó una aproximación del índice ni se eludió la restricción de red.
 
@@ -27,7 +27,7 @@ No hay una copia High correcta en el inventario verificado. Falta el siguiente c
 - Archivo: `high_noise_model/diffusion_pytorch_model.safetensors`.
 - Tamaño: **34.675.325.000 bytes**.
 - SHA256 oficial: `66c61b736c5674deeeef17861e494d3652cc9b1463a9656bf18c2c72d2c5f007`.
-- [Fuente oficial fijada](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/diffusion_pytorch_model.safetensors).
+- [Fuente oficial fijada](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/diffusion_pytorch_model.safetensors2__).
 - Destino nuevo preparado, sin sobrescritura: `D:\OPENMONTAJE-IA\DESCARGAS_MODELOS\alibaba-pai--Wan2.2-VACE-Fun-A14B\high_noise_model\diffusion_pytorch_model.official-4438caab.safetensors`.
 
 No se inició una descarga grande tras el fallo de acceso de red observado ni se borró/movió el Low situado bajo High. La recuperación del High queda pendiente de disponibilidad de descarga; no se declara conjunto funcional. [Evidencia reutilizada](WAN_VACE_VARIANTES_PENDIENTES_20261126.json).

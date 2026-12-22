@@ -1,13 +1,13 @@
 # ComfyUI MiniMax-H3 Workflow — evaluación #95
 
-25-11-2026 UTC. [b0ef68331a96b5a2ee63bfe60661c4f9a5dd2a86](https://github.com/pixelaigc/ComfyUI-MiniMax-H3-Workflow/tree/b0ef68331a96b5a2ee63bfe60661c4f9a5dd2a86).
+25-11-2026 UTC. [b0ef68331a96b5a2ee63bfe60661c4f9a5dd2a86](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE1__).
 Se reutiliza la lectura del JSON y sus cálculos en #95/7146426285; no se ejecuta.
 
 ## Decisión y comparación
 
 Valor como referencia de un panel compacto de tarea: prompt, referencias,
 proporción, duración solicitada/efectiva y parámetros avanzados plegables.
-OPENMONTAGE ya tiene `model_adapters`, receta H3 de referencia y motores WAN/LTX;
+PRISMA_MOTION ya tiene `model_adapters`, receta H3 de referencia y motores WAN/LTX;
 no necesita otra instalación ni copiar el workflow para aplicar ese patrón.
 El agente y el panel deben consumir las mismas capacidades y reglas temporales.
 
@@ -37,7 +37,7 @@ RTX4060Laptop8GB/16GBRAM. Las rutas API/hosted quedan fuera del costo $0.
 Árbol fijado sin LICENSE; README remite a designación del autor. **No copiar ni
 redistribuir el JSON/código hasta aclarar permiso**. Nodos/LoRA/conversiones tienen
 sus términos. La licencia oficial de [MiniMax-H3, revisión de pesos
-12253298adb81e36757eabebb81d2ba1c0cc70cc](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE)
+12253298adb81e36757eabebb81d2ba1c0cc70cc](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE2__)
 es MiniMax H3 Community, no Apache ni la licencia Tencent de MovieRoll.
 Excluye UE/Reino Unido/Corea del Sur/EE.UU.; V.4 alcanza outputs/resultados.
 IV exige autorización sobre USD20 millones anuales y marca en UI comercial.

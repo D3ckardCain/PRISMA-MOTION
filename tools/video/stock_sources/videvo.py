@@ -5,7 +5,7 @@ offers 90,000+ free video clips (HD and 4K) plus a larger premium
 library. Free clips use either the Videvo Attribution License (credit
 required) or Creative Commons 3.0 (CC BY 3.0).
 
-Videvo API: Announced at https://www.videvo.net/blog/announcing-the-new-api/.
+Videvo API: Announced at https://www.videvo.net/video/{clip_id}/1__
 Requires an API key for access. Unlimited requests claimed.
 
 What Videvo is good for
@@ -26,7 +26,7 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_API_URL = "https://api.videvo.net/v1/search"
+_API_URL = "https://www.videvo.net/video/{clip_id}/2__"
 _LICENSE_ATTR = "Videvo Attribution License (free, attribution required)"
 _LICENSE_CC = "Creative Commons 3.0 (CC BY 3.0, attribution required)"
 
@@ -40,7 +40,7 @@ class VidevoSource:
     priority = 22
     install_instructions = (
         "Set VIDEVO_API_KEY in .env to enable Videvo stock search "
-        "(get API access at https://www.videvo.net/api/)."
+        "(get API access at https://www.videvo.net/video/{clip_id}/3__)."
     )
     supports = {"video": True, "image": False}
 
@@ -126,7 +126,7 @@ class VidevoSource:
             lic = _LICENSE_CC if "creative commons" in lic_type or "cc" in lic_type else _LICENSE_ATTR
 
             clip_id = str(v.get("id", "") or "")
-            source_url = v.get("page_url", "") or v.get("url", "") or f"https://www.videvo.net/video/{clip_id}/"
+            source_url = v.get("page_url", "") or v.get("url", "") or f"https://www.videvo.net/video/{clip_id}/4__"
 
             out.append(
                 Candidate(

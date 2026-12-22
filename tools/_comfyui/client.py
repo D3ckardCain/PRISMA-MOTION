@@ -59,7 +59,7 @@ class ComfyUIClient:
         resolved = (
             server_url or self._capability_url() or os.environ.get("COMFYUI_SERVER_URL")
         )
-        self.server_url = (resolved or "http://localhost:8188").rstrip("/")
+        self.server_url = (resolved or "https://1__").rstrip("/")
         # Scopes websocket execution events to this client (see wait_ws) and
         # is echoed back on /prompt so the server targets messages to us.
         self.client_id = str(uuid.uuid4())
@@ -88,7 +88,7 @@ class ComfyUIClient:
                 f"No ComfyUI server found at {self.server_url} "
                 f"(default — no server URL configured).\n"
                 f"Set {env_var_hint} in your .env file to the address of "
-                f"your ComfyUI server (e.g. http://localhost:8188)."
+                f"your ComfyUI server (e.g. https://2__)."
             )
         return (
             f"ComfyUI server not reachable at {self.server_url}.\n"
@@ -298,8 +298,8 @@ class ComfyUIClient:
                 on_progress({"event": "execution_complete", "prompt_id": prompt_id})
             return entry
 
-        ws_url = self.server_url.replace("http://", "ws://", 1).replace(
-            "https://", "wss://", 1
+        ws_url = self.server_url.replace("https://3__", "ws://", 1).replace(
+            "https://4__", "wss://", 1
         )
         conn = websocket.create_connection(
             f"{ws_url}/ws?clientId={self.client_id}", timeout=10

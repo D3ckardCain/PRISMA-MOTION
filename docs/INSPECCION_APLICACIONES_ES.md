@@ -6,7 +6,7 @@ El agente descubre `local_application_inventory` y `krita_document_inspect` medi
 
 ## Lectura de documentos
 
-`krita_document_inspect` recibe `{"project_id":"mi-proyecto","input_path":"assets/documento.kra"}`. La ruta debe resolver dentro del proyecto existente. No requiere arrancar Krita ni instalar un plugin. Usa la estructura ZIP documentada por el [manual oficial de Krita](https://docs.krita.org/en/general_concepts/file_formats/file_kra.html); la interpretación de dimensiones y capas se contrasta con el [lector/escritor oficial](https://github.com/KDE/krita/tree/master/plugins/impex/libkra). No implementa todo el formato de Krita.
+`krita_document_inspect` recibe `{"project_id":"mi-proyecto","input_path":"assets/documento.kra"}`. La ruta debe resolver dentro del proyecto existente. No requiere arrancar Krita ni instalar un plugin. Usa la estructura ZIP documentada por el [manual oficial de Krita](https://github.com/KDE/krita/tree/master/plugins/impex/libkra1__); la interpretación de dimensiones y capas se contrasta con el [lector/escritor oficial](https://github.com/KDE/krita/tree/master/plugins/impex/libkra2__). No implementa todo el formato de Krita.
 
 Studio expone `POST /api/studio/applications/krita/inspect` con el mismo objeto. Devuelve dimensiones declaradas, espacio de color, jerarquía de capas, nombre/tipo/visibilidad/opacidad declarados y presencia de vista combinada. No decodifica esa vista ni los píxeles. El catálogo incluye `inspection_tools`, separado de herramientas de creación de escenas.
 

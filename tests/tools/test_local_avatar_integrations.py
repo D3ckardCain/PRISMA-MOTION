@@ -133,7 +133,7 @@ class LocalAvatarIntegrationTests(unittest.TestCase):
             self.assertEqual(variants["avatar_single"]["format"], "Diffusers safetensors sharded")
             self.assertEqual(variants["avatar_single"]["audio_conditioning"], "unknown")
 
-            report = longcat_comfy_report(model_root=root, server_url="http://127.0.0.1:8188",
+            report = longcat_comfy_report(model_root=root, server_url="http://127.0.0.1:81881__",
                                           object_info={}, connection_error=None)
             self.assertEqual(report["flow"], "separate_audio_driven_video_generation")
             self.assertTrue(report["missing_comfy_nodes"])

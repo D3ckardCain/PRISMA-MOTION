@@ -1,6 +1,6 @@
 # LongLive 1.0, 2.0 y Plug — evaluación #98
 
-25-11-2026 UTC. Código [31c70d9071cd7851d82939806dc9fac645fcabe5](https://github.com/NVlabs/LongLive/tree/31c70d9071cd7851d82939806dc9fac645fcabe5).
+25-11-2026 UTC. Código [31c70d9071cd7851d82939806dc9fac645fcabe5](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/2__).
 Se reutiliza #98/7146391963 y se completan licencias/Plug/NVFP4. Long-WAM/robótica
 quedan fuera de esta evaluación; no se leen ni ejecutan sus stacks.
 
@@ -12,32 +12,32 @@ contrato de segmentos, prompt vigente, contexto y recibos sobre E05/E06/E11.
 Exportar un segmento terminado no significa poder serializar y reanudar su KV
 cache ni obtener generación interactiva en tiempo real.
 
-| Ruta | Evidencia upstream y límite local |
+https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/1__
 |---|---|
 | 1.0 | Modelo1.3B y demostraciones largas/H100. No certifican memoria/latencia en8GB ni calidad estable en240s locales |
 | 2.0 FP8 | Python3.10, Torch2.8+cu128, TorchAO0.13 en H100SM90; CC>=8.9. Carga BF16 antes de cuantizar; el smoke config solo valida8frames latentes, no vídeo largo. Cumplir arquitectura no garantiza pico de memoria |
 | 2.0 NVFP4 | Recetas con FourOverSix/TransformerEngine y kernels CUDA, objetivos SM100/120; no receta validada para RTX4060Laptop. Los backends y formatos de checkpoint no son intercambiables |
 | Plug | Adaptadores por familia Wan2.1-14B/Wan2.2-5B/MiniMax-H3, few-step y CFG distintos; mantener conditioning propio. Python3.12/Torch2.9.1. Merge requiere pesos DiT sin cuantizar, RAM y shapes compatibles; no ejecutarlo sobre originales |
 
-Fuentes: [2.0 README](https://github.com/NVlabs/LongLive/blob/31c70d9071cd7851d82939806dc9fac645fcabe5/LongLive2.0/README.md),
-[Plug README](https://github.com/NVlabs/LongLive/blob/31c70d9071cd7851d82939806dc9fac645fcabe5/LongLive-Plug/README.md).
+Fuentes: [2.0 README](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/3__),
+[Plug README](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/4__).
 Las cifras2.0 de29,7/45,7FPS excluyen decodificación VAE y proceden de GB200180GB;
 no son tiempos fin a fin ni resultados de la laptop. La integración comunitaria
 Plug citada prueba una ruta Windows11/RTX5090/BF16-14B, no todas las variantes.
 
 ## Licencias: el cambio a Apache del código no resuelve pesos
 
-[Código Apache-2.0](https://github.com/NVlabs/LongLive/blob/31c70d9071cd7851d82939806dc9fac645fcabe5/LICENSE).
+[Código Apache-2.0](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/5__).
 Metadata oficial consultada sin descargar pesos:
 
 | Artefacto / revisión HF | Términos declarados y decisión |
 |---|---|
-| [LongLive-1.3B@cda9138d93872ef109d9a74c270184eb3a5acc6e](https://huggingface.co/Efficient-Large-Model/LongLive-1.3B/tree/cda9138d93872ef109d9a74c270184eb3a5acc6e) | CC-BY-NC-SA-4.0 en ficha; comercial bloqueado hasta aclarar artefacto/permiso. No sustituir por Apache del código |
-| [2.0 BF16@8521079b863720a57c1a8d9b19c8d9e6ccb04c0f](https://huggingface.co/Efficient-Large-Model/LongLive-2.0-5B/tree/8521079b863720a57c1a8d9b19c8d9e6ccb04c0f) | NVIDIA Open Model License, no Apache |
-| [2.0 NVFP4-S4@427ffb75f0a3ae82714cd4b3aaa7463839da38a7](https://huggingface.co/Efficient-Large-Model/LongLive-2.0-5B-NVFP4-S4/tree/427ffb75f0a3ae82714cd4b3aaa7463839da38a7) | Misma licencia NVIDIA; revisar cada conversión/backend y companions |
-| [Plug Wan2.2 few-step@38a6ec4e8f5b644749d3072bfe1ac383d00951c0](https://huggingface.co/Efficient-Large-Model/LongLive-Plug-Wan2.2-TI2V-5B-few-step/tree/38a6ec4e8f5b644749d3072bfe1ac383d00951c0) | Ficha Apache-2.0 del adaptador; no habilita otros adaptadores ni cambia licencia del backbone |
+| [LongLive-1.3B@cda9138d93872ef109d9a74c270184eb3a5acc6e](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/6__) | CC-BY-NC-SA-4.0 en ficha; comercial bloqueado hasta aclarar artefacto/permiso. No sustituir por Apache del código |
+| [2.0 BF16@8521079b863720a57c1a8d9b19c8d9e6ccb04c0f](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/7__) | NVIDIA Open Model License, no Apache |
+| [2.0 NVFP4-S4@427ffb75f0a3ae82714cd4b3aaa7463839da38a7](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/8__) | Misma licencia NVIDIA; revisar cada conversión/backend y companions |
+| [Plug Wan2.2 few-step@38a6ec4e8f5b644749d3072bfe1ac383d00951c0](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/9__) | Ficha Apache-2.0 del adaptador; no habilita otros adaptadores ni cambia licencia del backbone |
 
-[NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/),
+[NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/10__),
 texto24-10-2025: admite uso comercial sujeto a términos, política y redistribución
 con licencia/avisos. No clasificarla como NC ni como permiso incondicional.
 El texto de trial alojado en la ficha no convierte un servicio API en requisito

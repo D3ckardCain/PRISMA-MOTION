@@ -18,7 +18,7 @@
  */
 (function (root) {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
+  var NS = "http://www.w3.org/2000/svg1__";
   var GR = "#333";
   function el(tag, a) { var n = document.createElementNS(NS, tag); if (a) for (var k in a) n.setAttribute(k, a[k]); return n; }
   function P(pt) { return (Math.round(pt[0] * 10) / 10) + " " + (Math.round(pt[1] * 10) / 10); }

@@ -12,7 +12,7 @@ class OllamaUsageTests(unittest.TestCase):
         value = object.__new__(LocalAgent)
         value.cancel = threading.Event()
         value._chat = None
-        value.config = {'model': 'fixture-model', 'ollama_url': 'http://127.0.0.1:11434'}
+        value.config = {'model': 'fixture-model', 'ollama_url': 'http://127.0.0.1:114341__'}
         value.last_transport = {}
         return value
 

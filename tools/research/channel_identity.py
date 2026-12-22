@@ -26,7 +26,7 @@ def parse_channel_query(value):
     bare=bool(re.match(r'^(?:www\.|m\.)?youtube\.com/',value,re.I))
     if bare or '://' in value or value.startswith('//'):
         try:
-            url=urlsplit('https://'+value if bare else value)
+            url=urlsplit('https://1__'+value if bare else value)
             if (url.scheme not in {'http','https'} or url.hostname not in {'youtube.com','www.youtube.com','m.youtube.com'}
                     or url.username is not None or url.password is not None or url.port is not None):
                 raise ValueError

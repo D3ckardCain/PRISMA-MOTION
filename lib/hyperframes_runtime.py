@@ -60,14 +60,14 @@ def resolve(env=None):
 def environment():
     env = media_environment()
     # Internal selection proof is set by the store, never inherited from a shell.
-    for key in ('OPENMONTAGE_HF_PROFILE_REVISION','OPENMONTAGE_HF_NODE'):
+    for key in ('PRISMA_MOTION_HF_PROFILE_REVISION','PRISMA_MOTION_HF_NODE'):
         env.pop(key,None)
     media_path = env.get('PATH', '')
     from lib.hyperframes_profile_store import selected_environment
     selected = selected_environment()
     if selected is not None:
         env.update(selected)
-        env['PATH'] = str(Path(selected['OPENMONTAGE_HF_NODE']).parent) + os.pathsep + media_path
+        env['PATH'] = str(Path(selected['PRISMA_MOTION_HF_NODE']).parent) + os.pathsep + media_path
     env.update(HYPERFRAMES_NO_TELEMETRY='1', DO_NOT_TRACK='1')
     for name in ('ffmpeg', 'ffprobe'):
         path = find_media(name)
@@ -84,7 +84,7 @@ def check():
                     profile_selected=True, selected_profile_execution_verified=False,
                     render_validated=False, identity_key=(), reasons=['Perfil seleccionado inválido: '+str(exc)])
     package = resolve(env)
-    node = env.get('OPENMONTAGE_HF_NODE') or shutil.which('node')
+    node = env.get('PRISMA_MOTION_HF_NODE') or shutil.which('node')
     major = None
     if node:
         try:
@@ -114,15 +114,15 @@ def check():
     probe=cached[1] if cached and time.monotonic()-cached[0]<60 else None
     local_ready=not reasons
     from lib.hyperframes_profile_store import probe_matches
-    selected_probe=bool(env.get('OPENMONTAGE_HF_PROFILE_REVISION') and
-        probe_matches(key, env['OPENMONTAGE_HF_PROFILE_REVISION']))
+    selected_probe=bool(env.get('PRISMA_MOTION_HF_PROFILE_REVISION') and
+        probe_matches(key, env['PRISMA_MOTION_HF_PROFILE_REVISION']))
     if local_ready and not probe and not selected_probe:
-        reasons.append('Falta comprobación explícita de ejecución del perfil seleccionado' if env.get('OPENMONTAGE_HF_PROFILE_REVISION')
+        reasons.append('Falta comprobación explícita de ejecución del perfil seleccionado' if env.get('PRISMA_MOTION_HF_PROFILE_REVISION')
                        else 'Requisitos locales presentes; falta doctor explícito vigente (sin render validado)')
     elif local_ready and probe and probe.get('status')!='ok' and not selected_probe:
         reasons.append(probe.get('error') or 'Doctor falló')
     return dict(runtime_available=local_ready and (selected_probe or bool(probe) and probe['status']=='ok'), installed='entry' in package,
-                profile_selected=bool(env.get('OPENMONTAGE_HF_PROFILE_REVISION')),
+                profile_selected=bool(env.get('PRISMA_MOTION_HF_PROFILE_REVISION')),
                 selected_profile_execution_verified=selected_probe,
                 availability_basis='selected_profile_cli_execution' if selected_probe else 'legacy_explicit_doctor',
                 local_requirements_met=local_ready, render_validated=False, identity_key=key,

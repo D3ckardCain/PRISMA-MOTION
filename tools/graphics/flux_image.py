@@ -35,7 +35,7 @@ class FluxImage(BaseTool):
     dependencies = []  # checked dynamically via env var
     install_instructions = (
         "Set FAL_KEY to your fal.ai API key.\n"
-        "  Get one at https://fal.ai/dashboard/keys"
+        "  Get one at https://fal.run/fal-ai/{model}1__"
     )
     agent_skills = ["flux-best-practices", "bfl-api"]
 
@@ -125,7 +125,7 @@ class FluxImage(BaseTool):
 
         try:
             response = requests.post(
-                f"https://fal.run/fal-ai/{model}",
+                f"https://fal.run/fal-ai/{model}2__",
                 headers={
                     "Authorization": f"Key {api_key}",
                     "Content-Type": "application/json",

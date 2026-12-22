@@ -19,19 +19,19 @@ evaluaciones #44/#54. Reutilizar E03/E04/E05/E06/E08, no duplicar guion/TTS/mont
 
 ## Fuentes, licencia y requisitos
 
-[README-en](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/README-en.md),
-[pyproject](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/pyproject.toml),
-[config](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/config.example.toml):
+[README-en](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py3__),
+[pyproject](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py4__),
+[config](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py5__):
 FFmpeg y Python; dependencias elegidas incluyen MoviePy2.2.1, edge-tts7.3.1,
 faster-whisper1.1.0, FastAPI0.136.3. No deben instalarse sobre Studio por coincidir
 el floor de Python. Config se copia al primer arranque, por lo que tampoco se
 arrancó como diagnóstico. API tiene clave opcional, no publicar servicio sin scope.
-[MIT](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/LICENSE)
+[MIT](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py6__)
 del código exige avisos; stock/música/voces/pesos/FFmpeg mantienen condiciones propias.
 Nombre del proyecto o muestras no acreditan ingresos, monetización o derechos.
 
-[Proyectos](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/docs/video-projects.md)
-y [task](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/task.py)
+[Proyectos](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py7__)
+y [task](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py8__)
 permiten estudiar persistencia, medios por escena y snapshots de resultados parciales.
 La lectura de esas rutas no prueba crash-safety de toda la aplicación ni cancelación
 del encoder real. Reconciliar input/artefacto/recibo, nunca éxito por archivo presente.
@@ -39,18 +39,18 @@ del encoder real. Reconciliar input/artefacto/recibo, nunca éxito por archivo p
 ## $0 y offline por función
 
 Config `script_generation_backend=local` conserva workflow LLM, no garantiza que el
-proveedor sea Ollama: [llm.py](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/llm.py)
+proveedor sea Ollama: [llm.py](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py9__)
 incluye rutas externas. Seleccionar endpoint/modelo local explícito y negar fallback.
 Edge TTS es red aunque no pida clave. Proveedores comerciales, planes de agentes y
 créditos promocionales no son ruta $0 independiente. No conectar cuentas ni stock.
 
-[subtitle.py](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/subtitle.py)
+[subtitle.py](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py10__)
 busca modelo local pero puede pasar nombre de modelo a WhisperModel si no existe;
 riesgo de descarga implícita. Reusar worker/pesos preparados, no esta inicialización.
-[voice.py](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py)
+[voice.py](https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py11__)
 ofrece múltiples dispatches: tener Kokoro en un menú no acredita compatibilidad con
 nuestros pesos ni español probado. Offline posible por perfil cerrado de archivos,
-TTS/ASR/modelos/fuentes locales; no verificado ejecutando upstream.
+https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py1__
 
 ## Tareas y aceptación
 
@@ -61,6 +61,6 @@ TTS/ASR/modelos/fuentes locales; no verificado ejecutando upstream.
 | P1 | Asociación guion→recursos E03/E08 | Referencias/fechas/licencias/intervalos guardados; muestras propias y faltantes explícitos, no búsquedas de pago ni material inventado |
 | P1 | Perfil cerrado local E01/E04 | Mocks rechazan endpoint cloud, modelo ausente y descargas; español/pausas/fin real del audio y palabras con timestamps; no corregir texto perdiendo verdad de ASR |
 
-Bloqueos de ejecutar upstream: cierre de recursos, dependencias y backend efectivo
+https://github.com/harry0703/MoneyPrinterTurbo/blob/dabfd3f8548d30ed0eea8759decbdead9626e0e6/app/services/voice.py2__
 no verificado. Los contratos anteriores son independientes; no instalar aplicación
 completa. Sin audio/vídeo, APIs pagadas ni cambios en configuraciones/ComfyUI.

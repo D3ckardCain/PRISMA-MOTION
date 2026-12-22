@@ -45,10 +45,10 @@ class VeoVideo(BaseTool):
     install_instructions = (
         "Configure at least one backend API key:\n"
         "  - Direct Google backend: Configure Vertex AI service-account credentials.\n"
-        "    Get a key at https://aistudio.google.com/\n"
+        "    Get a key at https://queue.fal.run/fal-ai/{model_path}1__"
         "    Or set GOOGLE_APPLICATION_CREDENTIALS for Vertex AI service account.\n"
         "  - FAL.ai backend: Set FAL_KEY (or FAL_AI_API_KEY).\n"
-        "    Get one at https://fal.ai/dashboard/keys"
+        "    Get one at https://queue.fal.run/fal-ai/{model_path}2__"
     )
     agent_skills = ["ai-video-gen"]
 
@@ -661,7 +661,7 @@ class VeoVideo(BaseTool):
         try:
             # Submit to queue API (async) — sync endpoint times out for video gen
             submit_resp = requests.post(
-                f"https://queue.fal.run/fal-ai/{model_path}",
+                f"https://queue.fal.run/fal-ai/{model_path}3__",
                 headers=headers,
                 json=payload,
                 timeout=30,

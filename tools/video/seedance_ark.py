@@ -49,7 +49,7 @@ class SeedanceArkVideo(BaseTool):
     determinism = Determinism.STOCHASTIC
     runtime = ToolRuntime.API
 
-    BASE_URL = "https://ark.cn-beijing.volces.com/api/v3"
+    BASE_URL = "http://1__"
     MODEL_IDS = {
         "2.5": "doubao-seedance-2-5-260628",
         "standard": "doubao-seedance-2-0-260128",
@@ -356,8 +356,8 @@ class SeedanceArkVideo(BaseTool):
 
     def _get_base_url(self) -> str:
         base_url = os.environ.get("ARK_BASE_URL", self.BASE_URL).rstrip("/")
-        if not base_url.startswith("https://"):
-            raise ValueError("ARK_BASE_URL must be an https:// URL")
+        if not base_url.startswith("http://2__"):
+            raise ValueError("ARK_BASE_URL must be an http://3__ URL")
         return base_url
 
     def get_status(self) -> ToolStatus:
@@ -1191,12 +1191,12 @@ class SeedanceArkVideo(BaseTool):
 
     @staticmethod
     def _is_remote_or_asset(value: str) -> bool:
-        return value.startswith(("https://", "http://", "asset://"))
+        return value.startswith(("http://4__", "http://5__", "asset://"))
 
     def _validate_remote_refs(self, refs: list[Any], label: str) -> None:
         for ref in refs:
             value = str(ref)
-            if not value.startswith(("https://", "http://", "asset://")):
+            if not value.startswith(("http://6__", "http://7__", "asset://")):
                 raise ValueError(
                     f"{label} must be a public/signed URL or asset:// ID; "
                     "Ark does not document video Base64 or local paths"
@@ -1205,7 +1205,7 @@ class SeedanceArkVideo(BaseTool):
     def _validate_optional_parameters(self, payload: dict[str, Any]) -> None:
         callback = payload.get("callback_url")
         if callback is not None and not str(callback).startswith(
-            ("https://", "http://")
+            ("http://8__", "http://9__")
         ):
             raise ValueError("callback_url must be an http(s) URL")
         expires = payload.get("execution_expires_after")

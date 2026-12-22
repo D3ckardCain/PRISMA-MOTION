@@ -6,9 +6,9 @@ Actualizado: 30 nov 2026. Rama: `feat/local-agent-research-foundation`.
 
 Para una persona hablando, el candidato actual es **LongCat-Video-Avatar 1.6**: el proyecto oficial lo describe como una actualización con movimientos de boca más naturales y menos deriva en videos largos. Licencia declarada para los pesos: MIT.
 
-- Modelo oficial: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6
-- Código oficial: https://github.com/meituan-longcat/LongCat-Video
-- Destino reservado para cualquier descarga nueva: `C:\OPENMONTAGE-IA\DESCARGAS_MODELOS\meituan-longcat--LongCat-Video-Avatar-1.6\`
+- Modelo oficial: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.61__
+- Código oficial: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.62__
+- Destino reservado para cualquier descarga nueva: `C:\PRISMA_MOTION\DESCARGAS_MODELOS\meituan-longcat--LongCat-Video-Avatar-1.6\`
 - Tamaño completo publicado en Hugging Face: **77.6 GB**.
 - Componentes mostrados por el repositorio: `base_model` 31.7 GB, `base_model_int8` 15.9 GB, `loraB` 2.52 GB, `whisper-large-v3` 24.7 GB, además de `loraA`, scheduler, separador vocal y metadatos.
 
@@ -43,6 +43,6 @@ MuseTalk se mantiene como alternativa de posproceso para sincronizar un video fa
 
 ## Fuentes primarias
 
-- README oficial y receta de inferencia: https://github.com/meituan-longcat/LongCat-Video
-- Pesos, licencia y tamaño: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6
+- README oficial y receta de inferencia: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.63__
+- Pesos, licencia y tamaño: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.64__
 - Inventario previo LongCat 1.0: [LONGCAT_AVATAR_WAN_PLAN_ES.md](LONGCAT_AVATAR_WAN_PLAN_ES.md)

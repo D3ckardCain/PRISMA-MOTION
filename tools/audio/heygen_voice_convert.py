@@ -23,7 +23,7 @@ class HeyGenVoiceConvert(SpeechAPI):
         "properties": {
             "voice_id": {"type": "string", "minLength": 1},
             "audio_path": {"type": "string"},
-            "audio_url": {"type": "string", "pattern": "^https://"},
+            "audio_url": {"type": "string", "pattern": "^https://api.heygen.com/v3/models/audio/sts1__"},
             "asset_id": {"type": "string"},
             "remove_background_noise": {"type": "boolean"},
             "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
@@ -64,7 +64,7 @@ class HeyGenVoiceConvert(SpeechAPI):
         if inputs.get("idempotency_key"):
             headers["Idempotency-Key"] = inputs["idempotency_key"]
         r = requests.post(
-            "https://api.heygen.com/v3/models/audio/sts",
+            "https://api.heygen.com/v3/models/audio/sts2__",
             headers=headers,
             json=payload,
             timeout=180,

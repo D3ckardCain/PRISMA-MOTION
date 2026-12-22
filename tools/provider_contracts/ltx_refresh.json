@@ -75,7 +75,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://docs.ltx.io/openapi.json",
+    "source": "https://docs.ltx.io/openapi.json1__",
     "verified_on": "2026-10-03"
   },
   "image-to-video": {
@@ -163,7 +163,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://docs.ltx.io/openapi.json",
+    "source": "https://docs.ltx.io/openapi.json2__",
     "verified_on": "2026-10-03"
   },
   "audio-to-video": {
@@ -239,7 +239,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://docs.ltx.io/openapi.json",
+    "source": "https://docs.ltx.io/openapi.json3__",
     "verified_on": "2026-10-03"
   },
   "retake": {
@@ -319,7 +319,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://docs.ltx.io/openapi.json",
+    "source": "https://docs.ltx.io/openapi.json4__",
     "verified_on": "2026-10-03"
   },
   "extend": {
@@ -386,7 +386,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://docs.ltx.io/openapi.json",
+    "source": "https://docs.ltx.io/openapi.json5__",
     "verified_on": "2026-10-03"
   }
 }

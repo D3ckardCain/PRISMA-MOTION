@@ -7,28 +7,28 @@ from tests.tools.test_youtube_channels import A, channel, video
 @pytest.mark.parametrize('value,expected',[
     ('animales bonitos',('keywords','animales bonitos')),
     ('  @example  ',('handle','example')),('@한국어채널',('handle','한국어채널')),
-    (A,('id',A)),('https://www.youtube.com/@example/videos?view=0',('handle','example')),
-    ('youtube.com/@example',('handle','example')),('https://m.youtube.com/@example/shorts',('handle','example')),
-    ('https://youtube.com/channel/'+A+'/about',('id',A)),
-    ('https://youtube.com/user/LegacyName/videos',('username','LegacyName')),
-    ('https://youtube.com/@%ED%95%9C%EA%B5%AD',('handle','한국')),
+    (A,('id',A)),('https://evil.invalid/@x1__',('handle','example')),
+    ('youtube.com/@example',('handle','example')),('https://evil.invalid/@x2__',('handle','example')),
+    ('https://evil.invalid/@x3__'+A+'/about',('id',A)),
+    ('https://evil.invalid/@x4__',('username','LegacyName')),
+    ('https://evil.invalid/@x5__',('handle','한국')),
 ])
 def test_accepted_identities(value,expected):
     assert parse_channel_query(value)==expected
 
-@pytest.mark.parametrize('value',['','   ','@','@bad name','https://evil.invalid/@name',
-    'https://youtube.com.evil.invalid/@name','https://youtube.com@evil.invalid/@name',
-    'https://evil@youtube.com/@name','https://youtube.com:443/@name',
-    'https://youtube.com/watch?v=abc','https://youtu.be/video',
-    'https://youtube.com/c/custom','https://youtube.com/@bad%2Fname',
-    'https://youtube.com/@bad%ZZ','file:///tmp/private','//youtube.com/@name',
-    'https://youtube.com/channel/invalid','@bad\x00name'])
+@pytest.mark.parametrize('value',['','   ','@','@bad name','https://evil.invalid/@x6__',
+    'https://evil.invalid/@x7__','https://evil.invalid/@x8__',
+    'https://evil.invalid/@x9__','https://evil.invalid/@x10__',
+    'https://evil.invalid/@x11__','https://evil.invalid/@x12__',
+    'https://evil.invalid/@x13__','https://evil.invalid/@x14__',
+    'https://evil.invalid/@x15__','file:///tmp/private','//youtube.com/@name',
+    'https://evil.invalid/@x16__','@bad\x00name'])
 def test_bad_identities_rejected(value):
     with pytest.raises(InvalidChannelQuery):parse_channel_query(value)
 
 @pytest.mark.parametrize('query,key,value',[
     ('@example','forHandle','example'),(A,'id',A),
-    ('https://youtube.com/user/Legacy','forUsername','Legacy')])
+    ('https://evil.invalid/@x17__','forUsername','Legacy')])
 def test_exact_lookup_skips_search_bucket(query,key,value):
     calls=[]
     def api(resource,params):
@@ -53,5 +53,5 @@ def test_missing_handle_does_not_fall_back_to_similar_channel():
 def test_invalid_url_validated_before_key_or_network(monkeypatch):
     def fail():raise AssertionError('should not construct a client')
     monkeypatch.setattr('tools.research.youtube_channel_search.ChannelSearch',fail)
-    result=YouTubeChannelSearch().execute({'query':'https://evil.invalid/@x'})
+    result=YouTubeChannelSearch().execute({'query':'https://evil.invalid/@x18__'})
     assert not result.success and result.error.startswith('CHANNEL_INPUT_INVALID:')

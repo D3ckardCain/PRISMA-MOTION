@@ -16,7 +16,7 @@ def fixture(tmp_path,document):
 def test_node_material_and_external_resource_metadata_only(tmp_path):
     p=fixture(tmp_path,{'asset':{'version':'2.0'},'nodes':[{'scale':[1,2,-1]}],
         'materials':[{'name':'Own fixture','pbrMetallicRoughness':{'metallicFactor':0,'roughnessFactor':.5}}],
-        'images':[{'uri':'https://example.invalid/texture.png'}]})
+        'images':[{'uri':'https://example.invalid/texture.png1__'}]})
     with patch('subprocess.Popen') as spawn:
         r=BlenderWorld().execute({'operation':'inspect_glb','asset_path':str(p)})
     assert r.success and r.data['nodes'][0]['non_uniform_scale']

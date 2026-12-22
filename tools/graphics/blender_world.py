@@ -161,18 +161,18 @@ class BlenderWorld(BaseTool):
         if operation == "doctor":
             try:
                 process = subprocess.run(
-                    [str(blender), "--background", *(['--offline-mode'] if profile else []), "--disable-autoexec", "--python-exit-code", "1", "--python-expr", "import bpy,json,sys; print('OPENMONTAGE_BLENDER=' + bpy.app.version_string); print('OPENMONTAGE_PROFILE=' + json.dumps({'version':'.'.join(map(str,bpy.app.version)), 'python':sys.version.split()[0], 'user_resources':bpy.utils.resource_path('USER')}))"],
+                    [str(blender), "--background", *(['--offline-mode'] if profile else []), "--disable-autoexec", "--python-exit-code", "1", "--python-expr", "import bpy,json,sys; print('PRISMA_MOTION_BLENDER=' + bpy.app.version_string); print('PRISMA_MOTION_PROFILE=' + json.dumps({'version':'.'.join(map(str,bpy.app.version)), 'python':sys.version.split()[0], 'user_resources':bpy.utils.resource_path('USER')}))"],
                     capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,env=environment,
                 )
-                probe=next((line.split('=',1)[1] for line in process.stdout.splitlines() if line.startswith('OPENMONTAGE_PROFILE=')),None)
+                probe=next((line.split('=',1)[1] for line in process.stdout.splitlines() if line.startswith('PRISMA_MOTION_PROFILE=')),None)
                 details=json.loads(probe) if probe else {}
-                ok = process.returncode == 0 and "OPENMONTAGE_BLENDER=" in process.stdout and (not profile or details.get('version')==profile['version'])
+                ok = process.returncode == 0 and "PRISMA_MOTION_BLENDER=" in process.stdout and (not profile or details.get('version')==profile['version'])
                 if profile and profile['user_resources']:
                     ok=ok and bool(details.get('user_resources')) and Path(details['user_resources']).resolve()==Path(profile['user_resources']).resolve()
             except (OSError,subprocess.TimeoutExpired,ValueError) as exc:return ToolResult(success=False,error='Blender diagnosis failed: '+str(exc)[:1000])
             return ToolResult(
                 success=ok,
-                data={"blender_path": str(blender), "profile_id":profile['id'] if profile else None, **details,"version_line": next((line for line in process.stdout.splitlines() if line.startswith("OPENMONTAGE_BLENDER=")), "")},
+                data={"blender_path": str(blender), "profile_id":profile['id'] if profile else None, **details,"version_line": next((line for line in process.stdout.splitlines() if line.startswith("PRISMA_MOTION_BLENDER=")), "")},
                 error=None if ok else 'Blender version/profile mismatch or startup failure: '+(process.stderr or process.stdout)[-1000:],
                 model='blender-'+details.get('version','unverified'),
             )

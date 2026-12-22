@@ -7,7 +7,7 @@ from enum import Enum
 from typing import Any
 
 
-DEFAULT_API_BASE_URL = "https://api-singapore.klingai.com"
+DEFAULT_API_BASE_URL = "https://api-singapore.klingai.com1__"
 
 
 class KlingProtocol(str, Enum):

@@ -55,7 +55,7 @@ La sonda anterior `/agent/probe-tools` conserva su contrato de una sola llamada.
 
 ## Evidencias y alcance
 
-- **Modelo y SDK reales:** Qwen3 `openmontage-qwen3-8b:q4_k_m-local`, digest
+- **Modelo y SDK reales:** Qwen3 `prisma-motion-qwen3-8b:q4_k_m-local`, digest
   `62baa8d58c698816ef8571a2856edfed6e48372d0af5bbe85d5bb7ae328dbdeb`, dos peticiones
   Ollama y dos ejecuciones FreeCAD 1.1.4: 1in→25.4mm→2.54cm. Observación local del
   24-11-2026 UTC, descarga verificada. SHA256 transcripción

@@ -62,8 +62,8 @@ class QgisCoordinates(BaseTool):
                 raise ValueError('QGIS_INPUT_INVALID: entrada demasiado grande')
             python, env = runtime()
             worker_hash = hashlib.sha256(WORKER.read_bytes()).hexdigest()
-            with tempfile.TemporaryDirectory(prefix='openmontage-qgis-') as temporary:
-                env.update({'QT_QPA_PLATFORM': 'offscreen', 'OPENMONTAGE_QGIS_PROFILE': temporary,
+            with tempfile.TemporaryDirectory(prefix='prisma-motion-qgis-') as temporary:
+                env.update({'QT_QPA_PLATFORM': 'offscreen', 'PRISMA_MOTION_QGIS_PROFILE': temporary,
                             'QGIS_CUSTOM_CONFIG_PATH': temporary, 'QGIS_AUTH_DB_DIR_PATH': temporary,
                             'XDG_CACHE_HOME': temporary, 'XDG_CONFIG_HOME': temporary})
                 env.pop('PYQGIS_STARTUP', None)

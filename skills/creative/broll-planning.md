@@ -1,4 +1,4 @@
-# B-Roll Planning for OpenMontage
+# B-Roll Planning for Prisma Motion
 
 > How to plan B-roll needs from a script, decide between stock and generated footage,
 > construct effective search queries, and evaluate footage quality.
@@ -136,7 +136,7 @@ However, best practice is to track sources in the asset manifest:
   "provider": "pexels",
   "attribution": {
     "photographer": "Joey Farina",
-    "source_url": "https://www.pexels.com/photo/...",
+    "source_url": "https://www.pexels.com/photo/...1__",
     "license": "Pexels License"
   }
 }

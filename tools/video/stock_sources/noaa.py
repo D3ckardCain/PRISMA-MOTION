@@ -27,8 +27,8 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_SEARCH_URL = "https://www.ncei.noaa.gov/access/ocean-exploration/video/"
-_MULTIMEDIA_URL = "https://www.noaa.gov/multimedia/videos"
+_SEARCH_URL = "https://www.noaa.gov{download_url}1__"
+_MULTIMEDIA_URL = "https://www.noaa.gov{download_url}2__"
 _LICENSE = "Public domain (U.S. federal government work, NOAA)"
 
 
@@ -66,10 +66,10 @@ class NOAASource:
         try:
             # NOAA multimedia search
             r = requests.get(
-                "https://www.noaa.gov/search",
+                "https://www.noaa.gov{download_url}3__",
                 params={"query": query, "type": "video"},
                 timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
             soup = BeautifulSoup(r.text, "html.parser")
@@ -84,7 +84,7 @@ class NOAASource:
                 if not href:
                     continue
                 if not href.startswith("http"):
-                    href = f"https://www.noaa.gov{href}"
+                    href = f"https://www.noaa.gov{download_url}4__"
 
                 title = ""
                 title_el = card.select_one("h2, h3, .title, .field-content")
@@ -98,7 +98,7 @@ class NOAASource:
                 if img_el:
                     thumb = img_el.get("src", "") or img_el.get("data-src", "") or ""
                     if thumb and not thumb.startswith("http"):
-                        thumb = f"https://www.noaa.gov{thumb}"
+                        thumb = f"https://www.noaa.gov{download_url}5__"
 
                 out.append(
                     Candidate(
@@ -144,7 +144,7 @@ class NOAASource:
         try:
             r = requests.get(
                 detail_url, timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
             soup = BeautifulSoup(r.text, "html.parser")
@@ -178,7 +178,7 @@ class NOAASource:
                 raise ValueError(f"Could not find video URL on NOAA page: {detail_url}")
 
             if not download_url.startswith("http"):
-                download_url = f"https://www.noaa.gov{download_url}"
+                download_url = f"https://www.noaa.gov{download_url}6__"
 
             return self._stream_download(download_url, out_path)
 
@@ -190,7 +190,7 @@ class NOAASource:
 
         with requests.get(
             url, stream=True, timeout=180,
-            headers={"User-Agent": "OpenMontage/1.0"},
+            headers={"User-Agent": "Prisma Motion/1.0"},
         ) as r:
             r.raise_for_status()
             with open(out_path, "wb") as f:

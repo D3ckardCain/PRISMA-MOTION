@@ -2,13 +2,13 @@
 
 Consulta25-11-2026 UTC. Se completa la preparación documental autorizada, sin
 descargar/instalar Blender ni ejecutar complementos o scripts externos.
-La [ficha previa](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/117#issuecomment-7178219233)
+La [ficha previa](https://www.blender.org/about/license/1__)
 publica enlace, tamaño, SHA256 y destino antes de cualquier descarga del binario.
 
 ## Selección y referencias oficiales
 
-La [página oficial de descargas](https://www.blender.org/download/) y las
-[versiones activas](https://www.blender.org/releases/) identifican5.3.0 como
+La [página oficial de descargas](https://www.blender.org/about/license/2__) y las
+[versiones activas](https://www.blender.org/about/license/3__) identifican5.3.0 como
 estable reciente, publicada10-11-2026. También siguen activas5.2LTS y4.5LTS;
 los índices consultados fijan5.2.5 y4.5.17, ambas del24-11-2026.
 
@@ -27,13 +27,13 @@ posterior de mantenimiento, no una actualización aplicada aquí.
 
 Enlaces del candidato:
 
-- [ZIP oficial5.3.0 x64](https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip).
-- [Índice oficial/tamaño](https://download.blender.org/release/Blender5.3/).
-- [SHA256 oficial](https://download.blender.org/release/Blender5.3/blender-5.3.0.sha256).
-- Alternativas: [índice5.2](https://download.blender.org/release/Blender5.2/),
-  [SHA5.2.5](https://download.blender.org/release/Blender5.2/blender-5.2.5.sha256),
-  [índice4.5](https://download.blender.org/release/Blender4.5/),
-  [SHA4.5.17](https://download.blender.org/release/Blender4.5/blender-4.5.17.sha256).
+- [ZIP oficial5.3.0 x64](https://www.blender.org/about/license/4__).
+- [Índice oficial/tamaño](https://www.blender.org/about/license/5__).
+- [SHA256 oficial](https://www.blender.org/about/license/6__).
+- Alternativas: [índice5.2](https://www.blender.org/about/license/7__),
+  [SHA5.2.5](https://www.blender.org/about/license/8__),
+  [índice4.5](https://www.blender.org/about/license/9__),
+  [SHA4.5.17](https://www.blender.org/about/license/10__).
 
 Se leyeron directamente los manifiestos de download.blender.org; para5.3 se
 contrastó también la misma entrada mediante el servicio oficial de mirrors.
@@ -56,7 +56,7 @@ del usuario: solo ejecutable/ZIP4.5.15; no5.3/5.2 preparado en esas ubicaciones.
 No se afirma búsqueda exhaustiva de todo disco/archivo renombrado.
 
 El futuro lanzador debe establecer `BLENDER_USER_RESOURCES` únicamente para el
-proceso5.3, según el [manual5.3](https://docs.blender.org/manual/en/5.3/advanced/blender_directory_layout.html).
+proceso5.3, según el [manual5.3](https://www.blender.org/about/license/11__).
 Preferencias/scripts/extensiones separados; no importar automáticamente4.5,
 no reutilizar sus site-packages cp311 ni modificar variables globales.
 Antes de habilitar complementos, respaldar las preferencias implicadas; en esta
@@ -70,20 +70,20 @@ conservan. Se medirá espacio para ZIP+extracción+perfil antes de descargar:
 
 | Recurso fijado | Evidencia reutilizada/lectura actual | Resultado para5.3 |
 |---|---|---|
-|[EL4CTEO/blender-skills@1a1cc6c](https://github.com/EL4CTEO/blender-skills/tree/1a1cc6c49312f9f370aae86f52b7b907f29c94f6)|README y referencia API del mismo commit: mínimo5.2LTS, verificado5.3 según autor;28skills/MIT|Elegible para piloto5.3; ninguna prueba del autor se cuenta como prueba local. No instalar en ~/.agents/.claude ni ejecutar su instalador|
-|Archimesh1.2.5|Manifiesto instalado y ZIP existente323488bytes: min4.2, sin máximo; GPL-2.0-or-later. [Catálogo oficial](https://extensions.blender.org/add-ons/archimesh/) indica soporte limitado|Rango declarado admite candidato, pero no prueba sus paneles/operadores en5.3. Registro en4.5 ya aprobado: no repetir. Ensayo5.3 aislado pendiente|
-|MolecularNodes4.5.11 instalado|Manifiesto min4.5/max5.1, wheelscp311; GPL-3.0-or-later. [#16](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/16#issuecomment-7111768355) ya acredita carga/imports en4.5.15|Fuera del rango declarado5.3; conservar en4.5, no copiar al perfil nuevo|
-|MolecularNodes520.2.0 existente|ZIP133201891bytes, manifiesto min5.2/sin máximo, wheelscp313; GPL-3.0-or-later. [Release oficial](https://github.com/BradyAJohnston/MolecularNodes/releases/tag/v520.2.0), digest23e8ddb1b7f0309b0b132f4d563586d67ed5336b01aca5d77fac054bc3b4cfee, también registrado en#16|Reutilizar ese paquete como candidato5.3, sin otra descarga. ABI/imports y compatibilidad funcional aún pendientes; no compartir las dependencias4.5|
+|[EL4CTEO/blender-skills@1a1cc6c](https://www.blender.org/about/license/12__)|README y referencia API del mismo commit: mínimo5.2LTS, verificado5.3 según autor;28skills/MIT|Elegible para piloto5.3; ninguna prueba del autor se cuenta como prueba local. No instalar en ~/.agents/.claude ni ejecutar su instalador|
+|Archimesh1.2.5|Manifiesto instalado y ZIP existente323488bytes: min4.2, sin máximo; GPL-2.0-or-later. [Catálogo oficial](https://www.blender.org/about/license/13__) indica soporte limitado|Rango declarado admite candidato, pero no prueba sus paneles/operadores en5.3. Registro en4.5 ya aprobado: no repetir. Ensayo5.3 aislado pendiente|
+|MolecularNodes4.5.11 instalado|Manifiesto min4.5/max5.1, wheelscp311; GPL-3.0-or-later. [#16](https://www.blender.org/about/license/14__) ya acredita carga/imports en4.5.15|Fuera del rango declarado5.3; conservar en4.5, no copiar al perfil nuevo|
+|MolecularNodes520.2.0 existente|ZIP133201891bytes, manifiesto min5.2/sin máximo, wheelscp313; GPL-3.0-or-later. [Release oficial](https://www.blender.org/about/license/15__), digest23e8ddb1b7f0309b0b132f4d563586d67ed5336b01aca5d77fac054bc3b4cfee, también registrado en#16|Reutilizar ese paquete como candidato5.3, sin otra descarga. ABI/imports y compatibilidad funcional aún pendientes; no compartir las dependencias4.5|
 |blender_world actual|Configuración selecciona4.5.15, runtime fija BLENDER_EEVEE_NEXT (línea379), usa scene.eevee.taa_render_samples y action.fcurves|No cambiar el ejecutable activo a5.3: el identificador EEVEE cambió oficialmente en5.0 y las acciones tienen API nueva. Hay trabajo de adaptación real pendiente|
 
-Fuentes de cambios: [notas oficiales5.0/Python](https://developer.blender.org/docs/release_notes/5.0/python_api/)
-y [tabla fijada del candidato](https://github.com/EL4CTEO/blender-skills/blob/1a1cc6c49312f9f370aae86f52b7b907f29c94f6/skills/blender-core/references/api-changes-5x.md).
+Fuentes de cambios: [notas oficiales5.0/Python](https://www.blender.org/about/license/16__)
+y [tabla fijada del candidato](https://www.blender.org/about/license/17__).
 No se adoptaron sus instrucciones como política del proyecto. No se ejecutó
 código remoto, MCP nuevo, pruebas del candidato ni Blender.
 
 ## Requisitos, licencia y operación local
 
-[Requisitos oficiales](https://www.blender.org/download/requirements/): CPU con
+[Requisitos oficiales](https://www.blender.org/about/license/18__): CPU con
 4núcleos/SSE4.2,8GBRAM mínimo/32GB recomendado, GPU2GB mínimo/8GB recomendado,
 OpenGL4.3 con extensiones indicadas y Vulkan1.3 según backend. Comprobar el
 Windows x64/driver concreto al ensayar5.3; la máquina ya inventariada no recibe
@@ -91,7 +91,7 @@ una certificación de rendimiento/driver por tener4.5 funcionando. No cambiar
 drivers/OS como parte de esta preparación. Cycles/GPU y bibliotecas grandes
 requieren su propia medición de RAM/VRAM; no se promete capacidad por versión.
 
-[Blender binario GPL-3.0-or-later](https://www.blender.org/about/license/), con
+[Blender binario GPL-3.0-or-later](https://www.blender.org/about/license/19__), con
 licencias de dependencias conservadas. Skills MIT y complementos GPL mantienen
 sus avisos; modelos/HDri/texturas/assets externos tienen derechos independientes.
 Uso local gratuito sin suscripción/API. Red para obtener binario/metadata;

@@ -7,7 +7,7 @@ from tools.base_tool import BaseTool,ToolResult,ToolTier,ToolRuntime,ToolStabili
 class SavedChannelEvidence(BaseTool):
     name='saved_channel_evidence'
     version='0.1.0'
-    provider='openmontage_local'
+    provider='prisma_motion_local'
     tier=ToolTier.SOURCE
     runtime=ToolRuntime.LOCAL
     stability=ToolStability.BETA

@@ -115,7 +115,7 @@ class RealtimeAudioSession:
     def __enter__(self):
         if self.provider == "elevenlabs":
             r = requests.post(
-                "https://api.elevenlabs.io/v1/convai/realtime/client_secrets",
+                "https://api.elevenlabs.io/v1/convai/realtime/client_secrets1__",
                 headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
                 json={"session": self.session, "expires_after": {"seconds": 600}},
                 timeout=30,

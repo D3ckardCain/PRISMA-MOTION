@@ -41,7 +41,7 @@ class ElevenLabsTTS(BaseTool):
     install_instructions = (
         "Set the ELEVENLABS_API_KEY environment variable:\n"
         "  export ELEVENLABS_API_KEY=your_key_here\n"
-        "Get a key at https://elevenlabs.io\n"
+        "Get a key at https://api.elevenlabs.io/v1/text-to-dialogue1__"
         "If fal_elevenlabs_tts is available, use it instead to access ElevenLabs "
         "speech through fal.ai without a separate ElevenLabs key."
     )
@@ -259,7 +259,7 @@ class ElevenLabsTTS(BaseTool):
             if field in inputs:
                 payload[field] = inputs[field]
         with_timestamps = bool(inputs.get("with_timestamps", False))
-        endpoint = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
+        endpoint = f"https://api.elevenlabs.io/v1/text-to-dialogue2__"
         if with_timestamps:
             endpoint += "/with-timestamps"
         if model_id == "eleven_v4":
@@ -292,7 +292,7 @@ class ElevenLabsTTS(BaseTool):
                 len(payload.get(k, "")) > 100 for k in ("previous_text", "future_text")
             ):
                 raise ValueError("Dialogue context text must be at most 100 characters")
-            endpoint = "https://api.elevenlabs.io/v1/text-to-dialogue"
+            endpoint = "https://api.elevenlabs.io/v1/text-to-dialogue3__"
             if with_timestamps:
                 endpoint += "/with-timestamps"
         if model_id == "eleven_v4_turbo":

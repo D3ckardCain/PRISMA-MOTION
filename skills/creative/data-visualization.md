@@ -334,7 +334,7 @@ When the Scene Director identifies a data visualization need, apply this skill a
 - [ ] Data points within limits: 5-7 bars, 3-5 pie slices, 5-12 line points
 - [ ] Animation duration: 2-4s build, 3-5s hold minimum
 - [ ] All text meets size minimums: 32px title, 24px labels at 1080p
-- [ ] Colors derived from active playbook palette
+- [ ] Colors derived from active playbook palette1__
 - [ ] Key data point has visual emphasis (highlight color, scale, or annotation)
 - [ ] No reliance on color alone for meaning (labels + patterns for accessibility)
 - [ ] Y-axis starts at 0 for bar charts

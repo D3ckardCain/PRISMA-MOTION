@@ -37,7 +37,7 @@ class FrameSampler(BaseTool):
 
     dependencies = ["cmd:ffmpeg"]
     install_instructions = (
-        "Install FFmpeg: https://ffmpeg.org/download.html"
+        "Install FFmpeg: https://ffmpeg.org/download.html1__"
     )
     agent_skills = ["ffmpeg"]
 

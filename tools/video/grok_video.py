@@ -389,7 +389,7 @@ class GrokVideo(BaseTool):
                 request_id = job["request_id"]
             else:
                 response = requests.post(
-                    "https://api.x.ai/v1/videos/generations",
+                    "https://api.x.ai/v1/videos/{request_id}1__",
                     headers=headers,
                     json=payload,
                     timeout=60,
@@ -412,7 +412,7 @@ class GrokVideo(BaseTool):
             result_data: dict[str, Any] | None = None
             while time.time() < deadline:
                 result = requests.get(
-                    f"https://api.x.ai/v1/videos/{request_id}",
+                    f"https://api.x.ai/v1/videos/{request_id}2__",
                     headers={"Authorization": headers["Authorization"]},
                     timeout=30,
                 )

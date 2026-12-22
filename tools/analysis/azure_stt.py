@@ -12,7 +12,7 @@ Azure Blob storage, SAS URLs, or async job polling required. Output is shaped
 to match `transcriber` exactly (segments + word_timestamps) so it is a
 drop-in for `subtitle_gen` and every pipeline that consumes a transcript.
 
-Docs: https://learn.microsoft.com/azure/ai-services/speech-service/fast-transcription-create
+Docs: https://{region}.api.cognitive.microsoft.com1__
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ class AzureSpeechToText(BaseTool):
         "  export AZURE_SPEECH_KEY=your_speech_resource_key\n"
         "  export AZURE_SPEECH_REGION=eastus   # your Speech resource region\n"
         "Create a Speech resource in the Azure portal "
-        "(https://portal.azure.com) — the key and region are on its "
+        "(https://{region}.api.cognitive.microsoft.com2__) — the key and region are on its "
         "'Keys and Endpoint' page. Optionally set AZURE_SPEECH_ENDPOINT to a "
         "full custom endpoint URL instead of the region."
     )
@@ -208,7 +208,7 @@ class AzureSpeechToText(BaseTool):
         if endpoint:
             return endpoint.rstrip("/")
         region = os.environ.get("AZURE_SPEECH_REGION", "").strip()
-        return f"https://{region}.api.cognitive.microsoft.com"
+        return f"https://{region}.api.cognitive.microsoft.com3__"
 
     @staticmethod
     def _resolve_locales(inputs: dict[str, Any]) -> list[str]:

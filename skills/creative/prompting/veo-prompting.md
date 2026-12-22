@@ -1,6 +1,6 @@
 # VEO 3.1 / VEO 3 — Prompting Guide
 
-> Source: [Vertex AI Video Gen Prompt Guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide)
+> Source: [Vertex AI Video Gen Prompt Guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide1__)
 > For universal vocabulary, see: `skills/creative/video-gen-prompting.md`
 
 **Word count:** VEO 3.1 sweet spot is 100–250 words; longer prompts stop helping.

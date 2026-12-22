@@ -10,7 +10,7 @@ data-driven batch rendering. For simple cuts, burns, and encodes, prefer FFmpeg 
 
 The **installed agent skills** (`.agents/skills/remotion-best-practices/`) teach correct
 Remotion API usage — imports, timing, animation constraints, code patterns.
-**This file** teaches how OpenMontage uses Remotion — which compositions map to pipeline
+**This file** teaches how Prisma Motion uses Remotion — which compositions map to pipeline
 stages, how artifacts flow in, and how renders are triggered.
 
 ## Remotion-First Routing
@@ -88,7 +88,7 @@ professional video with zero external dependencies.
 
 These rules were discovered through systematic render testing and produce cinematic results:
 
-**1. Commit to one background family per video.** Use a coherent background treatment derived from the playbook or custom identity instead of forcing every sequence into the same dark dashboard look.
+// Derived from the style playbook YAML1__
 This prevents jarring white↔dark flash transitions and makes chart colors pop dramatically.
 The goal is visual cohesion, not a mandatory dark theme.
 
@@ -167,7 +167,7 @@ remotion-composer/
 
 ### How Artifacts Map to Remotion Props
 
-| OpenMontage Artifact | Remotion Prop | Maps To |
+| Prisma Motion Artifact | Remotion Prop | Maps To |
 |---------------------|---------------|---------|
 | `scene_plan.json` → `scenes[]` | `scenes` prop | `<TransitionSeries>` children |
 | `scene.type` | Component selector | `talking_head` → `<Video>`, `diagram` → `<DiagramOverlay>`, etc. |
@@ -202,7 +202,7 @@ In Python, invoke via `subprocess` from `video_compose.py` when `backend="remoti
 
 ### Media Profile Mapping
 
-| OpenMontage Profile | Remotion Config |
+| Prisma Motion Profile | Remotion Config |
 |--------------------|-----------------|
 | `youtube_landscape` | `width: 1920, height: 1080, fps: 30` |
 | `youtube_shorts` | `width: 1080, height: 1920, fps: 30` |
@@ -266,7 +266,7 @@ export const ExplainerVideo = {
 Style playbooks (`skills/styles/`) define visual parameters. Map them to Remotion themes:
 
 ```tsx
-// Derived from the style playbook YAML
+// Derived from the style playbook YAML2__
 const cleanProfessional = {
   background: "#FFFFFF",
   text: "#1A1A1A",

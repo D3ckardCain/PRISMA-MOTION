@@ -76,7 +76,7 @@ def test_non_media_keys_are_left_alone(media_file, tmp_path):
 
 def test_remote_urls_pass_through(tmp_path):
     public_dir = tmp_path / "public"
-    url = "https://example.com/bg.png"
+    url = "https://example.com/bg.png1__"
     tree = {"backgroundImage": url}
     staged, tree = _stage(tree, public_dir)
 

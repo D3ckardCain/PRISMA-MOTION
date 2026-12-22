@@ -15,23 +15,23 @@ Preservar rutas y herramientas aprobadas; no generar geometría para evaluar.
 
 ## Fuentes y requisitos
 
-[README](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/README.md),
-[CLI package](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/packages/cli/package.json),
-[CLI manual](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/packages/cli/README.md):
+[README](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE2__),
+[CLI package](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE3__),
+[CLI manual](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE4__):
 Node^22.23.4 o ^24.22.1 o >=26.12.1, no simplemente Node22+. No repetir Node#26
 ni actualizarlo aquí; compatibilidad específica se comprobaría en otra fase.
 Editor ReactThreeFiber/WebGPU; soporte GPU/navegador efectivo y memoria no probados.
 CLI guarda proyectos en SQLite, runtime web aparte. Primer npx interactivo puede
 instalar globalmente, configurar y descargar: no es comprobación sin efectos.
 
-[MCP service](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/packages/cli/src/mcp-service.ts)
+[MCP service](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE5__)
 incluido en CLI crea servicio/token local; no requiere runtime web descargado.
 Un servicio comparte escena activa: un cliente agente activo, PASCAL_HOME/procesos
 separados si se requiere independencia. No activar dos conectores por plugin+manual.
 Token privado, identidad/version y ownership de PID no se publican ni se mezclan con
 sesión alojada. MCP que puede escribir no se considera diagnóstico de solo lectura.
 
-[IFC converter](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/packages/ifc-converter/README.md)
+[IFC converter](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE6__)
 convierte bytes a nodos/IDs/stats, con WebIFC WASM local configurable. Algunos
 elementos quedan imported-mesh, no paramétricos completos; ciertos pisos/habitaciones
 se derivan geométricamente. Mantener IDs/propiedades/origen y errores de conversión;
@@ -39,7 +39,7 @@ no reconstrucción BIM perfecta ni ingeniería/colisiones certificadas por impor
 
 ## Licencias, $0 y offline
 
-[MIT](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE)
+[MIT](https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE7__)
 de código: conservar avisos, revisar por paquete/modelos3D/fuentes/plugins/WASM.
 Pascal Next es preview alojado, experiencia no incluida íntegramente en release
 abierto. Medios de demo tienen CC-BY4 separado según README, no MIT ni contenido
@@ -49,7 +49,7 @@ y queda excluido, sin cuenta/clave/trial.
 Local puede ser $0 sin hosted. Primer arranque editor descarga runtime por versión,
 verificado contra digest del paquete; --runtime archive también verifica, directorio
 local se instala tal cual y requiere procedencia propia. Techo140MiB de smoke
-upstream no mide uso RAM/GPU. Offline exige CLI/runtime/assets/fuentes/plugins/WASM
+https://github.com/pascalorg/editor/blob/89deb6ac627643994f052a9e3bc9ca18310d447f/LICENSE1__
 presentes y egreso bloqueado; MCP local sin web no prueba editor completo offline.
 No herramientas/servicios creados ni actualizaciones ejecutadas.
 

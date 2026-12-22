@@ -34,7 +34,7 @@ def main():
                            QgsCoordinateTransform, QgsCoordinateTransformContext, QgsPointXY,
                            QgsNetworkAccessManager)
     from qgis.PyQt.QtNetwork import QNetworkAccessManager
-    profile = os.environ['OPENMONTAGE_QGIS_PROFILE']
+    profile = os.environ['PRISMA_MOTION_QGIS_PROFILE']
     QgsApplication.setPrefixPath(os.environ['QGIS_PREFIX_PATH'], True)
     app = QgsApplication([], False, profile)
     QgsApplication.setAuthDatabaseDirPath(profile)

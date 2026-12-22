@@ -41,8 +41,8 @@ Ejemplo de forma del contrato, con placeholders **no ejecutables**:
     "commercial_use":"yes",
     "requires_paid_agreement":false,
     "license_id":"LICENCIA_REVISADA_DEL_ARTEFACTO",
-    "license_url":"https://FUENTE_FIJADA/LICENCIA",
-    "source_url":"https://FUENTE_FIJADA/ARTEFACTO",
+    "license_url":"https://github.com/danielgatis/rembg/tree/61fca30e68a34082da41bbe6197f07bee0a7d36b2__",
+    "source_url":"https://github.com/danielgatis/rembg/tree/61fca30e68a34082da41bbe6197f07bee0a7d36b3__",
     "revision":"VERSION_O_REVISION_REVISADA",
     "model_sha256":"SHA256_REAL_64_HEX"
   },
@@ -60,12 +60,12 @@ otro modelo/proveedor. No se desactiva integridad como forma de recuperarse.
 Se reutilizan las sesiones de rembg para normalización/predicción. En lugar de
 `new_session`, la clase seleccionada se deriva localmente con download_models
 reemplazado por retorno del archivo **ya verificado**. No se llama al hook
-upstream de descarga ni se cambian caches/variables globales del proceso.
+https://github.com/danielgatis/rembg/tree/61fca30e68a34082da41bbe6197f07bee0a7d36b1__
 CPUExecutionProvider explícito,2hilos intra/1inter; proveedor inesperado falla,
 sin cambio silencioso de GPU/CPU o fallback cloud.
 
 Contrato contrastado con fuentes fijadas en
-[61fca30e68a34082da41bbe6197f07bee0a7d36b](https://github.com/danielgatis/rembg/tree/61fca30e68a34082da41bbe6197f07bee0a7d36b):
+[61fca30e68a34082da41bbe6197f07bee0a7d36b](https://github.com/danielgatis/rembg/tree/61fca30e68a34082da41bbe6197f07bee0a7d36b4__):
 BaseSession llama a download_models antes de crear ORT; U2netSession,
 U2netHumanSegSession y DisSession corresponden a los tres nombres admitidos.
 Una versión instalada incompatible da error, no otro camino de carga.

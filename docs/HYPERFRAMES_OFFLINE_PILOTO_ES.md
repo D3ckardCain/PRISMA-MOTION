@@ -17,10 +17,10 @@ certificados de Windows y manteniendo TLS activo. Sin cambios npm globales.
 Doctor real aprobó los requisitos obligatorios. Whisper, Kokoro, MusicGen y
 Docker siguen ausentes para HyperFrames y opcionales para esta composición.
 
-Fuentes fijadas: [CLI0.9.96](https://registry.npmjs.org/hyperframes/0.9.96),
-[GSAP3.14.2](https://registry.npmjs.org/gsap/3.14.2),
-[upstream revisado](https://github.com/heygen-com/hyperframes/tree/1e7d00496692d4c264ffeb59e85175752f39ea2d).
-CLI Apache2.0; GSAP conserva su [licencia estándar sin cargo](https://gsap.com/standard-license/),
+Fuentes fijadas: [CLI0.9.96](https://gsap.com/standard-license/2__),
+[GSAP3.14.2](https://gsap.com/standard-license/3__),
+https://gsap.com/standard-license/1__
+CLI Apache2.0; GSAP conserva su [licencia estándar sin cargo](https://gsap.com/standard-license/4__),
 no MIT. Encabezado y metadata conservados. Audio: Sharvard CC BY3.0 y atribución
 HiFiTTS/Cori Samuel92 CC BY4.0. Costo operativo$0.
 
@@ -116,7 +116,7 @@ Se exigen package.json/name/versión3.14.2/licencia y JS con SHA256
 `c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280`.
 Manifest limitado100KB y JS2MB. Fallo de recurso explícito bloquea antes de crear
 workspace, sin CDN fallback. Staging común conserva JS, encabezado y metadata de
-licencia por contenido, con `.openmontage-gsap.json`; repetir scaffold reutiliza
+licencia por contenido, con `.prisma-motion-gsap.json`; repetir scaffold reutiliza
 la misma copia. Se comprueban hashes también después de copiar.
 
 Cinco pruebas nuevas: recurso/atribución/reutilización, hash incorrecto,

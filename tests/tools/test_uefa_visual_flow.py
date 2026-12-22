@@ -5,7 +5,7 @@ from tools.graphics.sports_card import render
 
 
 def example():
-    sources=[{'url':f'https://compstats.uefa.com/v2/player-ranking?offset={n}','consultado_utc':'2026-11-20T00:00:00Z'} for n in (0,50)]
+    sources=[{'url':f'http://www.w3.org/2000/svg}metadata1__','consultado_utc':'2026-11-20T00:00:00Z'} for n in (0,50)]
     return {'fuente':'UEFA','tipo':'comparativa_jugadores','ready_for_script':True,'competicion':'champions',
             'alcance':{'competitionId':'1','seasonYear':2024,'phase':'TOURNAMENT'},'consultas':sources,
             'registros':[{'id':pid,'nombre':name,'estadisticas':{'goals':value},'fuente_estadisticas':deepcopy(source)}
@@ -14,10 +14,10 @@ def example():
 
 def test_uefa_comparison_uses_exact_row_sources_and_preserves_string_zero():
     root=ET.fromstring(render(example()))
-    texts=[x.text for x in root.findall('{http://www.w3.org/2000/svg}text')]
+    texts=[x.text for x in root.findall('{http://www.w3.org/2000/svg}metadata2__')]
     assert '0' in texts and '8' in texts
     assert any('UEFA' in text and '2024' in text for text in texts)
-    metadata=root.find('{http://www.w3.org/2000/svg}metadata').text
+    metadata=root.find('{http://www.w3.org/2000/svg}metadata3__').text
     assert 'offset=0' in metadata and 'offset=50' in metadata
 
 
@@ -39,7 +39,7 @@ def test_individual_uefa_card_png(tmp_path):
     assert result.success,result.error
     with Image.open(out) as image:
         assert image.size==(1080,1350)
-        assert 'original_report' in image.info['openmontage_evidence']
+        assert 'original_report' in image.info['prisma_motion_evidence']
 
 
 def test_individual_uefa_card_video_with_synthetic_data(tmp_path,monkeypatch):
@@ -62,7 +62,7 @@ def test_selected_goal_exports_from_partial_report_without_rewriting_evidence():
         record['estadisticas']['assists'] = None
     original = deepcopy(report)
     root = ET.fromstring(render(report, ['goals']))
-    evidence = json.loads(root.find('{http://www.w3.org/2000/svg}metadata').text)
+    evidence = json.loads(root.find('{http://www.w3.org/2000/svg}metadata4__').text)
     assert evidence['displayed_metrics'] == ['goals']
     assert evidence['original_report'] == original == report
     with pytest.raises(ValueError, match='Cifra ausente'):

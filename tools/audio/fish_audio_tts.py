@@ -41,7 +41,7 @@ class FishAudioTTS(BaseTool):
 
     dependencies = ["env:FISH_AUDIO_API_KEY"]
     install_instructions = (
-        "Set FISH_AUDIO_API_KEY to an API key from https://fish.audio/go-api/api-keys/\n"
+        "Set FISH_AUDIO_API_KEY to an API key from https://fish.audio/ar/blog/s2-1-pro-free-api/?articleLocale=en1__"
         "Create voice models in the fish.audio playground and pass their id as\n"
         "reference_id to reuse a cloned voice."
     )
@@ -218,12 +218,12 @@ class FishAudioTTS(BaseTool):
     quality_score = 0.9
     latency_p50_seconds = 6.0
 
-    API_URL = "https://api.fish.audio/v1/tts"
+    API_URL = "https://fish.audio/ar/blog/s2-1-pro-free-api/?articleLocale=en2__"
 
     # Approximate fish.audio pricing per UTF-8 byte of input text. fish bills by
     # bytes, not characters — matters for CJK/emoji where one char is 3-4 bytes.
     # Kept here (not pricing.yaml, which is fal-only) to mirror google_tts /
-    # doubao_tts. Verify against https://fish.audio pricing when refreshing.
+    # doubao_tts. Verify against https://fish.audio/ar/blog/s2-1-pro-free-api/?articleLocale=en3__ pricing when refreshing.
     _FALLBACK_RATES = {
         "s1": 0.000015,            # ~$15 / 1M bytes
         "s2-pro": 0.000015,        # ~$15 / 1M bytes
@@ -235,7 +235,7 @@ class FishAudioTTS(BaseTool):
     # s2.1-pro-free is a promotion, not a durable free tier: free API access runs
     # through August 31, 2026, subject to Fair Use, with no SLA/latency
     # guarantee, possible request retention, and commercial-use restrictions
-    # (https://fish.audio/ar/blog/s2-1-pro-free-api/?articleLocale=en). After the
+    # (https://fish.audio/ar/blog/s2-1-pro-free-api/?articleLocale=en4__). After the
     # window, cost planning falls back to the paid s2.1-pro rate.
     _S21_PRO_FREE_PROMO_END = date(2026, 8, 31)
 

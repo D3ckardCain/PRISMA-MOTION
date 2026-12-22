@@ -1,4 +1,4 @@
-"""The Remotion theme must be derived from the playbook's real schema keys.
+"""The Remotion theme must be derived from the playbook's real schema keys.1__
 
 `VideoCompose._build_theme_from_playbook` says it reads "a playbook's actual
 color values [...] not picked from a preset menu", but it read three keys the

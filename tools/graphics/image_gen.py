@@ -203,7 +203,7 @@ class ImageGen(BaseTool):
             payload["seed"] = seed
 
         response = requests.post(
-            "https://fal.run/fal-ai/flux/dev",
+            "https://fal.run/fal-ai/flux/dev1__",
             headers={"Authorization": f"Key {api_key}", "Content-Type": "application/json"},
             json=payload,
             timeout=120,

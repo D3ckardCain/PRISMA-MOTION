@@ -42,7 +42,7 @@ class VideoAnalyzer(BaseTool):
 
     dependencies = ["cmd:ffmpeg"]
     install_instructions = (
-        "Core: FFmpeg is required (https://ffmpeg.org/download.html)\n"
+        "Core: FFmpeg is required (https://1__)\n"
         "For URL downloads: pip install yt-dlp\n"
         "For YouTube transcripts: pip install youtube-transcript-api\n"
         "For local transcription: pip install faster-whisper\n"
@@ -126,7 +126,7 @@ class VideoAnalyzer(BaseTool):
 
     def _is_url(self, source: str) -> bool:
         """Check if source is a URL vs local file."""
-        return source.startswith(("http://", "https://", "www."))
+        return source.startswith(("https://2__", "https://3__", "www."))
 
     def _detect_platform(self, source: str) -> str:
         """Detect platform from URL."""

@@ -87,7 +87,7 @@
       "title": "Markdown Note: Model Links",
       "properties": {},
       "widgets_values": [
-        "Model links:\n\n[https://huggingface.co/Kijai/LongCat-Video_comfy](https://huggingface.co/Kijai/LongCat-Video_comfy)\n\nText encoder:\n\n[https://huggingface.co/Kijai/WanVideo_comfy/blob/main/umt5-xxl-enc-bf16.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/umt5-xxl-enc-bf16.safetensors)\n\nVAE:\n\n[https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan2_1_VAE_bf16.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan2_1_VAE_bf16.safetensors)"
+        "Model links:\n\n[https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png](https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png1__)\n\nText encoder:\n\n[https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png](https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png2__)\n\nVAE:\n\n[https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png](https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png3__)"
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -6586,7 +6586,7 @@
       "title": "Original example input image",
       "properties": {},
       "widgets_values": [
-        "[https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png](https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png)"
+        "[https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png](https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/girl.png4__)"
       ],
       "color": "#432",
       "bgcolor": "#653"

@@ -15,15 +15,15 @@ class Integration(unittest.TestCase):
   self.assertIn('official_uefa_live',ToolRegistry().register_module(official_uefa))
  def test_womens_champions_uses_its_own_official_context(self):
   tool = OfficialUEFA()
-  page = 'https://www.uefa.com/womenschampionsleague/history/'
+  page = 'https://compstats.uefa.com/ranking1__'
   config = """
 window.competitionFolder = 'wucl';
 window.competitionId = '28';
 window.currentSeason = 2027;
 window.apiKey = 'fixture';
-window.compStatsApiUrl = 'https://compstats.uefa.com/';
-window.compApiUrl = 'https://comp.uefa.com/';
-window.matchApiUrl = 'https://match.uefa.com/';
+window.compStatsApiUrl = 'https://compstats.uefa.com/ranking2__';
+window.compApiUrl = 'https://compstats.uefa.com/ranking3__';
+window.matchApiUrl = 'https://compstats.uefa.com/ranking4__';
 """
   with patch.object(tool.client.transport, 'get', return_value=Reply(config, page, 'fixture')) as get:
    context = tool.client.context('women_champions')
@@ -34,7 +34,7 @@ window.matchApiUrl = 'https://match.uefa.com/';
 
  def test_no_cached_statistics(self):
   t=self.tool();args={'action':'definitions','competition':'champions'}
-  with patch.dict('os.environ',{'OPENMONTAGE_ASSET_CACHE':'1'}),patch('lib.asset_cache.get_default_asset_cache',side_effect=AssertionError('Cache forbidden')):
+  with patch.dict('os.environ',{'PRISMA_MOTION_ASSET_CACHE':'1'}),patch('lib.asset_cache.get_default_asset_cache',side_effect=AssertionError('Cache forbidden')):
    a=t.execute(args);b=t.execute(args)
   self.assertTrue(a.success);self.assertTrue(b.success);self.assertNotEqual(a.data,b.data);self.assertFalse(b.from_cache);self.assertEqual(b.artifacts,[])
  def test_no_paths_accepted(self):
@@ -59,7 +59,7 @@ def test_player_id_batches_recover_metrics_without_combining_teams(monkeypatch):
  tool = OfficialUEFA()
  requests = []
  context = SimpleNamespace(competition='champions', competition_id='1', current_edition=2027,
-                           stats_url='https://compstats.uefa.com/')
+                           stats_url='https://compstats.uefa.com/ranking5__')
  monkeypatch.setattr(tool.client, 'context', lambda competition: context)
 
  def request(ctx, scope, player_id, metrics):
@@ -69,7 +69,7 @@ def test_player_id_batches_recover_metrics_without_combining_teams(monkeypatch):
    raise UEFAHTTPError(500)
   rows = [{'playerId': player_id, 'teamId': team, 'statistics': [
       {'name': metric, 'value': value} for metric in metrics]} for team, value in [('10', '0'), ('20', '2')]]
-  return rows, {'url': 'https://compstats.uefa.com/' + metrics[0], 'consultado_utc': '2026-11-20'}
+  return rows, {'url': 'https://compstats.uefa.com/ranking6__' + metrics[0], 'consultado_utc': '2026-11-20'}
 
  monkeypatch.setattr(tool.client, '_player_request', request)
  result = tool.execute({'action': 'player', 'competition': 'champions', 'edition': 2024,
@@ -104,7 +104,7 @@ def test_ranking_batches_preserve_order_and_join_by_player_and_team(monkeypatch)
   calls.append(metrics)
   if 'saves' in metrics:
    raise UEFAHTTPError(500)
-  source = {'url': 'https://compstats.uefa.com/' + metrics[0], 'consultado_utc': '2026-11-20'}
+  source = {'url': 'https://compstats.uefa.com/ranking7__' + metrics[0], 'consultado_utc': '2026-11-20'}
   entries = [('1', '10', 8), ('2', '20', 3)] if metrics == ['goals'] else [
       ('2', '20', 5), ('1', '999', 100), ('1', '10', 0)]
   return {'alcance': {**scope, 'metricas': metrics},
@@ -135,7 +135,7 @@ def test_player_history_batches_keep_season_and_team_separate(monkeypatch):
  tool = OfficialUEFA()
  calls = []
  context = SimpleNamespace(competition='champions', competition_id='1',
-                           stats_url='https://compstats.uefa.com/')
+                           stats_url='https://compstats.uefa.com/ranking8__')
  monkeypatch.setattr(tool.client, 'context', lambda competition: context)
 
  def api(ctx, base, endpoint, params):
@@ -174,7 +174,7 @@ def test_uefa_id_queries_share_definitions_and_metric_sources(monkeypatch):
 
  tool = OfficialUEFA()
  context = SimpleNamespace(competition='champions', competition_id='1', current_edition=2027,
-                           stats_url='https://compstats.uefa.com/')
+                           stats_url='https://compstats.uefa.com/ranking9__')
  preparations, endpoints = [], []
 
  def prepare(competition):
@@ -216,7 +216,7 @@ def test_standard_player_ranking_reuses_one_preparation_and_exposes_common_field
  from lib.football_statistics import add_standard_statistics
 
  tool = OfficialUEFA()
- origin = {'url': 'https://compstats.uefa.com/ranking', 'consultado_utc': '2026-11-20'}
+ origin = {'url': 'https://compstats.uefa.com/ranking10__', 'consultado_utc': '2026-11-20'}
  preparations, batches = [], []
 
  def prepare(*args):

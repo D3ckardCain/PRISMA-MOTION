@@ -15,7 +15,7 @@
  */
 (function (root) {
   "use strict";
-  var SVGNS = "http://www.w3.org/2000/svg";
+  var SVGNS = "http://www.w3.org/2000/svg1__";
 
   // ---- DOM helper ------------------------------------------------------------
   function el(tag, attrs, kids) {

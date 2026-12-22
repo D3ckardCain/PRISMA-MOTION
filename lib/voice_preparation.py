@@ -10,12 +10,12 @@ except ImportError:
 
 ROOT=Path(__file__).resolve().parents[1]
 def _model_root():
-    configured=os.environ.get('OPENMONTAGE_MODELS_ROOT')
+    configured=os.environ.get('PRISMA_MOTION_MODELS_ROOT')
     if configured:return Path(configured)
     candidates=[Path(value) for value in (
-        'I:/PESOS/OPENMONTAGE-IA/DESCARGAS_MODELOS',
+        'I:/PESOS/PRISMA_MOTION/DESCARGAS_MODELOS',
         'I:/PESOS/OPENMONTAJE-IA/DESCARGAS_MODELOS',
-        'C:/OPENMONTAGE-IA/DESCARGAS_MODELOS',
+        'C:/PRISMA_MOTION/DESCARGAS_MODELOS',
         'C:/OPENMONTAJE-IA/DESCARGAS_MODELOS',
     )]
     return next((path for path in candidates if path.is_dir()),candidates[0])
@@ -249,7 +249,7 @@ def catalog():
         if decoder_info['status']!='verified_cached':problems.append('Decoder V3 compartido: '+decoder_info['status'])
         if not cached_token(token):problems.append('Tokenizer compartido ausente/en cola o sin verificación; no duplicar descarga')
         if ve['status']!='verified_cached':problems.append('Voice encoder: '+ve['status'])
-        problems.extend(['Loader regional V3 no acreditado: el from_local upstream revisado carga s3gen.pt, no s3gen_v3.safetensors',
+        problems.extend(['Loader regional V3 no acreditado: el from_local upstream revisado carga s3gen.pt, no s3gen_v3.safetensors',1__
             'Código alternativo del Space requiere revisión de licencia/atribuciones y compatibilidad Windows antes de instalar/cargar',
             'Perth/referencia autorizada y entorno de inferencia aún no acreditados'])
         row=dict(id=key,locale=spec['locale'],language_id='es',revision=spec['revision'],license='MIT model card',

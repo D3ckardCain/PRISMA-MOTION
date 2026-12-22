@@ -22,7 +22,7 @@ Bundled example characters are **demo-only** — do not ship them as the user's 
 
 **A · Bundled character + preset motion — turnkey, no Docker (verified on Windows):**
 ```bash
-git clone --depth 1 https://github.com/facebookresearch/AnimatedDrawings.git && cd AnimatedDrawings
+git clone --depth 1 https://github.com/facebookresearch/AnimatedDrawings.git1__ && cd AnimatedDrawings
 # the repo pins Python 3.8 + old wheels; get 3.8 via uv:
 uv python install 3.8 && uv venv --python 3.8 .venv
 uv pip install --python .venv -e .

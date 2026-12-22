@@ -114,7 +114,7 @@
         "models": [
           {
             "name": "mochi_preview_bf16.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/mochi_preview_repackaged/resolve/main/split_files/diffusion_models/mochi_preview_bf16.safetensors?download=true",
+            "url": "https://comfyanonymous.github.io/ComfyUI_examples/mochi/1__",
             "directory": "diffusion_models"
           }
         ]
@@ -155,7 +155,7 @@
         "models": [
           {
             "name": "t5xxl_fp16.safetensors",
-            "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors?download=true",
+            "url": "https://comfyanonymous.github.io/ComfyUI_examples/mochi/2__",
             "directory": "text_encoders"
           }
         ]
@@ -195,7 +195,7 @@
         "models": [
           {
             "name": "mochi_vae.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/mochi_preview_repackaged/resolve/main/split_files/vae/mochi_vae.safetensors?download=true",
+            "url": "https://comfyanonymous.github.io/ComfyUI_examples/mochi/3__",
             "directory": "vae"
           }
         ]
@@ -431,7 +431,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "🛈 [Learn more about this workflow](https://comfyanonymous.github.io/ComfyUI_examples/mochi/)"
+        "🛈 [Learn more about this workflow](https://comfyanonymous.github.io/ComfyUI_examples/mochi/4__)"
       ],
       "color": "#432",
       "bgcolor": "#653"

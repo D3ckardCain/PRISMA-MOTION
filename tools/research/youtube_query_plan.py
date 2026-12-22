@@ -26,7 +26,7 @@ def plan(inputs):
         'batch_request_limit':inputs.get('max_requests',300) if len({q.strip() for q in inputs['queries']})>1 else None,'remaining_project_quota':None,
         'quota_model':{'search_bucket':'Search Queries','search_list_calls_upper_bound':search,
             'other_read_units_upper_bound':channels+playlists+videos,
-            'official_reference':'https://developers.google.com/youtube/data/determine_quota_cost'},
+            'official_reference':'https://developers.google.com/youtube/data/determine_quota_cost1__'},
         'notes':['Límite superior, no consumo real ni cuota restante del proyecto.',
                  'La paginación, los candidatos descartados y el límite del lote pueden reducir las solicitudes.',
                  'El límite de solicitudes del lote solo se aplica al endpoint de búsquedas por lote.',

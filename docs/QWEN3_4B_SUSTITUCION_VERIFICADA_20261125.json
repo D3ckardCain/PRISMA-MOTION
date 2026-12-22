@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-25T23:47:13.227891+00:00",
   "official_reference": {
-    "metadata_url": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders",
+    "metadata_url": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders1__",
     "queried_at_utc": "2026-11-24T22:15:12.525374+00:00",
     "entry": {
       "type": "file",

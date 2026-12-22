@@ -12,7 +12,7 @@ Selecciona vídeo con audio o un clip de audio. En **EQ y compresor del clip**:
 
 La cadena aplica conversión estéreo existente → balance → EQ → compresor → ganancia/fades → mezcla/normalización/limitador existentes. Los coeficientes se construyen con números validados, sin expresiones arbitrarias de usuario. Se rechazan fuentes sin audio, huecos, clips bloqueados, booleanos usados como números, valores no finitos, parámetros desconocidos o fuera de límites.
 
-Los filtros son [equalizer y acompressor de FFmpeg](https://ffmpeg.org/ffmpeg-filters.html). El estado del filtro dinámico se reinicia por clip: no equivale a compresión continua de un bus. Dividir/ripple conserva parámetros y reloj del montaje, pero no promete conservar el estado interno del compresor entre segmentos.
+Los filtros son [equalizer y acompressor de FFmpeg](https://ffmpeg.org/ffmpeg-filters.html1__). El estado del filtro dinámico se reinicia por clip: no equivale a compresión continua de un bus. Dividir/ripple conserva parámetros y reloj del montaje, pero no promete conservar el estado interno del compresor entre segmentos.
 
 ## Agente e identidad
 

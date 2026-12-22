@@ -22,8 +22,8 @@ from typing import Any, Optional
 from .base import Candidate, SearchFilters
 
 
-_VIDEO_SEARCH_URL = "https://api.pexels.com/videos/search"
-_IMAGE_SEARCH_URL = "https://api.pexels.com/v1/search"
+_VIDEO_SEARCH_URL = "https://www.pexels.com/video/aerial-view-of-city-at-night-3571264/1__"
+_IMAGE_SEARCH_URL = "https://www.pexels.com/video/aerial-view-of-city-at-night-3571264/2__"
 _PEXELS_LICENSE = "Pexels License (free, no attribution required)"
 
 
@@ -41,7 +41,7 @@ class PexelsSource:
     priority = 10
     install_instructions = (
         "Set PEXELS_API_KEY in .env to enable Pexels stock search "
-        "(free key at https://www.pexels.com/api/)."
+        "(free key at https://www.pexels.com/video/aerial-view-of-city-at-night-3571264/3__)."
     )
     supports = {"video": True, "image": True}
 
@@ -105,7 +105,7 @@ class PexelsSource:
         if not key:
             raise RuntimeError(
                 "PEXELS_API_KEY not set. Get a free key at "
-                "https://www.pexels.com/api/ and add it to .env."
+                "https://www.pexels.com/video/aerial-view-of-city-at-night-3571264/4__ and add it to .env."
             )
         return {"Authorization": key}
 
@@ -275,7 +275,7 @@ def _slug_tags_from_url(url: str) -> str:
     Pexels video JSON does not expose tags or descriptions reliably,
     but the landing URL is a slug like::
 
-        https://www.pexels.com/video/aerial-view-of-city-at-night-3571264/
+        https://www.pexels.com/video/aerial-view-of-city-at-night-3571264/5__
 
     The slug is the closest thing to keywords the API gives us, and it
     matches what the uploader described the clip as. We strip the

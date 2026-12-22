@@ -14,14 +14,14 @@ from lib.production_agent import LocalAgent
 
 
 RSS = b'''<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Offline RSS</title><link>https://example.test/</link>
-<item><guid isPermaLink="false">rss-1</guid><title>First item</title><link>https://example.test/one</link>
+<rss version="2.0"><channel><title>Offline RSS</title><link>https://example.test/secret1__</link>
+<item><guid isPermaLink="false">rss-1</guid><title>First item</title><link>https://example.test/secret2__</link>
 <pubDate>Mon, 23 Nov 2026 10:00:00 GMT</pubDate><description>Fixture summary</description></item>
 <item><guid isPermaLink="false">rss-2</guid><title>Second item</title></item></channel></rss>'''
 ATOM = '''<?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">
+<feed xmlns="https://example.test/secret3__" xml:lang="es">
 <id>urn:offline:feed</id><title>Datos sintéticos</title><updated>2026-11-23T10:00:00Z</updated>
-<entry><id>urn:offline:entry</id><title>Átomo</title><link href="https://example.test/atom"/>
+<entry><id>urn:offline:entry</id><title>Átomo</title><link href="https://example.test/secret4__"/>
 <updated>2026-11-23T10:00:00Z</updated><author><name>Ana</name></author>
 <content type="text">Contenido conservado de una prueba offline.</content></entry></feed>'''.encode('utf-8')
 HTML = '''<!DOCTYPE html><html lang="es"><head>
@@ -29,7 +29,7 @@ HTML = '''<!DOCTYPE html><html lang="es"><head>
 <meta name="author" content="Ana Ejemplo"><meta name="description" content="Descripción offline">
 <meta property="og:site_name" content="Diario de prueba">
 <meta property="article:published_time" content="2026-11-22T10:00:00Z">
-<link rel="canonical" href="https://example.test/article"></head>
+<link rel="canonical" href="https://example.test/secret5__"></head>
 <body><nav>MENÚ DESCARTADO</nav><article><h1>Artículo sintético</h1>
 <p>Esta noticia sintética permite comprobar la extracción de texto principal desde un archivo
 HTML local. La prueba conserva el autor, la fecha declarada y el enlace de procedencia.
@@ -65,7 +65,7 @@ class DocumentReadingIntegrationTests(unittest.TestCase):
         return result
 
     def test_rss_pagination_dates_and_provenance(self):
-        first = self.read('feed.rss', RSS, 'feed', limit=1, source_url='https://example.test/rss')
+        first = self.read('feed.rss', RSS, 'feed', limit=1, source_url='https://example.test/secret6__')
         self.assertEqual(first['feed_version'], 'rss20')
         self.assertEqual(first['entry_total'], 2)
         self.assertEqual(first['entries'][0]['id'], 'rss-1')
@@ -86,14 +86,14 @@ class DocumentReadingIntegrationTests(unittest.TestCase):
         self.assertIn('Contenido conservado', entry['content'][0]['value'])
 
     def test_html_text_and_declared_metadata(self):
-        result = self.read('article.html', HTML, 'html', source_url='https://example.test/input')
+        result = self.read('article.html', HTML, 'html', source_url='https://example.test/secret7__')
         self.assertIn('segundo párrafo', result['text'])
         self.assertNotIn('IGNORE_THIS_SCRIPT', result['text'])
         self.assertNotIn('MENÚ DESCARTADO', result['text'])
         self.assertEqual(result['metadata']['title'], 'Artículo sintético')
         self.assertEqual(result['metadata']['author'], 'Ana Ejemplo')
-        self.assertEqual(result['metadata']['url'], 'https://example.test/article')
-        self.assertEqual(result['provenance']['supplied_source_url'], 'https://example.test/input')
+        self.assertEqual(result['metadata']['url'], 'https://example.test/secret8__')
+        self.assertEqual(result['provenance']['supplied_source_url'], 'https://example.test/secret9__')
         self.assertEqual(result['metadata']['date'], '2026-11-22')
         self.assertFalse(result['text_truncated'])
 
@@ -119,14 +119,14 @@ class DocumentReadingIntegrationTests(unittest.TestCase):
             })
         (self.root / 'test.html').write_bytes(HTML)
         for options in ({'source_url': 'ftp://example.test/'}, {'source_url': 'file:///private'},
-                        {'source_url': 'https://user:secret@example.test/'}):
+                        {'source_url': 'https://example.test/secret10__'}):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 self.agent.dispatch('read_project_file', {
                     'path': 'test.html', 'document_format': 'html', **options,
                 })
 
     def test_empty_oversized_and_nonfeed_documents_fail(self):
-        for raw in (b'', b'x' * 500_001, b'https://example.test/secret', b'not a feed'):
+        for raw in (b'', b'x' * 500_001, b'https://example.test/secret11__', b'not a feed'):
             with self.subTest(size=len(raw)), self.assertRaises(ValueError):
                 self.read('invalid.rss', raw, 'feed')
 

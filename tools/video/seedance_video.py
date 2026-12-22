@@ -39,7 +39,7 @@ class SeedanceVideo(BaseTool):
     dependencies = []
     install_instructions = (
         "Set FAL_KEY to your fal.ai API key.\n"
-        "  Get one at https://fal.ai/dashboard/keys"
+        "  Get one at https://queue.fal.run/{model_path}1__"
     )
     agent_skills = ["seedance-2-0", "seedance-2-5", "ai-video-gen"]
 
@@ -330,7 +330,7 @@ class SeedanceVideo(BaseTool):
 
         try:
             submit_resp = requests.post(
-                f"https://queue.fal.run/{model_path}",
+                f"https://queue.fal.run/{model_path}2__",
                 headers=headers,
                 json=payload,
                 timeout=30,

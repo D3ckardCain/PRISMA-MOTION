@@ -11,7 +11,7 @@ COMFYUI_SETUP_OFFER: dict[str, Any] = {
     "kind": "local_server",
     "fix_complexity": "1-minute env-var if ComfyUI is already running; otherwise local install",
     "env_var": "COMFYUI_SERVER_URL",
-    "default_url": "http://localhost:8188",
+    "default_url": "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/1__",
     "health_check": "GET /system_stats",
     "what_it_unlocks": [
         "free local image generation through ComfyUI workflows",
@@ -36,26 +36,26 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
             "quantization": "INT8 ConvRot",
             "destination_hint": "ComfyUI/models/diffusion_models/",
-            "download_url": "https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/diffusion_models",
+            "download_url": "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/2__",
         },
         {
             "role": "text_encoder",
             "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
             "quantization": "NVFP4 AWQ",
             "destination_hint": "ComfyUI/models/text_encoders/",
-            "download_url": "https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/text_encoders",
+            "download_url": "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/3__",
         },
         {
             "role": "video_vae",
             "name": "minimax_h3_video_vae_fp16.safetensors",
             "destination_hint": "ComfyUI/models/vae/",
-            "download_url": "https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae",
+            "download_url": "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/4__",
         },
         {
             "role": "audio_vae",
             "name": "minimax_h3_audio_vae_fp32.safetensors",
             "destination_hint": "ComfyUI/models/vae/",
-            "download_url": "https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae",
+            "download_url": "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/5__",
         },
     ],
     "flux2-txt2img": [
@@ -65,7 +65,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "NVFP4",
             "destination_hint": "ComfyUI/models/diffusion_models/",
             "download_url": (
-                "https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/6__"
             ),
         },
         {
@@ -74,7 +74,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "FP4 mixed",
             "destination_hint": "ComfyUI/models/text_encoders/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/flux2-dev/tree/main/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/7__"
                 "split_files/text_encoders"
             ),
         },
@@ -83,7 +83,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "name": "flux2-vae.safetensors",
             "destination_hint": "ComfyUI/models/vae/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/flux2-dev/blob/main/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/8__"
                 "split_files/vae/flux2-vae.safetensors"
             ),
         },
@@ -95,7 +95,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "FP8",
             "destination_hint": "ComfyUI/models/text_encoders/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/9__"
                 "tree/main/split_files/text_encoders"
             ),
         },
@@ -105,7 +105,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "FP8",
             "destination_hint": "ComfyUI/models/diffusion_models/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/10__"
                 "blob/main/split_files/diffusion_models/"
                 "wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors"
             ),
@@ -116,7 +116,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "FP8",
             "destination_hint": "ComfyUI/models/diffusion_models/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/11__"
                 "tree/main/split_files/diffusion_models"
             ),
         },
@@ -125,7 +125,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "name": "wan_2.1_vae.safetensors",
             "destination_hint": "ComfyUI/models/vae/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/12__"
                 "tree/main/split_files/vae"
             ),
         },
@@ -135,7 +135,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "strength_model": 1.0,
             "destination_hint": "ComfyUI/models/loras/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/13__"
                 "tree/main/split_files/loras"
             ),
         },
@@ -145,7 +145,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "strength_model": 1.0,
             "destination_hint": "ComfyUI/models/loras/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/14__"
                 "tree/main/split_files/loras"
             ),
         },
@@ -157,7 +157,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "FP8",
             "destination_hint": "ComfyUI/models/text_encoders/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/15__"
                 "tree/main/split_files/text_encoders"
             ),
         },
@@ -167,7 +167,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "FP8",
             "destination_hint": "ComfyUI/models/diffusion_models/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/16__"
                 "blob/main/split_files/diffusion_models/"
                 "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors"
             ),
@@ -178,7 +178,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "quantization": "FP8",
             "destination_hint": "ComfyUI/models/diffusion_models/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/17__"
                 "tree/main/split_files/diffusion_models"
             ),
         },
@@ -187,7 +187,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "name": "wan_2.1_vae.safetensors",
             "destination_hint": "ComfyUI/models/vae/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/18__"
                 "tree/main/split_files/vae"
             ),
         },
@@ -197,7 +197,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "strength_model": 1.0,
             "destination_hint": "ComfyUI/models/loras/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/19__"
                 "tree/main/split_files/loras"
             ),
         },
@@ -207,7 +207,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "strength_model": 1.0,
             "destination_hint": "ComfyUI/models/loras/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/20__"
                 "tree/main/split_files/loras"
             ),
         },
@@ -218,7 +218,7 @@ BUNDLED_MODEL_STACKS: dict[str, list[dict[str, Any]]] = {
             "name": "ace_step_v1_3.5b.safetensors",
             "destination_hint": "ComfyUI/models/checkpoints/",
             "download_url": (
-                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/"
+                "https://huggingface.co/Comfy-Org/ACE-Step_ComfyUI_repackaged/21__"
                 "blob/main/all_in_one/ace_step_v1_3.5b.safetensors"
             ),
         },

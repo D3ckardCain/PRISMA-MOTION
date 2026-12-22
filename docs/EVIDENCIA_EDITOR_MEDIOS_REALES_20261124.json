@@ -298,7 +298,7 @@
     }
   ],
   "live_studio_api": {
-    "url": "http://127.0.0.1:4750/api/studio/editor/projects",
+    "url": "http://127.0.0.1:4750/api/studio/editor/projects1__",
     "http_status": 404,
     "pid": 45692,
     "restart_rejected": "automatic approval review: blocked by policy",
@@ -309,7 +309,7 @@
     "status": "real_backend_passed_live_UI_and_listening_unverified",
     "preview_reused_after_save": true,
     "edit_sha256": "36a6a6db842675a477c8e01ef9027eaa3d97a86d8044a85e54c32d6156c3422f",
-    "output": "C:\\OPENMONTAGE-IA\\projects\\_qa-editor92-real-20261124-a\\projects\\edit-45a71ad12712\\assets\\editor-renders\\350262f4104d4d89a529be13e1171648\\montage.mp4",
+    "output": "C:\\PRISMA_MOTION\\projects\\_qa-editor92-real-20261124-a\\projects\\edit-45a71ad12712\\assets\\editor-renders\\350262f4104d4d89a529be13e1171648\\montage.mp4",
     "before_revision": 23,
     "after_save_revision": 24,
     "revision": 25,

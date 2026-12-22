@@ -57,7 +57,7 @@ def test_request_budget_is_enforced_before_each_api_call(monkeypatch,limit,compl
 def test_validate_entire_batch_before_requesting(monkeypatch):
     def fail():raise AssertionError('No requests allowed')
     monkeypatch.setattr('tools.research.youtube_channel_batch.ChannelSearch',fail)
-    result=YouTubeChannelBatch().execute({'queries':['valid','https://evil.invalid/@x']})
+    result=YouTubeChannelBatch().execute({'queries':['valid','https://evil.invalid/@x1__']})
     assert not result.success and result.data=={}
 
 

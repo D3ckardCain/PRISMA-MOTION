@@ -1,4 +1,4 @@
-"""Shared Google service-account authentication for OpenMontage tools.
+"""Shared Google service-account authentication for Prisma Motion tools.
 
 Lets the Google provider tools (``google_tts``, ``google_imagen``)
 authenticate with a service-account JSON key file via OAuth Bearer tokens —
@@ -16,7 +16,7 @@ import os
 from typing import Any
 
 # Broad scope that covers Cloud Text-to-Speech and Vertex AI prediction.
-CLOUD_PLATFORM_SCOPE = "https://www.googleapis.com/auth/cloud-platform"
+CLOUD_PLATFORM_SCOPE = "https://www.googleapis.com/auth/cloud-platform1__"
 
 
 def resolve_google_location(location: str | None = None) -> str:

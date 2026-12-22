@@ -53,7 +53,7 @@ def task_server(drop_first=True, first_status=None):
     thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
     thread.start()
     try:
-        yield f"http://127.0.0.1:{server.server_port}", receipts
+        yield f"http://127.0.0.1:{server.server_port}1__", receipts
     finally:
         server.shutdown()
         server.server_close()

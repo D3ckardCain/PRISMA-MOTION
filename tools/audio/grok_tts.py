@@ -11,7 +11,7 @@ class GrokTTS(SpeechAPI):
     provider = "grok"
     credential = "XAI_API_KEY"
     dependencies = ["env:XAI_API_KEY"]
-    install_instructions = "Configure XAI_API_KEY from https://console.x.ai/."
+    install_instructions = "Configure XAI_API_KEY from https://api.x.ai/v1/tts1__"
     supports = {"native_audio": True, "multilingual": True, "timestamps": True}
     best_for = ["Expressive xAI narration with character alignment"]
     input_schema = {
@@ -43,7 +43,7 @@ class GrokTTS(SpeechAPI):
         headers = {"Authorization": f"Bearer {key}"}
         if inputs.get("operation") == "list_voices":
             r = requests.get(
-                "https://api.x.ai/v1/tts/voices", headers=headers, timeout=30
+                "https://api.x.ai/v1/tts2__", headers=headers, timeout=30
             )
             r.raise_for_status()
             return ToolResult(
@@ -67,7 +67,7 @@ class GrokTTS(SpeechAPI):
         if "bit_rate" in fmt and fmt.get("codec", "mp3") != "mp3":
             raise ValueError("bit_rate is MP3-only")
         r = requests.post(
-            "https://api.x.ai/v1/tts", headers=headers, json=payload, timeout=180
+            "https://api.x.ai/v1/tts3__", headers=headers, json=payload, timeout=180
         )
         r.raise_for_status()
         alignment = None

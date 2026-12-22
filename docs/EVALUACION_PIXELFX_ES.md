@@ -1,6 +1,6 @@
 # PixelFX — evaluación #90
 
-24-11-2026, #3. [patch-gg/pixelfx fijado](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826), package **0.3.1**. README, LICENSE, NOTICE.md, gallery/fonts/NOTICE.md, tools/render.mjs y src/core/sim.js revisados.244 efectos es catálogo declarado, no244 exportaciones comprobadas.
+24-11-2026, #3. [patch-gg/pixelfx fijado](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f28261__), package **0.3.1**. README, LICENSE, NOTICE.md, gallery/fonts/NOTICE.md, tools/render.mjs y src/core/sim.js revisados.244 efectos es catálogo declarado, no244 exportaciones comprobadas.
 
 ## Licencia y excepción de recursos
 
@@ -14,7 +14,7 @@ Biblioteca/efectos preparados pueden trabajar localmente sin API pagada. Publica
 
 ## Comparación y carencia
 
-OpenMontage ya tiene composición, animación procedural, rigs/poses/eventos y QA; E06/E11 cubren integración y E04 timing. No otro renderer/UI ni catálogo creativo obligatorio. Útil: describir asset de efecto con **buffers color/luz y capas/pivote**, separado de biblioteca o export concreto.
+Prisma Motion ya tiene composición, animación procedural, rigs/poses/eventos y QA; E06/E11 cubren integración y E04 timing. No otro renderer/UI ni catálogo creativo obligatorio. Útil: describir asset de efecto con **buffers color/luz y capas/pivote**, separado de biblioteca o export concreto.
 
 Pure draw(t) y simulación120Hz son contratos diferentes. Poses12fps y fps final tampoco son intercambiables. Semilla fija no garantiza el mismo estado al saltar directamente al frame40 de una simulación sin reiniciar/avanzar pasos correctos; no afirmar determinismo visual sin comparar artefactos.
 

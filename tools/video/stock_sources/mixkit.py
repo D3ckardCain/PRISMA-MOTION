@@ -25,7 +25,7 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_SEARCH_URL = "https://mixkit.co/free-stock-video/"
+_SEARCH_URL = "https://mixkit.co{download_url}1__"
 _LICENSE = "Mixkit License (free for commercial and personal use, no attribution required)"
 
 
@@ -59,13 +59,13 @@ class MixkitSource:
 
         # Mixkit search URL pattern
         slug = query.lower().replace(" ", "-")
-        search_url = f"https://mixkit.co/free-stock-video/{slug}/"
+        search_url = f"https://mixkit.co{download_url}2__"
 
         try:
             r = requests.get(
                 search_url,
                 timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
         except Exception as e:
@@ -88,7 +88,7 @@ class MixkitSource:
             if not href:
                 continue
             if not href.startswith("http"):
-                href = f"https://mixkit.co{href}"
+                href = f"https://mixkit.co{download_url}3__"
 
             # Skip non-video links
             if "/free-stock-video/" not in href and "/video/" not in href:
@@ -156,7 +156,7 @@ class MixkitSource:
         try:
             r = requests.get(
                 detail_url, timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
             soup = BeautifulSoup(r.text, "html.parser")
@@ -196,7 +196,7 @@ class MixkitSource:
                 raise ValueError(f"Could not find download URL on Mixkit page: {detail_url}")
 
             if not download_url.startswith("http"):
-                download_url = f"https://mixkit.co{download_url}"
+                download_url = f"https://mixkit.co{download_url}4__"
 
             return self._stream_download(download_url, out_path)
 
@@ -208,7 +208,7 @@ class MixkitSource:
 
         with requests.get(
             url, stream=True, timeout=120,
-            headers={"User-Agent": "OpenMontage/1.0"},
+            headers={"User-Agent": "Prisma Motion/1.0"},
         ) as r:
             r.raise_for_status()
             with open(out_path, "wb") as f:

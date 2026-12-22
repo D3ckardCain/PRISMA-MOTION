@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $prepare = Join-Path $PSScriptRoot '../../scripts/prepare_windows_studio.ps1'
-$temp = Join-Path ([IO.Path]::GetTempPath()) ('openmontage-test-' + [guid]::NewGuid().ToString('N'))
+$temp = Join-Path ([IO.Path]::GetTempPath()) ('prisma-motion-test-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $temp | Out-Null
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -9,13 +9,13 @@ function Make-Archive([string]$Name, [bool]$Missing, [bool]$Traversal) {
     $path = Join-Path $temp "$Name.zip"
     $zip = [IO.Compression.ZipFile]::Open($path, [IO.Compression.ZipArchiveMode]::Create)
     try {
-        foreach ($file in @('OPENMONTAGE_ESTUDIO.cmd', 'backlot/server.py', 'lib/production_studio.py', 'requirements.txt')) {
-            if ($Missing -and $file -eq 'OPENMONTAGE_ESTUDIO.cmd') { continue }
-            $entry = $zip.CreateEntry("OPENMONTAGE-IA-$revision/$file")
+        foreach ($file in @('PRISMA_MOTION_ESTUDIO.cmd', 'backlot/server.py', 'lib/production_studio.py', 'requirements.txt')) {
+            if ($Missing -and $file -eq 'PRISMA_MOTION_ESTUDIO.cmd') { continue }
+            $entry = $zip.CreateEntry("PRISMA_MOTION-$revision/$file")
             $writer = New-Object IO.StreamWriter($entry.Open())
             $writer.Write('fixture'); $writer.Dispose()
         }
-        if ($Traversal) { $null = $zip.CreateEntry("OPENMONTAGE-IA-$revision/../../escape.txt") }
+        if ($Traversal) { $null = $zip.CreateEntry("PRISMA_MOTION-$revision/../../escape.txt") }
     } finally { $zip.Dispose() }
     return $path
 }
@@ -43,6 +43,6 @@ try {
         Assert (-not (Test-Path $badDest)) "Failed copy left target: $case"
     }
     Assert (-not (Test-Path (Join-Path $temp 'escape.txt'))) 'Traversal escaped'
-    Assert (@(Get-ChildItem $temp -Filter '.openmontage-preparacion-*').Count -eq 0) 'Staging leaked'
+    Assert (@(Get-ChildItem $temp -Filter '.prisma-motion-preparacion-*').Count -eq 0) 'Staging leaked'
     Write-Host 'PASS: source copy, receipt, Blender binding, existing target, missing launcher, traversal, cleanup.'
 } finally { Remove-Item -LiteralPath $temp -Recurse -Force }

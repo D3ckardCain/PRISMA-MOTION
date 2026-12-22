@@ -18,9 +18,9 @@ otro cortador ni duplicar escena por proveedor.
 
 ## Fuentes, licencias y requisitos
 
-[README](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/README.md),
-[pyproject](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/pyproject.toml)
-y [versión](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/__init__.py):
+[README](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py1__),
+[pyproject](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py2__)
+y [versión](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py3__):
 Python>=3.10, NumPy/OpenCV y extras según backend; PyAV>=9.2 opcional. Variantes
 headless/normal comparten namespace: no coinstalar indiscriminadamente OpenCV o
 paquetes que sobrescriban archivos. Windows MSI/ZIP puede incluir Python/binarios:
@@ -28,15 +28,15 @@ no extraer ni duplicar lo preparado; librería aislada solo en fase posterior.
 FFmpeg/mkvmerge necesarios para splitting, no convertirlos en requisito de todos
 los análisis ni ejecutar split_video_ffmpeg durante diagnóstico.
 
-[LICENSE BSD3](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/LICENSE)
+[LICENSE BSD3](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py4__)
 exige avisos/no endorsement y
-[THIRD-PARTY](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/THIRD-PARTY.md)
+[THIRD-PARTY](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py5__)
 distingue OpenCV, NumPy, PyAV, FFmpeg, mkvmerge/GPL y Python incluido. Wrapper BSD
 no licencia todos los codecs ni medios de entrada. No código copiado.
 
-[AdaptiveDetector](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/adaptive_detector.py)
+[AdaptiveDetector](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py6__)
 usa ventana/ratio y mínimo de escena; emite corte retrasado respecto del frame
-procesado. [ThresholdDetector](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py)
+procesado. [ThresholdDetector](https://github.com/Breakthrough/PySceneDetect/blob/a696070d1a30d81b35ba9aff89de50eb80696f04/scenedetect/detectors/threshold_detector.py7__)
 usa intensidad para fundidos. Movimiento deportivo, flashes y disoluciones pueden
 inducir falsos positivos; parámetros no son universales. FPS racional y PTS/VFR
 requieren trazabilidad: no reconstruir reloj real siempre con frame/fps nominal.

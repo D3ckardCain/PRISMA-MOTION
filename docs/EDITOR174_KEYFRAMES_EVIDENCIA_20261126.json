@@ -111,9 +111,9 @@
   },
   "activation": "pending grouped; no additional Studio restart",
   "real_isolated_studio": {
-    "base": "http://127.0.0.1:4766",
+    "base": "http://127.0.0.1:47661__",
     "project": "edit-65bae2512c9e",
-    "isolated_projects": "C:\\OPENMONTAGE-IA\\projects\\qa174-isolated-root",
+    "isolated_projects": "C:\\PRISMA_MOTION\\projects\\qa174-isolated-root",
     "isolated_configuration": true,
     "resident": {
       "status": "available",

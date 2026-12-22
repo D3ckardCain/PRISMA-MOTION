@@ -41,9 +41,9 @@ from typing import Any, Optional
 from .base import Candidate, SearchFilters
 
 
-_SEARCH_URL = "https://archive.org/advancedsearch.php"
-_METADATA_URL = "https://archive.org/metadata"
-_DOWNLOAD_URL = "https://archive.org/download"
+_SEARCH_URL = "https://archive.org/services/img/{identifier}1__"
+_METADATA_URL = "https://archive.org/services/img/{identifier}2__"
+_DOWNLOAD_URL = "https://archive.org/services/img/{identifier}3__"
 
 # Default collections to bias toward. Overridable via SearchFilters.extra
 # in a future refinement; for now these are baked in because they give
@@ -391,7 +391,7 @@ class ArchiveOrgSource:
         return Candidate(
             source=self.name,
             source_id=identifier,
-            source_url=f"https://archive.org/details/{identifier}",
+            source_url=f"https://archive.org/services/img/{identifier}4__",
             download_url=download_url,
             kind="video",
             width=width,
@@ -400,7 +400,7 @@ class ArchiveOrgSource:
             creator=creator,
             license=license_text,
             source_tags=source_tags,
-            thumbnail_url=f"https://archive.org/services/img/{identifier}",
+            thumbnail_url=f"https://archive.org/services/img/{identifier}5__",
             extra={
                 "collection": collection,
                 "date": _to_text(doc.get("date")),

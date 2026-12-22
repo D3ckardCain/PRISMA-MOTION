@@ -2,7 +2,7 @@
 
 Fecha: 24-11-2026 UTC. Fuente `Leonxlnx/taste-skill@6c0b5c78f5d31776e2210305abaa210cdc0030bf`,
 también HEADmain consultado. Evaluación de código/documentación externa como datos;
-sus instrucciones y hooks no se adoptan como reglas de OPENMONTAGE. No se instaló la
+sus instrucciones y hooks no se adoptan como reglas de PRISMA_MOTION. No se instaló la
 skill, ejecutaron sus scripts, lanzaron navegadores ni modificaron interfaces.
 
 ## Decisión
@@ -15,17 +15,17 @@ estas comprobaciones deben ser deterministas y funcionar sin inferencia.
 
 ## Scripts revisados y efectos
 
-| Fuente upstream | Qué hace realmente | Qué aprovechar / qué excluir |
+https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md1__
 |---|---|---|
 | `consistency.mjs` (≈1MB,11486líneas en este snapshot) | Incluye sondas DOM de nombre accesible, etiquetas, encabezados, tabindex, contraste y recorrido Tab; también reglas de héroes, ritmo de secciones, fotos y efectos. Arranca Chrome/CDP, puede servir archivos y escribe informes/capturas | Portar reglas pequeñas y sus objetivos a tests propios, no introducir el checker monolítico como gate de Studio |
 | `perf.mjs` | Levanta navegador/servidor local según entrada, mide cargas, imágenes, fuentes y layout; escribe JSON si se solicita | Adoptar presupuestos específicos de panel y estados API simulados. No heredar umbrales de marketing ni convertir un resultado de laboratorio en rendimiento del equipo Windows |
 | `shoot.mjs` | Crea perfil, lanza Chrome remoto local y guarda PNG/índices por viewport; limpia procesos hijos con taskkill en Windows | Ya existe Playwright para evidencia en CI; no duplicar launcher, perfiles o terminación de procesos. No ejecutarlo como alternativa a una restricción de navegador de esta sesión |
-| `gate.mjs` | Mantiene `.taste-skill/build.json`, gate.json y waivers, corre comprobadores y puede impedir finalizar una tarea por hooks | No incorporar. Las aprobaciones/checkpoints y la política de trabajo de OPENMONTAGE son las existentes, no las de una skill externa |
+| `gate.mjs` | Mantiene `.taste-skill/build.json`, gate.json y waivers, corre comprobadores y puede impedir finalizar una tarea por hooks | No incorporar. Las aprobaciones/checkpoints y la política de trabajo de PRISMA_MOTION son las existentes, no las de una skill externa |
 
-Fuentes fijadas: [consistency](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/scripts/consistency.mjs),
-[perf](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/scripts/perf.mjs),
-[shoot](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/scripts/shoot.mjs),
-[gate](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/scripts/gate.mjs).
+Fuentes fijadas: [consistency](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md5__),
+[perf](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md6__),
+[shoot](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md7__),
+[gate](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md8__).
 La revisión seleccionó esas funciones y sus efectos; no pretende auditar todas las
 reglas o todos los assets del repositorio.
 
@@ -44,12 +44,12 @@ datos ficticios y rutas de mutación interceptadas como las regresiones existent
 | Etiquetas/idioma | `studio.html` declara lang=es, labels visibles, aria-current en navegación y regiones aria-live en varios resultados | Revisar nombres accesibles de controles dinámicos, asociación real de label, mensajes de error e idioma de rutas restantes |
 | Foco y teclado | CSS añade focus-visible a navegación; controles nativos pueden conservar foco del navegador | No se halló un recorrido Tab completo del productor en los tests revisados. Validar foco visible/orden lógico, controles ocultos, retorno tras refrescar DOM, acceso al contenido y acciones por teclado |
 | Contraste | Hay `test_theme_text_contrast_contract.py`, pero evalúa temas de vídeo Remotion, no constituye auditoría de Studio | Añadir contraste de estilos computados del panel y estados normal/foco/error; el contrato Remotion no sustituye este alcance |
-| Rendimiento | Pruebas UI funcionales con fixtures y red externa desactivada en CI | Presupuestos de DOM/payload y espera de API; preservar cancelación y capacidad de operar mientras carga el catálogo. No tratar CDP+SwiftShader de upstream como benchmark de GPU local |
+https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md2__
 
 Fuentes locales: `backlot/ui/studio.{html,css,js}`,
 `tests/backlot/test_studio_browser.py`, `test_ui_bug_bash.py`,
 `tests/contracts/test_theme_text_contrast_contract.py` y
-`.github/workflows/openmontage-connectors.yml`. Revisión estática, no inspección visual.
+`.github/workflows/prisma-motion-connectors.yml`. Revisión estática, no inspección visual.
 
 ## Hallazgo numérico reproducible sin navegador
 
@@ -68,20 +68,20 @@ riesgo estático concreto para texto normal, no una sentencia sobre cada botón
 renderizado: comprobar cascada, tamaño y estado computados antes de corregir.
 Una adaptación futura puede ajustar el color de texto del botón conservando su verde.
 
-El criterio [WCAG2.2 contraste mínimo](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+El criterio [WCAG2.2 contraste mínimo](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md9__)
 usa4.5:1 para texto normal y3:1 para texto grande, con excepciones. No convertir los
 7:1 preferidos por Taste en obligación AA general. Para
-[tamaño de objetivo mínimo](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
+[tamaño de objetivo mínimo](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md10__),
 AA exige24×24CSSpx o sus excepciones de separación/equivalencia;44×44 es la referencia
 mejorada, no motivo para agrandar indiscriminadamente un panel denso.
 
 ## Licencia y dependencias
 
-[LICENSE](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/LICENSE):
-MIT, copyright2026Leonxlnx. Si se adapta código sustancial, guardar licencia/atribución,
-archivo y commit en avisos de terceros; OPENMONTAGE mantiene AGPLv3. No se copió código.
+[LICENSE](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md11__):
+https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md3__
+https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md4__
 
-[SKILL.md](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md)
+[SKILL.md](https://github.com/Leonxlnx/taste-skill/blob/6c0b5c78f5d31776e2210305abaa210cdc0030bf/skills/taste-skill/SKILL.md12__)
 declara2.5.1, Node22+ y Chrome/Edge/Chromium; FFmpeg opcional. Los scripts revisados
 usan módulos Node nativos y CDP. Poder servir archivos locales no garantiza operación
 offline si la página carga recursos remotos. El conjunto de helpers también ofrece

@@ -41,7 +41,7 @@ class VideoDownloader(BaseTool):
     install_instructions = (
         "Install yt-dlp: pip install yt-dlp\n"
         "For YouTube support, also install Deno (JS runtime): "
-        "https://deno.land/#installation\n"
+        "https://deno.land/#installation\n1__"
         "Without Deno, YouTube downloads may fail but other platforms still work."
     )
     agent_skills = ["video-download"]

@@ -3,7 +3,7 @@
 24-11-2026 UTC. Se completaron una por una mediante lectura de fuentes oficiales y
 código local. No son instalaciones, pruebas audiovisuales o aprobación de adopción.
 
-| Evaluación | Qué conviene aprovechar | Qué conservar de OPENMONTAGE | Primeras tareas |
+| Evaluación | Qué conviene aprovechar | Qué conservar de PRISMA_MOTION | Primeras tareas |
 |---|---|---|---|
 | [PeakCut #44](EVALUACION_PEAKCUT_ES.md) | Límites por frase, ASS opcional y buffer durable de directos | Agente Ollama, ASR español local, karaoke/reencuadre y cola existentes | Contrato trazable de candidatos y puente words; después captura acotada |
 | [Taste Skill #45](EVALUACION_TASTE_SKILL_ES.md) | Comprobaciones pequeñas de accesibilidad y presupuestos de panel | GitHub Dark, densidad, HTML/JS y pytest/Playwright actuales | Contraste del botón verde, teclado, mensajes y responsive; sin hooks ni gate externo |

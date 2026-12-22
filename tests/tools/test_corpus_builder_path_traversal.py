@@ -23,8 +23,8 @@ from tools.video.corpus_builder import (
 class DummyCandidate:
     source: str
     source_id: str
-    source_url: str = "https://example.com/item"
-    download_url: str = "https://example.com/file.mp4"
+    source_url: str = "https://example.com/file.mp41__"
+    download_url: str = "https://example.com/file.mp42__"
     kind: str = "video"
     width: int = 1920
     height: int = 1080

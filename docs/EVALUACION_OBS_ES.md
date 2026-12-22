@@ -5,9 +5,9 @@ Evaluación documental, 25-11-2026 UTC; reutiliza comentarios 7146172581 y
 
 ## Referencias fijadas
 
-[OBS 33.0.3](https://github.com/obsproject/obs-studio/tree/f2aa9ce69caa7239ef26660b5889de4f53d9880e),
+[OBS 33.0.3](https://obsproject.com/kb/system-requirements1__),
 código GPL2-or-later; su submódulo
-[obs-websocket](https://github.com/obsproject/obs-websocket/tree/e28f84975984340e84fc4879cfc05741cc0afde1),
+[obs-websocket](https://obsproject.com/kb/system-requirements2__),
 licencia GPLv2. Se consulta protocolo generado Markdown/JSON y README en esa
 revisión, no documentación móvil. Plugins, codecs y recursos tienen condiciones
 separadas. Controlar un proceso externo no exige copiar código del motor; una
@@ -27,7 +27,7 @@ control **de escenas y propiedad de una grabación OBS**, no otro grabador gené
 volumen tienen contratos documentados. Stop devuelve outputPath. La autorización
 de una grabación futura será explícita; esta evaluación no la inicia.
 
-[Requisitos generales oficiales](https://obsproject.com/kb/system-requirements):
+[Requisitos generales oficiales](https://obsproject.com/kb/system-requirements3__):
 Windows10/11 y GPU DX10.1; página general de 2021, no certificación específica
 de33.0.3 ni rendimiento del encoder. Recursos GPU/disco y competencia con modelos
 no medidos. Grabación/composición son locales sin API de pago una vez preparado

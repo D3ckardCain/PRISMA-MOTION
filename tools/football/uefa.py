@@ -112,7 +112,7 @@ def parse_overview(html,competition,expected_season):
    if not link:
     avatar=row.first('pk-avatar')
     image=avatar.attrs.get('src','') if avatar else ''
-    image_id=re.fullmatch(r'https://img\.uefa\.com/imgml/TP/players/\d+/\d{4}/\d+x\d+/(\d+)\.jpg',image)
+    image_id=re.fullmatch(r'https://www.uefa.com/1__)\.jpg',image)
     if entity_type!='players' or not image_id:raise Unavailable('Fila con cifra sin identificador de entidad')
     href=None;actual='players';entity_id=image_id[1];id_source=image
    else:
@@ -138,8 +138,8 @@ def parse_overview(html,competition,expected_season):
 def source_url(competition,edition):
  if competition=='euro':
   if not re.fullmatch(r'\d{4}',edition):raise Unavailable('EURO requiere anio de edicion de cuatro cifras')
-  return 'https://www.uefa.com/uefaeuro/history/seasons/'+edition+'/statistics/'
- return 'https://www.uefa.com/'+COMPETITIONS[competition]+'/statistics/'
+  return 'https://www.uefa.com/2__'+edition+'/statistics/'
+ return 'https://www.uefa.com/3__'+COMPETITIONS[competition]+'/statistics/'
 
 def query(competition,expected_season,fetch=None):
  if competition not in COMPETITIONS:raise Unavailable('Competicion no soportada')
@@ -152,7 +152,7 @@ def query(competition,expected_season,fetch=None):
  return result
 
 def fetch_http(url):
- request=urllib.request.Request(url,headers={'User-Agent':'OpenMontageFootball/0.3','Cache-Control':'no-cache','Pragma':'no-cache','Accept-Language':'en'})
+ request=urllib.request.Request(url,headers={'User-Agent':'PrismaMotionFootball/0.3','Cache-Control':'no-cache','Pragma':'no-cache','Accept-Language':'en'})
  with urllib.request.urlopen(request,timeout=25) as response:
   final=response.url
   if urlsplit(final).hostname!='www.uefa.com':raise Unavailable('Redireccion fuera de UEFA')

@@ -7,34 +7,34 @@ y esta evaluación no acredita una versión instalada ni acceso a su código.
 
 ## Decisión y condiciones
 
-Usar como referencia de interacción; no como dependencia central de OPENMONTAGE.
-La [oferta oficial](https://firecut.ai/pricing/all/) diferencia productos:
+Usar como referencia de interacción; no como dependencia central de PRISMA_MOTION.
+La [oferta oficial](https://learn.firecut.ai/features/remove-repetition.md2__) diferencia productos:
 Resolve anuncia tres utilidades gratuitas (silencios, separación multicanal y
 Markers+); esto no convierte toda la suite en gratuita. Shorts web gratuito
 limita720p, marca de agua,25vídeos/mes y5minutos/clip. Captions/Pro tienen cuotas
 y requieren conexión. No utilizar planes, trials ni servicios de pago. El español
 experimental anunciado no equivale a validación española local.
 
-Los [términos](https://firecut.ai/terms) reservan propiedad del código/recursos y
-ofrecen derechos limitados de uso; no son MIT/AGPL ni autorización de copia.
+Los [términos](https://learn.firecut.ai/features/remove-repetition.md3__) reservan propiedad del código/recursos y
+https://learn.firecut.ai/features/remove-repetition.md1__
 No trasladar código, imágenes, presets o marca del proveedor. Solo diseño de
 un flujo propio con nuestros contratos. Licencias de motores/recursos existentes
 siguen siendo independientes.
 
-[Resolve](https://learn.firecut.ai/overview-davinci-resolve/installing-firecut.md):
+[Resolve](https://learn.firecut.ai/features/remove-repetition.md4__):
 Windows10/11x64, Resolve20+, clave y conexión durante uso; algunas vías necesitan
 edición/versión adicional. La documentación describe envío de stills con permiso
 automático por defecto en planes elegibles. No adoptar esa conducta ni tocar
-permisos/ajustes del host. [Premiere](https://learn.firecut.ai/overview-premiere-pro/faq.md)
+permisos/ajustes del host. [Premiere](https://learn.firecut.ai/features/remove-repetition.md5__)
 requiere Premiere2022+ y su propia licencia; no instalar otro editor para este fin.
 Una utilidad gratuita o ejecutable de escritorio no acredita funcionamiento offline.
 
 ## Reutilización y diferencia demostrada
 
-| Referencia útil | Ya existe en OPENMONTAGE | Carencia / aceptación futura |
+| Referencia útil | Ya existe en PRISMA_MOTION | Carencia / aceptación futura |
 |---|---|---|
-| [Silencios](https://learn.firecut.ai/features/remove-silences.md): analizar, revisar y aplicar por separado; pistas guía, rango y padding | `tools/video/silence_cutter.py`: FFmpeg silencedetect, modos mark/remove/speed_up; mark escribe intervalos. Waveform y edición/ripple global existentes | Enlazar intervalos a propuesta sobre waveform, selección manual y reloj del EDL; hoy el cutter trabaja sobre un archivo, no acredita que todas las pistas/capas/cues sigan sincronizadas en Studio |
-| [Repeticiones](https://learn.firecut.ai/features/remove-repetition.md): comparar tomas y conservar una | ASR local preparado, palabras/candidatos #107, reloj #115 y subtítulos #129 | Grupos revisables con contexto/negaciones/cifras protegidos. Coincidencia textual no prueba toma mala ni justifica aceptar siempre la última o más larga |
+| [Silencios](https://learn.firecut.ai/features/remove-repetition.md6__): analizar, revisar y aplicar por separado; pistas guía, rango y padding | `tools/video/silence_cutter.py`: FFmpeg silencedetect, modos mark/remove/speed_up; mark escribe intervalos. Waveform y edición/ripple global existentes | Enlazar intervalos a propuesta sobre waveform, selección manual y reloj del EDL; hoy el cutter trabaja sobre un archivo, no acredita que todas las pistas/capas/cues sigan sincronizadas en Studio |
+| [Repeticiones](https://learn.firecut.ai/features/remove-repetition.md7__): comparar tomas y conservar una | ASR local preparado, palabras/candidatos #107, reloj #115 y subtítulos #129 | Grupos revisables con contexto/negaciones/cifras protegidos. Coincidencia textual no prueba toma mala ni justifica aceptar siempre la última o más larga |
 | Marcadores y cambios reversibles | markers, batch, undo/redo/reopen, revisión y recibos existentes | Reutilizarlos; no otro motor o proyecto paralelo para el agente |
 | Multicanal/multicámara | Mezcla y fuentes de audio/vídeo independientes | Separar canales, diarizar y escoger cámara son tareas distintas; volumen no identifica hablante ni cámara correcta |
 

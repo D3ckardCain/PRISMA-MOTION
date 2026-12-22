@@ -44,7 +44,7 @@ from urllib.parse import quote, urlparse, urlunparse
 from .base import Candidate, SearchFilters
 
 
-_SEARCH_URL = "https://images-api.nasa.gov/search"
+_SEARCH_URL = "https://images.nasa.gov/details/{quote(nasa_id,1__"
 _UNSAFE_ID_CHARS = re.compile(r"[^A-Za-z0-9._\-]+")
 
 
@@ -225,7 +225,7 @@ class NasaSource:
         return Candidate(
             source=self.name,
             source_id=safe_id,
-            source_url=f"https://images.nasa.gov/details/{quote(nasa_id, safe='')}",
+            source_url=f"https://images.nasa.gov/details/{quote(nasa_id,2__ safe='')}",
             download_url=download_url,
             kind=media_type,
             width=width,

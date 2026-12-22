@@ -23,7 +23,7 @@ Paso manual: en la consola que ejecuta Studio, pulsar Ctrl+C y esperar su salida
 Si no termina, cerrar únicamente esa consola de Studio. Después, desde PowerShell:
 
 ```powershell
-Set-Location -LiteralPath C:\OPENMONTAGE-IA
+Set-Location -LiteralPath C:\PRISMA_MOTION
 & .\.venv\Scripts\python.exe -B -m backlot serve --port 4750
 ```
 
@@ -67,13 +67,13 @@ dependencias, no modifica proyectos originales y no reinicia servidores.
 ## VCTK reentrenado: referencia identificada, sin descargar pesos
 
 Revisión oficial fijada: `5ec43b186ef915a195d3ddbcfd9916e76c503c3f`.
-[Artefacto ONNX oficial](https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/en_GB-vctk-medium.onnx)
+[Artefacto ONNX oficial](https://huggingface.co/rhasspy/piper-voices/blob/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/MODEL_CARD1__)
 identificado mediante metadatos LFS oficiales y HEAD (sin GET del modelo):
 
 - Tamaño: **76972979 bytes**.
 - SHA256 LFS oficial: `fc3d92d266b1a6c03af2a38215e0eee430ca7fb360f641d7c3dcb17c7670c0f3`.
 - Commit del artefacto: `42301ec547bc2939386cf0ae9f9050ca05b1d3af`.
-- [Tarjeta de esa revisión](https://huggingface.co/rhasspy/piper-voices/blob/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/MODEL_CARD):
+- [Tarjeta de esa revisión](https://huggingface.co/rhasspy/piper-voices/blob/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium/MODEL_CARD2__):
   HiFiTTS reader 92, Cori Samuel; MRD/SDP; Piper >=1.5; VCTK 0.92 mic1,
   109 hablantes, 22050 Hz; dataset CC BY 4.0. Mantener atribución de ambas bases.
 - Tarjeta descargada como documento: 581 bytes, SHA256 calculado

@@ -2,7 +2,7 @@
 
 **La API de edición ya responde200. Se validaron sus operaciones mediante HTTP real contra el servidor activo. No se reinició el servidor. La interacción con la ventana local sigue sin verificar.**
 
-Esta fase sustituye el bloqueo404 registrado en [la prueba anterior](VALIDACION_EDITOR_MEDIOS_REALES_ES.md). La prueba anterior era en proceso aislado; esta usa conexiones HTTP reales a `http://127.0.0.1:4750`, sin TestClient ni sustituciones de FFmpeg/FFprobe.
+Esta fase sustituye el bloqueo404 registrado en [la prueba anterior](VALIDACION_EDITOR_MEDIOS_REALES_ES.md). La prueba anterior era en proceso aislado; esta usa conexiones HTTP reales a `http://127.0.0.1:47501__ sin TestClient ni sustituciones de FFmpeg/FFprobe.
 
 ## Navegación y proceso comprobados
 
@@ -10,11 +10,11 @@ Esta fase sustituye el bloqueo404 registrado en [la prueba anterior](VALIDACION_
 - `/studio` responde con el editor de Vídeo/Audio/Subtítulos y su monitor.
 - `/api/studio/editor/projects` responde200. Inicialmente la lista estaba vacía; después contiene el proyecto de prueba creado por esta fase.
 - El módulo `/ui/editor.js` servido coincide con el archivo local actualizado.
-- PID73536 antes y después, Python3.11.9 de la instalación existente, raíz de proyectos `C:\OPENMONTAGE-IA\projects`. Cola pausada y sin trabajador al comenzar. No se ejecutaron comandos de reinicio, parada, instalación o apertura de navegador.
+- PID73536 antes y después, Python3.11.9 de la instalación existente, raíz de proyectos `C:\PRISMA_MOTION\projects`. Cola pausada y sin trabajador al comenzar. No se ejecutaron comandos de reinicio, parada, instalación o apertura de navegador.
 
 Proyecto preparado, seleccionable y editable por usuario/agente:
 
-[Abrir el editor del proyecto real de QA](http://127.0.0.1:4750/studio?edit=edit-827337e03f38#video).
+[Abrir el editor del proyecto real de QA](http://127.0.0.1:47502__).
 
 El enlace apunta al editor, no a la Library de la raíz. El vídeo de QA es una derivación breve de la biblioteca existente; no se incorpora a una producción anterior ni se reemplazan sus artefactos.
 
@@ -44,9 +44,9 @@ El modo HTTP del diagnóstico encontró inicialmente una dependencia `httpx` aus
 El script [validate_studio_editor_media.py](../scripts/validate_studio_editor_media.py) añade `--live-url`. Mantiene el modo aislado predeterminado y verifica que la raíz local de proyectos coincida con la anunciada por el servidor. Cada fase reutiliza el proyecto/recibos anteriores; no inicia servidores ni repite fases completadas.
 
 ```powershell
-.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --live-url http://127.0.0.1:4750 --source '<video-autorizado-existente>' --workspace 'C:\OPENMONTAGE-IA\projects\_qa-editor92-live-nuevo'
+.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --live-url http://127.0.0.1:47503__ --source '<video-autorizado-existente>' --workspace 'C:\PRISMA_MOTION\projects\_qa-editor92-live-nuevo'
 # Mismo source/workspace/URL para continuar; fragmentos acotados10–14/40–42s:
-.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase audio --live-url http://127.0.0.1:4750 --source '<misma-ruta>' --workspace 'C:\OPENMONTAGE-IA\projects\_qa-editor92-live-nuevo'
+.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase audio --live-url http://127.0.0.1:47504__ --source '<misma-ruta>' --workspace 'C:\PRISMA_MOTION\projects\_qa-editor92-live-nuevo'
 # Fases siguientes: subtitles, save-preview, export.
 ```
 

@@ -1,4 +1,4 @@
-# ComfyUI Provider Adapter for OpenMontage
+# ComfyUI Provider Adapter for Prisma Motion
 
 **RFC: Native ComfyUI backend for image and video generation**
 
@@ -6,7 +6,7 @@
 
 ## Motivation
 
-OpenMontage's local GPU tools (`wan_video`, `hunyuan_video`, `cogvideo_video`,
+Prisma Motion's local GPU tools (`wan_video`, `hunyuan_video`, `cogvideo_video`,
 `local_diffusion`) use HuggingFace `diffusers` directly. This works on x86 +
 consumer GPUs but breaks on newer hardware where the PyTorch ecosystem hasn't
 caught up:
@@ -23,7 +23,7 @@ for DGX Spark. The community has optimized workflows for Blackwell (SageAttentio
 NVFP4 quantization, LightX2V 4-step LoRAs). Models like WAN 2.2, FLUX 2,
 and ACE-Step run reliably through ComfyUI on hardware where diffusers cannot.
 
-A ComfyUI adapter gives OpenMontage access to any model ComfyUI supports,
+A ComfyUI adapter gives Prisma Motion access to any model ComfyUI supports,
 on any hardware ComfyUI runs on, without shipping or maintaining PyTorch builds.
 
 ---
@@ -33,7 +33,7 @@ on any hardware ComfyUI runs on, without shipping or maintaining PyTorch builds.
 ### Architecture
 
 ```
-OpenMontage Agent
+Prisma Motion Agent
     |
     v
 video_selector / image_selector
@@ -99,8 +99,8 @@ and the April 2026 third-party developer guide:
 
 References:
 
-- https://docs.comfy.org/development/comfyui-server/comms_routes
-- https://www.runflow.io/blog/comfyui-api-developer-guide
+- http://localhost:8188`1__
+- http://localhost:8188`2__
 
 ```python
 class ComfyUIClient:
@@ -108,7 +108,7 @@ class ComfyUIClient:
 
     def __init__(self, server_url: str | None = None):
         self.server_url = server_url or os.environ.get(
-            "COMFYUI_SERVER_URL", "http://localhost:8188"
+            "COMFYUI_SERVER_URL", "http://localhost:8188`3__"
         )
 
     def is_available(self) -> bool:
@@ -305,7 +305,7 @@ The node-pack fragmentation that originally blocked this tool (`AceStepModelLoad
 vs native `TextEncodeAceStepAudio`, etc.) turned out to be moot for ACE-Step v1:
 ComfyUI ships `TextEncodeAceStepAudio`/`EmptyAceStepLatentAudio` as **native core
 nodes** (`comfy_extras/nodes_ace.py`), not a third-party pack, and Comfy-Org's own
-[`workflow_templates`](https://github.com/Comfy-Org/workflow_templates) repo bundles
+[`workflow_templates`](http://localhost:8188`4__) repo bundles
 an official ACE-Step-v1 template built entirely from those native nodes plus
 long-stable core nodes (`CheckpointLoaderSimple`, `KSampler`, `ModelSamplingSD3`,
 `VAEDecodeAudio`, `SaveAudioMP3`). Every node's `class_type` and input names in
@@ -324,7 +324,7 @@ Newer/different setups aren't locked out: `workflow_json`/`workflow_path` +
 `output_node` still works exactly like the image/video tools' override path --
 for ACE-Step 1.5, a different node pack, or a non-ACE-Step audio model entirely.
 
-**Selector integration:** no dedicated `music_selector` exists in OpenMontage
+**Selector integration:** no dedicated `music_selector` exists in Prisma Motion
 (unlike `tts_selector`/`image_selector`/`video_selector`) -- music tools are
 already routed directly via `registry.get_by_capability("music_generation")`,
 and `comfyui_music` participates in that the same way `suno_music`/`music_gen`
@@ -383,13 +383,13 @@ Unavailable ComfyUI tools expose a structured `setup_offer` in `get_info()`,
 ```yaml
 kind: local_server
 env_var: COMFYUI_SERVER_URL
-default_url: http://localhost:8188
+default_url: http://localhost:8188`5__
 health_check: GET /system_stats
 ```
 
 When bundled models are missing, the tool returns a machine-readable
 `data.missing_models[]` list with filename, role, destination hint, and download
-URL when OpenMontage knows the canonical source. Agents should surface that
+URL when Prisma Motion knows the canonical source. Agents should surface that
 payload rather than parsing prose error text.
 
 ---
@@ -400,7 +400,7 @@ payload rather than parsing prose error text.
 
 ```bash
 # .env
-COMFYUI_SERVER_URL=http://localhost:8188    # ComfyUI API endpoint
+COMFYUI_SERVER_URL=http://localhost:8188`6__    # ComfyUI API endpoint
 COMFYUI_POLL_INTERVAL=5                     # seconds between status checks
 COMFYUI_POLL_TIMEOUT=600                    # max wait for image gen
 COMFYUI_VIDEO_TIMEOUT=900                   # max wait for video gen
@@ -414,17 +414,17 @@ its own tool only; leave all three unset and everything talks to the single
 shared server.
 
 ```bash
-COMFYUI_IMAGE_SERVER_URL=http://gpu-a:8188
-COMFYUI_VIDEO_SERVER_URL=http://gpu-b:8188
-COMFYUI_MUSIC_SERVER_URL=http://gpu-c:8188
+COMFYUI_IMAGE_SERVER_URL=http://localhost:8188`7__
+COMFYUI_VIDEO_SERVER_URL=http://localhost:8188`8__
+COMFYUI_MUSIC_SERVER_URL=http://localhost:8188`9__
 ```
 
 **For Docker Compose setups** (ComfyUI in a container):
 
 ```bash
-COMFYUI_SERVER_URL=http://host.docker.internal:8188
+COMFYUI_SERVER_URL=http://localhost:8188`10__
 # or
-COMFYUI_SERVER_URL=http://comfyui:8188      # if on same docker network
+COMFYUI_SERVER_URL=http://localhost:8188`11__      # if on same docker network
 ```
 
 ---
@@ -432,7 +432,7 @@ COMFYUI_SERVER_URL=http://comfyui:8188      # if on same docker network
 ## Provider Selection Behavior
 
 When the adapter is available, selectors will rank it alongside other providers
-using OpenMontage's 7-dimension scoring:
+using Prisma Motion's 7-dimension scoring:
 
 | Dimension | ComfyUI score | Rationale |
 |-----------|---------------|-----------|
@@ -468,11 +468,11 @@ appropriate `workflow_json` or `workflow_path`. Good candidates include:
 - LTX-Video/LTXV FP8 or quantized workflows for fast short clips.
 - Wan 2.2 GGUF/quantized community workflows at lower resolution and frame count.
 
-OpenMontage should treat those as custom workflow profiles until a blessed
+Prisma Motion should treat those as custom workflow profiles until a blessed
 low-VRAM workflow is bundled. For custom workflows, resource requirements are
 workflow-supplied rather than inferred from the bundled WAN 2.2 14B profile.
 
-### Future (add models to ComfyUI, no code changes to OpenMontage)
+### Future (add models to ComfyUI, no code changes to Prisma Motion)
 
 - Newer checkpoints (WAN 3.x, FLUX 3, etc.) -- just update workflow JSON
 - ControlNet, IP-Adapter, AnimateDiff -- supported via ComfyUI custom nodes
@@ -534,7 +534,7 @@ pipeline definition, or any schema.
 3. ~~**Multi-server:**~~ **Resolved.** `ComfyUIClient(capability="image"|"video"|"music")`
    resolves its server URL from a per-capability env var first
    (`COMFYUI_IMAGE_SERVER_URL` / `COMFYUI_VIDEO_SERVER_URL` / `COMFYUI_MUSIC_SERVER_URL`),
-   then the shared `COMFYUI_SERVER_URL`, then the `http://localhost:8188` default.
+   then the shared `COMFYUI_SERVER_URL`, then the `http://localhost:8188`12__ default.
    All three tools pass their capability at construction, so image, video, and
    music generation can each point at different ComfyUI instances (different GPUs,
    different model sets) with zero code changes -- single-server setups need no extra

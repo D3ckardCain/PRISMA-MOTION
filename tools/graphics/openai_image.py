@@ -147,7 +147,7 @@ class OpenAIImage(BaseTool):
 
     def estimate_cost(self, inputs: dict[str, Any]) -> float:
         # gpt-image-2 per-image pricing at 1024x1024 (non-square sizes run
-        # slightly cheaper): https://developers.openai.com/api/docs/guides/image-generation
+        # slightly cheaper): https://developers.openai.com/api/docs/guides/image-generation1__
         if inputs.get("model", "gpt-image-2") != "gpt-image-2":
             raise PriceQuoteRequired(
                 "GPT Image 2.5 uses token pricing; obtain a quote for the chosen size and quality"

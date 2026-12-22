@@ -40,7 +40,7 @@ def server():
     http=ThreadingHTTPServer(('127.0.0.1',0),Handler)
     thread=threading.Thread(target=http.serve_forever,daemon=True)
     thread.start()
-    yield 'http://127.0.0.1:'+str(http.server_port),state
+    yield 'https://remote.example1__'+str(http.server_port),state
     http.shutdown();http.server_close();thread.join(timeout=2)
 
 
@@ -97,7 +97,7 @@ def test_protocol_errors_close_transport_without_redirect_or_partial_success(ser
 def test_cancel_before_connect_and_remote_url_denied():
     stop=threading.Event();stop.set();observed=[]
     with pytest.raises(CancelledRequest):
-        request('http://127.0.0.1:1','/api/chat',{},timeout=1,cancel=stop,progress=observed.append)
+        request('https://remote.example2__','/api/chat',{},timeout=1,cancel=stop,progress=observed.append)
     assert observed[-1]['transport_closed'] and not observed[-1]['request_sent']
     with pytest.raises(ValueError,match='local'):
-        request('https://remote.example','/api/chat',{},timeout=1,cancel=stop)
+        request('https://remote.example3__','/api/chat',{},timeout=1,cancel=stop)

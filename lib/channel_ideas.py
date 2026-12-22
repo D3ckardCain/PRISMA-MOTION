@@ -35,7 +35,7 @@ def create(data):
             'channel_id':channel_id,'snapshot_id':data['snapshot_id'],'snapshot_sha256':dossier['report_sha256'],
             'source_retrieved_at_utc':dossier['report']['retrieved_at_utc'],
             'source_complete_period':dossier['report']['complete_period'],
-            'references':[{'id':v,'url':'https://www.youtube.com/watch?v='+v,
+            'references':[{'id':v,'url':'https://www.youtube.com/watch?v=1__'+v,
                            'title':available[v].get('title'),'viewCount_at_source':available[v].get('viewCount')} for v in ids],
             'title':data['title'].strip(),'angle':data['angle'].strip(),
             'audience':data['audience'].strip(),'language':data['language'],'format':data['format'],

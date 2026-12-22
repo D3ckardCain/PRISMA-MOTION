@@ -1,6 +1,6 @@
 # Video Shotcraft — evaluación #100
 
-25-11-2026 UTC. [59f3e9b9e936ff2bce0e18446226d770a3f2f61f](https://github.com/Vincentwei1021/video-shotcraft/tree/59f3e9b9e936ff2bce0e18446226d770a3f2f61f).
+25-11-2026 UTC. [59f3e9b9e936ff2bce0e18446226d770a3f2f61f](https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/references/sfx-sourcing.md1__).
 Reutiliza #100/7146291307 y 7151162426. Árbol completo:124 recetas Markdown al
 excluir `references/shots/ATTRIBUTION.md`;150 shots/previews son el catálogo
 anunciado, no renders validados aquí. No confundir mirrors o menciones antiguas.
@@ -21,10 +21,10 @@ Cambios de ritmo deben conservar intención y reloj, no depender de un score.
 
 ## Licencias y recursos
 
-[Código/documentación Apache-2.0](https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/LICENSE).
+[Código/documentación Apache-2.0](https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/references/sfx-sourcing.md2__).
 No se identificó NOTICE raíz; revisar notices por componente si se reutiliza.
-[Atribución de audio](https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/assets/audio/ATTRIBUTION.md)
-y [sourcing](https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/references/sfx-sourcing.md):
+[Atribución de audio](https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/references/sfx-sourcing.md3__)
+y [sourcing](https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/references/sfx-sourcing.md4__):
 SFX por proyecto con manifiesto, CC0/CC-BY por archivo y créditos cuando procedan;
 previews MP3 con pérdida, no WAV originales. Convertir a WAV no recupera calidad.
 RMS/sample peak no son LUFS/true peak ni escucha aprobada.

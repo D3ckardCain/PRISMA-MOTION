@@ -108,7 +108,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/alibaba/wan-3.0/text-to-video",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit1__",
     "verified_on": "2026-10-03"
   },
   "alibaba/wan-3.0/image-to-video": {
@@ -218,7 +218,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/alibaba/wan-3.0/image-to-video",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit2__",
     "verified_on": "2026-10-03"
   },
   "alibaba/wan-3.0/reference-to-video": {
@@ -456,7 +456,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/alibaba/wan-3.0/reference-to-video",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit3__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5-flare/text-to-image": {
@@ -593,7 +593,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/openai/gpt-image-2.5-flare/text-to-image",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit4__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5-flare/edit": {
@@ -744,7 +744,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/openai/gpt-image-2.5-flare/edit",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit5__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5-sunburst/text-to-image": {
@@ -880,7 +880,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/openai/gpt-image-2.5-sunburst/text-to-image",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit6__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5-sunburst/edit": {
@@ -1032,7 +1032,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/openai/gpt-image-2.5-sunburst/edit",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit7__",
     "verified_on": "2026-10-03"
   },
   "google/nano-banana-pro/text-to-image": {
@@ -1156,7 +1156,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/text-to-image",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit8__",
     "verified_on": "2026-10-03"
   },
   "google/nano-banana-pro/edit": {
@@ -1292,7 +1292,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit",
+    "source": "https://www.atlascloud.ai/models/google/nano-banana-pro/edit9__",
     "verified_on": "2026-10-03"
   }
 }

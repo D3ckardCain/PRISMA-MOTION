@@ -102,7 +102,7 @@
           },
           "shared_decoder_sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb",
           "problems": [
-            "Loader regional V3 no acreditado: el from_local upstream revisado carga s3gen.pt, no s3gen_v3.safetensors",
+            "Loader regional V3 no acreditado: el from_local upstream revisado carga s3gen.pt, no s3gen_v3.safetensors",1__
             "Código alternativo del Space requiere revisión de licencia/atribuciones y compatibilidad Windows antes de instalar/cargar",
             "Perth/referencia autorizada y entorno de inferencia aún no acreditados"
           ],
@@ -146,7 +146,7 @@
           "shared_decoder_sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb",
           "problems": [
             "T3 regional: download_incomplete",
-            "Loader regional V3 no acreditado: el from_local upstream revisado carga s3gen.pt, no s3gen_v3.safetensors",
+            "Loader regional V3 no acreditado: el from_local upstream revisado carga s3gen.pt, no s3gen_v3.safetensors",2__
             "Código alternativo del Space requiere revisión de licencia/atribuciones y compatibilidad Windows antes de instalar/cargar",
             "Perth/referencia autorizada y entorno de inferencia aún no acreditados"
           ],

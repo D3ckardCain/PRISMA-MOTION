@@ -49,7 +49,7 @@ def test_wan_hosts_use_their_own_image_contract():
         "model": "wan-3.0",
         "operation": "image_to_video",
         "prompt": "Pan across a valley",
-        "image_url": "https://example.com/source.png",
+        "image_url": "https://example.com/image.png1__",
         "duration": 8,
     }
     assert (
@@ -79,7 +79,7 @@ def test_fal_image_edits_preserve_mask_and_references(tmp_path):
         {
             "prompt": "Change sky",
             "image_path": str(image),
-            "mask_url": "https://example.com/mask.png",
+            "mask_url": "https://example.com/image.png2__",
             "background": "transparent",
         }
     )
@@ -96,7 +96,7 @@ def test_ideogram_precise_edit_constraints():
         {
             "operation": "precise_edit",
             "prompt": "Blue shoes",
-            "image_url": "https://example.com/a.png",
+            "image_url": "https://example.com/image.png3__",
         }
     )[3]
     assert payload["edit_precision"] == "high"
@@ -105,9 +105,9 @@ def test_ideogram_precise_edit_constraints():
             {
                 "operation": "precise_edit",
                 "prompt": "Blue",
-                "image_url": "https://example.com/a.png",
-                "mask_url": "https://example.com/m.png",
-                "reference_image_urls": ["https://example.com/r.png"] * 4,
+                "image_url": "https://example.com/image.png4__",
+                "mask_url": "https://example.com/image.png5__",
+                "reference_image_urls": ["https://example.com/image.png6__"] * 4,
             }
         )
 
@@ -153,8 +153,8 @@ def test_fal_resume_does_not_submit_twice(monkeypatch, tmp_path):
         if method == "POST":
             return {
                 "request_id": "job",
-                "status_url": "https://queue.fal.run/status",
-                "response_url": "https://queue.fal.run/result",
+                "status_url": "https://example.com/image.png7__",
+                "response_url": "https://example.com/image.png8__",
             }
         if url.endswith("status"):
             return {"status": "COMPLETED"}
@@ -303,11 +303,11 @@ def test_avatar_audio_is_exclusive():
                 "avatar_id": "a",
                 "script": "Hi",
                 "voice_id": "v",
-                "audio_url": "https://example.com/a.mp3",
+                "audio_url": "https://example.com/image.png9__",
             }
         )
     payload = HeyGenAvatar.build_payload(
-        {"avatar_id": "a", "audio_url": "https://example.com/a.mp3"}
+        {"avatar_id": "a", "audio_url": "https://example.com/image.png10__"}
     )
     assert "voice_id" not in payload and payload["engine"]["type"] == "avatar_v"
 
@@ -468,18 +468,18 @@ def test_fal_v4_native_fields_and_resume(monkeypatch, tmp_path):
         return_value=response(
             {
                 "request_id": "r1",
-                "status_url": "https://queue.fal.run/status",
-                "response_url": "https://queue.fal.run/result",
+                "status_url": "https://example.com/image.png11__",
+                "response_url": "https://example.com/image.png12__",
             }
         )
     )
     get = Mock(
         side_effect=[
             response({"status": "COMPLETED"}),
-            response({"audio": {"url": "https://example.com/audio"}}),
+            response({"audio": {"url": "https://example.com/image.png13__"}}),
             response(),
             response({"status": "COMPLETED"}),
-            response({"audio": {"url": "https://example.com/audio"}}),
+            response({"audio": {"url": "https://example.com/image.png14__"}}),
             response(),
         ]
     )
@@ -495,7 +495,7 @@ def test_fal_v4_native_fields_and_resume(monkeypatch, tmp_path):
         }
     )
     assert result.success, result.error
-    assert post.call_args.args[0] == "https://queue.fal.run/elevenlabs/tts/eleven-v4"
+    assert post.call_args.args[0] == "https://example.com/image.png15__"
     assert "speed" not in post.call_args.kwargs["json"]
     assert tool.execute(
         {
@@ -624,7 +624,7 @@ def test_atlas_nano_aspect_ratio_and_local_mask(tmp_path):
         {
             "model": "gpt-image-2.5-flare",
             "prompt": "A tree",
-            "image_url": "https://example.com/image.png",
+            "image_url": "https://example.com/image.png16__",
             "mask_path": str(mask),
         }
     )[3]
@@ -633,6 +633,6 @@ def test_atlas_nano_aspect_ratio_and_local_mask(tmp_path):
 
 def test_fal_single_url_maps_to_gpt_references():
     payload = OpenAIFalImage().build_request(
-        {"prompt": "Blue sky", "image_url": "https://example.com/image.png"}
+        {"prompt": "Blue sky", "image_url": "https://example.com/image.png17__"}
     )[3]
-    assert payload["image_urls"] == ["https://example.com/image.png"]
+    assert payload["image_urls"] == ["https://example.com/image.png18__"]

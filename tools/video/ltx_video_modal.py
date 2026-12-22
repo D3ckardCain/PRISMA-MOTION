@@ -33,7 +33,7 @@ class LTXVideoModal(BaseTool):
 
     install_instructions = (
         "Set the MODAL_LTX2_ENDPOINT_URL environment variable to your deployed LTX endpoint:\n"
-        "  set MODAL_LTX2_ENDPOINT_URL=https://<your-modal-endpoint>"
+        "  set MODAL_LTX2_ENDPOINT_URL=https://1__<your-modal-endpoint>"
     )
     fallback = "ltx_video_local"
     fallback_tools = ["ltx_video_local", "wan_video", "hunyuan_video", "cogvideo_video", "image_selector"]

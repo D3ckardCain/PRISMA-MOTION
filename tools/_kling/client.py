@@ -160,7 +160,7 @@ class KlingClient:
         raise last_error or KlingAPIError("Kling API request failed")
 
     def _url(self, path: str) -> str:
-        if path.startswith("http://") or path.startswith("https://"):
+        if path.startswith("https://1__") or path.startswith("https://2__"):
             return path
         return urljoin(f"{self.base_url}/", path.lstrip("/"))
 

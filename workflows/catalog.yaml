@@ -1,0 +1,80 @@
+version: 1
+workflows:
+  - id: ace-step-1-t2a
+    file: tools/_comfyui/workflows/ace-step-1-t2a.json
+    category: audio
+    task: text-to-audio
+    tags: [music, audio-generation]
+    inputs: [text]
+    outputs: [audio]
+    required_models: null
+    custom_nodes: null
+    vram_gib: null
+    source: bundled
+    license: review-source-file
+    status: bundled
+  - id: flux2-txt2img
+    file: tools/_comfyui/workflows/flux2-txt2img.json
+    category: image
+    task: text-to-image
+    tags: [image-generation, flux]
+    inputs: [text]
+    outputs: [image]
+    required_models: null
+    custom_nodes: null
+    vram_gib: null
+    source: bundled
+    license: review-source-file
+    status: bundled
+  - id: wan22-5b-t2v
+    file: tools/_comfyui/workflows/wan22-5b-t2v.json
+    category: video/text-to-video
+    task: text-to-video
+    tags: [wan, video-generation, 5b]
+    inputs: [text]
+    outputs: [video]
+    required_models: null
+    custom_nodes: null
+    vram_gib: null
+    source: bundled
+    license: review-source-file
+    status: bundled
+  - id: wan22-i2v-4step
+    file: tools/_comfyui/workflows/wan22-i2v-4step.json
+    category: video/image-to-video
+    task: image-to-video
+    tags: [wan, video-generation, 4-step]
+    inputs: [image, text]
+    outputs: [video]
+    required_models: null
+    custom_nodes: null
+    vram_gib: null
+    source: bundled
+    license: review-source-file
+    status: bundled
+  - id: wan22-t2v-4step
+    file: tools/_comfyui/workflows/wan22-t2v-4step.json
+    category: video/text-to-video
+    task: text-to-video
+    tags: [wan, video-generation, 4-step]
+    inputs: [text]
+    outputs: [video]
+    required_models: null
+    custom_nodes: null
+    vram_gib: null
+    source: bundled
+    license: review-source-file
+    status: bundled
+  - id: minimax-h3-t2v-windows
+    file: workflows/comfyui/video/text-to-video/minimax-h3-t2v-windows.json
+    category: video/text-to-video
+    task: text-to-video
+    tags: [minimax-h3, video-generation, audio, windows, native-nodes]
+    inputs: [text]
+    outputs: [video, audio]
+    required_models: [minimax_h3_fl2va_pruned_int8_convrot.safetensors, qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors, minimax_h3_video_vae_fp16.safetensors, minimax_h3_audio_vae_fp32.safetensors]
+    custom_nodes: []
+    vram_gib: null
+    source: Comfy-Org/workflow_templates
+    license: upstream-template
+    status: candidate

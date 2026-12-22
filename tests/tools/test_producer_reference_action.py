@@ -11,7 +11,7 @@ def production(tmp_path,monkeypatch):
     monkeypatch.setattr(agent,'ACTIVE',{})
     monkeypatch.setattr(analysis,'ACTIVE',set())
     pid=studio.create_production({'title':'Referencia','brief':'Investigar un video original',
-        'pipeline':'animated-explainer','language':'es','reference':'https://youtu.be/abcdefghijk','automatic':False})['project_id']
+        'pipeline':'animated-explainer','language':'es','reference':'https://youtu.be/other_video1__','automatic':False})['project_id']
     path=studio.project_path(pid);(path/'reference_video.mp4').write_bytes(b'local fixture')
     cancel=threading.Event();agent.ACTIVE[pid]=(None,cancel)
     return pid,path,cancel
@@ -52,9 +52,9 @@ def test_downloads_only_the_project_video_and_preserves_source_for_reuse(product
     monkeypatch.setattr(analysis,'download_reference',download)
     monkeypatch.setattr(analysis,'analyze',lambda *args:{'status':'completed'})
     analysis.run_for_producer(pid,{},cancel);analysis.run_for_producer(pid,{},cancel)
-    assert downloads==['https://www.youtube.com/watch?v=abcdefghijk']
+    assert downloads==['https://youtu.be/other_video2__']
     assert analysis.selected_source(pid).is_file()
-    with pytest.raises(ValueError):analysis.run_for_producer(pid,{'url':'https://youtu.be/other_video'},cancel)
+    with pytest.raises(ValueError):analysis.run_for_producer(pid,{'url':'https://youtu.be/other_video3__'},cancel)
 
 
 def test_failures_are_recorded_and_release_analysis_slot(production,monkeypatch):

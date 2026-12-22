@@ -5,7 +5,7 @@ aisladas y este manual. Los workflows, lint y selecciones de pruebas se conserva
 
 ## Causa observada
 
-En [CI45330382977](https://github.com/D3ckardCain/OPENMONTAGE-IA/actions/runs/45330382977),
+En [CI45330382977](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md1__),
 jobs138230015237 y138231809572 terminaron con exit124 en preparación del sistema:
 APT descargaba desde us-east-2.ec2.archive.ubuntu.com con progreso muy lento.
 El segundo intento pasó minutos descargando libcodec2/libopus/librav1e antes del
@@ -58,8 +58,8 @@ es instalador local de Studio y no toca ComfyUI, configuraciones o candidatos.
 
 ## Actualización del job browser-regressions · 2026-11-27
 
-Run [45999054766](https://github.com/D3ckardCain/OPENMONTAGE-IA/actions/runs/45999054766), job 140505746089: el runner identificado por el log usó Ubuntu 26.04 (resolute). La provisión aislada desde los archivos oficiales firmados comenzó la instalación de FFmpeg y descargó al menos 62 paquetes/dependencias; el proceso alcanzó libavfilter11 y terminó en exit 124 al límite interno de 180 s de instalación. El paso de Playwright fue omitido; no es un fallo de test ni una instalación incompleta declarada exitosa.
+Run [45999054766](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md2__), job 140505746089: el runner identificado por el log usó Ubuntu 26.04 (resolute). La provisión aislada desde los archivos oficiales firmados comenzó la instalación de FFmpeg y descargó al menos 62 paquetes/dependencias; el proceso alcanzó libavfilter11 y terminó en exit 124 al límite interno de 180 s de instalación. El paso de Playwright fue omitido; no es un fallo de test ni una instalación incompleta declarada exitosa.
 
 Se fijó únicamente browser-regressions a ubuntu-24.04; no se cambió la matriz Linux/Windows de contratos, el Python, la selección de paquetes, las fuentes firmadas, el límite de 180 s ni el timeout de 6 min del step. El motivo es evitar que la etiqueta móvil ubuntu-latest cambie la versión base/paquetes de FFmpeg sin relación con este job. Se añade una prueba estática para conservar el pin y verificar que el flujo sigue preparando FFmpeg antes de instalar Chromium y ejecutar Playwright.
 
-Fuentes oficiales de imagen: [tabla de labels de GitHub Actions Runner Images](https://github.com/actions/runner-images#available-images) y [Ubuntu 24.04 image definition](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md). Este cambio es una hipótesis acotada para reducir la variabilidad de APT, no garantía de que paquetes externos nunca fallen. Se ejecutará Playwright solo si APT completa en el runner fijado.
+Fuentes oficiales de imagen: [tabla de labels de GitHub Actions Runner Images](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md3__) y [Ubuntu 24.04 image definition](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md4__). Este cambio es una hipótesis acotada para reducir la variabilidad de APT, no garantía de que paquetes externos nunca fallen. Se ejecutará Playwright solo si APT completa en el runner fijado.

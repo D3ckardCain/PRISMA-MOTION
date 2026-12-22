@@ -1,6 +1,6 @@
 # Revisión de interfaz Studio con UI UX Pro Max
 
-Aplicación en una pasada focalizada las pautas de accesibilidad, interacción táctil, iconos vectoriales consistentes, reflujo y controles de la skill oficial [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), revisión upstream `11ca2b3bdd555649f278ee348c32a9302b24dcf1`. La licencia upstream es MIT. No copié assets, código ni datos y no instalé la skill ni su CLI.
+Aplicación en una pasada focalizada las pautas de accesibilidad, interacción táctil, iconos vectoriales consistentes, reflujo y controles de la skill oficial [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), revisión upstream `11ca2b3bdd555649f278ee348c32a9302b24dcf1`. La licencia upstream es MIT. No copié assets, código ni datos y no instalé la skill ni su CLI.1__
 
 ## Cambios
 

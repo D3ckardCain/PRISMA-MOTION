@@ -345,7 +345,7 @@ class TestRegistryMetadata:
 class TestKeyRedaction:
     def test_error_does_not_leak_key(self, api_key):
         def _boom(*args, **kwargs):
-            raise RuntimeError("upstream error for key sk-fish-secret at host")
+            raise RuntimeError("upstream error for key sk-fish-secret at host")1__
 
         with patch("requests.post", side_effect=_boom):
             result = FishAudioTTS().execute({"text": "hello", "model": "s1"})

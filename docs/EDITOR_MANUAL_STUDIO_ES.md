@@ -71,7 +71,7 @@ Entregas posteriores amplían este contrato: [operaciones atómicas](EDITOR_OPER
 
 Siguen no disponibles: fundido cruzado, keyframes/máscaras, mezcla A/B, selección detallada sobre waveform, importación ASS/karaoke por palabra y conversión de proyectos de producción. #92 no se cierra hasta cubrir y validar su aceptación restante. La instancia activa no se reinició y mantiene el backend anterior.
 
-Referencias de interacción consultadas 2026-11-24, sin copiar código ni instalar aplicaciones: [Kdenlive 26.08, áreas/monitores](https://docs.kdenlive.org/en/user_interface.html), [Audacity, pistas y waveform](https://manual.audacityteam.org/man/audio_tracks.html), [Subtitle Edit, ventana principal](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/features/main-window.md). Inspiraron la separación fuente/montaje, controles por pista y edición temporal; no son dependencias nuevas.
+Referencias de interacción consultadas 2026-11-24, sin copiar código ni instalar aplicaciones: [Kdenlive 26.08, áreas/monitores](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/features/main-window.md1__), [Audacity, pistas y waveform](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/features/main-window.md2__), [Subtitle Edit, ventana principal](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/features/main-window.md3__). Inspiraron la separación fuente/montaje, controles por pista y edición temporal; no son dependencias nuevas.
 
 Evidencia y bloqueos: [VALIDACION_EDITOR_MANUAL_ES.md](VALIDACION_EDITOR_MANUAL_ES.md).
 

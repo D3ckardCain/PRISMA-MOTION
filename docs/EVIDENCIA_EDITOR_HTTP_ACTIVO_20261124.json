@@ -1,6 +1,6 @@
 {
   "transport": "live_loopback_HTTP",
-  "server_url": "http://127.0.0.1:4750",
+  "server_url": "http://127.0.0.1:4750/studio?edit=edit-827337e03f38#video1__",
   "media_engine": "real_ffmpeg_and_ffprobe",
   "mocks": false,
   "browser_playback_verified": false,
@@ -254,11 +254,11 @@
     }
   },
   "status": "live_HTTP_workflows_passed_native_panel_unverified",
-  "server_project_root": "C:\\OPENMONTAGE-IA\\projects",
+  "server_project_root": "C:\\PRISMA_MOTION\\projects",
   "project_id": "edit-827337e03f38",
-  "project_path": "C:\\OPENMONTAGE-IA\\projects\\edit-827337e03f38",
+  "project_path": "C:\\PRISMA_MOTION\\projects\\edit-827337e03f38",
   "video_persistence_verified": true,
-  "frame_evidence_path": "C:\\OPENMONTAGE-IA\\projects\\edit-827337e03f38\\assets\\qa-evidence",
+  "frame_evidence_path": "C:\\PRISMA_MOTION\\projects\\edit-827337e03f38\\assets\\qa-evidence",
   "source_unchanged": true,
   "finished_at": "2026-11-24T18:09:28.023524+00:00",
   "audio": {
@@ -303,7 +303,7 @@
     "status": "real_backend_passed_live_UI_and_listening_unverified",
     "preview_reused_after_save": true,
     "edit_sha256": "c51fc30363e28cbfd0c12a84680e5b2408f44d3bbd2ab342ee8e36c2872718ad",
-    "output": "C:\\OPENMONTAGE-IA\\projects\\edit-827337e03f38\\assets\\editor-renders\\034cc39b203f41408d9fe99a5d3c488a\\montage.mp4",
+    "output": "C:\\PRISMA_MOTION\\projects\\edit-827337e03f38\\assets\\editor-renders\\034cc39b203f41408d9fe99a5d3c488a\\montage.mp4",
     "before_revision": 23,
     "after_save_revision": 24,
     "revision": 25,
@@ -321,11 +321,11 @@
     "Ollama_calls": 0,
     "origin": "agent"
   },
-  "editor_url": "http://127.0.0.1:4750/studio?edit=edit-827337e03f38#video",
+  "editor_url": "http://127.0.0.1:4750/studio?edit=edit-827337e03f38#video2__",
   "export": {
     "started_at": "2026-11-24T18:09:22.037857+00:00",
     "status": "real_backend_passed_live_UI_and_listening_unverified",
-    "output": "C:\\OPENMONTAGE-IA\\projects\\edit-827337e03f38\\assets\\editor-renders\\ed823b46a1c54cbbae4bc0aa21faed3a\\montage.mp4",
+    "output": "C:\\PRISMA_MOTION\\projects\\edit-827337e03f38\\assets\\editor-renders\\ed823b46a1c54cbbae4bc0aa21faed3a\\montage.mp4",
     "width": 1920,
     "height": 1080,
     "sha256": "72af68d538d06a7ccccc89a3ce554d64a3defa7a53779a80a70a324c0cdda734",

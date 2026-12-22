@@ -199,14 +199,14 @@
       "componentPlayback": {
         "time": 0.357869,
         "duration": 4,
-        "source": "http://127.0.0.1:4764/media/edit-7215bd0ea0cf/assets/editor-renders/c4b81e281cb84994b3f8d15a996fdbf9/montage.mp4",
+        "source": "http://127.0.0.1:4764/media/edit-qa130-ui/assets/editor-renders/4f4a67657f154e70aeb04af46fd60607/montage.mp41__",
         "readyState": 4,
         "muted": true
       },
       "portuguesePlayback": {
         "time": 0.362575,
         "duration": 22.36,
-        "source": "http://127.0.0.1:4764/media/edit-qa130-ui/assets/editor-renders/4f4a67657f154e70aeb04af46fd60607/montage.mp4",
+        "source": "http://127.0.0.1:4764/media/edit-qa130-ui/assets/editor-renders/4f4a67657f154e70aeb04af46fd60607/montage.mp42__",
         "readyState": 4,
         "muted": true
       },

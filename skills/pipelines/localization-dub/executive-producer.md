@@ -132,7 +132,7 @@ CHECK: Per-locale validation
 - **Inconsistent locale labeling**: Use ISO language codes in filenames. "Spanish" is ambiguous (es-ES vs es-MX).
 - **Degrading source video**: Re-encoding the source video for each locale should preserve quality. Never downgrade resolution.
 
-Cost policy: zero-cost runs must not select paid providers. Missing local tools block the stage; do not silently change providers. Follow docs/OPENMONTAGE_AUTOMATION_ES.md and carry the cultural audio evidence through every downstream checkpoint.
+Cost policy: zero-cost runs must not select paid providers. Missing local tools block the stage; do not silently change providers. Follow docs/PRISMA_MOTION_AUTOMATION_ES.md and carry the cultural audio evidence through every downstream checkpoint.
 
 
 ## Local agent work protocol

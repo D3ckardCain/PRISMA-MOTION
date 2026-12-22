@@ -1,6 +1,6 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "openmontage/artifacts/publish_log",
+  "$schema": "https://json-schema.org/draft/2020-12/schema1__",
+  "$id": "Prisma Motion/artifacts/publish_log",
   "title": "Publish Log",
   "description": "Per-platform publish/export results produced by the Publisher agent.",
   "type": "object",

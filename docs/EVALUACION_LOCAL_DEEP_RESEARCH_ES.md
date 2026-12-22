@@ -1,6 +1,6 @@
 # Local Deep Research — evaluación #81
 
-24-11-2026; #3. [Código main fijado](https://github.com/LearningCircuit/local-deep-research/tree/7490efa217a16685c78880169f3e8e63a14b78cc). README, LICENSE, pyproject, versión y release oficial revisados. [Estable v2.0.4](https://github.com/LearningCircuit/local-deep-research/releases/tag/v2.0.4), tag resuelto a `8669e980f5f7565bcd96907d3184505506239178`; no confundir tag estable con main ni imagen Docker sin digest.
+24-11-2026; #3. [Código main fijado](https://github.com/LearningCircuit/local-deep-research/security/advisories/GHSA-fjvm-966v-hmm21__). README, LICENSE, pyproject, versión y release oficial revisados. [Estable v2.0.4](https://github.com/LearningCircuit/local-deep-research/security/advisories/GHSA-fjvm-966v-hmm22__), tag resuelto a `8669e980f5f7565bcd96907d3184505506239178`; no confundir tag estable con main ni imagen Docker sin digest.
 
 MIT del código permite reutilización con avisos; datasets, motores de búsqueda, modelos y dependencias mantienen términos propios. No se adoptan corpus/embeddings por la licencia de la aplicación.
 
@@ -14,13 +14,13 @@ RAM/VRAM/disco dependen de LLM, tamaño de documentos, índice y concurrencia; n
 
 Ollama/OpenAI-compatible puede usar un modelo realmente local preparado, pero un endpoint loopback también puede reenviar a cloud. SearXNG local consulta buscadores de Internet: búsqueda fresca no es offline. Biblioteca/documentos locales y recursos preparados son el escenario sin red; modos Private only/Strict son guardas con límites documentados, no aislamiento absoluto. Navegador JS opcional/descargas/embeddings necesitan inventario y control de egreso. API comercial y Docker Desktop elegibilidad no se presuponen gratuitos; no son necesarios para nuestros contratos.
 
-[Advisories oficiales](https://github.com/LearningCircuit/local-deep-research/security/advisories) incluyen bypass de autenticación crítico GHSA-fjvm-966v-hmm2 y fallos de SSRF/sesiones. La API del conector no admitió ese endpoint; se contrastó la página oficial. La release2.0.4 incluye endurecimiento de destino de credenciales, límites de subida y redirecciones. Esto no equivale a auditoría de seguridad completa ni a ausencia de vulnerabilidades. Antes de desplegar: verificar rangos corregidos de todos los avisos contra versión elegida; nunca habilitar fallback SQLite sin autenticación efectiva para servicio compartido.
+[Advisories oficiales](https://github.com/LearningCircuit/local-deep-research/security/advisories/GHSA-fjvm-966v-hmm23__) incluyen bypass de autenticación crítico GHSA-fjvm-966v-hmm2 y fallos de SSRF/sesiones. La API del conector no admitió ese endpoint; se contrastó la página oficial. La release2.0.4 incluye endurecimiento de destino de credenciales, límites de subida y redirecciones. Esto no equivale a auditoría de seguridad completa ni a ausencia de vulnerabilidades. Antes de desplegar: verificar rangos corregidos de todos los avisos contra versión elegida; nunca habilitar fallback SQLite sin autenticación efectiva para servicio compartido.
 
 ## Existente y decisión
 
-Rango del aviso crítico contrastado directamente: [GHSA-fjvm-966v-hmm2](https://github.com/LearningCircuit/local-deep-research/security/advisories/GHSA-fjvm-966v-hmm2) afecta >=1.0.0,<1.10.4, corregido en1.10.4; v2.0.4 queda fuera de ese rango. Esto no resuelve por sí solo los otros avisos ni acredita despliegue seguro. Main __version__.py también declara2.0.4.
+Rango del aviso crítico contrastado directamente: [GHSA-fjvm-966v-hmm2](https://github.com/LearningCircuit/local-deep-research/security/advisories/GHSA-fjvm-966v-hmm24__) afecta >=1.0.0,<1.10.4, corregido en1.10.4; v2.0.4 queda fuera de ese rango. Esto no resuelve por sí solo los otros avisos ni acredita despliegue seguro. Main __version__.py también declara2.0.4.
 
-OpenMontage ya conecta Feedparser/Trafilatura en `lib/document_reading.py`/worker aislado, research y Ollama/director. No segundo agente, biblioteca vectorial o UI por defecto. E08/E05/E10 pueden incorporar **dossier con trazabilidad afirmación→pasaje** y presupuesto de investigación, sin ejecutar LDR.
+Prisma Motion ya conecta Feedparser/Trafilatura en `lib/document_reading.py`/worker aislado, research y Ollama/director. No segundo agente, biblioteca vectorial o UI por defecto. E08/E05/E10 pueden incorporar **dossier con trazabilidad afirmación→pasaje** y presupuesto de investigación, sin ejecutar LDR.
 
 | Grupo | Aceptación futura con documentos textuales/mocks |
 |---|---|

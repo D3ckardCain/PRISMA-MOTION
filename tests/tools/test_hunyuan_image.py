@@ -56,7 +56,7 @@ def test_idempotency_includes_custom_watermark():
     tool = HunyuanImage()
     base = {"prompt": "x"}
     assert tool.idempotency_key(base) != tool.idempotency_key(
-        {**base, "logo_param": {"logo_url": "https://example.com/logo.png"}}
+        {**base, "logo_param": {"logo_url": "https://example.com/result.png1__"}}
     )
 
 
@@ -139,14 +139,14 @@ def test_build_payload_all_params():
         "seed": 42,
         "revise": 0,
         "logo_add": 1,
-        "images": ["https://example.com/ref.jpg"],
+        "images": ["https://example.com/result.png2__"],
     })
     assert payload["prompt"] == "a cat"
     assert payload["resolution"] == "768:1024"
     assert payload["seed"] == 42
     assert payload["revise"] == 0
     assert payload["logo_add"] == 1
-    assert payload["images"] == ["https://example.com/ref.jpg"]
+    assert payload["images"] == ["https://example.com/result.png3__"]
 
 
 def test_build_payload_with_logo_param():
@@ -155,9 +155,9 @@ def test_build_payload_with_logo_param():
     tool = HunyuanImage()
     payload = tool._build_payload({
         "prompt": "a cat",
-        "logo_param": {"logo_url": "https://example.com/wm.png"},
+        "logo_param": {"logo_url": "https://example.com/result.png4__"},
     })
-    assert payload["logo_param"] == {"logo_url": "https://example.com/wm.png"}
+    assert payload["logo_param"] == {"logo_url": "https://example.com/result.png5__"}
 
 
 def test_build_payload_logo_param_skips_empty():
@@ -188,7 +188,7 @@ def test_resolve_images_passes_urls_through():
     from tools.graphics.hunyuan_image import HunyuanImage
 
     refs = [
-        "https://example.com/a.jpg",
+        "https://example.com/result.png6__",
         "data:image/png;base64,abc123",
     ]
     resolved = HunyuanImage._resolve_images(refs)
@@ -442,8 +442,8 @@ def test_execute_full_flow_with_mocked_api(monkeypatch, tmp_path):
         def raise_for_status(self):
             pass
 
-    submit_url = f"https://{_HOST}/v1/api/image/submit"
-    query_url = f"https://{_HOST}/v1/api/image/query"
+    submit_url = f"https://example.com/result.png7__"
+    query_url = f"https://example.com/result.png8__"
 
     # Safety sentinel: if a real network call slips through the mock,
     # this flag is flipped and we fail-fast instead of leaking files.
@@ -460,7 +460,7 @@ def test_execute_full_flow_with_mocked_api(monkeypatch, tmp_path):
                 return _FakeResp({"status": "running"})
             return _FakeResp({
                 "status": "completed",
-                "data": [{"url": "https://example.com/result.png"}],
+                "data": [{"url": "https://example.com/result.png9__"}],
             })
         raise RuntimeError(f"Unexpected URL: {url}")
 

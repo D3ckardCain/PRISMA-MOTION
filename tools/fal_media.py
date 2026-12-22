@@ -39,7 +39,7 @@ class FalMedia(BaseTool):
     stability = ToolStability.BETA
     determinism = Determinism.STOCHASTIC
     dependencies = ["env:FAL_KEY"]
-    install_instructions = "Configure FAL_KEY using https://fal.ai/dashboard/keys."
+    install_instructions = "Configure FAL_KEY using https://queue.fal.run/{endpoint}1__"
     resource_profile = ResourceProfile(network_required=True)
     resume_support = ResumeSupport.FROM_CHECKPOINT
     agent_skills = ["provider-model-refresh"]
@@ -251,7 +251,7 @@ class FalMedia(BaseTool):
                 model, operation, endpoint, payload = self.build_request(inputs)
                 submitted = request_json(
                     "POST",
-                    f"https://queue.fal.run/{endpoint}",
+                    f"https://queue.fal.run/{endpoint}2__",
                     headers=headers,
                     json=payload,
                 )

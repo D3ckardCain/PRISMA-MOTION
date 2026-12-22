@@ -1,6 +1,6 @@
 # youtube-research-skills — evaluación #50
 
-24-11-2026 UTC. [TubeLabHQ a8a67468](https://github.com/TubeLabHQ/youtube-research-skills/tree/a8a674681e5297ce700ba9393e11cff451f2768a),
+24-11-2026 UTC. [TubeLabHQ a8a67468](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json3__),
 HEAD consultado. Paquete privado0.1.0, capa tubelab-mcp3.1; no confundir versiones
 de paquete/skills. Lectura estática, sin conectar TubeLab, usar credenciales, investigar
 canales reales o producir títulos/guiones/medios.
@@ -10,7 +10,7 @@ canales reales o producir títulos/guiones/medios.
 Reutilizar métodos, no su backend pagado ni sus inferencias comerciales. Priorizar
 español, muestras guardadas y el agente local; una cobertura menor debe declararse.
 
-| Método | OPENMONTAGE existente | Aporte justificado |
+| Método | PRISMA_MOTION existente | Aporte justificado |
 |---|---|---|
 | Buscar canales/nichos | `tools/research/youtube_*`: consultas, filtros, periodos/lotes; dossiers y fuentes fechadas | Contrato de hipótesis de nicho y comparación reproducible, no nuevo buscador equivalente a índice TubeLab |
 | Outliers | `youtube_channels.py` ya calcula median_views y top_to_other_median_ratio; observaciones vidIQ manuales separadas | Cohortes por edad/formato/periodo y ratios con denominador/n explícitos. No duplicar mediana ni mezclar dato manual con cálculo propio |
@@ -19,16 +19,16 @@ español, muestras guardadas y el agente local; una cobertura menor debe declara
 | Transcripción | Descarga/análisis de referencia y ASR local preparado | Analizar material autorizado ya local; no prometer captions oficiales de cualquier vídeo público |
 | Monetización | Cliente conserva monetized/revenue/rpm=None y CSV de rendimiento aportado | Mantener desconocidos. Ofertas/patrocinios observados pueden tener fuente; ingresos, audiencia inferida o pérdida de anuncios no se inventan |
 
-Fuentes upstream seleccionadas: [niche-validator](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/skills/niche-validator/SKILL.md),
-[title-formulas](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/skills/title-formulas/SKILL.md),
-[comment-mining](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/skills/comment-mining/SKILL.md),
-[revenue-maxxing](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/skills/revenue-maxxing/SKILL.md).
+https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json1__
+[title-formulas](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json4__),
+[comment-mining](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json5__),
+[revenue-maxxing](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json6__).
 Locales: `youtube_client.py`, `youtube_channels.py`, `lib/channel_dossiers.py`,
 `channel_performance.py`, `video_observations.py`, `packaging_options.py`.
 
 ## Costo, acceso y offline
 
-[Capa TubeLab](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/skills/tubelab-mcp/SKILL.md)
+[Capa TubeLab](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json7__)
 describe planes/créditos; búsquedas y ciertos clientes/API tienen condiciones de plan.
 No activar Starter/Pro/Team, trial, clave o conexión MCP pagada. Instrucciones abiertas
 no hacen gratuito el servicio. No adoptar afirmaciones del proveedor de que sin su
@@ -37,16 +37,16 @@ afirmar cobertura, freshness o campos equivalentes a su base propietaria.
 
 YouTube Data API existente puede usarse dentro de acceso/cuota autorizados, sin
 activar facturación. No se comprobó cuota efectiva del proyecto ni se pidió otra clave.
-[Tabla oficial consultada](https://developers.google.com/youtube/v3/determine_quota_cost)
+[Tabla oficial consultada](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json8__)
 distingue actualmente buckets de search.list/videos.insert y unidades del resto;
 no fijar de memoria reglas antiguas o asumir cuota ilimitada/gratuita para todo.
 Paginación y consultas fallidas también consumen cuota; guardar conteo, caché,
 filtros y cobertura parcial, sin reemplazar error por un resultado viejo silencioso.
 
-[commentThreads.list](https://developers.google.com/youtube/v3/docs/commentThreads/list)
+[commentThreads.list](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json9__)
 cuesta1unidad según documentación consultada; un hilo no garantiza todas sus respuestas.
 Considerar paginación, desactivados, borrados y sesgo de ordenar por relevancia.
-[captions.download](https://developers.google.com/youtube/v3/docs/captions/download)
+[captions.download](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json10__)
 requiere autorización y permiso de editar el vídeo; no es una API abierta de
 transcripciones de cualquier canal. Alternativas: textos aportados o ASR sobre medios
 obtenidos legítimamente, conservando su procedencia. No eludir restricciones de acceso.
@@ -58,10 +58,10 @@ rellenar métricas faltantes.
 
 ## Licencia y dependencias
 
-[MIT](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/LICENSE)
+[MIT](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json11__)
 para instrucciones; mantener atribución si se adaptan. No cubre datos del servicio,
 vídeos, comentarios, miniaturas o marcas; respetar condiciones de API y derechos del
-contenido. El [paquete](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json)
+contenido. El [paquete](https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json12__)
 declara Node>=20 para su validador de skills, no un motor local de investigación.
 La adaptación puede usar los lectores/Python/agente ya presentes sin instalarlo.
 
@@ -76,5 +76,5 @@ La adaptación puede usar los lectores/Python/agente ya presentes sin instalarlo
 | P2 | Watchlist offline | Snapshots versionados, vencimiento visible, comparación reproducible y consultas frescas solo explícitas; presupuesto de llamadas sin pagos/fallback TubeLab |
 
 La evaluación no calcula ingresos, evalúa canales reales o acredita precisión de las
-heurísticas upstream. No se importaron instrucciones como reglas de sesión. Se
+https://github.com/TubeLabHQ/youtube-research-skills/blob/a8a674681e5297ce700ba9393e11cff451f2768a/package.json2__
 completa el análisis; las adaptaciones y fuentes nuevas siguen pendientes.

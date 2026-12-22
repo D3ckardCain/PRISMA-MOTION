@@ -39,7 +39,7 @@ Collect everything needed for metadata:
 - Links: relevant resources mentioned in the video
 
 **Tags/Keywords** (platform-dependent):
-- 5-10 specific tags derived from proposal packet's key_points
+- 5-10 specific tags derived from proposal packet's key_points1__
 - Mix broad and specific: "machine learning" + "vector database tutorial"
 - Include the topic, format ("explainer"), and related terms
 

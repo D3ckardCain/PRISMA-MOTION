@@ -349,7 +349,7 @@ class TestGoogleMusic:
             # 2. Remote image URL
             inputs = {
                 "prompt": "music inspired by url",
-                "image_url": "https://example.com/art.jpg",
+                "image_url": "https://example.com/art.jpg1__",
                 "output_path": str(tmp_path / "out2.mp3"),
             }
             res = tool.execute(inputs)

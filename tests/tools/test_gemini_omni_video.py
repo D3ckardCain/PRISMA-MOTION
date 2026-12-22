@@ -323,7 +323,7 @@ def test_gemini_omni_uri_delivery_handles_full_download_url(monkeypatch, tmp_pat
     from tools.video.gemini_omni_video import GeminiOmniVideo
 
     full_url = (
-        "https://generativelanguage.googleapis.com/v1beta/files/vid-456:download?alt=media"
+        "https://upload.example/session1__"
     )
     calls = _install_fake_requests(
         monkeypatch,
@@ -615,8 +615,8 @@ def test_gemini_omni_post_transport_error_marks_submission_unknown(
         "files/vid-456",
         "files/vid-456/",
         "v1beta/files/vid-456",
-        "https://generativelanguage.googleapis.com/v1beta/files/vid-456",
-        "https://generativelanguage.googleapis.com/v1beta/files/vid-456:download?alt=media",
+        "https://upload.example/session2__",
+        "https://upload.example/session3__",
     ],
 )
 def test_gemini_omni_file_id_extraction_covers_documented_uri_shapes(uri):
@@ -677,7 +677,7 @@ def test_gemini_omni_uploaded_video_uses_video_input_part(
     calls = _install_fake_requests(
         monkeypatch,
         post_responses=[
-            FakeResponse(headers={"X-Goog-Upload-URL": "https://upload.example/session"}),
+            FakeResponse(headers={"X-Goog-Upload-URL": "https://upload.example/session4__"}),
             FakeResponse(
                 {
                     "file": {

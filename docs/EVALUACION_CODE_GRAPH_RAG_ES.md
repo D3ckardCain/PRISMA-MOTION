@@ -18,11 +18,11 @@ Una arista ausente no prueba código muerto ni autoriza borrarlo.
 
 ## Fuentes, licencia y requisitos
 
-- [README](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/README.md): Tree-sitter, frontends opcionales y SQLite embebido; no necesita Docker para el alcance básico.
-- [pyproject](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/pyproject.toml): Python>=3.12, cgr-graph-rs>=0.1.8,<0.2, Tree-sitter0.26.0, MCP>=2.3,<3, pydantic-ai-slim y extras opcionales. Windows x64 requiere wheel nativo compatible. Studio3.11 no cumple; futuro entorno aislado, sin tocar .venv/ComfyUI.
-- [LICENSE](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/LICENSE): MIT, conservar aviso. Revisar avisos del componente Rust, parsers y modelos opcionales por separado; no se copió código.
-- [Configuración](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/docs/getting-started/configuration.md): roles orchestrator y Cypher deben configurar proveedor/modelo juntos. Usar solo Ollama existente y modelo preparado explícito, no descargar el ejemplo qwen2.5-coder. El default llama3.2 no acredita presencia local.
-- [MCP](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/docs/guide/mcp-server.md) y [registro](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/codebase_rag/mcp/tools.py): existen consultas deterministas sin LLM y modo `--read-only`; excluye escrituras e indexación. Preparar el índice por separado, no exponer todos los métodos por defecto.
+- [README](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/codebase_rag/mcp/tools.py1__): Tree-sitter, frontends opcionales y SQLite embebido; no necesita Docker para el alcance básico.
+- [pyproject](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/codebase_rag/mcp/tools.py2__): Python>=3.12, cgr-graph-rs>=0.1.8,<0.2, Tree-sitter0.26.0, MCP>=2.3,<3, pydantic-ai-slim y extras opcionales. Windows x64 requiere wheel nativo compatible. Studio3.11 no cumple; futuro entorno aislado, sin tocar .venv/ComfyUI.
+- [LICENSE](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/codebase_rag/mcp/tools.py3__): MIT, conservar aviso. Revisar avisos del componente Rust, parsers y modelos opcionales por separado; no se copió código.
+- [Configuración](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/codebase_rag/mcp/tools.py4__): roles orchestrator y Cypher deben configurar proveedor/modelo juntos. Usar solo Ollama existente y modelo preparado explícito, no descargar el ejemplo qwen2.5-coder. El default llama3.2 no acredita presencia local.
+- [MCP](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/codebase_rag/mcp/tools.py5__) y [registro](https://github.com/vitali87/code-graph-rag/blob/112cb76e037566a4433b3fb2a1a818f1a08c4ece/codebase_rag/mcp/tools.py6__): existen consultas deterministas sin LLM y modo `--read-only`; excluye escrituras e indexación. Preparar el índice por separado, no exponer todos los métodos por defecto.
 
 ## Costo, offline y procedencia
 

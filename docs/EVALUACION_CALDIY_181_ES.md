@@ -1,18 +1,18 @@
 # EvaluaciÃ³n de Cal.diy #181
 
-Fecha: 2026-11-27. Repositorio/fuente fijados a [`calcom/cal.diy@ae027bb70e694e2d2c44569f398d6cbcee0389b1`](https://github.com/calcom/cal.diy/tree/ae027bb70e694e2d2c44569f398d6cbcee0389b1). No se instalÃ³ ni ejecutÃ³.
+Fecha: 2026-11-27. Repositorio/fuente fijados a [`calcom/cal.diy@ae027bb70e694e2d2c44569f398d6cbcee0389b1`](https://github.com/vercel/next.js/blob/v16.4.3/packages/next/package.json2__). No se instalÃ³ ni ejecutÃ³.
 
 ## DecisiÃ³n
 
-No integrar Cal.diy ni reemplazar las colas/calendario editorial previstos en #169. Cal.diy resuelve reserva de citas y disponibilidad para reuniones; no publica videos ni sincroniza envÃ­os con redes. Reutilizar como referencia UX solo selector de intervalos, zona horaria, disponibilidad y conflictos si OPENMONTAGE necesita reservar entrevistas/grabaciones. #169 ya define el calendario editorial, publicaciones vencidas, recibos, fallos por destino y reconciliaciÃ³n; #168 ya define aislamiento por cuenta. No abrir otro issue ni agregar scheduler/DB.
+No integrar Cal.diy ni reemplazar las colas/calendario editorial previstos en #169. Cal.diy resuelve reserva de citas y disponibilidad para reuniones; no publica videos ni sincroniza envÃ­os con redes. Reutilizar como referencia UX solo selector de intervalos, zona horaria, disponibilidad y conflictos si PRISMA_MOTION necesita reservar entrevistas/grabaciones. #169 ya define el calendario editorial, publicaciones vencidas, recibos, fallos por destino y reconciliaciÃ³n; #168 ya define aislamiento por cuenta. No abrir otro issue ni agregar scheduler/DB.
 
 ## Fuentes y compatibilidad
 
 | Tema | Fuente oficial fijada | ConclusiÃ³n |
 |---|---|---|
-| CÃ³digo/licencia | [README](https://github.com/calcom/cal.diy/blob/ae027bb70e694e2d2c44569f398d6cbcee0389b1/README.md) y [LICENSE](https://github.com/calcom/cal.diy/blob/ae027bb70e694e2d2c44569f398d6cbcee0389b1/LICENSE) en commit anterior. README declara Cal.diy MIT, sin licencia de Cal.com requerida, con mÃ³dulos Enterprise/Teams/Organizations/Insights/Workflows/SSO eliminados. | MIT permite uso segÃºn sus tÃ©rminos, pero el README **recomienda estrictamente solo uso personal/no producciÃ³n**. Es recomendaciÃ³n operativa explÃ­cita; no la presento como clÃ¡usula NC inventada de la licencia MIT. Respetar avisos y licencias de dependencias.
+| CÃ³digo/licencia | [README](https://github.com/vercel/next.js/blob/v16.4.3/packages/next/package.json3__) y [LICENSE](https://github.com/vercel/next.js/blob/v16.4.3/packages/next/package.json4__) en commit anterior. README declara Cal.diy MIT, sin licencia de Cal.com requerida, con mÃ³dulos Enterprise/Teams/Organizations/Insights/Workflows/SSO eliminados. | MIT permite uso segÃºn sus tÃ©rminos, pero el README **recomienda estrictamente solo uso personal/no producciÃ³n**. Es recomendaciÃ³n operativa explÃ­cita; no la presento como clÃ¡usula NC inventada de la licencia MIT. Respetar avisos y licencias de dependencias.
 | AplicaciÃ³n/arquitectura | README y `package.json`: monorepo `calcom-monorepo` privado, Next/tRPC/React/Prisma/PostgreSQL, Daily.co, Yarn 4.12.0. Requiere PostgreSQL >=13 segÃºn guÃ­a. Se puede alojar localmente, pero el flujo completo exige servicios/configuraciÃ³n administrativa. | Coste de licencia $0 no significa preparaciÃ³n/operaciÃ³n sin mantenimiento. No introducir el monorepo completo por un calendario editorial sencillo.
-| Requisitos de Node | README dice Node >=18. El paquete oficial `apps/web` en la revisiÃ³n tiene Next.js 16.4.3; su [`package.json`](https://github.com/vercel/next.js/blob/v16.4.3/packages/next/package.json) declara Node >=20.9.0. El root fija Yarn 4.12.0. | La versiÃ³n mÃ­nima `>=18` del README estÃ¡ desfasada para el paquete web actual. Antes de cualquier preparaciÃ³n habrÃ­a que seguir el engine de la dependencia/versiones fijadas, no solo el texto de README. No se ejecutÃ³ en Windows.
+| Requisitos de Node | README dice Node >=18. El paquete oficial `apps/web` en la revisiÃ³n tiene Next.js 16.4.3; su [`package.json`](https://github.com/vercel/next.js/blob/v16.4.3/packages/next/package.json5__) declara Node >=20.9.0. El root fija Yarn 4.12.0. | La versiÃ³n mÃ­nima `>=18` del README estÃ¡ desfasada para el paquete web actual. Antes de cualquier preparaciÃ³n habrÃ­a que seguir el engine de la dependencia/versiones fijadas, no solo el texto de README. No se ejecutÃ³ en Windows.
 | Servicios/conectores | README describe SMTP/correos, videollamada Daily y calendarios/integraciones opcionales con credenciales externas; el proyecto se documenta como autohospedado, sin versiÃ³n hosted/managed. | Calendario local bÃ¡sico puede servir sin publicaciÃ³n social; sincronizaciÃ³n externa, correo y reuniones necesitan conectividad/credenciales y pueden tener condiciones/costos propios. No prometer modo completamente offline ni todas las integraciones por $0.
 
 ## Diferencia de dominio y comparaciÃ³n
@@ -44,7 +44,7 @@ La Ãºltima marca de actividad de Cal.diy en la revisiÃ³n es 2026-11-13; no s
 ## AceptaciÃ³n de la evaluaciÃ³n
 
 - [x] Commit y fuentes oficiales fijados.
-- [x] MIT, recomendaciÃ³n upstream personal/no-producciÃ³n y dependencias separadas.
+https://github.com/vercel/next.js/blob/v16.4.3/packages/next/package.json1__
 - [x] Node/Postgres y requisitos externos comprobados o limitaciÃ³n identificada.
 - [x] Solapamiento con #168/#169 resuelto sin backlog duplicado.
 - [x] Sin instalaciÃ³n ni operaciones externas.

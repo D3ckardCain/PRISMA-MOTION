@@ -26,10 +26,10 @@ from tools.base_tool import (
 )
 
 REGION_BASE_URLS = {
-    "global": "https://api.minimax.io",
-    "global_en": "https://api.minimax.io",
-    "cn": "https://api.minimaxi.com",
-    "cn_zh": "https://api.minimaxi.com",
+    "global": "https://platform.minimaxi.com/1__",
+    "global_en": "https://platform.minimaxi.com/2__",
+    "cn": "https://platform.minimaxi.com/3__",
+    "cn_zh": "https://platform.minimaxi.com/4__",
 }
 DEFAULT_REGION = "global"
 
@@ -69,8 +69,8 @@ class MiniMaxVideo(BaseTool):
     dependencies = ["env:MINIMAX_API_KEY"]
     install_instructions = (
         "Set MINIMAX_API_KEY to your MiniMax API key.\n"
-        "  Get one at https://platform.minimax.io/ (global) or "
-        "https://platform.minimaxi.com/ (CN).\n"
+        "  Get one at https://platform.minimaxi.com/5__ (global) or "
+        "https://platform.minimaxi.com/6__ (CN).\n"
         "  Optionally set MINIMAX_REGION=cn to route to the mainland China host, "
         "or MINIMAX_BASE_URL to override the endpoint entirely."
     )

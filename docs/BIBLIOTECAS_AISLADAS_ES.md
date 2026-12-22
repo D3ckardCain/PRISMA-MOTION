@@ -45,7 +45,7 @@ ese proceso aislado. No se modifica FreeCAD. Crear roscas/piezas, exportar forma
 y evaluar tolerancias CAD requieren validación aparte.
 
 Soccer Tactical Vision se preparó con las dependencias CPU declaradas. El grupo
-GPU upstream tiene marcadores Linux/macOS ARM y no incluye Windows. Su instalación
+No se importa `musetalk.utils.preprocessing`: ese módulo upstream construye1__
 base e importación no acreditan detectores, pesos, tracking, vídeo ni rendimiento.
 La homografía de diagnóstico es conocida de antemano, no estimada desde imágenes.
 
@@ -57,11 +57,11 @@ MMDetection 3.1.0 y MMPose 1.1.0. El README recomienda Python 3.10/CUDA;
 la comprobación efectuada aquí es exclusivamente CPU con la combinación indicada.
 Los 100 archivos del ZIP se contrastaron con el commit oficial y se conservaron.
 Las dependencias MMLab recientes proponían NumPy 2.x, incompatible con el
-TensorFlow 2.12 declarado upstream. Se preservó NumPy 1.23.5 y se fijó una
+No se importa `musetalk.utils.preprocessing`: ese módulo upstream construye2__
 combinación compatible en `requirements/musetalk-cpu-compatibility.txt`.
 El wheel MMCV CPU procede del índice oficial OpenMMLab para torch2.0/Windows.
 
-No se importa `musetalk.utils.preprocessing`: ese módulo upstream construye
+No se importa `musetalk.utils.preprocessing`: ese módulo upstream construye3__
 modelos y carga checkpoints al importarse. El diagnóstico importa clases VAE/UNet,
 APIs y operadores MMLab y clasifica nombres ficticios sin abrir archivos.
 No instancia modelos ni deserializa pesos. Los pesos existentes en el inventario

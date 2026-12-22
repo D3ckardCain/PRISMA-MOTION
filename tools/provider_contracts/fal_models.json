@@ -130,7 +130,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=alibaba/wan-3.0/image-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit1__",
     "verified_on": "2026-10-03"
   },
   "alibaba/wan-3.0/reference-to-video": {
@@ -298,7 +298,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=alibaba/wan-3.0/reference-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit2__",
     "verified_on": "2026-10-03"
   },
   "alibaba/wan-3.0/text-to-video": {
@@ -410,7 +410,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=alibaba/wan-3.0/text-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit3__",
     "verified_on": "2026-10-03"
   },
   "elevenlabs/tts/eleven-v4": {
@@ -559,7 +559,7 @@
       "title": "TextToSpeechRequestV4",
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=elevenlabs/tts/eleven-v4",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit4__",
     "verified_on": "2026-10-03"
   },
   "fal-ai/nano-banana-pro": {
@@ -703,7 +703,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-pro",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit5__",
     "verified_on": "2026-10-03"
   },
   "fal-ai/nano-banana-pro/edit": {
@@ -773,8 +773,8 @@
           "description": "The URLs of the images to use for image-to-image generation or image editing.",
           "examples": [
             [
-              "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input.png",
-              "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input-2.png"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit6__",
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit7__"
             ]
           ],
           "type": "array",
@@ -863,7 +863,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-pro/edit",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit8__",
     "verified_on": "2026-10-03"
   },
   "ideogram/v4.5": {
@@ -988,7 +988,7 @@
         }
       }
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=ideogram/v4.5",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit9__",
     "verified_on": "2026-10-03"
   },
   "ideogram/v4.5/edit": {
@@ -1149,7 +1149,7 @@
         }
       }
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=ideogram/v4.5/edit",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit10__",
     "verified_on": "2026-10-03"
   },
   "minimax/h3-max/image-to-video": {
@@ -1166,7 +1166,7 @@
             }
           ],
           "examples": [
-            "https://storage.googleapis.com/falserverless/example_inputs/hailuo23/pro_i2v_in.jpg"
+            "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit11__"
           ],
           "description": "Optional URL of the image to use as the first frame. When provided, the output canvas follows this image. If only end_image_url is provided, the canvas follows that last frame instead. If both images are omitted, the request is handled as text-to-video (16:9 by default)."
         },
@@ -1281,7 +1281,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/image-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit12__",
     "verified_on": "2026-10-03"
   },
   "minimax/h3-max/reference-to-video": {
@@ -1309,7 +1309,7 @@
           },
           "examples": [
             [
-              "https://storage.googleapis.com/falserverless/example_inputs/hailuo23/pro_i2v_in.jpg"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit13__"
             ]
           ],
           "maxItems": 9
@@ -1480,7 +1480,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/reference-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit14__",
     "verified_on": "2026-10-03"
   },
   "minimax/h3-max/text-to-video": {
@@ -1598,7 +1598,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/text-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit15__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5/flare/edit": {
@@ -1648,7 +1648,7 @@
           "type": "array",
           "examples": [
             [
-              "https://v3b.fal.media/files/b/0a8691af/9Se_1_VX1wzTjjTOpWbs9_bb39c2eb-1a41-4749-b1d0-cf134abc8bbf.png"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit16__"
             ]
           ],
           "items": {
@@ -1779,7 +1779,7 @@
         }
       }
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.5/flare/edit",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit17__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5/flare/text-to-image": {
@@ -1931,7 +1931,7 @@
         }
       }
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.5/flare/text-to-image",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit18__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5/sunburst/edit": {
@@ -1981,7 +1981,7 @@
           "type": "array",
           "examples": [
             [
-              "https://v3b.fal.media/files/b/0a8691af/9Se_1_VX1wzTjjTOpWbs9_bb39c2eb-1a41-4749-b1d0-cf134abc8bbf.png"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit19__"
             ]
           ],
           "items": {
@@ -2112,7 +2112,7 @@
         }
       }
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.5/sunburst/edit",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit20__",
     "verified_on": "2026-10-03"
   },
   "openai/gpt-image-2.5/sunburst/text-to-image": {
@@ -2264,7 +2264,7 @@
         }
       }
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2.5/sunburst/text-to-image",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit21__",
     "verified_on": "2026-10-03"
   },
   "google/nano-banana-2.1": {
@@ -2431,7 +2431,7 @@
       "type": "object",
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-2.1",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit22__",
     "verified_on": "2026-10-23"
   },
   "google/nano-banana-2.1/edit": {
@@ -2503,8 +2503,8 @@
           "title": "Image URLs",
           "examples": [
             [
-              "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input.png",
-              "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input-2.png"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit23__",
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit24__"
             ]
           ],
           "items": {
@@ -2639,7 +2639,7 @@
       "type": "object",
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-2.1/edit",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit25__",
     "verified_on": "2026-10-23"
   },
   "blackforestlabs/flux-3/text-to-image": {
@@ -2744,7 +2744,7 @@
       "type": "object",
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs/flux-3/text-to-image",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit26__",
     "verified_on": "2026-10-23"
   },
   "blackforestlabs/flux-3/edit-image": {
@@ -2825,7 +2825,7 @@
           "type": "array",
           "examples": [
             [
-              "https://storage.googleapis.com/falserverless/example_inputs/flux2_pro_edit_input.png"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit27__"
             ]
           ],
           "minItems": 1
@@ -2866,7 +2866,7 @@
       "type": "object",
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs/flux-3/edit-image",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit28__",
     "verified_on": "2026-10-23"
   },
   "blackforestlabs/flux-3-max/text-to-video": {
@@ -2976,7 +2976,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs/flux-3-max/text-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit29__",
     "verified_on": "2026-10-23"
   },
   "blackforestlabs/flux-3-max/image-to-video": {
@@ -3096,7 +3096,7 @@
         "image_url": {
           "type": "string",
           "examples": [
-            "https://storage.googleapis.com/falserverless/example_inputs/veo31_i2v_input.jpg"
+            "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit30__"
           ],
           "title": "Image URL",
           "description": "URL of the image the video starts from (PNG, JPEG, or WebP)."
@@ -3109,7 +3109,7 @@
       ],
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=blackforestlabs/flux-3-max/image-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit31__",
     "verified_on": "2026-10-23"
   },
   "fal-ai/vidu/q4/image-to-video": {
@@ -3146,7 +3146,7 @@
           "description": "URL or base64 data URI of the image to use as the first frame. Supports png, jpeg, jpg and webp up to 50 MB.",
           "type": "string",
           "examples": [
-            "https://storage.googleapis.com/falserverless/web-examples/vidu/stylish_woman.webp"
+            "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit32__"
           ]
         },
         "enable_safety_checker": {
@@ -3188,7 +3188,7 @@
       "type": "object",
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/vidu/q4/image-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit33__",
     "verified_on": "2026-10-23"
   },
   "fal-ai/vidu/q4/reference-to-video": {
@@ -3260,8 +3260,8 @@
         "reference_image_urls": {
           "examples": [
             [
-              "https://storage.googleapis.com/falserverless/web-examples/vidu/new-examples/reference1.png",
-              "https://storage.googleapis.com/falserverless/web-examples/vidu/new-examples/reference2.png"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit34__",
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit35__"
             ]
           ],
           "title": "Reference Image Urls",
@@ -3303,7 +3303,7 @@
       "type": "object",
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/vidu/q4/reference-to-video",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit36__",
     "verified_on": "2026-10-23"
   },
   "bria/fibo-2/generate": {
@@ -4035,7 +4035,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/generate",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit37__",
     "verified_on": "2026-10-23"
   },
   "bria/fibo-2/edit": {
@@ -4709,9 +4709,9 @@
           "minItems": 1,
           "examples": [
             [
-              "https://v3b.fal.media/files/b/0aaf2399/7tuRY3UT9tpKwYE1wX_SP_still-logo.png",
-              "https://v3b.fal.media/files/b/0aaf2399/T8kchxC_KKNEEkl-sK-Ge_still-perfume.png",
-              "https://v3b.fal.media/files/b/0aaf2399/9GKzb93bJ0SDaxAQlG0mr_still-background.png"
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit38__",
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit39__",
+              "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit40__"
             ]
           ],
           "title": "Image Urls",
@@ -4737,7 +4737,7 @@
       },
       "additionalProperties": false
     },
-    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit",
+    "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bria/fibo-2/edit41__",
     "verified_on": "2026-10-23"
   }
 }

@@ -11,7 +11,7 @@ Las seis rutas actuales bajo `avatar_single` no contienen los seis fragmentos of
 - Por lo tanto, **faltan los seis contenidos Single**. Los cinco contenidos Multi válidos no se mueven ni se vuelven a descargar.
 - `avatar_single/config.json`, su índice Diffusers y el codificador auxiliar chino están identificados como ya presentes en F: y verificados en el inventario previo.
 
-El usuario confirmó que las direcciones de Single anteriores las recibió de OpenMontage/Codex. No se atribuye la causa al usuario: falta evidencia de por qué los contenidos guardados terminaron clasificados como Multi.
+El usuario confirmó que las direcciones de Single anteriores las recibió de Prisma Motion/Codex. No se atribuye la causa al usuario: falta evidencia de por qué los contenidos guardados terminaron clasificados como Multi.
 
 ## Descarga requerida
 
@@ -19,16 +19,16 @@ Descargar solo los seis archivos de esta lista, en la revisión fijada. No desca
 
 Destino temporal separado en C: (no sobrescribe los archivos existentes):
 
-`C:\OPENMONTAGE-IA\DESCARGAS_MODELOS\LongCat-Avatar-Single-v1.0-VERIFICAR\avatar_single\`
+`C:\PRISMA_MOTION\DESCARGAS_MODELOS\LongCat-Avatar-Single-v1.0-VERIFICAR\avatar_single\`
 
 | Archivo | Bytes | Enlace oficial fijado |
 |---|---:|---|
-| `diffusion_pytorch_model-00001-of-00006.safetensors` | 10718471704 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00001-of-00006.safetensors |
-| `diffusion_pytorch_model-00002-of-00006.safetensors` | 10707244312 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00002-of-00006.safetensors |
-| `diffusion_pytorch_model-00003-of-00006.safetensors` | 10640118144 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00003-of-00006.safetensors |
-| `diffusion_pytorch_model-00004-of-00006.safetensors` | 10707244640 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00004-of-00006.safetensors |
-| `diffusion_pytorch_model-00005-of-00006.safetensors` | 10665318256 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00005-of-00006.safetensors |
-| `diffusion_pytorch_model-00006-of-00006.safetensors` | 10048417104 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors |
+| `diffusion_pytorch_model-00001-of-00006.safetensors` | 10718471704 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors1__ |
+| `diffusion_pytorch_model-00002-of-00006.safetensors` | 10707244312 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors2__ |
+| `diffusion_pytorch_model-00003-of-00006.safetensors` | 10640118144 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors3__ |
+| `diffusion_pytorch_model-00004-of-00006.safetensors` | 10707244640 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors4__ |
+| `diffusion_pytorch_model-00005-of-00006.safetensors` | 10665318256 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors5__ |
+| `diffusion_pytorch_model-00006-of-00006.safetensors` | 10048417104 | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors6__ |
 
 Total: **63,486,814,160 bytes (63.49 GB)**. Confirmado por el usuario: los seis archivos están en cola para descargarse directamente en el destino F: indicado. No se consultó el estado de la cola ni el espacio libre del volumen.
 

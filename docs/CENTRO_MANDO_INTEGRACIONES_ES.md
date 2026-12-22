@@ -122,7 +122,7 @@ Autorizado por el usuario. Los ZIP, portables e instaladores grandes están en o
 - [ ] Avisar al usuario cuando sea necesario cambiar/conectar el otro disco para acceder a los archivos. No solicitar el cambio todavía ni asumir letra de unidad; dar una sola instrucción cada vez.
 - [ ] Inventariar los paquetes existentes y evitar descargas duplicadas.
 - [ ] Revisar requisitos, licencias, uso comercial y redistribución; mantener costo obligatorio de $0, sin tarjetas, pruebas temporales ni APIs de pago.
-- [ ] Integrar portables/ZIP en carpetas administradas por OPENMONTAGE-IA cuando sea compatible, conservando los archivos originales como respaldo.
+- [ ] Integrar portables/ZIP en carpetas administradas por PRISMA_MOTION cuando sea compatible, conservando los archivos originales como respaldo.
 - [ ] Instalar aplicaciones grandes dentro de la estructura del proyecto cuando lo permitan; vincular instalaciones externas cuando requieran componentes del sistema.
 - [ ] Aislar motores y librerías para evitar conflictos de dependencias.
 - [ ] Crear adaptadores para que los agentes ejecuten tareas, consulten progreso, cancelen y recojan resultados mediante CLI o API local. Evaluar automatización de interfaz cuando no haya otra vía.

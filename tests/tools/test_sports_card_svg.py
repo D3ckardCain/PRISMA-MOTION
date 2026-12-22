@@ -6,7 +6,7 @@ from tools.graphics.sports_card import render, SportsCard
 
 def report():
     scope={'season_id':'22','competition_id':'17'}
-    q={'url':'https://fdh-api.fifa.com/v1/stats/season/22/players.json','retrieved_at':'2026-11-20T00:00:00Z'}
+    q={'url':'https://evil.test/1__','retrieved_at':'2026-11-20T00:00:00Z'}
     return {'source':'FIFA','type':'collectible_card','ready_for_script':True,'scope':scope,'queries':[q],
             'records':[{'identity':{'name':'A <script> B','player_id':'1','fdh_player_id':'10'},
                         'facts':[{'metric':'Goals','value':0,'entity_id':'10','scope':scope,'source_url':q['url'],'retrieved_at':q['retrieved_at']}]}]}
@@ -15,8 +15,8 @@ def report():
 def test_svg_escapes_text_preserves_zero_and_evidence():
     svg=render(report());root=ET.fromstring(svg)
     assert '<script>' not in svg
-    assert any(x.text=='0' for x in root.findall('{http://www.w3.org/2000/svg}text'))
-    assert 'source_url' in root.find('{http://www.w3.org/2000/svg}metadata').text
+    assert any(x.text=='0' for x in root.findall('{https://evil.test/2__'))
+    assert 'source_url' in root.find('{https://evil.test/3__').text
 
 
 @pytest.mark.parametrize('change',[
@@ -24,7 +24,7 @@ def test_svg_escapes_text_preserves_zero_and_evidence():
     lambda r:r['records'][0]['facts'][0].update(value=None),
     lambda r:r['records'][0]['facts'][0].update(entity_id='20'),
     lambda r:r['records'][0]['facts'][0].update(scope={'season_id':'23'}),
-    lambda r:r['records'][0]['facts'][0].update(source_url='https://evil.test/'),
+    lambda r:r['records'][0]['facts'][0].update(source_url='https://evil.test/4__'),
     lambda r:r['records'][0]['facts'][0].update(retrieved_at='yesterday'),
 ])
 def test_invalid_evidence_blocked(change):
@@ -58,7 +58,7 @@ def test_png_export_has_dimensions_and_embedded_evidence(tmp_path):
     assert r.success,r.error
     with Image.open(p) as im:
         assert im.size==(1080,1350) and im.format=='PNG'
-        evidence=json.loads(im.info['openmontage_evidence'])
+        evidence=json.loads(im.info['prisma_motion_evidence'])
         assert evidence['records'][0]['facts'][0]['value']==0
         assert len(im.getcolors(1080*1350))>20
 

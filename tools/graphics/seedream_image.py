@@ -34,7 +34,7 @@ class SeedreamImage(BaseTool):
     dependencies = ["env:FAL_KEY"]
     install_instructions = (
         "Set FAL_KEY to your fal.ai API key.\n"
-        "  Get one at https://fal.ai/dashboard/keys"
+        "  Get one at https://queue.fal.run/bytedance/seedream/requests/1__"
     )
     agent_skills = ["visual-style"]
 
@@ -166,7 +166,7 @@ class SeedreamImage(BaseTool):
             return ToolResult(
                 success=False, error="num_images must be between 1 and 4."
             )
-        submit_url = "https://queue.fal.run/bytedance/seedream/v5/pro/text-to-image"
+        submit_url = "https://queue.fal.run/bytedance/seedream/requests/2__"
         payload: dict[str, Any] = {
             "prompt": prompt,
             "image_size": inputs.get("image_size", "auto_2K"),
@@ -195,7 +195,7 @@ class SeedreamImage(BaseTool):
                     "Seedream submit succeeded but did not return request_id"
                 )
             status_url = (
-                f"https://queue.fal.run/bytedance/seedream/requests/"
+                f"https://queue.fal.run/bytedance/seedream/requests/3__"
                 f"{request_id}/status"
             )
             elapsed = 0.0
@@ -224,7 +224,7 @@ class SeedreamImage(BaseTool):
                 )
 
             result_resp = requests.get(
-                f"https://queue.fal.run/bytedance/seedream/requests/"
+                f"https://queue.fal.run/bytedance/seedream/requests/4__"
                 f"{request_id}",
                 headers=headers,
                 timeout=30,

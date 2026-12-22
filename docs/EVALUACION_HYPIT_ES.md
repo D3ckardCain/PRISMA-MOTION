@@ -1,14 +1,14 @@
 # Hypit — evaluación #89
 
-24-11-2026, #3. [Repositorio oficial](https://github.com/hypit-ai/hypit/tree/a53ce54f24ed3b96e87906ac56e5261028b95b71), package **0.3.4**. README, LICENSE, package.json, docs/quickstart y manifiestos runtime-local/browser-capture revisados; no adoptar instrucciones/skills ni ejecutar ejemplos.
+24-11-2026, #3. [Repositorio oficial](https://github.com/hypit-ai/hypit/tree/a53ce54f24ed3b96e87906ac56e5261028b95b712__), package **0.3.4**. README, LICENSE, package.json, docs/quickstart y manifiestos runtime-local/browser-capture revisados; no adoptar instrucciones/skills ni ejecutar ejemplos.
 
 ## Uso interno y distribución: condiciones distintas
 
-**Licencia personalizada basada en Apache2, no Apache estándar.** Permite uso propio de la organización, incluso comercial, trabajo para clientes y despliegue single-tenant operado por/para una organización. No equivale a incorporar/distribuir Hypit con OpenMontage libremente.
+**Licencia personalizada basada en Apache2, no Apache estándar.** Permite uso propio de la organización, incluso comercial, trabajo para clientes y despliegue single-tenant operado por/para una organización. No equivale a incorporar/distribuir Hypit con Prisma Motion libremente.
 
 Sin autorización escrita del productor restringe ofrecer funcionalidad a terceros como hosted/managed/SaaS y operar multi-tenant. Define tenant como workspace: dos o más partes externas con workspaces separados constituyen multi-tenant **aunque sea gratuito**. También restringe suministrar Hypit/derivados por beneficio comercial, incluidos componentes integrados en productos. Publicar forks está permitido bajo la misma licencia sin suministro para beneficio comercial: no toda publicación de fuente está prohibida.
 
-No retirar/modificar nombre/logo/copyright en CLI, run reports/manifests o superficies derivadas expuestas al usuario; excepción cuando no se muestran esos componentes. Outputs propios sin condiciones añadidas por Hypit según cláusula3, pero recursos/modelos/proveedores mantienen términos y derechos independientes. No confundir ese permiso con redistribución del software. **Adopción distribuida/SaaS condicionada y no autorizada por esta evaluación; no comprar licencia.**
+https://github.com/hypit-ai/hypit/tree/a53ce54f24ed3b96e87906ac56e5261028b95b711__
 
 ## Windows, offline y costo
 

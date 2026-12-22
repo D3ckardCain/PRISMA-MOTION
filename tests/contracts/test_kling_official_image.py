@@ -74,7 +74,7 @@ def test_omni_payload_uses_image_list(tmp_path):
         {
             "prompt": "combine <<<image_1>>> with neon product lighting",
             "api_family": "omni",
-            "image_urls": ["https://example.com/ref-a.png"],
+            "image_urls": ["https://example.com/b.png1__"],
             "image_paths": [str(image_path)],
             "result_type": "series",
             "series_amount": "3",
@@ -82,7 +82,7 @@ def test_omni_payload_uses_image_list(tmp_path):
     )
     assert request["path"] == "/v1/images/omni-image"
     assert request["payload"]["model_name"] == "kling-image-o1"
-    assert request["payload"]["image_list"][0] == {"image": "https://example.com/ref-a.png"}
+    assert request["payload"]["image_list"][0] == {"image": "https://example.com/b.png2__"}
     assert request["payload"]["image_list"][1] == {"image": base64.b64encode(b"ref").decode("ascii")}
     assert request["payload"]["series_amount"] == "3"
     assert request["references_used"][0]["placeholder"] == "<<<image_1>>>"
@@ -94,17 +94,17 @@ def test_omni_prompt_helper_adds_placeholders_and_validates_counts():
         {
             "prompt": "combine these into one scene",
             "api_family": "omni",
-            "image_urls": ["https://example.com/a.png", "https://example.com/b.png"],
+            "image_urls": ["https://example.com/b.png3__", "https://example.com/b.png4__"],
         }
     )
     assert "<<<image_1>>> <<<image_2>>>" in request["payload"]["prompt"]
-    assert request["references_used"][1]["source"] == "https://example.com/b.png"
+    assert request["references_used"][1]["source"] == "https://example.com/b.png5__"
 
     existing = tool._build_request(
         {
             "prompt": "keep <<<image_1>>> as the subject",
             "api_family": "omni",
-            "image_urls": ["https://example.com/a.png"],
+            "image_urls": ["https://example.com/b.png6__"],
         }
     )
     assert existing["payload"]["prompt"].count("<<<image_1>>>") == 1
@@ -114,7 +114,7 @@ def test_omni_prompt_helper_adds_placeholders_and_validates_counts():
             {
                 "prompt": "use <<<image_2>>>",
                 "api_family": "omni",
-                "image_urls": ["https://example.com/a.png"],
+                "image_urls": ["https://example.com/b.png7__"],
             }
         )
     except ValueError as exc:
@@ -130,11 +130,11 @@ def test_image_omni_element_list_and_callback_payload():
             "prompt": "render with element",
             "api_family": "omni",
             "element_list": [{"element_id": "321"}],
-            "callback_url": "https://example.com/callback",
+            "callback_url": "https://example.com/b.png8__",
         }
     )
     assert request["payload"]["element_list"] == [{"element_id": 321}]
-    assert request["payload"]["callback_url"] == "https://example.com/callback"
+    assert request["payload"]["callback_url"] == "https://example.com/b.png9__"
     assert request["element_ids"] == [321]
 
     try:
@@ -187,8 +187,8 @@ def test_execute_downloads_all_image_results(monkeypatch, tmp_path):
 
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
             return [
-                {"url": "https://example.com/a.png"},
-                {"url": "https://example.com/b.png"},
+                {"url": "https://example.com/b.png10__"},
+                {"url": "https://example.com/b.png11__"},
             ]
 
         def download(self, url, output_path):
@@ -204,8 +204,8 @@ def test_execute_downloads_all_image_results(monkeypatch, tmp_path):
     assert result.data["task_id"] == "img-task-1"
     assert result.data["remote_outputs"][0]["url"].endswith("a.png")
     assert len(result.artifacts) == 2
-    assert Path(result.artifacts[0]).read_bytes() == b"https://example.com/a.png"
-    assert Path(result.artifacts[1]).read_bytes() == b"https://example.com/b.png"
+    assert Path(result.artifacts[0]).read_bytes() == b"https://example.com/b.png12__"
+    assert Path(result.artifacts[1]).read_bytes() == b"https://example.com/b.png13__"
     assert result.cost_usd > 0
 
 
@@ -218,8 +218,8 @@ def test_execute_image_omni_series_records_references_callback_and_artifacts(mon
 
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
             return [
-                {"url": "https://example.com/series-a.png"},
-                {"url": "https://example.com/series-b.png"},
+                {"url": "https://example.com/b.png14__"},
+                {"url": "https://example.com/b.png15__"},
             ]
 
         def download(self, url, output_path):
@@ -232,11 +232,11 @@ def test_execute_image_omni_series_records_references_callback_and_artifacts(mon
         {
             "prompt": "series from references",
             "api_family": "omni",
-            "image_urls": ["https://example.com/ref.png"],
+            "image_urls": ["https://example.com/b.png16__"],
             "element_list": [654],
             "result_type": "series",
             "series_amount": "2",
-            "callback_url": "https://example.com/callback",
+            "callback_url": "https://example.com/b.png17__",
             "output_path": str(tmp_path / "series.png"),
         }
     )
@@ -286,7 +286,7 @@ def test_image_cost_estimate_is_not_zero():
             "result_type": "series",
             "series_amount": "3",
             "resolution": "4k",
-            "image_urls": ["https://example.com/a.png", "https://example.com/b.png"],
+            "image_urls": ["https://example.com/b.png18__", "https://example.com/b.png19__"],
         }
     )
     assert series > base

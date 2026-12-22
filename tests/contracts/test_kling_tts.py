@@ -39,7 +39,7 @@ def test_tts_payload_and_validation():
             "voice_id": "voice-a",
             "voice_language": "en",
             "voice_speed": 1.2,
-            "callback_url": "https://example.com/kling/callback",
+            "callback_url": "https://example.com/sync.mp31__",
         }
     )
     assert request["path"] == "/v1/audio/tts"
@@ -48,7 +48,7 @@ def test_tts_payload_and_validation():
         "voice_id": "voice-a",
         "voice_language": "en",
         "voice_speed": 1.2,
-        "callback_url": "https://example.com/kling/callback",
+        "callback_url": "https://example.com/sync.mp32__",
     }
 
     for bad_inputs in (
@@ -74,8 +74,8 @@ def test_execute_downloads_all_audio_results(monkeypatch, tmp_path):
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
             assert result_key == "audios"
             return [
-                {"url": "https://example.com/a.mp3"},
-                {"audio_url": "https://example.com/b.wav"},
+                {"url": "https://example.com/sync.mp33__"},
+                {"audio_url": "https://example.com/sync.mp34__"},
             ]
 
         def download(self, url, output_path):
@@ -119,7 +119,7 @@ def test_execute_accepts_synchronous_create_response(monkeypatch, tmp_path):
                     "task_status": "succeed",
                     "task_result": {
                         "audios": [
-                            {"url": "https://example.com/sync.mp3"},
+                            {"url": "https://example.com/sync.mp35__"},
                         ]
                     },
                 },
@@ -146,7 +146,7 @@ def test_execute_accepts_synchronous_create_response(monkeypatch, tmp_path):
 
     assert result.success
     assert result.data["task_id"] == "tts-task-sync"
-    assert result.data["remote_outputs"] == [{"url": "https://example.com/sync.mp3"}]
+    assert result.data["remote_outputs"] == [{"url": "https://example.com/sync.mp36__"}]
     assert result.data["audio_duration_seconds"] == 2.5
 
 

@@ -9,7 +9,7 @@
 | #81 | [Local Deep Research](EVALUACION_LOCAL_DEEP_RESEARCH_ES.md) | E08/E05/E10: citas a pasajes y presupuesto; Python3.12/advisories condicionan adopción. |
 | #82 | [FLUX.2 klein4B](EVALUACION_FLUX2_KLEIN_ES.md) | Familia ya catalogada/adaptada; perfil de recursos y discrepancia8/13GB pendientes. |
 | #83 | [ACE-Step1.5](EVALUACION_ACESTEP15_ES.md) | Ya catalogado/adaptado; no confundir2B/LM conXL>=12GB. |
-| #84 | [Short Video Factory](EVALUACION_SHORT_VIDEO_FACTORY_ES.md) | E05/E06: presets/variantes; AGPL y Edge online, sin otro director. |
+| #84 | [Short Video Factory](EVALUACION_SHORT_VIDEO_FACTORY_ES.md) | E05/E06: presets/variantes; AGPL y Edge online, sin otro director. |1__
 | #85 | [AI Shorts Generator](EVALUACION_AI_SHORTS_GENERATOR_ES.md) | Tracking/crop ya existen; E04 errores y E05 caché por hash. |
 | #86 | [Podcastfy](EVALUACION_PODCASTFY_ES.md) | Fuente→afirmación→turno→perfil existente, incluido Kokoro; no TTS nuevo. |
 | #87 | [Social Media Agent](EVALUACION_SOCIAL_MEDIA_AGENT_ES.md) | Extensión de baja prioridad E05/E06: envío incierto/reconciliación solo con mocks. |

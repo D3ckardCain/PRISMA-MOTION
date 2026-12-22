@@ -22,21 +22,21 @@ mismos de #45/#58/#59 y mantener GitHub Dark.
 
 ## Fuentes y requisitos
 
-[README](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/README.md),
-[plugin](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/.claude-plugin/plugin.json),
-[doctor](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/skills/diagram-design/references/doctor.md):
+[README](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md1__),
+[plugin](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md2__),
+[doctor](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md3__):
 Python>=3.10; PNG requiere Playwright y Chromium compatible. Doctor incluye probar
 arranque del navegador: no ejecutarlo como alternativa a restricciones de sesión.
 No se necesita instalar vía npm para evaluar/adaptar contratos; no auto-update/hooks.
 
-[export_svg.py](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/skills/diagram-design/scripts/export_svg.py)
+[export_svg.py](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md4__)
 extrae SVG/CSS con stdlib; default conserva import Google Fonts. Tiene **--system-fonts**
 para omitirlo: aprovechar esa capacidad existente antes de proponer implementarla
 otra vez. No implica que toda URL/imagen/código HTML de entrada sea seguro/offline.
 Escribe destino con write_text: nuestra futura capa debe preservar outputs existentes
 y originales, no asumir política no-overwrite sin comprobarla.
 
-[export_png.py](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/skills/diagram-design/scripts/export_png.py)
+[export_png.py](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md5__)
 abre HTML en Chromium, espera red/fuentes y captura primer SVG; si webfonts se atascan
 avisa que usó tipografía fallback. Una salida PNG no es prueba de fuente prevista,
 de ausencia de red ni de render de todos los diagramas. Geometría/recortes/fuentes
@@ -44,14 +44,14 @@ deben evaluarse separadamente; no ejecutar HTML no confiable en Studio.
 
 ## Licencias, costo y offline
 
-[LICENSE MIT](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/LICENSE):
+[LICENSE MIT](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md6__):
 conservar avisos al copiar partes sustanciales.
-[THIRD_PARTY_LICENSES](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/THIRD_PARTY_LICENSES.md)
+[THIRD_PARTY_LICENSES](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md7__)
 separa Tabler/Devicon/log-z MIT, SimpleIconsCC0 e InstrumentSerifOFL para logo;
 marcas no implican afiliación. Revisar cada icono/fuente/imagen seleccionada;
 no copiar logotipo ni recursos sin su aviso propio.
 
-[PRIVACY](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md)
+[PRIVACY](https://github.com/cathrynlavery/diagram-design/blob/0eeda75a708f419560d5e032693618bb9954f17b/PRIVACY.md8__)
 declara sin servidor/cuenta/telemetría del plugin, pero agente proveedor procesa
 prompts/archivos y Google Fonts recibe solicitudes del viewer/export. Onboarding de
 sitio requiere red. Perfil $0/offline: tokens locales, sin sitio externo, fuentes

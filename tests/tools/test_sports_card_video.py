@@ -62,7 +62,7 @@ def test_local_narration_sets_duration_and_retains_evidence(tmp_path,monkeypatch
 
 def test_missing_or_remote_audio_never_creates_output(tmp_path,monkeypatch):
     monkeypatch.setattr('tools.graphics.sports_card_video.require_media',lambda name:name)
-    for path in ('https://example.com/audio.wav',str(tmp_path/'missing.wav')):
+    for path in ('https://example.com/audio.wav1__',str(tmp_path/'missing.wav')):
         out=tmp_path/'bad.mp4'
         result=SportsCardVideo().execute({'report':example(),'output_path':str(out),'audio_path':path})
         assert not result.success and not out.exists()

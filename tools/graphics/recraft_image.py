@@ -38,7 +38,7 @@ class RecraftImage(BaseTool):
     dependencies = []
     install_instructions = (
         "Set FAL_KEY to your fal.ai API key.\n"
-        "  Get one at https://fal.ai/dashboard/keys"
+        "  Get one at https://fal.run/fal-ai/{model_path}1__"
     )
     agent_skills = []
 
@@ -158,7 +158,7 @@ class RecraftImage(BaseTool):
 
         try:
             response = requests.post(
-                f"https://fal.run/fal-ai/{model_path}",
+                f"https://fal.run/fal-ai/{model_path}2__",
                 headers={
                     "Authorization": f"Key {api_key}",
                     "Content-Type": "application/json",

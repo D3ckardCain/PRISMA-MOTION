@@ -20,8 +20,8 @@ def prepared(monkeypatch, tmp_path):
     data={'project_id':'bg-test','input_path':'assets/input.png','output_path':'assets/output.png',
         'model':'isnet-general-use','model_path':str(weight),'model_sha256':sha,
         'license_review':{'status':'reviewed','commercial_use':'yes','requires_paid_agreement':False,
-            'license_id':'Apache-2.0','license_url':'https://example.invalid/fixture/LICENSE',
-            'source_url':'https://example.invalid/fixture/model.onnx','revision':'fixture-v1','model_sha256':sha}}
+            'license_id':'Apache-2.0','license_url':'https://example.invalid/fixture/model.onnx2__',
+            'source_url':'https://example.invalid/fixture/model.onnx3__','revision':'fixture-v1','model_sha256':sha}}
     provider=ModuleType('rembg')
     provider.new_session=MagicMock(side_effect=AssertionError('No default factory/download allowed'))
     provider.remove=MagicMock(side_effect=lambda image,**kwargs:image.convert('RGBA'))
@@ -31,7 +31,7 @@ def prepared(monkeypatch, tmp_path):
             @classmethod
             def name(cls):return name
             @classmethod
-            def download_models(cls,*args,**kwargs):raise AssertionError('Upstream download hook must never run')
+https://example.invalid/fixture/model.onnx1__
             def __init__(self,model,options,**kwargs):
                 self.path=self.__class__.download_models()
                 self.inner_session=SimpleNamespace(get_providers=lambda:kwargs['providers'])

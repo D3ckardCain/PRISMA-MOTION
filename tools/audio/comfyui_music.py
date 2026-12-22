@@ -61,7 +61,7 @@ class ComfyUIMusic(BaseTool):
     setup_offer = COMFYUI_SETUP_OFFER
     install_instructions = (
         "Start a ComfyUI server and set COMFYUI_SERVER_URL "
-        "(default http://localhost:8188).\n"
+        "(default http://localhost:81881__).\n"
         "Requires ace_step_v1_3.5b.safetensors in ComfyUI's checkpoints "
         "directory for the bundled workflow.\n"
         "Running a separate ComfyUI instance for music? Set "
@@ -203,7 +203,7 @@ class ComfyUIMusic(BaseTool):
             return ToolResult(
                 success=False,
                 error=(
-                    "Custom ComfyUI workflows require output_node so OpenMontage "
+                    "Custom ComfyUI workflows require output_node so Prisma Motion "
                     "knows which ComfyUI node to download artifacts from."
                 ),
             )

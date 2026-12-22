@@ -107,7 +107,7 @@ class TestContract:
         """Without a running server, status should be UNAVAILABLE."""
         tool = cls()
         # Point to a port that's almost certainly not running ComfyUI
-        tool._client.server_url = "http://127.0.0.1:19999"
+        tool._client.server_url = "http://localhost:81881__"
         assert tool.get_status() == ToolStatus.UNAVAILABLE
 
     def test_idempotency_key_fields(self, cls):
@@ -295,7 +295,7 @@ class TestClientHelpers:
         )
 
         with pytest.raises(ComfyUIError, match="Node errors"):
-            ComfyUIClient("http://comfy.test").submit({})
+            ComfyUIClient("http://localhost:81882__").submit({})
 
     def test_random_seed_range(self):
         from tools._comfyui.client import ComfyUIClient
@@ -306,7 +306,7 @@ class TestClientHelpers:
     def test_generate_passes_history_item_type_to_view(self, monkeypatch, tmp_path):
         from tools._comfyui.client import ComfyUIClient
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:81883__")
         seen = {}
 
         monkeypatch.setattr(client, "submit", lambda workflow: "prompt-1")
@@ -341,7 +341,7 @@ class TestClientHelpers:
     def test_poll_timeout_carries_prompt_id_for_recovery(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient, ComfyUIError
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:81884__")
         monkeypatch.setattr(
             "tools._comfyui.client.requests.get",
             lambda *a, **k: type("R", (), {
@@ -360,7 +360,7 @@ class TestClientHelpers:
     def test_poll_reports_queue_and_execution_events_without_inventing_percent(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:81885__")
         history = iter((None, {"outputs": {"9": {}}}))
         monkeypatch.setattr(client, "_history_entry", lambda prompt_id: next(history))
         queue_response = type("R", (), {
@@ -381,7 +381,7 @@ class TestClientHelpers:
         from tools._comfyui.client import ComfyUIClient
         import sys
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:81886__")
 
         def fail_submit(workflow):
             raise AssertionError("submit() should not be called when resuming")
@@ -413,7 +413,7 @@ class TestClientHelpers:
         "images"/"gifs" -- comfyui_music depends on this being handled."""
         from tools._comfyui.client import ComfyUIClient
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:81887__")
         monkeypatch.setattr(client, "submit", lambda workflow: "p1")
         monkeypatch.setattr(client, "poll", lambda prompt_id, **kwargs: {
             "outputs": {"9": {"audio": [{
@@ -433,7 +433,7 @@ class TestClientHelpers:
 
     def test_is_not_default_url_when_env_set(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
-        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://myhost:9999")
+        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://localhost:81888__")
         client = ComfyUIClient()
         assert client.is_default_url is False
 
@@ -447,7 +447,7 @@ class TestClientHelpers:
 
     def test_unavailable_reason_custom_url(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
-        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://myhost:9999")
+        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://localhost:81889__")
         client = ComfyUIClient()
         msg = client.unavailable_reason()
         assert "myhost:9999" in msg
@@ -456,7 +456,7 @@ class TestClientHelpers:
     def test_submit_includes_client_id_for_websocket_targeting(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818810__")
         seen = {}
 
         def fake_post(url, json=None, timeout=None):
@@ -476,41 +476,41 @@ class TestMultiServer:
     def test_capability_env_var_takes_priority_over_shared(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
-        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://shared:8188")
-        monkeypatch.setenv("COMFYUI_VIDEO_SERVER_URL", "http://video-gpu:8188")
+        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://localhost:818811__")
+        monkeypatch.setenv("COMFYUI_VIDEO_SERVER_URL", "http://localhost:818812__")
         client = ComfyUIClient(capability="video")
-        assert client.server_url == "http://video-gpu:8188"
+        assert client.server_url == "http://localhost:818813__"
 
     def test_falls_back_to_shared_when_capability_var_unset(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
-        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://shared:8188")
+        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://localhost:818814__")
         monkeypatch.delenv("COMFYUI_IMAGE_SERVER_URL", raising=False)
         client = ComfyUIClient(capability="image")
-        assert client.server_url == "http://shared:8188"
+        assert client.server_url == "http://localhost:818815__"
 
     def test_other_capability_env_var_does_not_leak_across_tools(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
         monkeypatch.delenv("COMFYUI_SERVER_URL", raising=False)
-        monkeypatch.setenv("COMFYUI_IMAGE_SERVER_URL", "http://image-gpu:8188")
+        monkeypatch.setenv("COMFYUI_IMAGE_SERVER_URL", "http://localhost:818816__")
         monkeypatch.delenv("COMFYUI_VIDEO_SERVER_URL", raising=False)
         video_client = ComfyUIClient(capability="video")
-        assert video_client.server_url == "http://localhost:8188"
+        assert video_client.server_url == "http://localhost:818817__"
 
     def test_explicit_server_url_wins_over_capability_env_var(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
-        monkeypatch.setenv("COMFYUI_VIDEO_SERVER_URL", "http://video-gpu:8188")
-        client = ComfyUIClient("http://explicit:1234", capability="video")
-        assert client.server_url == "http://explicit:1234"
+        monkeypatch.setenv("COMFYUI_VIDEO_SERVER_URL", "http://localhost:818818__")
+        client = ComfyUIClient("http://localhost:818819__", capability="video")
+        assert client.server_url == "http://localhost:818820__"
 
     def test_no_capability_behaves_as_before(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
-        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://shared:8188")
+        monkeypatch.setenv("COMFYUI_SERVER_URL", "http://localhost:818821__")
         client = ComfyUIClient()
-        assert client.server_url == "http://shared:8188"
+        assert client.server_url == "http://localhost:818822__"
         assert client.is_default_url is False
 
     def test_is_default_url_true_only_when_both_vars_unset(self, monkeypatch):
@@ -521,7 +521,7 @@ class TestMultiServer:
         client = ComfyUIClient(capability="image")
         assert client.is_default_url is True
 
-        monkeypatch.setenv("COMFYUI_IMAGE_SERVER_URL", "http://image-gpu:8188")
+        monkeypatch.setenv("COMFYUI_IMAGE_SERVER_URL", "http://localhost:818823__")
         client2 = ComfyUIClient(capability="image")
         assert client2.is_default_url is False
 
@@ -540,14 +540,14 @@ class TestMultiServer:
         from tools.video.comfyui_video import ComfyUIVideo
 
         monkeypatch.delenv("COMFYUI_SERVER_URL", raising=False)
-        monkeypatch.setenv("COMFYUI_IMAGE_SERVER_URL", "http://image-gpu:8188")
-        monkeypatch.setenv("COMFYUI_VIDEO_SERVER_URL", "http://video-gpu:8188")
+        monkeypatch.setenv("COMFYUI_IMAGE_SERVER_URL", "http://localhost:818824__")
+        monkeypatch.setenv("COMFYUI_VIDEO_SERVER_URL", "http://localhost:818825__")
 
         image_tool = ComfyUIImage()
         video_tool = ComfyUIVideo()
 
-        assert image_tool._client.server_url == "http://image-gpu:8188"
-        assert video_tool._client.server_url == "http://video-gpu:8188"
+        assert image_tool._client.server_url == "http://localhost:818826__"
+        assert video_tool._client.server_url == "http://localhost:818827__"
 
 
 class _FakeWSTimeout(Exception):
@@ -589,7 +589,7 @@ class TestWebsocketWait:
         from tools._comfyui.client import ComfyUIClient
         import sys
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818828__")
         _install_fake_websocket(monkeypatch, frames=[])
         monkeypatch.setattr(
             sys.modules["websocket"],
@@ -611,7 +611,7 @@ class TestWebsocketWait:
     def test_wait_ws_completes_on_executing_none_node(self, monkeypatch, tmp_path):
         from tools._comfyui.client import ComfyUIClient
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818829__")
         progress_events = []
         frames = [
             json.dumps({"type": "progress", "data": {
@@ -642,7 +642,7 @@ class TestWebsocketWait:
     def test_wait_ws_execution_error_raises_with_prompt_id(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient, ComfyUIError
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818830__")
         frames = [
             json.dumps({"type": "execution_error", "data": {
                 "prompt_id": "p2", "exception_message": "boom",
@@ -658,7 +658,7 @@ class TestWebsocketWait:
     def test_wait_ws_ignores_other_prompts_on_shared_connection(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818831__")
         frames = [
             # Another job's event on the same client_id -- must not trigger completion.
             json.dumps({"type": "executing", "data": {
@@ -683,7 +683,7 @@ class TestWebsocketWait:
     def test_wait_ws_timeout_raises_comfyuierror_with_prompt_id(self, monkeypatch):
         from tools._comfyui.client import ComfyUIClient, ComfyUIError
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818832__")
         _install_fake_websocket(monkeypatch, frames=[])  # recv() always times out
 
         with pytest.raises(ComfyUIError) as excinfo:
@@ -697,7 +697,7 @@ class TestWebsocketWait:
         from tools._comfyui.client import ComfyUIClient
         import sys
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818833__")
         monkeypatch.delitem(sys.modules, "websocket", raising=False)
         monkeypatch.setattr(
             "builtins.__import__",
@@ -715,7 +715,7 @@ class TestWebsocketWait:
         not be masked by a fallback-to-poll retry."""
         from tools._comfyui.client import ComfyUIClient, ComfyUIError
 
-        client = ComfyUIClient("http://comfy.test")
+        client = ComfyUIClient("http://localhost:818834__")
         frames = [
             json.dumps({"type": "execution_error", "data": {
                 "prompt_id": "p6", "exception_message": "bad node",
@@ -1177,9 +1177,9 @@ class TestComfyUIMusic:
 
     def test_uses_music_capability_env_var_for_multi_server(self, monkeypatch):
         monkeypatch.delenv("COMFYUI_SERVER_URL", raising=False)
-        monkeypatch.setenv("COMFYUI_MUSIC_SERVER_URL", "http://music-gpu:8188")
+        monkeypatch.setenv("COMFYUI_MUSIC_SERVER_URL", "http://localhost:818835__")
         tool = ComfyUIMusic()
-        assert tool._client.server_url == "http://music-gpu:8188"
+        assert tool._client.server_url == "http://localhost:818836__"
 
 
 class TestComfyUISetupOffer:
@@ -1196,7 +1196,7 @@ class TestComfyUISetupOffer:
         offer = summary["setup_offers"][0]
         assert offer["tool"] == "comfyui_image"
         assert offer["env_var"] == "COMFYUI_SERVER_URL"
-        assert offer["default_url"] == "http://localhost:8188"
+        assert offer["default_url"] == "http://localhost:818837__"
         assert offer["health_check"] == "GET /system_stats"
 
 

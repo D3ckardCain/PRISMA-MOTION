@@ -50,7 +50,7 @@
       "files_seen": 0
     },
     {
-      "root": "C:/OPENMONTAGE-IA/models",
+      "root": "C:/PRISMA_MOTION/models",
       "status": "absent_on_connected_volume",
       "files_seen": 0
     },
@@ -2969,7 +2969,7 @@
     {
       "repo": "ACE-Step/Ace-Step1.5",
       "revision": "19671f406d603126926c1b7e2adc169acbcade22",
-      "metadata_url": "https://huggingface.co/api/models/ACE-Step/Ace-Step1.5/revision/19671f406d603126926c1b7e2adc169acbcade22?blobs=true",
+      "metadata_url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md1__",
       "declared_license": "mit",
       "license_link": null,
       "files": [
@@ -3113,9 +3113,9 @@
     {
       "repo": "Comfy-Org/flux2-dev",
       "revision": "9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7",
-      "metadata_url": "https://huggingface.co/api/models/Comfy-Org/flux2-dev/revision/9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7?blobs=true",
+      "metadata_url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md2__",
       "declared_license": "other",
-      "license_link": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md",
+      "license_link": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md3__",
       "files": [
         {
           "path": "split_files/vae/flux2-vae.safetensors",
@@ -3127,7 +3127,7 @@
     {
       "repo": "Comfy-Org/flux2-klein-4B",
       "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
-      "metadata_url": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/revision/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965?blobs=true",
+      "metadata_url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md4__",
       "declared_license": "apache-2.0",
       "license_link": null,
       "files": [
@@ -3141,7 +3141,7 @@
     {
       "repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
       "revision": "5b4408e59397a4a37ccb46afe426d8ed86379441",
-      "metadata_url": "https://huggingface.co/api/models/black-forest-labs/FLUX.2-klein-4b-fp8/revision/5b4408e59397a4a37ccb46afe426d8ed86379441?blobs=true",
+      "metadata_url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md5__",
       "declared_license": "apache-2.0",
       "license_link": null,
       "files": [
@@ -3160,7 +3160,7 @@
     {
       "repo": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "metadata_url": "https://huggingface.co/api/models/hexgrad/Kokoro-82M/revision/f3ff3571791e39611d31c381e3a41a3af07b4987?blobs=true",
+      "metadata_url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md6__",
       "declared_license": "apache-2.0",
       "license_link": null,
       "files": [
@@ -3467,7 +3467,7 @@
       "size_bytes": 9584,
       "proposed_destination": "E:/OPENMONTAJE-IA/ComfyUI_windows_portable/ComfyUI/models/diffusion_models/flux-klein-4b-LICENSE.md",
       "state": "missing_at_proposed_destination; documentation only",
-      "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/5b4408e59397a4a37ccb46afe426d8ed86379441/LICENSE.md"
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md7__"
     },
     {
       "repo": "hexgrad/Kokoro-82M",
@@ -3477,7 +3477,7 @@
       "size_bytes": 7625,
       "proposed_destination": "D:/OPENMONTAJE-IA/DESCARGAS_MODELOS/hexgrad--Kokoro-82M/VOICES.md",
       "state": "missing_in_model_directory; documentation only",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md"
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md8__"
     }
   ]
 }

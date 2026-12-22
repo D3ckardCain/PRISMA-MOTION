@@ -50,7 +50,7 @@ def add(data):
              'outlier_ratio':_number(data['outlier_ratio'],'outlier',10**6),
              'seo_score':_number(data['seo_score'],'SEO',100)}
     if all(value is None for value in metrics.values()):raise ValueError('Indica al menos una cifra observada')
-    row={'video_id':identifier,'video_url':'https://www.youtube.com/watch?v='+identifier,
+    row={'video_id':identifier,'video_url':'https://www.youtube.com/watch?v=1__'+identifier,
          'source':'vidIQ Edge (transcripción manual)','observed_at_utc':datetime.now(timezone.utc).isoformat(),
          **metrics,'notes':notes.strip()}
     with studio.LOCK:

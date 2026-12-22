@@ -8,7 +8,7 @@ sin repetir suites, síntesis, ASR o exportaciones ya aprobados.
 ## Instancia y conservación
 
 - Puerto4750, PID123920, cargado23:38:20UTC; directorio del proceso comprobado
-  mediante lectura de metadatos: `C:\OPENMONTAGE-IA`.
+  mediante lectura de metadatos: `C:\PRISMA_MOTION`.
 - SaludOK; residente=disco
   `7e9611ee0cbccc15d321f87f71027990e07c68f44d46f170cea48392910085c9`.
 - UI `cdae31c80dbe454fec2f456765f58cb9935a8d9bdb4e65713bd040604ec7f86a`;
@@ -66,7 +66,7 @@ Evidencia local: `.runtime/qa/activation-112-115-live.json`,
 `activation-115-live.png` y `activation-114-live.png` en esa misma carpeta.
 No se publican WAV, modelos ni proyectos personales.
 
-Registro por issue: [#112](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/112#issuecomment-7177934748),
-[#113](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/113#issuecomment-7177935199),
-[#114](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/114#issuecomment-7177935579),
-[#115](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/115#issuecomment-7177935948).
+Registro por issue: [#112](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/115#issuecomment-71779359481__),
+[#113](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/115#issuecomment-71779359482__),
+[#114](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/115#issuecomment-71779359483__),
+[#115](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/115#issuecomment-71779359484__).

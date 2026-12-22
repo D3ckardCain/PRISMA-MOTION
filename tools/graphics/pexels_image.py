@@ -35,7 +35,7 @@ class PexelsImage(BaseTool):
     dependencies = []
     install_instructions = (
         "Set PEXELS_API_KEY to your Pexels API key.\n"
-        "  Get one free at https://www.pexels.com/api/"
+        "  Get one free at https://api.pexels.com/v1/search1__"
     )
     agent_skills = []
 
@@ -130,7 +130,7 @@ class PexelsImage(BaseTool):
 
         try:
             search_response = requests.get(
-                "https://api.pexels.com/v1/search",
+                "https://api.pexels.com/v1/search2__",
                 headers={"Authorization": api_key},
                 params=params,
                 timeout=30,

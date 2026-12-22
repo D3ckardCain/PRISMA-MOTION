@@ -9,7 +9,7 @@
   "flows": {
     "portuguese_existing_playback": {
       "duration": 22.36,
-      "source": "http://127.0.0.1:4750/media/edit-qa544-silence/assets/editor-renders/4f4a67657f154e70aeb04af46fd60607/montage.mp4",
+      "source": "http://127.0.0.1:4750/media/qa132-hyperframes-offline/renders/hyperframes-offline.mp41__",
       "time": 0.262966,
       "muted": true,
       "readyState": 4
@@ -32,7 +32,7 @@
     },
     "component_existing_playback": {
       "duration": 4,
-      "source": "http://127.0.0.1:4750/media/edit-qa544-components/assets/editor-renders/c4b81e281cb84994b3f8d15a996fdbf9/montage.mp4",
+      "source": "http://127.0.0.1:4750/media/qa132-hyperframes-offline/renders/hyperframes-offline.mp42__",
       "time": 0.262676,
       "muted": true,
       "readyState": 4
@@ -59,7 +59,7 @@
     "hyperframes_existing_playback": {
       "duration": 4,
       "time": 0.278519,
-      "source": "http://127.0.0.1:4750/media/qa132-hyperframes-offline/renders/hyperframes-offline.mp4",
+      "source": "http://127.0.0.1:4750/media/qa132-hyperframes-offline/renders/hyperframes-offline.mp43__",
       "muted": true
     }
   },

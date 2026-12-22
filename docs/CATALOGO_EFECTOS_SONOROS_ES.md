@@ -8,7 +8,7 @@ Se reutilizó el ZIP local de `Barty-Bart/motion-graphics`, revisión **3d83d987
 
 [Manifest oficial fijado](sfx/motion-graphics-official.json) · [109 efectos con hashes/metadatos/procedencia](sfx/motion-graphics-catalog.json).
 
-Los 109 medios tienen declaración **CC0-1.0** en [LICENSES.md fijado](https://github.com/Barty-Bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/LICENSES.md), con autor, URL original y transformaciones. Se conserva esa evidencia; no se afirma haber revalidado independientemente todas las páginas Freesound. Se excluye la descarga opcional Mixkit: no es uno de los 109 OGG empaquetados. No se utiliza el API Freesound.
+Los 109 medios tienen declaración **CC0-1.0** en [LICENSES.md fijado](https://github.com/Barty-Bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/LICENSES.md1__), con autor, URL original y transformaciones. Se conserva esa evidencia; no se afirma haber revalidado independientemente todas las páginas Freesound. Se excluye la descarga opcional Mixkit: no es uno de los 109 OGG empaquetados. No se utiliza el API Freesound.
 
 Sonniss, ANVEAI-MotionPack y los tres OGG sueltos llamados como páginas Kenney **no se registraron como bibliotecas completas**. Requieren revisar su preparación/licencia específica. No se analizaron audios Sonniss ni se ampliaron permisos para IA. Sus ZIP/originales permanecen intactos.
 

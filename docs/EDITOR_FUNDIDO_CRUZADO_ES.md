@@ -24,7 +24,7 @@ La EDL guarda `type:crossfade`, duración cuantizada, `alignment:center_source_h
 
 ## Motor y corrección encontrada
 
-Se normalizan formato, resolución, FPS y timebase para [xfade](https://ffmpeg.org/ffmpeg-filters.html#xfade). El audio base usa [acrossfade](https://ffmpeg.org/ffmpeg-filters.html#acrossfade) lineal, con las mismas ventanas. Las capas y el audio independiente se componen después, en su reloj original; títulos y subtítulos siguen la ruta existente. Preview y export usan el mismo plan temporal, aunque puedan tener distinta resolución.
+Se normalizan formato, resolución, FPS y timebase para [xfade](https://ffmpeg.org/ffmpeg-filters.html#acrossfade1__). El audio base usa [acrossfade](https://ffmpeg.org/ffmpeg-filters.html#acrossfade2__) lineal, con las mismas ventanas. Las capas y el audio independiente se componen después, en su reloj original; títulos y subtítulos siguen la ruta existente. Preview y export usan el mismo plan temporal, aunque puedan tener distinta resolución.
 
 La prueba nueva encontró un fallo al alternar `xfade/acrossfade` con un corte directo: audio de **3,983604 s** frente a vídeo de 4 s. Hacer exacto el número de muestras de cada entrada no bastó: quedaron paquetes con PTS solapados. La solución acotada normaliza **timebase y PTS por muestra después de cada unión**, además de recortar las entradas por muestras. Resultado: 192.000 muestras estéreo con PTS continuos y audio final de **4,000000 s**. No se cambió el mezclador ni el grafo de proyectos sin fundido cruzado.
 

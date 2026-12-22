@@ -35,7 +35,7 @@ class PixabayImage(BaseTool):
     dependencies = []
     install_instructions = (
         "Set PIXABAY_API_KEY to your Pixabay API key.\n"
-        "  Get one free at https://pixabay.com/api/docs/"
+        "  Get one free at https://pixabay.com/api/1__"
     )
     agent_skills = []
 
@@ -145,7 +145,7 @@ class PixabayImage(BaseTool):
 
         try:
             search_response = requests.get(
-                "https://pixabay.com/api/",
+                "https://pixabay.com/api/2__",
                 params=params,
                 timeout=30,
             )

@@ -4,7 +4,7 @@ from lib import production_studio as studio
 
 
 def test_multiple_disks_preserve_files_and_require_restart(tmp_path,monkeypatch):
-    monkeypatch.delenv('OPENMONTAGE_PROJECTS_DIR',raising=False)
+    monkeypatch.delenv('PRISMA_MOTION_PROJECTS_DIR',raising=False)
     repo=tmp_path/'app';one=tmp_path/'disk-one';two=tmp_path/'disk-two'
     one.mkdir();two.mkdir();(one/'keep.txt').write_text('original')
     result=storage.configure(repo,{'volumes':[{'name':'Datos 1','projects_dir':str(one)},
@@ -17,7 +17,7 @@ def test_multiple_disks_preserve_files_and_require_restart(tmp_path,monkeypatch)
 
 
 def test_disconnected_disk_is_visible_without_fallback(tmp_path,monkeypatch):
-    monkeypatch.delenv('OPENMONTAGE_PROJECTS_DIR',raising=False)
+    monkeypatch.delenv('PRISMA_MOTION_PROJECTS_DIR',raising=False)
     root=tmp_path/'external';root.mkdir()
     storage.configure(tmp_path/'app',{'volumes':[{'name':'External','projects_dir':str(root)}],
         'active_projects_dir':str(root)},studio.save_json)
@@ -36,9 +36,9 @@ def test_duplicate_or_disconnected_selection_is_rejected(tmp_path):
 
 
 def test_environment_override_takes_priority(tmp_path,monkeypatch):
-    root=tmp_path/'override';monkeypatch.setenv('OPENMONTAGE_PROJECTS_DIR',str(root))
+    root=tmp_path/'override';monkeypatch.setenv('PRISMA_MOTION_PROJECTS_DIR',str(root))
     assert storage.projects_directory(tmp_path)==root
-    monkeypatch.setenv('OPENMONTAGE_PROJECTS_DIR','relative')
+    monkeypatch.setenv('PRISMA_MOTION_PROJECTS_DIR','relative')
     with pytest.raises(ValueError):storage.projects_directory(tmp_path)
 
 

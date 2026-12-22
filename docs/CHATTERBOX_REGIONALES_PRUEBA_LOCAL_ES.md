@@ -20,20 +20,20 @@ librosa0.11.0 y Perth1.0.1 de distribución importan offline.
 `perth.__version__` informa1.0.0 aunque sus metadatos de distribución son1.0.1;
 se conservan ambas observaciones, sin ocultar la diferencia.
 
-El código MIT upstream está fijado en
-[`ab55923`](https://github.com/resemble-ai/chatterbox/tree/ab55923c27757c90cfcc407baa57dc25a7d25217).
-No se instaló el fork del Space. Se conservan atribuciones del paquete upstream,
+https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/191__
+[`ab55923`](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/197__).
+https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/192__
 incluidos sus componentes Apache2; los pesos regionales declaran MIT.
 Perth conserva su marca de agua. No se usaron voces de demostración del Space.
 
 Es un runtime español acotado: `pip check` aún señala Gradio y spacy-pkuseg
 ausentes. Gradio pertenece a la interfaz de demostración alternativa y pkuseg
 a la segmentación china. No se presenta como instalación completa de todas
-las funciones e idiomas del paquete upstream.
+https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/193__
 
 ## Loader y puente compartido
 
-`lib/chatterbox_regional_runtime.py` utiliza las clases upstream. La comparación
+https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/194__
 con constructores reales en dispositivo meta acredita292 tensores T3 y2488 del
 decoder; faltan únicamente los buffers deterministas `tokenizer._mel_filters`
 y `tokenizer.window`. Se reconstruyen a través del propio constructor y después
@@ -49,7 +49,7 @@ fallback de una petición regional.
 
 Contrato actual: texto1–240 caracteres, presupuesto32–512 tokens (160 por
 defecto), referencia autorizada y margen CUDA libre mínimo6GiB. No cambia a
-CPU automáticamente. El límite se aplica a la llamada interna de upstream,
+https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/195__
 que originalmente fija1000 tokens; se restaura el método al terminar o fallar.
 El worker comprueba identidad de la referencia antes/después y devuelve
 procedencia, perfil, revisión del código, límite y estado del watermark.
@@ -147,7 +147,7 @@ No se carga CosyVoice ni se declara su voz operativa.
 
 Código/ficha declaran Apache2; el alcance comercial del disclaimer de ejemplos
 sigue sin respuesta visible en la
-[discusión19](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/19).
+[discusión19](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/198__).
 No se infiere NC de los pesos ni autorización comercial integral. Evaluación
 interna y derechos de cada referencia son cuestiones separadas.
 
@@ -158,7 +158,7 @@ y estables. Se verificaron una vez los nuevos T3, meanflow y auxiliares frente
 a `749d1c1a46eb10492095d68fbcf55691ccf137cd`; los archivos anteriores reutilizan
 su caché. Es un perfil inglés distinto y no sustituye a los regionales.
 
-Se reutilizó el mismo entorno, clases upstream y carga estricta, con T3/decoder
+https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/discussions/196__
 en CUDA para limitar duplicación temporal en RAM. El intento llegó a la
 preparación de referencia, que rechazó el audio sintético de1,92s:
 `Audio prompt must be longer than 5 seconds!`. No produjo WAV. La revisión de

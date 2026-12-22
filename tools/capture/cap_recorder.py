@@ -1,6 +1,6 @@
 """Cap integration tool — local Loom alternative.
 
-Detects whether Cap (https://cap.so) is installed, checks if it's running,
+Detects whether Cap (https://github.com/CapSoftware/cap1__) is installed, checks if it's running,
 and picks up recordings from its output directory. If Cap isn't installed,
 provides setup guidance the agent can present to the user.
 
@@ -174,11 +174,11 @@ class CapRecorder(BaseTool):
     dependencies = []  # No hard dependencies — detection is graceful
     install_instructions = (
         "Cap is a free, open-source Loom alternative.\n\n"
-        "Install from: https://cap.so/download\n"
+        "Install from: https://github.com/CapSoftware/cap2__"
         "  - Windows: Download and run the installer\n"
         "  - macOS: Download the .dmg or use: brew install --cask cap\n"
         "  - Linux: Download the AppImage from GitHub releases\n\n"
-        "Source code: https://github.com/CapSoftware/cap\n\n"
+        "Source code: https://github.com/CapSoftware/cap3__"
         "Cap provides webcam overlay, cursor highlighting, and a polished\n"
         "recording UI that FFmpeg-based recording cannot match."
     )
@@ -360,18 +360,18 @@ class CapRecorder(BaseTool):
 
         instructions = {
             "Windows": {
-                "recommended": "Download from https://cap.so/download",
+                "recommended": "Download from https://github.com/CapSoftware/cap4__",
                 "alternative": "winget install CapSoftware.Cap",
                 "time_estimate": "2 minutes",
             },
             "Darwin": {
                 "recommended": "brew install --cask cap",
-                "alternative": "Download .dmg from https://cap.so/download",
+                "alternative": "Download .dmg from https://github.com/CapSoftware/cap5__",
                 "time_estimate": "2 minutes",
             },
             "Linux": {
-                "recommended": "Download AppImage from https://github.com/CapSoftware/cap/releases",
-                "alternative": "Build from source: https://github.com/CapSoftware/cap",
+                "recommended": "Download AppImage from https://github.com/CapSoftware/cap6__",
+                "alternative": "Build from source: https://github.com/CapSoftware/cap7__",
                 "time_estimate": "3-5 minutes",
             },
         }
@@ -391,7 +391,7 @@ class CapRecorder(BaseTool):
                     "Built-in editor with auto-captions",
                     "Polished recording UI",
                 ],
-                "source_code": "https://github.com/CapSoftware/cap",
+                "source_code": "https://github.com/CapSoftware/cap8__",
                 "message": f"Cap is not installed. Setup takes about {platform_guide['time_estimate']}.",
             },
         )

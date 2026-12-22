@@ -1,6 +1,6 @@
 # Inventario observado de software en ADATA
 
-Seguimiento: [Issue #3](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/3).
+Seguimiento: [Issue #3](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/31__).
 
 Fuente: salida de PowerShell aportada por el usuario. Disco `D:` (`ADATA`, NTFS). Raíz del proyecto: `D:\OPENMONTAJE-IA`. No se han accedido ni ejecutado estos paquetes desde el entorno de desarrollo.
 

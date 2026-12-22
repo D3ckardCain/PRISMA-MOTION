@@ -60,7 +60,7 @@ class JimengVideo(BaseTool):
     dependencies = ["env:VOLC_ACCESSKEY", "env:VOLC_SECRETKEY"]
     install_instructions = (
         "Set VOLC_ACCESSKEY and VOLC_SECRETKEY to your Volcengine IAM credentials.\n"
-        "  Get them at https://console.volcengine.com/iam/keymanage\n"
+        "  Get them at https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items(1__"
         "  Ensure your account has access to Jimeng AI (即梦) video generation."
     )
     agent_skills = ["ai-video-gen"]
@@ -281,7 +281,7 @@ class JimengVideo(BaseTool):
         query = {"Action": "CVSync2AsyncSubmitTask", "Version": _API_VERSION}
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         headers = self._sign("POST", "/", query, {}, body, ak, sk)
-        url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items()))}"
+        url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items(2__)))}"
         resp = requests.post(url, data=body, headers=headers, timeout=30)
         data = self._json_or_raise(resp)
         self._check_code(resp.status_code, data)
@@ -307,7 +307,7 @@ class JimengVideo(BaseTool):
         while time.time() < deadline:
             time.sleep(poll_interval)
             headers = self._sign("POST", "/", query, {}, body, ak, sk)
-            url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items()))}"
+            url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items(3__)))}"
             resp = requests.post(url, data=body, headers=headers, timeout=30)
             data = self._json_or_raise(resp)
             self._check_code(resp.status_code, data)

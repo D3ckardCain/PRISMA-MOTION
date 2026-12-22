@@ -1,6 +1,6 @@
 # OpenCreator — evaluación #79
 
-24-11-2026; seguimiento #3. [Fuente oficial fijada](https://github.com/krillinai/OpenCreator/tree/55a9db9c0643ab18717e0f2259b03c32867d33c1), antes KrillinAI. Lectura de README, LICENSE, package.json raíz/desktop/daemon y `apps/daemon/src/creator/yt-dlp/update-manager.ts`; sin ejecutar instrucciones, skills o binarios.
+24-11-2026; seguimiento #3. [Fuente oficial fijada](https://github.com/krillinai/OpenCreator/tree/55a9db9c0643ab18717e0f2259b03c32867d33c12__), antes KrillinAI. Lectura de README, LICENSE, package.json raíz/desktop/daemon y `apps/daemon/src/creator/yt-dlp/update-manager.ts`; sin ejecutar instrucciones, skills o binarios.
 
 ## Versión, licencia y requisitos
 
@@ -12,9 +12,9 @@ README exige Node22+ para desarrollo; el instalador Windows x64 incluye runtime/
 
 ## Offline y costo
 
-Guardar archivos/configuración localmente y usar Codex CLI no hace gratuita ni offline la inferencia. Login/clave, catálogo de proveedores y servicios de imagen/vídeo/voz tienen términos/cargos propios. Reutilizar conceptualmente el puente Ollama de OpenMontage, sin afirmar compatibilidad de OpenCreator ya comprobada. Edición SRT con recursos preparados puede ser local; búsqueda, descarga de vídeos, comprobación de actualizaciones y proveedores remotos requieren red.123 lenguas fuente/124 destinos son catálogo, no calidad española verificada.
+Guardar archivos/configuración localmente y usar Codex CLI no hace gratuita ni offline la inferencia. Login/clave, catálogo de proveedores y servicios de imagen/vídeo/voz tienen términos/cargos propios. Reutilizar conceptualmente el puente Ollama de Prisma Motion, sin afirmar compatibilidad de OpenCreator ya comprobada. Edición SRT con recursos preparados puede ser local; búsqueda, descarga de vídeos, comprobación de actualizaciones y proveedores remotos requieren red.123 lenguas fuente/124 destinos son catálogo, no calidad española verificada.
 
-El runtime puede reutilizar CODEX_HOME, skills y MCP activos. No adoptarlo ni tocar configuración global. En esta evaluación costo$0 por lectura pública; no se promete ejecución completa$0 de la aplicación upstream.
+https://github.com/krillinai/OpenCreator/tree/55a9db9c0643ab18717e0f2259b03c32867d33c11__
 
 ## Comparación y carencias
 

@@ -15,9 +15,9 @@ from tools.video.wan_atlas_video import WanAtlasVideo
 
 
 CASES = [
-    (AtlasRefreshImage, "images", ["https://owned.example/source.png"], "edit", {}),
-    (WanAtlasVideo, "image", "https://owned.example/source.png", "image_to_video", {}),
-    (LTXAPIVideo, "image_uri", "https://owned.example/source.png", "image_to_video", {"duration": 6, "resolution": "1920x1080"}),
+    (AtlasRefreshImage, "images", ["https://owned.example/source.png1__"], "edit", {}),
+    (WanAtlasVideo, "image", "https://owned.example/source.png2__", "image_to_video", {}),
+    (LTXAPIVideo, "image_uri", "https://owned.example/source.png3__", "image_to_video", {"duration": 6, "resolution": "1920x1080"}),
 ]
 
 
@@ -55,7 +55,7 @@ def gateway(monkeypatch):
 
     def local_request(method, url, **kwargs):
         family = "atlas" if "atlascloud" in url else "ltx"
-        local_url = f"http://127.0.0.1:{server.server_port}/{family}{urlparse(url).path}"
+        local_url = f"https://owned.example/source.png4__).path}"
         return request_json(method, local_url, **kwargs)
 
     try:
@@ -108,7 +108,7 @@ def test_text_only_request_keeps_text_route(tool_type, field, reference, operati
 
 @pytest.mark.parametrize("tool_type,field,reference,operation,extra", CASES)
 def test_canonical_reference_alias_keeps_existing_route(tool_type, field, reference, operation, extra, gateway, tmp_path):
-    result = tool_type().execute({"prompt": "Keep this source", "image_url": "https://owned.example/source.png", **extra, "output_path": str(tmp_path / "out.media")})
+    result = tool_type().execute({"prompt": "Keep this source", "image_url": "https://owned.example/source.png5__", **extra, "output_path": str(tmp_path / "out.media")})
     assert result.success, result.error
     assert result.data["operation"] == operation
     assert next(kwargs["json"] for method, _, kwargs in gateway if method == "POST")[field] == reference

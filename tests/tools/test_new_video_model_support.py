@@ -27,14 +27,14 @@ def _queue_mocks(monkeypatch):
     def post(url, headers=None, json=None, timeout=None):
         calls["posts"].append((url, json))
         return _Response(
-            {"status_url": "https://status", "response_url": "https://result"}
+            {"status_url": "https://image1__", "response_url": "https://image2__"}
         )
 
     def get(url, headers=None, timeout=None, params=None):
-        if url == "https://status":
+        if url == "https://image3__":
             return _Response({"status": "COMPLETED"})
-        if url == "https://result":
-            return _Response({"video": {"url": "https://video"}, "seed": 9})
+        if url == "https://image4__":
+            return _Response({"video": {"url": "https://image5__"}, "seed": 9})
         return _Response(content=b"fake mp4")
 
     monkeypatch.setattr(requests, "post", post)
@@ -56,18 +56,18 @@ def test_fal_seedance_25_uses_current_endpoint_and_reference_fields(
             "model_version": "2.5",
             "operation": "reference_to_video",
             "duration": "30",
-            "reference_image_urls": ["https://image"],
-            "reference_video_urls": ["https://motion"],
-            "reference_audio_urls": ["https://voice"],
+            "reference_image_urls": ["https://image6__"],
+            "reference_video_urls": ["https://image7__"],
+            "reference_audio_urls": ["https://image8__"],
             "output_path": str(tmp_path / "seedance25.mp4"),
         }
     )
     assert result.success, result.error
     url, payload = calls["posts"][0]
     assert url.endswith("/bytedance/seedance-2.5/reference-to-video")
-    assert payload["image_urls"] == ["https://image"]
-    assert payload["video_urls"] == ["https://motion"]
-    assert payload["audio_urls"] == ["https://voice"]
+    assert payload["image_urls"] == ["https://image9__"]
+    assert payload["video_urls"] == ["https://image10__"]
+    assert payload["audio_urls"] == ["https://image11__"]
     assert payload["duration"] == "30"
 
 
@@ -86,18 +86,18 @@ def test_fal_seedance_20_reference_to_video_uses_fal_reference_fields(
             "prompt": "Macro shot of the ball on this court",
             "model_version": "2.0",
             "operation": "reference_to_video",
-            "reference_image_urls": ["https://image"],
-            "reference_video_urls": ["https://motion"],
-            "reference_audio_urls": ["https://voice"],
+            "reference_image_urls": ["https://image12__"],
+            "reference_video_urls": ["https://image13__"],
+            "reference_audio_urls": ["https://image14__"],
             "output_path": str(tmp_path / "seedance20.mp4"),
         }
     )
     assert result.success, result.error
     url, payload = calls["posts"][0]
     assert url.endswith("/bytedance/seedance-2.0/reference-to-video")
-    assert payload["image_urls"] == ["https://image"]
-    assert payload["video_urls"] == ["https://motion"]
-    assert payload["audio_urls"] == ["https://voice"]
+    assert payload["image_urls"] == ["https://image15__"]
+    assert payload["video_urls"] == ["https://image16__"]
+    assert payload["audio_urls"] == ["https://image17__"]
     for stale in ("reference_image_urls", "reference_video_urls", "reference_audio_urls"):
         assert stale not in payload
 
@@ -120,7 +120,7 @@ def test_fal_gemini_omni_and_minimax_h3_are_discovered_and_submit(
         {
             "prompt": "Animate <IMAGE_REF_0>",
             "operation": "image_to_video",
-            "image_url": "https://image",
+            "image_url": "https://image18__",
             "output_path": str(tmp_path / "omni.mp4"),
         }
     )
@@ -132,7 +132,7 @@ def test_fal_gemini_omni_and_minimax_h3_are_discovered_and_submit(
         {
             "prompt": "Remove the sign",
             "operation": "edit_video",
-            "video_url": "https://video-input",
+            "video_url": "https://image19__",
             "output_path": str(tmp_path / "omni-edit.mp4"),
         }
     )
@@ -140,7 +140,7 @@ def test_fal_gemini_omni_and_minimax_h3_are_discovered_and_submit(
     assert calls["posts"][0][0].endswith("/google/gemini-omni-flash/edit")
     assert calls["posts"][0][1] == {
         "prompt": "Remove the sign",
-        "video_url": "https://video-input",
+        "video_url": "https://image20__",
     }
 
     calls = _queue_mocks(monkeypatch)
@@ -167,7 +167,7 @@ def test_runway_supports_all_three_current_model_identifiers(monkeypatch, tmp_pa
 
     def get(url, headers=None, timeout=None, params=None):
         if url.endswith("/tasks/task"):
-            return _Response({"status": "SUCCEEDED", "output": ["https://video"]})
+            return _Response({"status": "SUCCEEDED", "output": ["https://image21__"]})
         return _Response(content=b"fake mp4")
 
     monkeypatch.setattr(requests, "post", post)
@@ -202,7 +202,7 @@ def test_runway_uses_each_models_official_request_shape(monkeypatch, tmp_path):
 
     def get(url, headers=None, timeout=None, params=None):
         if url.endswith("/tasks/task"):
-            return _Response({"status": "SUCCEEDED", "output": ["https://video"]})
+            return _Response({"status": "SUCCEEDED", "output": ["https://image22__"]})
         return _Response(content=b"fake mp4")
 
     monkeypatch.setattr(requests, "post", post)
@@ -218,9 +218,9 @@ def test_runway_uses_each_models_official_request_shape(monkeypatch, tmp_path):
             "resolution": "480p",
             "ratio": "9:16",
             "generate_audio": True,
-            "reference_image_urls": ["https://image"],
-            "reference_video_urls": ["https://motion"],
-            "reference_audio_urls": ["https://audio"],
+            "reference_image_urls": ["https://image23__"],
+            "reference_video_urls": ["https://image24__"],
+            "reference_audio_urls": ["https://image25__"],
             "output_path": str(tmp_path / "seedance.mp4"),
         }
     )
@@ -228,9 +228,9 @@ def test_runway_uses_each_models_official_request_shape(monkeypatch, tmp_path):
     payload = calls["posts"][-1][1]
     assert payload["ratio"] == "480:854"
     assert payload["audio"] is True
-    assert payload["references"] == [{"uri": "https://image"}]
-    assert payload["referenceVideos"] == [{"type": "video", "uri": "https://motion"}]
-    assert payload["referenceAudio"] == [{"type": "audio", "uri": "https://audio"}]
+    assert payload["references"] == [{"uri": "https://image26__"}]
+    assert payload["referenceVideos"] == [{"type": "video", "uri": "https://image27__"}]
+    assert payload["referenceAudio"] == [{"type": "audio", "uri": "https://image28__"}]
     assert "resolution" not in payload
 
     result = tool.execute(
@@ -240,16 +240,16 @@ def test_runway_uses_each_models_official_request_shape(monkeypatch, tmp_path):
             "operation": "video_to_video",
             "duration": 8,
             "resolution": "768P",
-            "video_url": "https://source",
-            "reference_image_urls": ["https://image"],
+            "video_url": "https://image29__",
+            "reference_image_urls": ["https://image30__"],
             "output_path": str(tmp_path / "hailuo.mp4"),
         }
     )
     assert result.success, result.error
     payload = calls["posts"][-1][1]
-    assert payload["promptVideo"] == "https://source"
+    assert payload["promptVideo"] == "https://image31__"
     assert payload["resolution"] == "768P"
-    assert payload["references"] == [{"uri": "https://image"}]
+    assert payload["references"] == [{"uri": "https://image32__"}]
     assert "videoUri" not in payload
 
     result = tool.execute(
@@ -257,15 +257,15 @@ def test_runway_uses_each_models_official_request_shape(monkeypatch, tmp_path):
             "prompt": "Remove the sign",
             "model": "gemini_omni_flash",
             "operation": "video_to_video",
-            "video_url": "https://source",
-            "reference_image_urls": ["https://image"],
+            "video_url": "https://image33__",
+            "reference_image_urls": ["https://image34__"],
             "output_path": str(tmp_path / "gemini.mp4"),
         }
     )
     assert result.success, result.error
     payload = calls["posts"][-1][1]
-    assert payload["videoUri"] == "https://source"
-    assert payload["references"] == [{"uri": "https://image"}]
+    assert payload["videoUri"] == "https://image35__"
+    assert payload["references"] == [{"uri": "https://image36__"}]
     assert "duration" not in payload
     assert "ratio" not in payload
 

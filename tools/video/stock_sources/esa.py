@@ -28,8 +28,8 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_SEARCH_URL = "https://www.esa.int/ESA_Multimedia/Search"
-_VIDEO_SEARCH_URL = "https://www.esa.int/ESA_Multimedia/Videos"
+_SEARCH_URL = "https://www.esa.int{download_url}1__"
+_VIDEO_SEARCH_URL = "https://www.esa.int{download_url}2__"
 _LICENSE = "CC BY-SA 3.0 IGO (ESA, attribution required)"
 
 
@@ -69,7 +69,7 @@ class ESASource:
                 _SEARCH_URL,
                 params=params,
                 timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
         except Exception as e:
@@ -92,7 +92,7 @@ class ESASource:
             if not href:
                 continue
             if not href.startswith("http"):
-                href = f"https://www.esa.int{href}"
+                href = f"https://www.esa.int{download_url}3__"
 
             title = ""
             title_el = card.select_one("h3, h2, .title, .card-title")
@@ -104,7 +104,7 @@ class ESASource:
             if img_el:
                 thumb = img_el.get("src", "") or img_el.get("data-src", "") or ""
                 if thumb and not thumb.startswith("http"):
-                    thumb = f"https://www.esa.int{thumb}"
+                    thumb = f"https://www.esa.int{download_url}4__"
 
             # Determine kind from URL or content
             is_video = "/Videos/" in href or "/Video/" in href
@@ -154,7 +154,7 @@ class ESASource:
             r = requests.get(
                 detail_url,
                 timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
             soup = BeautifulSoup(r.text, "html.parser")
@@ -183,7 +183,7 @@ class ESASource:
                 raise ValueError(f"Could not find download URL on ESA detail page: {detail_url}")
 
             if not download_url.startswith("http"):
-                download_url = f"https://www.esa.int{download_url}"
+                download_url = f"https://www.esa.int{download_url}5__"
 
             return self._stream_download(download_url, out_path)
 
@@ -195,7 +195,7 @@ class ESASource:
 
         with requests.get(
             url, stream=True, timeout=180,
-            headers={"User-Agent": "OpenMontage/1.0"},
+            headers={"User-Agent": "Prisma Motion/1.0"},
         ) as r:
             r.raise_for_status()
             with open(out_path, "wb") as f:

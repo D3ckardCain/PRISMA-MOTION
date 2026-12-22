@@ -5,13 +5,13 @@ Reutiliza el hallazgo del comentario 7146338257.
 
 ## Fuente y alcance
 
-[Repositorio fijado](https://github.com/storytold/photocraft/tree/32f53c8fbbc7aacdb8f856a1fca024d804d02d50):
+[Repositorio fijado](https://github.com/storytold/photocraft/tree/32f53c8fbbc7aacdb8f856a1fca024d804d02d501__):
 Cargo 0.23.1, Rust 1.95/edition2024. Se contrastan README, licencias,
 NOTICE/ATTRIBUTION y documentos de automatización CLI/MCP/control-protocol.
 MIT **o** Apache2 para el código no cubre todo: fuentes SIL OFL1.1, iconos
 Lucide ISC/Feather MIT, diccionarios SCOWL y red libfacedetection BSD3 tienen
 condiciones propias. Nombre/logos **ArtCraft** tienen restricciones de marca y
-no se incorporan a OPENMONTAGE. Los formatos opcionales requieren revisar sus
+no se incorporan a PRISMA_MOTION. Los formatos opcionales requieren revisar sus
 dependencias antes de distribuir.
 
 ## Utilidad y límites

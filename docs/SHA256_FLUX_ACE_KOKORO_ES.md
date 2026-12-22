@@ -80,10 +80,10 @@ Los2 documentos tampoco tienen SHA256 LFS publicado: sus SHA256 se calcularon lo
 
 ## Fuentes fijadas
 
-- [ACE-Step/Ace-Step1.5@19671f406d603126926c1b7e2adc169acbcade22](https://huggingface.co/ACE-Step/Ace-Step1.5/tree/19671f406d603126926c1b7e2adc169acbcade22).
-- [Comfy-Org/flux2-dev@9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7](https://huggingface.co/Comfy-Org/flux2-dev/tree/9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7).
-- [Comfy-Org/flux2-klein-4B@5b3abca5c0dc1ecd4eaf3340868d09063fc1c965](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965).
-- [black-forest-labs/FLUX.2-klein-4b-fp8@5b4408e59397a4a37ccb46afe426d8ed86379441](https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/tree/5b4408e59397a4a37ccb46afe426d8ed86379441).
-- [hexgrad/Kokoro-82M@f3ff3571791e39611d31c381e3a41a3af07b4987](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987).
+- [ACE-Step/Ace-Step1.5@19671f406d603126926c1b7e2adc169acbcade22](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b49871__).
+- [Comfy-Org/flux2-dev@9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b49872__).
+- [Comfy-Org/flux2-klein-4B@5b3abca5c0dc1ecd4eaf3340868d09063fc1c965](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b49873__).
+- [black-forest-labs/FLUX.2-klein-4b-fp8@5b4408e59397a4a37ccb46afe426d8ed86379441](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b49874__).
+- [hexgrad/Kokoro-82M@f3ff3571791e39611d31c381e3a41a3af07b4987](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b49875__).
 
 Solo se escribieron informes y caché de resultados dentro del proyecto. Modelos/documentos originales y ambos conjuntos ACE permanecen intactos. Sin descargas, instalaciones, movimiento, borrado, carga/inferencia ni cambios de configuraciones/ComfyUI. Costo$0; PR#2 permanece en borrador. La CI verifica el repositorio, no sustituye estos hashes ni prueba inferencia.

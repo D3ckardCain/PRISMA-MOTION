@@ -15,7 +15,7 @@ ComfyUI. No se reinició Studio y no se repitieron pruebas españolas.
 ONNX coincide con SHA256 LFS oficial. JSON y tarjeta coinciden con los SHA256
 registrados en la revisión fijada; no se confunde ETag Xet con SHA256.
 Descargas exclusivamente de
-[esa revisión](https://huggingface.co/rhasspy/piper-voices/tree/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium).
+[esa revisión](https://huggingface.co/rhasspy/piper-voices/tree/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/en/en_GB/vctk/medium1__).
 La transferencia HTTPS lenta se continuó en el mismo archivo temporal, con
 rangos HTTP 206 comprobados y plazos acotados; el conjunto antiguo permaneció
 intacto hasta terminar y verificar el SHA256 completo. No se llamó corrupto a

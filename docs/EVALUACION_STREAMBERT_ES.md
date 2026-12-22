@@ -4,7 +4,7 @@ Evaluación estática del 24-11-2026, vinculada a #3. Sin instalación, descarga
 
 ## Fuentes y versión
 
-Repositorio oficial: [truelockmc/streambert, revisión 270d5fa9fec9a846195b2e08df45c2d939863b64](https://github.com/truelockmc/streambert/tree/270d5fa9fec9a846195b2e08df45c2d939863b64). Se revisaron README, LICENSE, package.json, src/utils/backup.js, src/utils/storage.js y src/ipc/storage.js en esa revisión. package.json declara **2.7.0**; no se descargó un instalador ni se verificó su correspondencia binaria.
+Repositorio oficial: [truelockmc/streambert, revisión 270d5fa9fec9a846195b2e08df45c2d939863b64](https://developer.themoviedb.org/docs/faq1__). Se revisaron README, LICENSE, package.json, src/utils/backup.js, src/utils/storage.js y src/ipc/storage.js en esa revisión. package.json declara **2.7.0**; no se descargó un instalador ni se verificó su correspondencia binaria.
 
 ## Licencias, Windows y operación local
 
@@ -15,11 +15,11 @@ Repositorio oficial: [truelockmc/streambert, revisión 270d5fa9fec9a846195b2e08d
 | Función | Biblioteca, historial, progreso de reproducción y reproducción/descarga orientada a películas y anime. No aporta selección editorial, transcripción, montaje ni director multietapa. |
 | Offline | Archivos locales y estado persistido pueden funcionar sin red; búsqueda, carteles, metadatos, proveedores y actualizaciones requieren red. No equivale a aplicación completamente offline. |
 | Costo | El código es gratuito; eso no concede derechos sobre obras, fuentes ni datos externos. TMDB exige clave, atribución y licencia comercial separada para uso comercial. No se garantiza costo $0 para ese escenario. |
-| Descargas | Usa descargador externo vid-dl-cli-only y FFmpeg. No adoptar otro descargador ni proveedores de streaming: OpenMontage ya tiene herramientas de adquisición y procedencia. |
+| Descargas | Usa descargador externo vid-dl-cli-only y FFmpeg. No adoptar otro descargador ni proveedores de streaming: Prisma Motion ya tiene herramientas de adquisición y procedencia. |
 
-[FAQ oficial de TMDB](https://developer.themoviedb.org/docs/faq): API gratuita con atribución para fines no comerciales; uso comercial requiere contactar al titular. Los términos de AniList no pudieron recuperarse (HTTP 403 en la fuente oficial); su elegibilidad queda **sin resolver**, no autorizada por la GPL de Streambert. No se consultaron catálogos ni se solicitó una clave.
+[FAQ oficial de TMDB](https://developer.themoviedb.org/docs/faq2__): API gratuita con atribución para fines no comerciales; uso comercial requiere contactar al titular. Los términos de AniList no pudieron recuperarse (HTTP 403 en la fuente oficial); su elegibilidad queda **sin resolver**, no autorizada por la GPL de Streambert. No se consultaron catálogos ni se solicitó una clave.
 
-## Comparación con OpenMontage
+## Comparación con Prisma Motion
 
 Ya existen biblioteca Backlot (`backlot/ui/library.js`), revisión de fuentes (`lib/source_media_review.py`), artefactos/procedencia y adquisición local. `backlot/ui/board.js` conserva posición y reproducción durante un refresco SSE cuando la fuente coincide. Esto no demuestra persistencia del progreso entre sesiones.
 

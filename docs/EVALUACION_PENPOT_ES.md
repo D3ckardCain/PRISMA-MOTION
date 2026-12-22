@@ -22,33 +22,33 @@ No portar apariencia de Penpot ni modificar GitHub Dark por adoptar la herramien
 
 ## Fuentes y requisitos
 
-[README](https://github.com/penpot/penpot/blob/1177a817ed10f95d3df5ce33d0aa67eba16f863b/README.md),
-[Compose](https://github.com/penpot/penpot/blob/1177a817ed10f95d3df5ce33d0aa67eba16f863b/docker/images/docker-compose.yaml):
+[README](https://help.penpot.app/technical-guide/configuration/1__),
+[Compose](https://help.penpot.app/technical-guide/configuration/2__):
 frontend/backend/exporter, PostgreSQL15 y Valkey8.1, MCP/admin y Mailpit en el
 ejemplo. Compose de este tag usa PENPOT_VERSION default2.18: no basta descargarlo
 para afirmar2.19.4 instalado. Fijar versión/digest de cada imagen futura y comprobar
 publicación, compatibilidad y persistencia; documentación advierte desfase de imágenes.
 DB y assets necesitan respaldo conjunto y secreto estable, no borrar volúmenes.
 
-[Docker oficial](https://help.penpot.app/technical-guide/getting-started/docker/)
+[Docker oficial](https://help.penpot.app/technical-guide/configuration/3__)
 requiere Docker/Compose. En Windows, capacidad de contenedores Linux/virtualización
 y recursos quedan por verificar, sin instalarlos. Los
-[ajustes recomendados](https://help.penpot.app/technical-guide/getting-started/recommended-settings/)
+[ajustes recomendados](https://help.penpot.app/technical-guide/configuration/4__)
 citan4CPU/16GB para miles de usuarios y crecimiento de disco dependiente de archivos:
 no son mínimo probado para esta laptop ni garantía de coexistencia con modelos.
 
-[MCP en la release](https://github.com/penpot/penpot/blob/1177a817ed10f95d3df5ce33d0aa67eba16f863b/mcp/README.md)
+[MCP en la release](https://help.penpot.app/technical-guide/configuration/5__)
 requiere servidor y plugin abierto/pestaña activa. Node>=20 declarado, servidor
 package1.0.0 con pnpm12.16.1; compatibilidad efectiva del gestor se debe verificar,
 no deducirla del floor Node del paquete. StreamableHTTP local /mcp sustituye SSE.
 El plugin permite ejecutar código sobre su API de diseño; no es conector solo lectura.
-La [guía actual MCP](https://help.penpot.app/mcp/) distingue remoto/local y capacidades
+La [guía actual MCP](https://help.penpot.app/technical-guide/configuration/6__) distingue remoto/local y capacidades
 de lectura/modificación. No instalar helpers globales ni reducir seguridad del navegador.
 Modelo local débil puede producir código inválido; vision y corrección no certificadas.
 
 ## Licencias, $0 y offline
 
-[LICENSE](https://github.com/penpot/penpot/blob/1177a817ed10f95d3df5ce33d0aa67eba16f863b/LICENSE)
+[LICENSE](https://help.penpot.app/technical-guide/configuration/7__)
 MPL2.0: conservar avisos y obligaciones de fuente de archivos cubiertos al distribuir
 modificaciones; no es MIT ni licencia de todos los assets exportados. Revisar
 subcomponentes: package del servidor MCP declara MIT, no extender esa declaración
@@ -61,7 +61,7 @@ como sustituto gratuito ni aceptar tarjetas/trials. Compose leído activa teleme
 con PENPOT_TELEMETRY_ENABLED=true; la configuración final debe desactivarla y
 comprobar ausencia de egreso, sin cambiar nada en esta fase.
 
-[Configuración actual](https://help.penpot.app/technical-guide/configuration/)
+[Configuración actual](https://help.penpot.app/technical-guide/configuration/8__)
 documenta proxies externos de fuentes/plantillas y enable-air-gapped-conf para
 deshabilitarlos. Una instancia local sola no acredita offline. Precargar imágenes,
 fuentes y assets permitidos, alojar plugin/MCP local y probar con red bloqueada;

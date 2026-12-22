@@ -2,7 +2,7 @@
 
 # Prisma Motion
 
-### Local AI Video Studio
+### Local AI production toolkit and workflow library
 
 A local-first creative workspace for planning, generating, editing, and assembling image, audio, and video projects.
 
@@ -41,7 +41,7 @@ See [prompt and workflow research sources](PROMPT_AND_WORKFLOW_SOURCES.md).
 
 ## Development status
 
-This repository currently contains the OpenMontage toolkit fork and project research documents. The Prisma Motion application identity and local-first workflow catalog are being developed on top of that codebase.
+This repository currently contains the Prisma Motion toolkit fork and project research documents. The local-first workflow catalog is being assembled on top of that codebase; this repository does not currently ship a complete Prisma Motion application.
 
 ## License and attribution
 

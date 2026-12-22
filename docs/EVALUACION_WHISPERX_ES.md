@@ -11,14 +11,14 @@ word_timestamps=True y tiene paso opcional WhisperX de alineación/diarización.
 Actualmente su helper carga alineador CPU con language_code=language y vuelve a
 segmentos originales ante excepción; word_timestamps se obtiene antes de ese paso. No se
 acredita alineación española ni ausencia de degradación silenciosa por esa presencia.
-La API de diarización usada por ese código debe contrastarse con upstream actual.
+https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/diarize.py1__
 E04/E16 y #68 ya cubren speakers, tiempos, perfiles y procedencia: ampliar esas
 tareas con alineación forzada independiente de diarización y estado explícito.
 
 ## Fuentes/requisitos/licencias
 
-[README main](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/README.md),
-[estable pyproject](https://github.com/m-bain/whisperX/blob/3ccc17b8de34f305300f8a3fd3c9f76ba820c0d0/pyproject.toml):
+[README main](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/diarize.py2__),
+[estable pyproject](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/diarize.py3__):
 Python>=3.10,<3.14, Torch/torchaudio~2.8, CTranslate2>=4.5, faster-whisper>=1.2,
 NumPy>=2.1, pyannote>=4 y torchcodec0.6–<0.8 para Windows entre otros. Main hace
 torchaudio opcional y tiene fallback HF: no trasladarlo sin más a estable. README
@@ -26,12 +26,12 @@ recomienda CUDA12.8 Windows para GPU y permite CPU. Driver/cuDNN/CTranslate2,
 torchcodec/FFmpeg y wheels efectivos requieren prueba aislada, no modificar .venv
 ni Python ComfyUI. Cifras70x o VRAM de ASR no son memoria/velocidad del pipeline entero.
 
-[LICENSE BSD2](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/LICENSE)
+[LICENSE BSD2](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/diarize.py4__)
 con avisos; modelos/tokenizers/VAD/pyannote tienen términos propios. En
-[alignment.py main](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/alignment.py)
+[alignment.py main](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/diarize.py5__)
 es→VOXPOPULI_ASR_BASE_10K_ES, fallback facebook/wav2vec2-base-10k-voxpopuli-es.
 Fijar licencia/revisión de ese artefacto antes de aprovisionar, no hereda BSD2.
-[diarize.py](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/diarize.py)
+[diarize.py](https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/diarize.py6__)
 usa speaker-diarization-community-1 y token/aceptación de términos para obtenerlo;
 no crear cuenta, aceptar condiciones ni descargar en esta fase. Speaker label no
 identifica a una persona ni elimina errores en solapes.

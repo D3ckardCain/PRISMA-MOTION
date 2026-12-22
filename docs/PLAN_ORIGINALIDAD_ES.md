@@ -59,7 +59,7 @@ No hay todavía un video concreto analizado mediante este documento: es el contr
 que deben seguir los agentes cuando se seleccione una referencia.
 
 Referencia oficial revisada el 14 de noviembre de 2026:
-https://support.google.com/youtube/answer/1311392?hl=es
+https://support.google.com/youtube/answer/1311392?hl=es1__
 
 ## Referencia adicional: curso YTF y preparación de títulos
 

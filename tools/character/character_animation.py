@@ -113,7 +113,7 @@ class CharacterSpecGenerator(BaseTool):
     version = "0.1.0"
     tier = ToolTier.CORE
     capability = "character_animation"
-    provider = "openmontage"
+    provider = "Prisma Motion"
     stability = ToolStability.BETA
     execution_mode = ExecutionMode.SYNC
     determinism = Determinism.DETERMINISTIC
@@ -189,7 +189,7 @@ class SvgRigBuilder(BaseTool):
     version = "0.1.0"
     tier = ToolTier.CORE
     capability = "character_animation"
-    provider = "openmontage"
+    provider = "Prisma Motion"
     stability = ToolStability.BETA
     execution_mode = ExecutionMode.SYNC
     determinism = Determinism.DETERMINISTIC
@@ -287,7 +287,7 @@ class PoseLibraryBuilder(BaseTool):
     version = "0.1.0"
     tier = ToolTier.CORE
     capability = "character_animation"
-    provider = "openmontage"
+    provider = "Prisma Motion"
     stability = ToolStability.BETA
     execution_mode = ExecutionMode.SYNC
     determinism = Determinism.DETERMINISTIC
@@ -374,7 +374,7 @@ class ActionTimelineCompiler(BaseTool):
     version = "0.1.0"
     tier = ToolTier.CORE
     capability = "character_animation"
-    provider = "openmontage"
+    provider = "Prisma Motion"
     stability = ToolStability.BETA
     execution_mode = ExecutionMode.SYNC
     determinism = Determinism.DETERMINISTIC
@@ -470,7 +470,7 @@ class CharacterRigRenderer(BaseTool):
     version = "0.1.0"
     tier = ToolTier.CORE
     capability = "character_animation"
-    provider = "openmontage"
+    provider = "Prisma Motion"
     stability = ToolStability.BETA
     execution_mode = ExecutionMode.SYNC
     determinism = Determinism.DETERMINISTIC
@@ -563,7 +563,7 @@ class CharacterRigRenderer(BaseTool):
   <meta charset=\"utf-8\" />
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
   <title>Character Animation Preview</title>
-  <script src=\"https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js\"></script>
+  <script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\1__"></script>
   <style>
     body {{ margin: 0; overflow: hidden; background: #9bd7ff; font-family: system-ui, sans-serif; }}
     #stage {{ width: 100vw; height: 100vh; display: grid; place-items: center; background: linear-gradient(#9bd7ff 0 65%, #75c878 65%); }}
@@ -624,7 +624,7 @@ class CharacterRigRenderer(BaseTool):
         (workspace_path / "hyperframes.json").write_text(
             json.dumps(
                 {
-                    "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
+                    "registry": "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\2__",
                     "paths": {
                         "blocks": "compositions",
                         "components": "compositions/components",
@@ -637,7 +637,7 @@ class CharacterRigRenderer(BaseTool):
         )
         (workspace_path / "DESIGN.md").write_text(
             "# DESIGN\n\n"
-            "Generated for OpenMontage character animation.\n\n"
+            "Generated for Prisma Motion character animation.\n\n"
             "- Background: `#9bd7ff` sky and `#75c878` ground\n"
             "- Foreground: `#202632` ink outlines\n"
             "- Accent: saturated cartoon body colors\n"
@@ -656,7 +656,7 @@ class CharacterRigRenderer(BaseTool):
     <svg viewBox=\"0 0 640 640\" role=\"img\" aria-label=\"Character animation scene\">
 {''.join(character_svgs)}
     </svg>
-    <script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>
+    <script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\3__"></script>
     <script>
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
@@ -792,7 +792,7 @@ class CharacterAnimationReviewer(BaseTool):
     version = "0.1.0"
     tier = ToolTier.ANALYZE
     capability = "character_animation"
-    provider = "openmontage"
+    provider = "Prisma Motion"
     stability = ToolStability.BETA
     execution_mode = ExecutionMode.SYNC
     determinism = Determinism.DETERMINISTIC

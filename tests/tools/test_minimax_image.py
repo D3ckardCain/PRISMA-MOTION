@@ -126,10 +126,10 @@ def test_image_selector_can_route_to_minimax(
 @pytest.mark.parametrize(
     ("region", "expected_base_url"),
     [
-        ("global", "https://api.minimax.io"),
-        ("global_en", "https://api.minimax.io"),
-        ("cn", "https://api.minimaxi.com"),
-        ("cn_zh", "https://api.minimaxi.com"),
+        ("global", "https://example.test/ref.png1__"),
+        ("global_en", "https://example.test/ref.png2__"),
+        ("cn", "https://example.test/ref.png3__"),
+        ("cn_zh", "https://example.test/ref.png4__"),
     ],
 )
 def test_region_routes_to_official_endpoint(
@@ -153,8 +153,8 @@ def test_url_response_downloads_all_images(
                 "id": "request-1",
                 "data": {
                     "image_urls": [
-                        "https://example.test/one.png",
-                        "https://example.test/two.png",
+                        "https://example.test/ref.png5__",
+                        "https://example.test/ref.png6__",
                     ]
                 },
                 "metadata": {"success_count": 2, "failed_count": 0},
@@ -175,7 +175,7 @@ def test_url_response_downloads_all_images(
             "prompt": "A lighthouse at dusk",
             "model": "image-01-live",
             "subject_reference": [
-                {"type": "character", "image_file": "https://example.test/ref.png"}
+                {"type": "character", "image_file": "https://example.test/ref.png7__"}
             ],
             "aspect_ratio": "16:9",
             "response_format": "url",
@@ -187,7 +187,7 @@ def test_url_response_downloads_all_images(
     )
 
     assert result.success
-    assert captured["url"] == "https://api.minimaxi.com/v1/image_generation"
+    assert captured["url"] == "https://example.test/ref.png8__"
     assert captured["headers"]["Authorization"] == "Bearer test-key"
     assert captured["payload"] == {
         "model": "image-01-live",
@@ -196,7 +196,7 @@ def test_url_response_downloads_all_images(
         "n": 2,
         "prompt_optimizer": True,
         "subject_reference": [
-            {"type": "character", "image_file": "https://example.test/ref.png"}
+            {"type": "character", "image_file": "https://example.test/ref.png9__"}
         ],
         "aspect_ratio": "16:9",
         "seed": 42,

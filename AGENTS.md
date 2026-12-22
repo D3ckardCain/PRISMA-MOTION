@@ -1,4 +1,4 @@
-# OpenMontage
+# Prisma Motion
 
 **MANDATORY: Read `AGENT_GUIDE.md` before responding to ANY user message.**
 

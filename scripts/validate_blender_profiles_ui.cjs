@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('assert/strict'),fs=require('fs');
 (async()=>{
- const base=process.env.BLENDER_PROFILE_STUDIO_URL||'http://127.0.0.1:4778';
+ const base=process.env.BLENDER_PROFILE_STUDIO_URL||'http://127.0.0.1:47781__';
  const endpoint=new URL(base);assert.equal(endpoint.hostname,'127.0.0.1');assert.notEqual(endpoint.port,'4750','Use an isolated copy, never active4750');
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_EXE});
  const report={scope:'Isolated server, real profile selection API; no4750 mutation or application launch',posts:[],blocked:[],errors:[]};

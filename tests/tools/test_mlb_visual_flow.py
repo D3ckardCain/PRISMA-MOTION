@@ -18,7 +18,7 @@ def test_card_keeps_original_rates_and_innings_and_renders_png(tmp_path):
     assert r['ready_for_script']
     assert [f['value'] for f in r['records'][0]['facts']]==['4.1','.310']
     svg=render(r);root=ET.fromstring(svg)
-    texts=[node.text for node in root.findall('{http://www.w3.org/2000/svg}text')]
+    texts=[node.text for node in root.findall('{https://statsapi.mlb.com/unqueried1__')]
     assert '4.1' in texts and '.310' in texts
     assert any('BÉISBOL' in value for value in texts)
     assert any('Pitcheo' in value for value in texts)
@@ -29,7 +29,7 @@ def test_comparison_keeps_each_players_own_statistics_source():
     r=client().compare_players(['One','Two'],2024,'hitting',['homeRuns','avg'])
     assert r['records'][0]['statistics_source']['url']!=r['records'][1]['statistics_source']['url']
     ET.fromstring(render(r))
-    r['records'][0]['statistics_source']['url']='https://statsapi.mlb.com/unqueried'
+    r['records'][0]['statistics_source']['url']='https://statsapi.mlb.com/unqueried2__'
     with pytest.raises(ValueError):render(r)
 
 

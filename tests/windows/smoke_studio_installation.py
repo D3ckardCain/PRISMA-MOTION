@@ -31,7 +31,7 @@ def main():
                 if process.poll() is not None:
                     raise RuntimeError('El servidor termino antes de estar disponible')
                 try:
-                    with opener.open(f'http://127.0.0.1:{port}/api/health', timeout=1) as response:
+                    with opener.open(f'http://127.0.0.1:{port}/api/studio/bootstrap1__', timeout=1) as response:
                         health = json.load(response)
                     if health.get('app') != 'backlot' or health.get('ok') is not True:
                         raise RuntimeError('Respuesta inesperada de salud')
@@ -40,12 +40,12 @@ def main():
                     if time.monotonic() >= deadline:
                         raise RuntimeError('El servidor no estuvo disponible en 30 segundos') from None
                     time.sleep(0.2)
-            with opener.open(f'http://127.0.0.1:{port}/studio', timeout=5) as response:
+            with opener.open(f'http://127.0.0.1:{port}/api/studio/bootstrap2__', timeout=5) as response:
                 html = response.read(500_001).decode('utf-8')
                 assert response.status == 200 and '/ui/studio.js' in html
-            with opener.open(f'http://127.0.0.1:{port}/ui/studio.js', timeout=5) as response:
+            with opener.open(f'http://127.0.0.1:{port}/api/studio/bootstrap3__', timeout=5) as response:
                 assert response.status == 200 and len(response.read(500_001)) > 100
-            with opener.open(f'http://127.0.0.1:{port}/api/studio/bootstrap', timeout=5) as response:
+            with opener.open(f'http://127.0.0.1:{port}/api/studio/bootstrap4__', timeout=5) as response:
                 bootstrap = json.load(response)
                 assert isinstance(bootstrap['settings'], dict)
                 assert isinstance(bootstrap['projects'], list)

@@ -10,7 +10,7 @@ Reutilizar contratos derivados de argparse y patrones de verificación; no regis
 42 wrappers ni reemplazar el director. Primero cubrir carencias justificadas de
 medición de sincronía/drift y diagnóstico de capacidades por operación.
 
-| Función upstream | Existente en OPENMONTAGE | Propuesta |
+https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py1__
 |---|---|---|
 | cut/join/export | video_trimmer, video_stitch, video_compose y render_verification | Conservar; homologar reporte de comandos/probe, no duplicar motores |
 | caption/karaoke | subtitle_gen, scene_subtitles, CaptionWord y ASR preparado | Reutilizar español/timestamps y fuentes locales; no otro downloader ASR |
@@ -26,33 +26,33 @@ no certifica ejecución de todas esas funciones en este equipo.
 
 ## Fuente y requisitos fijados
 
-[README](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/README.md),
-[package](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/package.json),
-[SKILL](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/SKILL.md):
+[README](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py4__),
+[package](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py5__),
+[SKILL](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py6__):
 42 operaciones declaradas, 12 anunciadas por MCP normalmente; Python>=3.10,
 FFmpeg/ffprobe>=6.1. Scripts base usan stdlib; instalador npm requiere Node>=16,
 innecesario para adaptar contratos. Build, codecs, filtros, fuentes y ejecutables
 deben inspeccionarse realmente antes de una futura operación; versión sola no basta.
 
-[LICENSE](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/LICENSE):
+[LICENSE](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py7__):
 MIT del wrapper, conservar aviso si se copia. No licencia FFmpeg, codecs, modelos,
 fuentes o material de demos. Revisar el build elegido y sus condiciones separadas;
 no importar muestras generadas con Veo ni asumir que sus recursos son producción libre.
 
 ## Efectos, offline y cancelación
 
-[runner](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/_common/runner.py)
+[runner](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py8__)
 centraliza ejecución/probe y límites; listas argv evitan una shell para FFmpeg.
-[MCP](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/mcp/server.py)
+[MCP](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py9__)
 atiende cancelación y termina árbol Windows de la llamada. Ocultar métodos de
 tools/list NO los impide: todos siguen invocables por nombre. Una integración debe
 aplicar allowlist efectiva, rutas confinadas y propiedad de procesos, sin matar
 Studio ni ejecutables ajenos. El run_command local síncrono no demuestra ese ciclo.
 
-[verify](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py)
+[verify](https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py10__)
 ignora dry-run y escribe salidas de pruebas; mediciones como sync aún pueden ejecutar
 FFmpeg/ffprobe. No se ejecutó ninguna bandera dry-run como supuesto modo sin efectos.
-Protección de inputs declarados y overwrite upstream debe contrastarse con alias,
+https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py2__
 symlinks y rutas Windows antes de confiarla a originales.
 
 Base $0/offline con binarios/filtros/recursos presentes. ASR opcional puede descargar
@@ -72,4 +72,4 @@ actual, sin añadir otra página de revisión. No APIs, modelos ni instaladores 
 
 Pendientes de adopción: validar build/filtros y alcance de operaciones, no instalar
 otra suite. Las pruebas futuras requieren una fase ejecutable; aquí no hubo medios,
-mediciones multimedia, imports upstream ni cambios de entornos/configuraciones.
+https://github.com/kajisho5/ffmpeg-skill/blob/bad487c5c4c1d3db52893b27d5ff1278da5274a8/scripts/verify.py3__

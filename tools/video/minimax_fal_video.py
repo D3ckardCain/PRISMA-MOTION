@@ -33,7 +33,7 @@ class MiniMaxFalVideo(BaseTool):
     runtime = ToolRuntime.API
     dependencies = ["env:FAL_KEY"]
     install_instructions = (
-        "Set FAL_KEY (or FAL_AI_API_KEY) from https://fal.ai/dashboard/keys."
+        "Set FAL_KEY (or FAL_AI_API_KEY) from https://queue.fal.run/{endpoint}1__"
     )
     agent_skills = ["minimax-h3", "ai-video-gen"]
     capabilities = ["text_to_video", "image_to_video", "reference_to_video"]
@@ -149,7 +149,7 @@ class MiniMaxFalVideo(BaseTool):
         started = time.time()
         try:
             submit = requests.post(
-                f"https://queue.fal.run/{endpoint}",
+                f"https://queue.fal.run/{endpoint}2__",
                 headers=headers,
                 json=payload,
                 timeout=30,

@@ -19,7 +19,7 @@ To write a test that genuinely hits a live API:
 
 Marked tests are **skipped by default** and only run with the env flag set:
 
-    OPENMONTAGE_ALLOW_NETWORK=1 pytest -m live_api
+    PRISMA_MOTION_ALLOW_NETWORK=1 pytest -m live_api
 
 Limitation: this guards the pytest process. A test that shells out to a
 subprocess (node, ffmpeg, npx) is outside its reach — don't call paid APIs
@@ -35,7 +35,7 @@ import re
 
 import pytest
 
-_ALLOW_ENV_FLAG = "OPENMONTAGE_ALLOW_NETWORK"
+_ALLOW_ENV_FLAG = "PRISMA_MOTION_ALLOW_NETWORK"
 
 _LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0", ""}
 
@@ -48,7 +48,7 @@ def pytest_ignore_collect(collection_path, config):
     """Manual QA scripts execute production work at import time; require opt-in."""
     path = Path(collection_path)
     manual = path.parent == Path(__file__).resolve().parent / 'qa' and re.fullmatch(r'test_0[1-8]_.*\.py', path.name)
-    return bool(manual) and os.environ.get('OPENMONTAGE_MANUAL_QA') != '1'
+    return bool(manual) and os.environ.get('PRISMA_MOTION_MANUAL_QA') != '1'
 
 
 class NetworkCallInTestError(RuntimeError):

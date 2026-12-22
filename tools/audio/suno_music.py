@@ -41,7 +41,7 @@ class SunoMusic(BaseTool):
     install_instructions = (
         "Set the SUNO_API_KEY environment variable:\n"
         "  export SUNO_API_KEY=your_key_here\n"
-        "Get a key at https://sunoapi.org/api-key"
+        "Get a key at https://api.sunoapi.org/api/v11__"
     )
 
     agent_skills = ["music"]
@@ -127,7 +127,7 @@ class SunoMusic(BaseTool):
         "Listen to generated music for mood, genre accuracy, and quality",
     ]
 
-    _BASE_URL = "https://api.sunoapi.org/api/v1"
+    _BASE_URL = "https://api.sunoapi.org/api/v12__"
     _POLL_INTERVAL = 30  # seconds between status checks
     _MAX_WAIT = 300  # 5 minutes max wait
 

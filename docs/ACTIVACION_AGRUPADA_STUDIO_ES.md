@@ -17,7 +17,7 @@ de solo lectura, ruta POST `silence-proposal`, capacidad explícita y herramient
 del agente3.3.1. [Contrato y límites](PROPUESTAS_SILENCIO_STUDIO_ES.md).
 
 En el futuro reinicio manual único, comprobar antes trabajos activos y copia
-de C:/OPENMONTAGE-IA con su .venv. Tras activarlo: identidad residente coherente,
+de C:/PRISMA_MOTION con su .venv. Tras activarlo: identidad residente coherente,
 flag `silence_proposal.read_only=true`/`apply_available=true` y una consulta
 numérica en copia con revisión/huellas correctas; comparar bytes/revisión del
 proyecto antes/después. Aplicación reversible #130 ya comprobada en copia
@@ -68,7 +68,7 @@ de `blender_skills_pilot`, junto con el borrador compartido de subtítulos #129.
 aislada mediante el agente, no mediante el servidor residente.
 
 Antes de la futura activación manual única: comprobar que no haya trabajos
-activos y confirmar la copia de C:\OPENMONTAGE-IA y su Python .venv.
+activos y confirmar la copia de C:\PRISMA_MOTION y su Python .venv.
 Después: identidad compatible, contrato GET de perfiles, selector disponible,
 4.5 todavía seleccionado y nueva herramienta descubierta. No repetir el render
 ni las comprobaciones de provisión aprobadas. No cambiar perfiles automáticamente.
@@ -134,7 +134,7 @@ portuguesa de #107 está validada por el usuario; la española sigue pendiente.
 
 Cuando se active el lote, comprobar primero trabajos activos e identificar
 exactamente el proceso propietario de4750. Un solo reinicio controlado de Studio
-desde C:/OPENMONTAGE-IA con su `.venv`; conservar proyectos/configuraciones y no
+desde C:/PRISMA_MOTION con su `.venv`; conservar proyectos/configuraciones y no
 detener ComfyUI/Ollama/otras aplicaciones. No iniciar jobs al arrancar.
 
 Después: salud/identidad/capacidades y metadata de herramientas. Comparar fuentes
@@ -157,7 +157,7 @@ En la consola de Studio: Ctrl+C y esperar salida. Si no termina, cerrar solament
 esa consola. Después, desde PowerShell:
 
 ```powershell
-Set-Location -LiteralPath C:\OPENMONTAGE-IA
+Set-Location -LiteralPath C:\PRISMA_MOTION
 & .\.venv\Scripts\python.exe -B -m backlot serve --port 4750
 ```
 

@@ -20,7 +20,7 @@ class Transport:
         if parsed.scheme != 'https' or parsed.hostname not in {'api.fifa.com', 'fdh-api.fifa.com'} or parsed.username or parsed.port:
             raise ValueError('Servicio FIFA no permitido')
         request = urllib.request.Request(url, headers={
-            'User-Agent': 'OpenMontageSports/0.1', 'Accept': 'application/json',
+            'User-Agent': 'PrismaMotionSports/0.1', 'Accept': 'application/json',
             'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
         with urllib.request.build_opener(_NoRedirect()).open(request, timeout=25) as response:
             raw = response.read(12_000_001)
@@ -42,7 +42,7 @@ class FIFA:
         self.transport = transport or Transport()
 
     def get(self, path):
-        return self.transport.get('https://api.fifa.com/api/v3/' + path)
+        return self.transport.get('https://fdh-api.fifa.com/v1/stats/season/1__' + path)
 
     @staticmethod
     def pack(kind, scope, rows, requests):
@@ -102,7 +102,7 @@ class FIFA:
             if not 1 <= len(metrics) <= 30 or len(set(metrics)) != len(metrics) or any(not isinstance(m, str) or not re.fullmatch('[A-Za-z][A-Za-z0-9]{0,99}', m) for m in metrics):
                 raise ValueError('Métricas inválidas')
         scope, query = self.scope(competition_id, season_id)
-        url = 'https://fdh-api.fifa.com/v1/stats/season/' + scope['fdh_season_id'] + '/players.json'
+        url = 'https://fdh-api.fifa.com/v1/stats/season/2__' + scope['fdh_season_id'] + '/players.json'
         data, source = self.transport.get(url)
         if not isinstance(data, dict) or not data:
             raise ValueError('Estadísticas FIFA vacías o formato inesperado')

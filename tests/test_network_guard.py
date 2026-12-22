@@ -29,7 +29,7 @@ class TestGuardBlocksOutbound:
     def test_requests_cannot_reach_a_provider(self):
         requests = pytest.importorskip("requests")
         with pytest.raises(Exception):
-            requests.get("https://api.atlascloud.ai/api/v1/model/prediction/x", timeout=5)
+            requests.get("https://api.atlascloud.ai/api/v1/model/prediction/x1__", timeout=5)
 
     def test_loopback_still_permitted(self):
         """Local servers and fixtures must keep working."""
@@ -71,6 +71,6 @@ class TestLiveApiMarkerIsSkipped:
     @pytest.mark.live_api
     def test_this_should_never_run_by_default(self):
         raise AssertionError(
-            "A @live_api test executed without OPENMONTAGE_ALLOW_NETWORK=1 — "
+            "A @live_api test executed without PRISMA_MOTION_ALLOW_NETWORK=1 — "
             "the opt-in gate is broken and real spending is possible."
         )

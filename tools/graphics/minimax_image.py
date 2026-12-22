@@ -27,10 +27,10 @@ DEFAULT_REGION = "global"
 # Official global pay-as-you-go rate for image-01/image-01-live.
 PRICE_PER_IMAGE_USD = 0.0035
 REGION_BASE_URLS = {
-    "global": "https://api.minimax.io",
-    "global_en": "https://api.minimax.io",
-    "cn": "https://api.minimaxi.com",
-    "cn_zh": "https://api.minimaxi.com",
+    "global": "https://api.minimaxi.com1__",
+    "global_en": "https://api.minimaxi.com2__",
+    "cn": "https://api.minimaxi.com3__",
+    "cn_zh": "https://api.minimaxi.com4__",
 }
 
 

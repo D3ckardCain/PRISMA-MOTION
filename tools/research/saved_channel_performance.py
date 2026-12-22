@@ -7,7 +7,7 @@ from tools.base_tool import BaseTool, ToolResult, ToolTier, ToolRuntime, ToolSta
 class SavedChannelPerformance(BaseTool):
     name = 'saved_channel_performance'
     version = '0.1.0'
-    provider = 'openmontage_local'
+    provider = 'prisma_motion_local'
     tier = ToolTier.SOURCE
     runtime = ToolRuntime.LOCAL
     stability = ToolStability.BETA

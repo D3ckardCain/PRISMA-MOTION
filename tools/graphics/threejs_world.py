@@ -706,7 +706,7 @@ class ThreeJSWorld(BaseTool):
             json.dumps(
                 {
                     "registry": (
-                        "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry"
+                        "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry1__"
                     ),
                     "paths": {
                         "blocks": "compositions",

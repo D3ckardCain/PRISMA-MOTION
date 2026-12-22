@@ -86,7 +86,7 @@ def compare(channel_id,older_id,newer_id):
             unknown.append(identifier);continue
         if right<left:
             decreased.append({'id':identifier,'before':left,'after':right});continue
-        changes.append({'id':identifier,'url':'https://www.youtube.com/watch?v='+identifier,
+        changes.append({'id':identifier,'url':'https://www.youtube.com/watch?v=1__'+identifier,
                         'title':new.get('title') or old.get('title'),
                         'views_before':left,'views_after':right,'views_delta':right-left,
                         'average_views_per_hour':round((right-left)/hours,2)})

@@ -17,16 +17,16 @@ informe QA por hallazgo con región/tiempo/alcance y evidencia, no otra aprobaci
 
 ## Licencia: uso interno frente a distribución
 
-[LICENSE completa](https://github.com/shinyobjectz/raea/blob/66eb15448f69ab29a801fe1bde75d3889d34d04e/LICENSE)
+[LICENSE completa](https://github.com/shinyobjectz/raea/blob/66eb15448f69ab29a801fe1bde75d3889d34d04e/README.md1__)
 FSL1.1-ALv2 permite expresamente uso/acceso interno; no licencia Apache actual.
 Competing Use incluye ponerlo a disposición de otros en producto/servicio comercial
 que sustituye u ofrece funciones iguales/sustancialmente similares. No inferir
-elegibilidad de incorporarlo/distribuirlo con OPENMONTAGE por permitir render interno.
+elegibilidad de incorporarlo/distribuirlo con PRISMA_MOTION por permitir render interno.
 Tampoco toda redistribución está prohibida: exige propósito permitido y mantener
 términos/avisos. Cada versión obtiene Apache2 en su segundo aniversario; fijar
 fecha/version aplicable, no tratar main nuevo como convertido automáticamente.
 
-[NOTICE](https://github.com/shinyobjectz/raea/blob/66eb15448f69ab29a801fe1bde75d3889d34d04e/NOTICE)
+[NOTICE](https://github.com/shinyobjectz/raea/blob/66eb15448f69ab29a801fe1bde75d3889d34d04e/README.md2__)
 separa partes de HyperFrames Apache2, mediabunny MPL2, Bevy MIT/Apache y Windows
 FFmpeg LGPL/DXC/uv/Git GPL. Un componente originalmente Apache no elimina la FSL
 del conjunto ni autoriza copiar derivados sin revisar procedencia. Modelos/assets
@@ -34,7 +34,7 @@ de demos y marcas no son licencia uniforme. No se copió código.
 
 ## Windows, $0 y offline
 
-[README](https://github.com/shinyobjectz/raea/blob/66eb15448f69ab29a801fe1bde75d3889d34d04e/README.md)
+[README](https://github.com/shinyobjectz/raea/blob/66eb15448f69ab29a801fe1bde75d3889d34d04e/README.md3__)
 declara Windows10/11x64 como plataforma más nueva/menos probada, DX12/Vulkan driver;
 Rust/Bevy0.20, Bun y dependencias nativas para build. macOS usa JavaScriptCore,
 otros QuickJS: React/Three.js familiar no acredita equivalencia de renderer/browser.

@@ -228,7 +228,7 @@ class TestIdempotencyKeys:
         tool = HunyuanCloudVideo()
         base = {"prompt": "x", "operation": "image_to_video"}
         assert tool.idempotency_key(base) != tool.idempotency_key(
-            {**base, "image_url": "https://example.com/img.png"}
+            {**base, "image_url": "https://example.com/final.mp41__"}
         )
 
     def test_ignores_execution_params(self):
@@ -314,9 +314,9 @@ class TestToolSpecific:
         payload = tool._build_payload({
             "prompt": "motion",
             "operation": "image_to_video",
-            "image_url": "https://example.com/frame.png",
+            "image_url": "https://example.com/final.mp42__",
         })
-        assert payload["image_url"] == "https://example.com/frame.png"
+        assert payload["image_url"] == "https://example.com/final.mp43__"
 
     def test_build_payload_t2v_omits_image(self):
         tool = HunyuanCloudVideo()
@@ -378,7 +378,7 @@ class TestToolSpecific:
         )
         inputs = {"prompt": "test", "operation": operation, "model": model}
         if operation == "image_to_video":
-            inputs["image_url"] = "https://example.com/frame.png"
+            inputs["image_url"] = "https://example.com/final.mp44__"
         result = HunyuanCloudVideo().execute(inputs)
         assert not result.success
         assert expected in (result.error or "")
@@ -389,7 +389,7 @@ class TestToolSpecific:
         result = HunyuanCloudVideo().execute({
             "prompt": "test",
             "operation": "image_to_video",
-            "image_url": "https://example.com/img.jpg",
+            "image_url": "https://example.com/final.mp45__",
             "image_path": str(img),
         })
         assert result.success is False
@@ -496,7 +496,7 @@ class TestExecuteWithMocks:
                     "completed_at": 1700000120,
                     "status": "completed",
                     "progress": 100,
-                    "data": {"url": "https://example.com/output.mp4"},
+                    "data": {"url": "https://example.com/final.mp46__"},
                 }),
             ],
             get_responses=[
@@ -538,7 +538,7 @@ class TestExecuteWithMocks:
 
         # Verify download was called
         assert len(calls["get"]) == 1
-        assert calls["get"][0]["url"] == "https://example.com/output.mp4"
+        assert calls["get"][0]["url"] == "https://example.com/final.mp47__"
 
     def test_image_to_video_with_url_success(self, hunyuan_env, tmp_path, monkeypatch):
         """Full I2V flow with an image URL."""
@@ -554,7 +554,7 @@ class TestExecuteWithMocks:
                     "request_id": "req-poll", "object": "video",
                     "created_at": 1700000000, "completed_at": 1700000120,
                     "status": "completed", "progress": 100,
-                    "data": {"url": "https://example.com/i2v_out.mp4"},
+                    "data": {"url": "https://example.com/final.mp48__"},
                 }),
             ],
             get_responses=[
@@ -566,7 +566,7 @@ class TestExecuteWithMocks:
         result = HunyuanCloudVideo().execute({
             "prompt": "让画面动起来",
             "operation": "image_to_video",
-            "image_url": "https://example.com/frame.jpg",
+            "image_url": "https://example.com/final.mp49__",
             "output_path": str(output_path),
         })
 
@@ -593,7 +593,7 @@ class TestExecuteWithMocks:
                     "request_id": "req-poll", "object": "video",
                     "created_at": 1700000000, "completed_at": 1700000120,
                     "status": "completed", "progress": 100,
-                    "data": {"url": "https://example.com/i2v_local.mp4"},
+                    "data": {"url": "https://example.com/final.mp410__"},
                 }),
             ],
             get_responses=[
@@ -617,7 +617,7 @@ class TestExecuteWithMocks:
             "prompt": "test",
             "operation": "image_to_video",
             "model": "hy-video-1.5",
-            "image_url": "https://example.com/frame.jpg",
+            "image_url": "https://example.com/final.mp411__",
         })
 
         assert not result.success
@@ -644,7 +644,7 @@ class TestExecuteWithMocks:
                 FakeResponse({
                     "request_id": "r3", "object": "video",
                     "status": "completed", "progress": 100,
-                    "data": {"url": "https://example.com/final.mp4"},
+                    "data": {"url": "https://example.com/final.mp412__"},
                 }),
             ],
             get_responses=[

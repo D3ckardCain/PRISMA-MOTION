@@ -25,8 +25,8 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_BASE_URL = "https://jda.jaxa.jp"
-_SEARCH_URL = "https://jda.jaxa.jp/result.php"
+_BASE_URL = "https://jda.jaxa.jp/result.php1__"
+_SEARCH_URL = "https://jda.jaxa.jp/result.php2__"
 _LICENSE = "JAXA Digital Archives License (educational/informational use, verify per item)"
 
 
@@ -72,7 +72,7 @@ class JAXASource:
                 _SEARCH_URL,
                 params=params,
                 timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
         except Exception as e:
@@ -150,7 +150,7 @@ class JAXASource:
         try:
             r = requests.get(
                 detail_url, timeout=30,
-                headers={"User-Agent": "OpenMontage/1.0"},
+                headers={"User-Agent": "Prisma Motion/1.0"},
             )
             r.raise_for_status()
             soup = BeautifulSoup(r.text, "html.parser")
@@ -200,7 +200,7 @@ class JAXASource:
 
         with requests.get(
             url, stream=True, timeout=180,
-            headers={"User-Agent": "OpenMontage/1.0"},
+            headers={"User-Agent": "Prisma Motion/1.0"},
         ) as r:
             r.raise_for_status()
             with open(out_path, "wb") as f:

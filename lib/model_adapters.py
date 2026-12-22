@@ -129,7 +129,7 @@ def model_candidates(family):
     for root in studio.settings()['resource_roots']:
         root=Path(root)
         roots=[root]
-        for name in ('OPENMONTAGE-IA','OPENMONTAJE-IA'):
+        for name in ('PRISMA_MOTION','OPENMONTAJE-IA'):
             roots.append(root/name)
             roots.append(root/name/'ComfyUI'/'models')
         roots.append(root/'ComfyUI'/'models')

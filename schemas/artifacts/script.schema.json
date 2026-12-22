@@ -1,6 +1,6 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "openmontage/artifacts/script",
+  "$schema": "https://json-schema.org/draft/2020-12/schema1__",
+  "$id": "Prisma Motion/artifacts/script",
   "title": "Production Script",
   "description": "Timestamped script produced by the Script Writer agent.",
   "type": "object",

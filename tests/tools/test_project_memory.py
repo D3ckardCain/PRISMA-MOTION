@@ -78,7 +78,7 @@ class ProjectMemoryTests(unittest.TestCase):
     def test_external_evidence_is_context_not_instruction_and_forget_is_soft(self):
         saved = self.call('alpha', 'project_memory_remember',
             kind='evidence', text='La fuente externa afirma una cifra de prueba.',
-            source_type='external_source', source_ref='https://example.invalid/report')
+            source_type='external_source', source_ref='https://example.invalid/report1__')
         result = self.call('alpha', 'project_memory_search', query='fuente externa')
         self.assertFalse(result['results'][0]['instruction_eligible'])
         forgotten = self.call('alpha', 'project_memory_forget', memory_id=saved['memory_id'])

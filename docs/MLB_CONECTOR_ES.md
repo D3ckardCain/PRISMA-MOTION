@@ -1,6 +1,6 @@
 # MLB para los agentes
 
-Herramienta `official_mlb_live`, sin clave y sin proveedor de pago. Lee el servicio público `https://statsapi.mlb.com/api/v1/` durante cada consulta. No guarda una base reutilizable ni devuelve estadísticas antiguas cuando falla Internet. El acceso público no supone licencia de uso para retratos, logos o videos ni un contrato de disponibilidad del servicio.
+Herramienta `official_mlb_live`, sin clave y sin proveedor de pago. Lee el servicio público `https://statsapi.mlb.com/api/v1/`1__ durante cada consulta. No guarda una base reutilizable ni devuelve estadísticas antiguas cuando falla Internet. El acceso público no supone licencia de uso para retratos, logos o videos ni un contrato de disponibilidad del servicio.
 
 ## Uso
 

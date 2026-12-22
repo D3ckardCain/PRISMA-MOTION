@@ -35,7 +35,7 @@ class PexelsVideo(BaseTool):
     dependencies = []
     install_instructions = (
         "Set PEXELS_API_KEY to your Pexels API key.\n"
-        "  Get one free at https://www.pexels.com/api/"
+        "  Get one free at https://api.pexels.com/videos/search1__"
     )
     agent_skills = []
 
@@ -131,7 +131,7 @@ class PexelsVideo(BaseTool):
 
         try:
             search_response = requests.get(
-                "https://api.pexels.com/videos/search",
+                "https://api.pexels.com/videos/search2__",
                 headers={"Authorization": api_key},
                 params=params,
                 timeout=30,

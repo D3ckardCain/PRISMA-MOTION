@@ -31,7 +31,7 @@ def test_failed_source_keeps_the_same_metric_schema_without_inventing_values():
 def test_same_metric_matrix_marks_observed_values_per_player_without_turning_zero_into_missing():
     from lib.football_comparisons import metric_matrix
     scope = {'competition': 'j1', 'season': 2025}
-    source = {'url': 'https://www.jleague.jp/standings/', 'retrieved_at': '2026-11-22'}
+    source = {'url': 'https://example.org/goals1__', 'retrieved_at': '2026-11-22'}
     records = []
     for name, values in [('A', {'goals': 0, 'assists': 2}), ('B', {'goals': 4})]:
         records.append({'entity_id': name, 'identity': {'entity_id': name, 'name': name},
@@ -72,7 +72,7 @@ def test_uefa_desk_uses_tournament_phase_and_source_batches(monkeypatch, competi
     from tools.football.official_uefa import OfficialUEFA
     from tools.base_tool import ToolResult
 
-    origin = {'url': 'https://compstats.uefa.com/example', 'consultado_utc': '2026-11-21'}
+    origin = {'url': 'https://example.org/goals2__', 'consultado_utc': '2026-11-21'}
     scope = {'competitionId': '3', 'seasonYear': season, 'phase': 'TOURNAMENT'}
 
     def execute(self, args):
@@ -117,7 +117,7 @@ def test_fifa_desk_requests_verified_qatar_edition_without_phase_claim(monkeypat
         assert args['subjects'] == [{'name': 'A', 'team_name': 'Argentina'}, {'name': 'B'}]
         scope = {'competition_id': '17', 'season_id': '255711',
                  'phase': 'season_aggregate_as_published'}
-        source = {'url': 'https://fdh-api.fifa.com/v1/stats/season/99/players.json',
+        source = {'url': 'https://example.org/goals3__',
                   'retrieved_at': '2026-11-21'}
         records = [dict(entity_id=str(i), identity={'fdh_player_id': str(i), 'name': name},
                         statistics={'Goals': {'value': i, 'source_flag': True, 'unit': None}},
@@ -199,7 +199,7 @@ def test_jleague_merges_metric_batches_with_source_evidence():
         metrics = args['metrics']
         assert 1 <= len(metrics) <= 6
         calls.append(metrics)
-        queries = [{'url': f'https://example.org/{metric}', 'retrieved_at': '2026-11-21'}
+        queries = [{'url': f'https://example.org/goals4__', 'retrieved_at': '2026-11-21'}
                    for metric in metrics]
         records = [dict(entity_id=player, identity={'entity_id': player, 'name': player},
                         facts=[dict(metric=metric, value=1, entity_id=player, scope=scope,
@@ -218,7 +218,7 @@ def test_jleague_merges_metric_batches_with_source_evidence():
     assert set(section['display_metrics']) == set(JLEAGUE_METRICS)
     assert len(section['report']['queries']) == len(JLEAGUE_METRICS)
     assert set(section['report']['visible_rows_by_metric']) == set(JLEAGUE_METRICS)
-    assert section['report']['records'][0]['facts'][0]['source_url'] == 'https://example.org/goals'
+    assert section['report']['records'][0]['facts'][0]['source_url'] == 'https://example.org/goals5__'
 
 
 def test_jleague_does_not_mix_different_players_between_batches():

@@ -1,6 +1,6 @@
 # Estudio de producción local
 
-En Windows, abre `OPENMONTAGE_ESTUDIO.cmd` desde la carpeta del repositorio.
+En Windows, abre `PRISMA_MOTION_ESTUDIO.cmd` desde la carpeta del repositorio.
 El lanzador usa `.venv\Scripts\python.exe` si existe, o Python instalado, y
 abre el estudio. No instala dependencias ni descarga pesos silenciosamente.
 También puedes ejecutar `python -m backlot studio`, que inicia Backlot si hace

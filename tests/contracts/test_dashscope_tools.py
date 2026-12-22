@@ -171,7 +171,7 @@ class TestContract:
         elif cls is DashscopeTTS:
             cost = tool.estimate_cost({"text": "test"})
         else:
-            cost = tool.estimate_cost({"audio_url": "https://x.com/a.mp3"})
+            cost = tool.estimate_cost({"audio_url": "https://example.com/audio.mp31__"})
         assert isinstance(cost, float)
         assert cost >= 0.0
 
@@ -182,7 +182,7 @@ class TestContract:
         elif cls is DashscopeTTS:
             result = tool.dry_run({"text": "test"})
         else:
-            result = tool.dry_run({"audio_url": "https://x.com/a.mp3"})
+            result = tool.dry_run({"audio_url": "https://example.com/audio.mp32__"})
         assert isinstance(result, dict)
         assert "tool" in result
         assert result["tool"] == tool.name
@@ -262,16 +262,16 @@ class TestDashscopeImageMultiOutput:
         data = {
             "output": {
                 "choices": [
-                    {"finish_reason": "stop", "message": {"content": [{"image": "https://x/1.png"}]}},
-                    {"finish_reason": "stop", "message": {"content": [{"image": "https://x/2.png"}]}},
-                    {"finish_reason": "stop", "message": {"content": [{"image": "https://x/3.png"}]}},
+                    {"finish_reason": "stop", "message": {"content": [{"image": "https://example.com/audio.mp33__"}]}},
+                    {"finish_reason": "stop", "message": {"content": [{"image": "https://example.com/audio.mp34__"}]}},
+                    {"finish_reason": "stop", "message": {"content": [{"image": "https://example.com/audio.mp35__"}]}},
                 ]
             }
         }
         assert DashscopeImage._extract_image_urls(data) == [
-            "https://x/1.png",
-            "https://x/2.png",
-            "https://x/3.png",
+            "https://example.com/audio.mp36__",
+            "https://example.com/audio.mp37__",
+            "https://example.com/audio.mp38__",
         ]
 
     def test_extract_image_urls_within_single_choice(self):
@@ -279,15 +279,15 @@ class TestDashscopeImageMultiOutput:
             "output": {
                 "choices": [
                     {"finish_reason": "stop", "message": {"content": [
-                        {"image": "https://x/1.png"},
-                        {"image": "https://x/2.png"},
+                        {"image": "https://example.com/audio.mp39__"},
+                        {"image": "https://example.com/audio.mp310__"},
                     ]}}
                 ]
             }
         }
         assert DashscopeImage._extract_image_urls(data) == [
-            "https://x/1.png",
-            "https://x/2.png",
+            "https://example.com/audio.mp311__",
+            "https://example.com/audio.mp312__",
         ]
 
     def test_extract_image_urls_empty_when_no_images(self):
@@ -310,16 +310,16 @@ class TestDashscopeImageMultiOutput:
                 "choices": [
                     {
                         "finish_reason": "stop",
-                        "message": {"content": [{"image": "https://x/ok.png"}]},
+                        "message": {"content": [{"image": "https://example.com/audio.mp313__"}]},
                     },
                     {
                         "finish_reason": "content_filter",
-                        "message": {"content": [{"image": "https://x/blocked.png"}]},
+                        "message": {"content": [{"image": "https://example.com/audio.mp314__"}]},
                     },
                 ]
             }
         }
-        assert DashscopeImage._extract_image_urls(data) == ["https://x/ok.png"]
+        assert DashscopeImage._extract_image_urls(data) == ["https://example.com/audio.mp315__"]
 
     def test_resolve_output_paths_single_unchanged(self):
         paths = DashscopeImage._resolve_output_paths("foo.png", 1)
@@ -356,7 +356,7 @@ class TestDashscopeImageMultiOutput:
         api_response = {
             "output": {
                 "choices": [
-                    {"finish_reason": "stop", "message": {"content": [{"image": f"https://x/{i}.png"}]}}
+                    {"finish_reason": "stop", "message": {"content": [{"image": f"https://example.com/audio.mp316__"}]}}
                     for i in range(1, 4)
                 ]
             },
@@ -404,7 +404,7 @@ class TestDashscopeImageMultiOutput:
         api_response = {
             "output": {
                 "choices": [
-                    {"finish_reason": "stop", "message": {"content": [{"image": "https://x/1.png"}]}}
+                    {"finish_reason": "stop", "message": {"content": [{"image": "https://example.com/audio.mp317__"}]}}
                 ]
             },
             "usage": {"image_count": 1},
@@ -494,14 +494,14 @@ class TestDashscopeIdempotencyKeys:
 
     def test_asr_idempotency_differs_on_enable_words(self):
         tool = DashscopeAsr()
-        base = {"audio_url": "https://x/a.mp3", "model": "qwen3-asr-flash-filetrans"}
+        base = {"audio_url": "https://example.com/audio.mp318__", "model": "qwen3-asr-flash-filetrans"}
         assert tool.idempotency_key(
             {**base, "enable_words": True}
         ) != tool.idempotency_key({**base, "enable_words": False})
 
     def test_asr_idempotency_differs_on_language_hints(self):
         tool = DashscopeAsr()
-        base = {"audio_url": "https://x/a.mp3", "model": "qwen3-asr-flash-filetrans"}
+        base = {"audio_url": "https://example.com/audio.mp319__", "model": "qwen3-asr-flash-filetrans"}
         assert tool.idempotency_key(
             {**base, "language_hints": ["zh"]}
         ) != tool.idempotency_key(
@@ -614,21 +614,21 @@ class TestDashscopeAsrSpecific:
     def test_rejects_no_key(self, monkeypatch):
         monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
         tool = DashscopeAsr()
-        result = tool.execute({"audio_url": "https://example.com/audio.mp3"})
+        result = tool.execute({"audio_url": "https://example.com/audio.mp320__"})
         assert result.success is False
         assert "DASHSCOPE_API_KEY" in result.error
 
     def test_build_payload_enables_words(self):
         tool = DashscopeAsr()
-        payload = tool._build_payload({"audio_url": "https://x.com/a.mp3"})
+        payload = tool._build_payload({"audio_url": "https://example.com/audio.mp321__"})
         assert payload["parameters"]["enable_words"] is True
 
     def test_build_payload_includes_file_url(self):
         """qwen3-asr-flash-filetrans uses file_url (singular string),
         NOT file_urls (plural array) like paraformer-v2."""
         tool = DashscopeAsr()
-        payload = tool._build_payload({"audio_url": "https://x.com/a.mp3"})
-        assert payload["input"]["file_url"] == "https://x.com/a.mp3"
+        payload = tool._build_payload({"audio_url": "https://example.com/audio.mp322__"})
+        assert payload["input"]["file_url"] == "https://example.com/audio.mp323__"
 
     def test_extract_words_normalizes_ms_to_seconds(self):
         """Word timestamps from DashScope are in milliseconds; the tool
@@ -660,7 +660,7 @@ class TestDashscopeAsrSpecific:
         assert words == []
 
     def test_is_public_url_accepts_https(self):
-        assert DashscopeAsr._is_public_url("https://example.com/audio.mp3") is True
+        assert DashscopeAsr._is_public_url("https://example.com/audio.mp324__") is True
 
     def test_is_public_url_rejects_local(self):
         assert DashscopeAsr._is_public_url("/local/path/audio.mp3") is False

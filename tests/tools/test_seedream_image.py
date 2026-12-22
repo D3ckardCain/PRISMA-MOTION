@@ -80,7 +80,7 @@ def _setup_mock_execution(mock_post, mock_get, num_images: int = 1, status: str 
 
     side_effects = [_build_status_response(status, error)]
     if status == "COMPLETED":
-        urls = [f"http://img.url/{i}" for i in range(num_images)]
+        urls = [f"http://img.url/{i}1__" for i in range(num_images)]
         side_effects.append(_build_result_response(urls))
         side_effects.extend([_FakeResponse(content=_build_image_content(i)) for i in range(num_images)])
     elif extra_gets:

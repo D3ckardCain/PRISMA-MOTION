@@ -17,19 +17,19 @@ prueba sonido, transiciones completas o percepción a velocidad normal.
 
 ## Fuentes y requisitos Windows
 
-[README](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/README.md),
-[requirements](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/requirements.txt):
-skia-python>=87.6 (144.1 probado upstream), NumPy>=1.24, Pillow>=10,
+[README](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py3__),
+[requirements](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py4__):
+https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py1__
 SciPy>=1.10 en requirements aunque se describe opcional; FFmpeg/ffprobe externos.
 No lock ni mínimo Python explícito en esos requisitos: revisar wheels Windows/ABI
 antes de instalar en entorno aislado. No tocar .venv/ComfyUI. macOS say no disponible
 en Windows; espeak-ng u otra voz local preparada son alternativas, no dependencias
 ya comprobadas. Benchmark92s/1080p/~6min laptop16GB no predice este equipo.
 
-[engine](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/engine.py),
-[split_takes](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/split_takes.py),
-[voz](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/tts_say.py),
-[render](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/render.py):
+[engine](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py5__),
+[split_takes](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py6__),
+[voz](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py7__),
+[render](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py8__):
 doc.W(line,word) consume timing del proyecto, no prueba alineación forzada de cada
 palabra por sí mismo. Estimación por texto/pausas y split de audio requieren marcar
 incertidumbre y revisión; ASR/alineación preparada puede aportar reloj real. Nuevo
@@ -39,9 +39,9 @@ en Windows; CPU count o tabla declarada no sustituyen medición.
 
 ## Licencias/$0/offline
 
-[MIT](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/LICENSE)
+[MIT](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py9__)
 del código, conservar aviso. Fotos/mapas/fuentes/voces mantienen derechos propios.
-[fetch_commons](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py)
+[fetch_commons](https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py10__)
 requiere red y guarda créditos; filtro de licencia no prueba exactitud del registro,
 dominio público en toda jurisdicción ni derechos de personas/marcas. No copiar
 material/story del ejemplo. Sintetizar SFX por código tampoco elimina obligaciones
@@ -61,5 +61,5 @@ No instalar scratch voice, descargar fuentes o ejecutar render para evaluar.
 | P2 | Memoria/QA | Presupuesto por tamaño/capas/workers con errores explícitos y muestreo futuro; QA temporal/audio separado de stills y de schema |
 
 Bloqueos: runtime/wheels/fuentes y calidad perceptual sin validar. No impiden
-contratos neutros. Pausas editoriales upstream no se importan como confirmaciones
+https://github.com/Moh4696/cinematic-skill/blob/bf435561c6203f90f971300efe952b68b5ec3417/skills/cinematic-film/scripts/fetch_commons.py2__
 rutinarias en esta fase. Configuraciones/originales/GitHub Dark intactos.

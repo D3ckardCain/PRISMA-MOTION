@@ -1,6 +1,6 @@
 # ArtCraft — evaluación #49
 
-24-11-2026 UTC. [Snapshot de571bb2](https://github.com/storytold/artcraft/tree/de571bb2f8351ade6c742d41caea81f11f595801),
+24-11-2026 UTC. [Snapshot de571bb2](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE3__),
 HEAD consultado. No se instaló, compiló, abrió sesión ni generó contenido. Versiones:
 `artcraft-native`0.1.0 y frontend0.0.1; no son una versión comercial unificada.
 
@@ -10,7 +10,7 @@ Interesa el modelo de composición y transferencia de escenas, no el catálogo c
 Priorizar un contrato neutral de capas/cámara/poses que sirva a Blender/Krita/Three.js
 existentes. No instalar otro estudio ni cambiar GitHub Dark, proveedor o ComfyUI.
 
-| Área | Existente en OPENMONTAGE | Aporte evaluable |
+| Área | Existente en PRISMA_MOTION | Aporte evaluable |
 |---|---|---|
 | Capas2D | Krita registrado e inspección KRA; composición/overlays y artefactos de escena | Interacción de capas/transformaciones y preparación visual; registro KRA no equivale a pintar/editar. Reusar archivos locales, no importar recursos de demostración |
 | Escena3D | BlenderWorld, ThreejsWorld, planes de escena y herramientas de rig/poses | Layout de objetos/cámara compartible y edición visual reproducible. No reemplazar Blender por otro renderer ni afirmar exportación lossless sin mapa de ejes/unidades |
@@ -18,10 +18,10 @@ existentes. No instalar otro estudio ni cambiar GitHub Dark, proveedor o ComfyUI
 | Generación | Adaptadores locales/ComfyUI, modelos elegidos y presupuesto0 | No se encontró ruta ComfyUI en los paths del árbol revisado; proveedor ArtCraft/FAL/Midjourney no es backend local gratuito |
 | Persistencia | JSON/checkpoints/hashes y procedencia por proyecto | PageSceneStore/adapter pueden orientar un formato de escena, pero almacenamiento de UI/servicio no sustituye el expediente local ni garantiza round-trip |
 
-Fuentes: [README](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/README.md),
-[PageSceneStore](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/frontend/libs/components/pagescene/src/lib/PageSceneStore.ts),
-[adapter](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/frontend/libs/components/pagescene/src/lib/adapter.ts),
-[proveedores](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/artcraft-native/src/backend/providers/mod.rs).
+Fuentes: [README](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE4__),
+[PageSceneStore](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE5__),
+[adapter](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE6__),
+[proveedores](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE7__).
 Locales: `tools/graphics/{blender_world,threejs_world}.py`, `lib/krita_document.py`,
 `lib/scene_batch.py`, esquemas `scene_plan`, `rig_plan`, `pose_library`.
 
@@ -33,20 +33,20 @@ y tiene default-member Tauri. No atribuir a egui todas las funciones del editor3
 web heredado, ni asumir que el escritorio completo carece de webview: su paquete
 nativo incluye wry para login Midjourney.
 
-[_docs/dev_setup.md](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/_docs/dev_setup.md)
+[_docs/dev_setup.md](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE8__)
 cita Rust, npm/Node, TauriCLI2.10 y scripts Windows; menciona Node24.13 probado y un
 mínimo20+ del launcher Unix. No es una prueba de compatibilidad con el Node actual.
-[Cargo.toml](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/Cargo.toml)
-y [paquete nativo](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/artcraft-native/Cargo.toml)
+[Cargo.toml](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE9__)
+y [paquete nativo](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE10__)
 incluyen Tokio/reqwest, codecs, audio y librerías de UI/archivos. La elección de
 superficie determina dependencias; no se preparó toolchain ni se ejecutaron launchers.
 
 ## Licencias, recursos y costo $0
 
-Código a elección [MIT](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/LICENSE-MIT)
-o [Apache2.0](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/LICENSE-APACHE).
-Conservar avisos y cambios si se reutiliza código; OPENMONTAGE mantiene AGPLv3.
-[NOTICE](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE)
+Código a elección [MIT](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE11__)
+o [Apache2.0](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE12__).
+https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE1__
+[NOTICE](https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE13__)
 es decisivo: marcas/logo ArtCraft no están incluidos; enumera terceros zlib,
 MIT/Apache, CC-BY4 y fuentes OFL. También excluye expresamente sonidos Nintendo,
 memes, skyboxes de terceros, una animación MMD y renders Mixamo. No copiar esos
@@ -79,4 +79,4 @@ modo local completo ni un adaptador listo para nuestro ComfyUI.
 
 Bloqueos de adopción: dependencias cloud no sustituidas, derechos de assets y formato
 de intercambio por definir. No bloquean concluir esta evaluación. No se afirma
-calidad, compatibilidad gráfica o paridad entre las dos aplicaciones upstream.
+https://github.com/storytold/artcraft/blob/de571bb2f8351ade6c742d41caea81f11f595801/NOTICE2__

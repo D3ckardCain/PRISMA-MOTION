@@ -11,7 +11,7 @@ coordinación interna de desarrollo para equipos, no otra función audiovisual.
 Su propio README orienta al desarrollador individual hacia un gestor local más
 simple. No añadir PostgreSQL y otro tablero sin beneficio de traspaso medido.
 
-OPENMONTAGE ya conserva trabajos, decisiones, checkpoints, recibos y reanudación
+PRISMA_MOTION ya conserva trabajos, decisiones, checkpoints, recibos y reanudación
 del agente de producción (`lib/production_agent.py`, `lib/agent_conversation.py`).
 Una llamada sin recibo no se reintenta a ciegas. Multica mantiene runs de CLIs y
 puede reusar una sesión/directorio o crear otra tras un error; eso no prueba
@@ -20,39 +20,39 @@ No duplicar esos estados ni lanzar agentes concurrentes en el proyecto por esta 
 
 ## Fuentes y requisitos
 
-[README](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/README.md),
-[SELF_HOSTING](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/SELF_HOSTING.md),
-[Compose](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/docker-compose.selfhost.yml):
+[README](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE2__),
+[SELF_HOSTING](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE3__),
+[Compose](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE4__):
 servidor Go, web, colaboración, PostgreSQL17/pgvector, daemon y CLI de agente propia.
-[go.mod](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/server/go.mod)
-fija Go1.26.9; [package](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/package.json)
+[go.mod](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE5__)
+fija Go1.26.9; [package](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE6__)
 Node>=22/pnpm10.28.2. Compose usa latest por defecto: futura prueba debe fijar
 imágenes por digest y runtime/agente por versión, medir RAM/disco, respaldar
 volúmenes y comprobar migraciones automáticas. No se verificó Docker/WSL disponible.
 
-[Runtimes](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/apps/docs/content/docs/daemon-runtimes.mdx):
+[Runtimes](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE7__):
 daemon exige CLI soportada detectada; no incluye modelo. Defaults de concurrencia
 20 por daemon/6 por agente son inadecuados como promesa en laptop: futura prueba
 aislada empezaría en1 con bloqueo por checkout. Autostart Windows usa registro
 Run y actualizaciones gestionadas; no habilitarlos ni cambiar configuraciones.
 
-[Runs](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/apps/docs/content/docs/tasks.mdx):
+[Runs](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE8__):
 reintentos acotados de fallos transitorios, no servicio perpetuo ni solución de
 cuotas/auth. Detener espera del cliente no prueba terminación de todos los procesos.
-[GitHub](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/apps/docs/content/docs/github-integration.mdx)
+[GitHub](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE9__)
 lee PR/CI y conserva snapshot stale; no publica commits/comentarios por sí mismo.
 Agentes con otros permisos sí pueden escribir. Autoalojado requiere GitHub App y
 autorización; no sustituye el conector ya operativo ni se crean credenciales aquí.
 
 ## Licencia, $0 y offline
 
-[Multica License](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE)
+[Multica License](https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE10__)
 combina Apache2 con condiciones adicionales: no es Apache puro. Uso interno de una
 organización sin licencia comercial; servicio alojado a terceros incluso gratuito
 y componentes de ofertas comerciales requieren licencia. UI derivada conserva
 marca/logo/nombre salvo dispensa expresa; backend/daemon/CLI tienen atribución en
 documentación. `server/ee` y `packages/ee` tienen términos comerciales separados.
-No copiar UI al Studio ni asumir permiso por AGPL/MIT de otras partes. Sin aceptar
+https://github.com/multica-ai/multica/blob/92a4e450fb5c7d1de40cd5656772f47a22c62096/LICENSE1__
 términos, contactar ventas o cambiar marcas.
 
 Desktop conecta a cloud por defecto: ejecución local no implica datos locales.

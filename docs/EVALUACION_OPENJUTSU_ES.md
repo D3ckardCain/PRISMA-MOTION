@@ -8,7 +8,7 @@ No instalar, ejecutar ni modificar ComfyUI/Python/nodos actuales.
 ## Decisión y contraste
 
 Candidato de edición localizada con máscara/roles, no reemplazo del Studio.
-OPENMONTAGE ya permite grafos ComfyUI propios, bindings, etiquetas de modelos,
+PRISMA_MOTION ya permite grafos ComfyUI propios, bindings, etiquetas de modelos,
 procedencia y registros de prompt_id (`tools/video/comfyui_video.py`,
 `lib/comfy_job_records.py`, `lib/model_adapters.py`). Eso no equivale a edición
 H3/SAM preparada ni certifica seguimiento de personas, objetos o relighting.
@@ -16,38 +16,38 @@ Reutilizar ese puente; no importar Next.js ni otra cola/proxy antes de demostrar
 necesidad. Agrupar sus requisitos H3 con [FreeVideo #47](EVALUACION_FREEVIDEO_ES.md),
 manteniendo separados runtime, loaders, cuantización y grafos.
 
-Lectura de [simple.api.json](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/simple.api.json)
-y [object.api.json](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/object.api.json):
+Lectura de [simple.api.json](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts2__)
+y [object.api.json](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts3__):
 70 y 54 nodos respectivamente; incluyen SAM3_VideoTrack, plan de swap, latent de
 edición, context loop y ensamblado. No son un prompt intercambiable con WAN/LTX.
 No se probó inferencia ni se auditó cada nodo externo.
 
 ## Requisitos y límites
 
-[README](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/README.md):
-Node>=22.6, ComfyUI>=0.41.2, GPU NVIDIA; prueba upstream RTX4060Ti16GB/64GBRAM.
+[README](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts4__):
+https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts1__
 La cifra de demo no acredita laptop8GB/16GB ni cualquier duración/resolución.
 H3 diffusion/LoRA, encoder32B cuantizado, VAE vídeo/audio, SAM3.1 y VLM visual son
 recursos distintos; tamaño de archivo no es pico VRAM. Alternativas VLM pequeñas no
 reducen automáticamente requisitos del generador. Flujo picture agrega FLUX,
 SolarRenderer/control y normales; no incluirlo en un perfil mínimo sin necesidad.
 
-[package](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/package.json):
+[package](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts5__):
 @comfyorg/sdk0.5.0, Next^16.4.2, React^19.3.1; rangos no son lock de una instalación.
-[launcher](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/start_openjutsu.bat)
+[launcher](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts6__)
 crea .venv-proxy, instala comfy-api-proxy0.1.6, aplica
-[patch_proxy.py](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/patch_proxy.py),
+[patch_proxy.py](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts7__),
 ejecuta npm ci/build y crea configuración. Abrirlo no es diagnóstico sin efectos.
 No se ejecutó ni se aplicó su ajuste AIOHTTP_NOSENDFILE o websocket a ComfyUI.
 
-[setup](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/setup.ts)
+[setup](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts8__)
 inspecciona nodos/listas de modelos elegidos y endpoint de reconnect; no comprueba
 dependencias Python, SHA256 ni memoria. Discriminar archivo ausente, nodo no
 registrado, error de importación, acceso y recurso insuficiente en futuros reportes.
 
 ## Licencias, $0 y offline
 
-[Código MIT](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/LICENSE)
+[Código MIT](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts9__)
 con avisos; no cubre modelos/nodos. H3 Community exige revisar territorio,
 distribución de outputs y demás condiciones del artefacto exacto; la revisión #47
 es señal de bloqueo compartido, no licencia verificada de todos estos archivos.
@@ -55,7 +55,7 @@ SAM, VLM, FLUX, LoRAs, detectores y nodos necesitan versiones/avisos propios.
 InsightFace buffalo_l se descarga al primer uso según README: excluir face-fix
 hasta resolver pesos, derechos y cierre offline; MIT de la app no lo habilita.
 
-[Transporte](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts)
+[Transporte](https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts10__)
 usa SDK y proxy; low() cae en COMFY_CLOUD_BASE_URL sin COMFY_BASE_URL. Configurar
 endpoint local explícito y rechazar ausencia/remoto, sin fallback de pago. Offline
 solo con todo aprovisionado y egreso bloqueado, no probado aquí. No claves, cloud,

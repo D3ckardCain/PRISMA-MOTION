@@ -7,7 +7,7 @@ from tools.base_tool import BaseTool, ResourceProfile, ToolResult, ToolRuntime, 
 from tools.football.uefa import DOM, Node
 from tools.football.uefa_names import normalized
 
-URL = 'https://www.premierleague.com/en/news/4271603'
+URL = 'https://www.premierleague.com/en/news/42716031__'
 SCOPE = {'competition': 'premier', 'season': '2024-2025', 'phase': 'regular_season',
          'category': 'men', 'through_matchweek': 29}
 TABLES = {

@@ -63,7 +63,7 @@ class DirectClipSearch(BaseTool):
     version = "0.1.0"
     tier = ToolTier.SOURCE
     capability = "clip_acquisition"
-    provider = "openmontage"
+    provider = "Prisma Motion"
     stability = ToolStability.BETA
     execution_mode = ExecutionMode.SYNC
     determinism = Determinism.DETERMINISTIC
@@ -74,8 +74,8 @@ class DirectClipSearch(BaseTool):
     ]
     install_instructions = (
         "At least one stock source must be configured:\n"
-        "  PEXELS_API_KEY for Pexels (free at https://www.pexels.com/api/)\n"
-        "  UNSPLASH_ACCESS_KEY for Unsplash (see https://unsplash.com/documentation)\n"
+        "  PEXELS_API_KEY for Pexels (free at https://unsplash.com/documentation1__)\n"
+        "  UNSPLASH_ACCESS_KEY for Unsplash (see https://unsplash.com/documentation2__)\n"
         "  archive.org, nasa, and wikimedia work without API keys"
     )
     agent_skills = []

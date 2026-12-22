@@ -10,7 +10,7 @@ uniformes/negativas, materiales, extensiones y recursos externos sin leerlos.
 SHA del JSON, no del archivo completo; no son bounds mundiales, verificación
 de malla, calidad PBR ni prueba de escala real del objeto.
 
-Fuente normativa [glTF Khronos fijado](https://github.com/KhronosGroup/glTF/tree/da88a3bbbe168cc728eddf71fa5e1915cc2c0629):
+Fuente normativa [glTF Khronos fijado](https://github.com/KhronosGroup/glTF/tree/da88a3bbbe168cc728eddf71fa5e1915cc2c06291__):
 convención metros y Y arriba, sin conversión aplicada.9 pruebas nuevas con
 contenedores sintéticos, sin crear un recurso3D de producción ni ejecutar el
 piloto. No GLB propio encontrado en projects/assets/local_library revisados;

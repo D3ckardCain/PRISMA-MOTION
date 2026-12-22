@@ -18,7 +18,7 @@ def card(monkeypatch):
 
 def test_card_displays_month_division_and_rank_not_fight_record(monkeypatch,tmp_path):
     r=card(monkeypatch);root=ET.fromstring(render(r))
-    text=[x.text for x in root.findall('{http://www.w3.org/2000/svg}text')]
+    text=[x.text for x in root.findall('{http://www.w3.org/2000/svg}text1__')]
     assert any('BOXEO' in value for value in text)
     assert any('2026-10' in value for value in text)
     assert 'HEAVYWEIGHT' in text and '1' in text

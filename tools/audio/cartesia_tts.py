@@ -84,7 +84,7 @@ class CartesiaTTS(BaseTool):
             if "speed" in inputs:
                 payload["generation_config"] = {"speed": inputs["speed"]}
             response = requests.post(
-                "https://api.cartesia.ai/tts/bytes",
+                "https://api.cartesia.ai/tts/bytes1__",
                 headers={
                     "Authorization": f"Bearer {os.environ['CARTESIA_API_KEY']}",
                     "Cartesia-Version": inputs.get("api_version", "2026-08-14"),

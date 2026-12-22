@@ -1,6 +1,6 @@
 # Rankings WBA para agentes
 
-Herramienta `official_wba_live`, capacidad `boxing_rankings`. Consulta nueva a https://www.wbaboxing.com/wba-ranking sin clave, modelos ni API de pago.
+Herramienta `official_wba_live`, capacidad `boxing_rankings`. Consulta nueva a https://www.wbaboxing.com/wba-ranking1__ sin clave, modelos ni API de pago.
 
 - `rankings`: devuelve puestos 1–15 por división del ranking masculino.
 - `resolve_boxer`: recibe `name`, normaliza acentos/mayúsculas y devuelve candidatos oficiales. No escoge arbitrariamente entre homónimos.

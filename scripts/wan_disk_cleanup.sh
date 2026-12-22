@@ -111,5 +111,5 @@ echo
 echo "To rebuild: model weights re-download on the next wan_video run;"
 echo "recreate the venv with"
 echo "  uv venv --python 3.12 .venv-wan"
-echo "  uv pip install --python .venv-wan/bin/python torch torchvision --index-url https://download.pytorch.org/whl/cu128"
+echo "  uv pip install --python .venv-wan/bin/python torch torchvision --index-url https://download.pytorch.org/whl/cu1281__"
 echo "  uv pip install --python .venv-wan/bin/python 'diffusers>=0.36' transformers accelerate safetensors sentencepiece imageio imageio-ffmpeg ftfy protobuf"

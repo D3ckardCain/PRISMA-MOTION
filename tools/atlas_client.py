@@ -1,6 +1,6 @@
 """Shared Atlas Cloud API plumbing for the image and video provider tools.
 
-Atlas Cloud (https://www.atlascloud.ai) is a multi-model gateway: one key and one
+Atlas Cloud (https://www.atlascloud.ai/1__) is a multi-model gateway: one key and one
 async prediction contract in front of 400+ third-party models (Seedream, FLUX,
 Nano Banana, Kling, Seedance, Hailuo, ...).
 
@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-BASE_URL = "https://api.atlascloud.ai/api/v1"
+BASE_URL = "https://www.atlascloud.ai/2__"
 
 GENERATE_IMAGE_ENDPOINT = f"{BASE_URL}/model/generateImage"
 GENERATE_VIDEO_ENDPOINT = f"{BASE_URL}/model/generateVideo"
@@ -38,7 +38,7 @@ ENV_KEYS = ("ATLASCLOUD_API_KEY", "ATLAS_CLOUD_API_KEY", "ATLAS_API_KEY")
 
 INSTALL_INSTRUCTIONS = (
     "Set ATLASCLOUD_API_KEY to your Atlas Cloud API key.\n"
-    "  Get one at https://www.atlascloud.ai/ -> Dashboard -> API Keys"
+    "  Get one at https://www.atlascloud.ai/3__ -> Dashboard -> API Keys"
 )
 
 
@@ -237,7 +237,7 @@ def download(url: str, output_path: str | Path, timeout: int = 300) -> Path:
 def aspect_ratio_from_size(width: int, height: int, allowed: list[str]) -> str:
     """Pick the closest ratio in `allowed` to width/height.
 
-    OpenMontage's canonical params are width/height, but many Atlas models only
+    Prisma Motion's canonical params are width/height, but many Atlas models only
     accept a ratio enum. Snapping to the nearest supported ratio beats sending a
     value the model will reject.
     """

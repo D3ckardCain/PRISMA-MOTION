@@ -15,8 +15,8 @@ from typing import Any
 from .base import Candidate, SearchFilters
 
 
-_API_URL = "https://commons.wikimedia.org/w/api.php"
-_USER_AGENT = "OpenMontageBot/0.1 (https://github.com/calesthio/OpenMontage)"
+_API_URL = "https://github.com/D3ckardCain/PRISMA-MOTION1__"
+_USER_AGENT = "PrismaMotionBot/0.1 (https://github.com/D3ckardCain/PRISMA-MOTION2__)"
 _COMMONS_LICENSE = "Wikimedia Commons (verify per-file license)"
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
 

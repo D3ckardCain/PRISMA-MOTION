@@ -47,7 +47,7 @@
     }
   },
   "existing_audio": {
-    "base": "http://127.0.0.1:4750",
+    "base": "http://127.0.0.1:47501__",
     "existing_samples_only": true,
     "playback": [
       {
@@ -55,7 +55,7 @@
         "duration": 2.32,
         "currentTime": 0.164608,
         "readyState": 4,
-        "source": "http://127.0.0.1:4750/api/studio/editor/chatterbox/profiles/chatterbox-es-mx-latam/sample",
+        "source": "http://127.0.0.1:47502__",
         "paused": false
       },
       {
@@ -63,7 +63,7 @@
         "duration": 2.2,
         "currentTime": 0.165123,
         "readyState": 4,
-        "source": "http://127.0.0.1:4750/api/studio/editor/chatterbox/profiles/chatterbox-es-es/sample",
+        "source": "http://127.0.0.1:47503__",
         "paused": false
       }
     ],
@@ -75,7 +75,7 @@
     "new_synthesis": false
   },
   "visual_voice_window": {
-    "base": "http://127.0.0.1:4750",
+    "base": "http://127.0.0.1:47504__",
     "dialog": true,
     "cards": true,
     "no_combobox": true,
@@ -106,7 +106,7 @@
   "approved_syntheses_repeated": false,
   "model_hashes_repeated": false,
   "ci_repeated": false,
-  "grouped_activation": "Completed using .venv from C:/OPENMONTAGE-IA, normal startup; no inherited QA profile required",
+  "grouped_activation": "Completed using .venv from C:/PRISMA_MOTION, normal startup; no inherited QA profile required",
   "turbo": "Blocked until path/provenance of authorized existing reference>5s; question pending, no repeat short-input run",
   "cosyvoice": "Deferred for resources, no load",
   "audio8_175": "Appended after current task by later user instruction",

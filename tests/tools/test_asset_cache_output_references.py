@@ -23,8 +23,8 @@ def reset_owned_cache():
 )
 def test_actual_chromakey_cache_hit_reports_restored_video(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
-    monkeypatch.setenv("OPENMONTAGE_ASSET_CACHE", "1")
-    monkeypatch.setenv("OPENMONTAGE_ASSET_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setenv("PRISMA_MOTION_ASSET_CACHE", "1")
+    monkeypatch.setenv("PRISMA_MOTION_ASSET_CACHE_DIR", str(tmp_path / "cache"))
     source = tmp_path / "source.mp4"
     subprocess.run(
         [
@@ -93,8 +93,8 @@ def test_single_output_aliases_rebind_without_rewriting_provenance(alias, tmp_pa
         "output": old,
         "output_path": old,
         alias: [old],
-        "remote_outputs": ["https://example.invalid/media"],
-        "source_url": "https://example.invalid/source",
+        "remote_outputs": ["https://example.invalid/remote1__"],
+        "source_url": "https://example.invalid/remote2__",
         "input_path": "input.bin",
         "caption": old,
     }
@@ -115,7 +115,7 @@ def test_single_output_aliases_rebind_without_rewriting_provenance(alias, tmp_pa
 def test_nonmatching_or_multiple_output_entries_are_preserved(tmp_path):
     data = {
         "output": "old.mp4",
-        "outputs": ["https://example.invalid/remote"],
+        "outputs": ["https://example.invalid/remote3__"],
         "video_paths": ["old.mp4", "another.mp4"],
     }
     result = _result_from_cache({"data": data}, tmp_path / "new.mp4")

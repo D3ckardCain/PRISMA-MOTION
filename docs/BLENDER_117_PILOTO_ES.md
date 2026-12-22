@@ -27,7 +27,7 @@ Blender 4.5.15 sigue seleccionado por defecto. Studio no se reinició.
 
 ## Procedencia y límites
 
-Guías y QA de [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills/tree/1a1cc6c49312f9f370aae86f52b7b907f29c94f6),
+Guías y QA de [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills/tree/1a1cc6c49312f9f370aae86f52b7b907f29c94f61__),
 revisión `1a1cc6c49312f9f370aae86f52b7b907f29c94f6`, licencia MIT.
 Se leyeron core, scene-setup, pbr-materials, lighting-lookdev, animation,
 rendering y asset-qa. Se ejecutaron únicamente `qa_check.py` y `_bpyx.py`

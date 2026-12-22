@@ -16,8 +16,8 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 class Transport:
     def get(self,path,params):
         if not re.fullmatch(r'(people/search|people/[0-9]+/stats)',path):raise ValueError('Ruta MLB no admitida')
-        url='https://statsapi.mlb.com/api/v1/'+path+'?'+urlencode(params)
-        request=urllib.request.Request(url,headers={'User-Agent':'OpenMontageSports/0.1','Accept':'application/json','Cache-Control':'no-cache','Pragma':'no-cache'})
+        url='https://statsapi.mlb.com/api/v1/1__'+path+'?'+urlencode(params)
+        request=urllib.request.Request(url,headers={'User-Agent':'PrismaMotionSports/0.1','Accept':'application/json','Cache-Control':'no-cache','Pragma':'no-cache'})
         with urllib.request.build_opener(_NoRedirect()).open(request,timeout=25) as response:
             raw=response.read(4_000_001)
             if len(raw)>4_000_000:raise ValueError('Respuesta MLB excesiva')

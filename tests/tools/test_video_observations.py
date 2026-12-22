@@ -3,7 +3,7 @@ import pytest
 from lib import production_studio as studio
 from lib.video_observations import add,read,video_id
 
-URL='https://www.youtube.com/watch?v=rd8TQwkQ4zs'
+URL='https://other.example/watch?v=rd8TQwkQ4zs1__'
 
 
 def payload(**updates):
@@ -21,8 +21,8 @@ def test_manual_observation_is_attributed_and_append_only(tmp_path,monkeypatch):
 
 
 @pytest.mark.parametrize('change',[
-    {'video_url':'http://www.youtube.com/watch?v=rd8TQwkQ4zs'},
-    {'video_url':'https://other.example/watch?v=rd8TQwkQ4zs'},
+    {'video_url':'https://other.example/watch?v=rd8TQwkQ4zs2__'},
+    {'video_url':'https://other.example/watch?v=rd8TQwkQ4zs3__'},
     {'views':-1},{'views':1.5},{'engagement_percent':101},{'seo_score':float('nan')},
     {'views':None,'vph':None,'engagement_percent':None,'outlier_ratio':None,'seo_score':None}])
 def test_invalid_or_empty_observation_rejected(tmp_path,monkeypatch,change):

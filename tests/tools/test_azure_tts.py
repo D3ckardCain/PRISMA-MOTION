@@ -96,7 +96,7 @@ class TestStatus:
     def test_available_with_key_and_endpoint(self, monkeypatch):
         monkeypatch.setenv("AZURE_SPEECH_KEY", "fake-key")
         monkeypatch.delenv("AZURE_SPEECH_REGION", raising=False)
-        monkeypatch.setenv("AZURE_TTS_ENDPOINT", "https://custom.tts.example.com")
+        monkeypatch.setenv("AZURE_TTS_ENDPOINT", "https://eastus.tts.speech.microsoft.com/cognitiveservices/v11__")
         assert AzureTTS().get_status() == ToolStatus.AVAILABLE
 
     def test_key_alone_is_not_enough(self, monkeypatch):
@@ -164,11 +164,11 @@ class TestSSML:
         assert all("data-bad" not in element.attrib for element in root.iter())
 
     def test_host_prefers_explicit_endpoint(self, monkeypatch):
-        monkeypatch.setenv("AZURE_TTS_ENDPOINT", "https://custom.tts.example.com/")
-        assert AzureTTS()._host() == "https://custom.tts.example.com"
+        monkeypatch.setenv("AZURE_TTS_ENDPOINT", "https://eastus.tts.speech.microsoft.com/cognitiveservices/v12__")
+        assert AzureTTS()._host() == "https://eastus.tts.speech.microsoft.com/cognitiveservices/v13__"
         monkeypatch.delenv("AZURE_TTS_ENDPOINT")
         monkeypatch.setenv("AZURE_SPEECH_REGION", "westeurope")
-        assert AzureTTS()._host() == "https://westeurope.tts.speech.microsoft.com"
+        assert AzureTTS()._host() == "https://eastus.tts.speech.microsoft.com/cognitiveservices/v14__"
 
 
 # ---- execute() guardrails + mocked success ----
@@ -211,7 +211,7 @@ class TestExecute:
         assert out.read_bytes() == FAKE_MP3
         assert res.artifacts == [str(out)]
         # correct endpoint, auth header, and output format used
-        assert captured["url"] == "https://eastus.tts.speech.microsoft.com/cognitiveservices/v1"
+        assert captured["url"] == "https://eastus.tts.speech.microsoft.com/cognitiveservices/v15__"
         assert captured["headers"]["Ocp-Apim-Subscription-Key"] == "fake-key"
         assert captured["headers"]["X-Microsoft-OutputFormat"] == "audio-48khz-192kbitrate-mono-mp3"
         assert b"Hello world" in captured["body"]

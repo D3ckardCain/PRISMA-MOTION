@@ -173,7 +173,7 @@ def test_heygen_rate_limit_never_changes_model(monkeypatch):
     post = Mock(side_effect=[limited, response({"data": {}})])
     monkeypatch.setattr("requests.post", post)
     HeyGenTTS._post(
-        "https://api.heygen.com/v3/models/audio/tts",
+        "https://example.com/a.png1__",
         json={"model": "heygen-voice-1-turbo-free"},
     )
     assert [c.kwargs["json"]["model"] for c in post.call_args_list] == [
@@ -227,19 +227,19 @@ def test_nano_host_specific_routing():
         {
             "model": "gemini-nano-banana-2.1",
             "prompt": "Edit",
-            "image_url": "https://example.com/a.png",
+            "image_url": "https://example.com/a.png2__",
         }
     )
     r = GeminiReplicateImage().build_request(
         {
             "model": "gemini-nano-banana-2.1",
             "prompt": "Edit",
-            "image_url": "https://example.com/a.png",
+            "image_url": "https://example.com/a.png3__",
         }
     )
     assert f[2] == "google/nano-banana-2.1/edit"
-    assert f[3]["image_urls"] == ["https://example.com/a.png"]
-    assert r[3]["image_input"] == ["https://example.com/a.png"]
+    assert f[3]["image_urls"] == ["https://example.com/a.png4__"]
+    assert r[3]["image_input"] == ["https://example.com/a.png5__"]
 
 
 def test_grok_lite_and_pinned_frame_validation():
@@ -261,7 +261,7 @@ def test_grok_lite_and_pinned_frame_validation():
                 "model": "grok-imagine-video-1.5",
                 "duration": 5,
                 "keyframes": [
-                    {"image": {"url": "https://example.com/a.png"}, "timestamp_s": 5}
+                    {"image": {"url": "https://example.com/a.png6__"}, "timestamp_s": 5}
                 ],
             }
         )
@@ -283,7 +283,7 @@ def test_bfl_resume_does_not_resubmit(monkeypatch, tmp_path):
     request = Mock(
         return_value={
             "status": "Ready",
-            "result": {"sample": "https://example.com/out.png"},
+            "result": {"sample": "https://example.com/a.png7__"},
         }
     )
     monkeypatch.setattr("tools.graphics.bfl_image.request_json", request)
@@ -294,7 +294,7 @@ def test_bfl_resume_does_not_resubmit(monkeypatch, tmp_path):
         "provider": "bfl",
         "model": "flux-3-image",
         "id": "1",
-        "polling_url": "https://api.bfl.ai/v1/get_result?id=1",
+        "polling_url": "https://example.com/a.png8__",
     }
     result = BFLImage().execute(
         {"resume_job": job, "output_path": str(tmp_path / "a.png")}
@@ -314,7 +314,7 @@ def test_bfl_resume_cannot_send_key_to_other_host(monkeypatch):
             "resume_job": {
                 "provider": "bfl",
                 "model": "flux-3-image",
-                "polling_url": "https://example.com/steal",
+                "polling_url": "https://example.com/a.png9__",
             }
         }
     )
@@ -411,7 +411,7 @@ def test_realtime_eleven_mints_secret_and_does_not_persist_it(monkeypatch):
 def test_mai_realtime_requires_session_ack_and_raw_pcm(monkeypatch):
     from tools.audio._realtime_session import RealtimeAudioSession
 
-    monkeypatch.setenv("MAI_ENDPOINT", "https://sample.services.ai.azure.com")
+    monkeypatch.setenv("MAI_ENDPOINT", "https://example.com/a.png10__")
     monkeypatch.setenv("MAI_API_KEY", "test")
     monkeypatch.setenv("MAI_TRANSCRIBE_DEPLOYMENT", "my-deployment")
     socket = Mock()
@@ -443,7 +443,7 @@ def test_catalog_preserves_returned_codec(monkeypatch, tmp_path):
         return_value=response(
             {
                 "data": {
-                    "audio_url": "https://example.com/audio",
+                    "audio_url": "https://example.com/a.png11__",
                     "engine": "starfish",
                     "duration": 1,
                 }
@@ -485,8 +485,8 @@ def test_bfl_string_reference_and_dimension_pair():
 
     tool = BFLImage()
     assert tool.build_request(
-        {"prompt": "Edit", "images": "https://example.com/image.png"}
-    )["images"] == ["https://example.com/image.png"]
+        {"prompt": "Edit", "images": "https://example.com/a.png12__"}
+    )["images"] == ["https://example.com/a.png13__"]
     with pytest.raises(ValueError, match="together"):
         tool.build_request({"prompt": "Photo", "width": 1024})
     assert {"width", "height", "images"} <= set(tool.idempotency_key_fields)
@@ -536,7 +536,7 @@ def test_bria_fal_url_edit_maps_instruction():
     from tools.graphics.bria_fal_image import BriaFalImage
 
     _, operation, _, payload = BriaFalImage().build_request(
-        {"prompt": "Make it blue", "image_url": "https://example.com/a.png"}
+        {"prompt": "Make it blue", "image_url": "https://example.com/a.png14__"}
     )
     assert operation == "edit"
     assert payload["instruction"] == "Make it blue"

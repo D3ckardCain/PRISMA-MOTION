@@ -50,7 +50,7 @@ def test_avatar_payload_uses_image_and_audio_paths(tmp_path):
             "audio_path": str(audio_path),
             "prompt": "warm presenter, subtle head motion",
             "mode": "pro",
-            "callback_url": "https://example.com/kling/callback",
+            "callback_url": "https://example.com/lip.mp41__",
         }
     )
 
@@ -58,7 +58,7 @@ def test_avatar_payload_uses_image_and_audio_paths(tmp_path):
     assert request["payload"]["image"] == base64.b64encode(b"image").decode("ascii")
     assert request["payload"]["sound_file"] == base64.b64encode(b"audio").decode("ascii")
     assert request["payload"]["mode"] == "pro"
-    assert request["payload"]["callback_url"] == "https://example.com/kling/callback"
+    assert request["payload"]["callback_url"] == "https://example.com/lip.mp42__"
     assert request["audio_source"]["type"] == "sound_file"
 
 
@@ -72,7 +72,7 @@ def test_avatar_requires_image_and_audio():
         raise AssertionError("Kling avatar must require an image")
 
     try:
-        tool._build_request({"image_url": "https://example.com/avatar.png"})
+        tool._build_request({"image_url": "https://example.com/lip.mp43__"})
     except ValueError as exc:
         assert "requires audio_id" in str(exc)
     else:
@@ -88,7 +88,7 @@ def test_execute_downloads_avatar_video(monkeypatch, tmp_path):
 
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
             assert result_key == "videos"
-            return [{"url": "https://example.com/avatar.mp4"}]
+            return [{"url": "https://example.com/lip.mp44__"}]
 
         def download(self, url, output_path):
             output_path.write_bytes(b"video")
@@ -100,7 +100,7 @@ def test_execute_downloads_avatar_video(monkeypatch, tmp_path):
 
     result = KlingAvatar().execute(
         {
-            "image_url": "https://example.com/avatar.png",
+            "image_url": "https://example.com/lip.mp45__",
             "audio_id": "audio-a",
             "output_path": str(tmp_path / "avatar.mp4"),
         }
@@ -147,9 +147,9 @@ def test_lip_sync_schema_and_local_tool_are_distinct():
 
 def test_identify_face_payload_and_local_video_rejection():
     tool = KlingLipSync()
-    request = tool._build_identify_request({"video_url": "https://example.com/source.mp4"})
+    request = tool._build_identify_request({"video_url": "https://example.com/lip.mp46__"})
     assert request["path"] == "/v1/videos/identify-face"
-    assert request["payload"] == {"video_url": "https://example.com/source.mp4"}
+    assert request["payload"] == {"video_url": "https://example.com/lip.mp47__"}
 
     try:
         tool._build_identify_request({"video_path": "/tmp/local.mp4"})
@@ -171,7 +171,7 @@ def test_advanced_lip_sync_payload_uses_face_and_audio_path(tmp_path):
             "sound_start_time": 0,
             "sound_end_time": 2500,
             "sound_insert_time": 500,
-            "callback_url": "https://example.com/kling/callback",
+            "callback_url": "https://example.com/lip.mp48__",
         }
     )
 
@@ -187,7 +187,7 @@ def test_advanced_lip_sync_payload_uses_face_and_audio_path(tmp_path):
         }
     ]
     assert "sound_file" not in request["payload"]
-    assert request["payload"]["callback_url"] == "https://example.com/kling/callback"
+    assert request["payload"]["callback_url"] == "https://example.com/lip.mp49__"
 
 
 def test_advanced_lip_sync_accepts_official_nested_face_choose():
@@ -272,7 +272,7 @@ def test_identify_face_execute_writes_faces_artifact(monkeypatch, tmp_path):
                     "face_data": [
                         {
                             "face_id": "face-a",
-                            "face_image": "https://example.com/face.png",
+                            "face_image": "https://example.com/lip.mp410__",
                             "start_time": 0,
                             "end_time": 5200,
                         }
@@ -287,7 +287,7 @@ def test_identify_face_execute_writes_faces_artifact(monkeypatch, tmp_path):
     result = KlingLipSync().execute(
         {
             "operation": "identify_face",
-            "video_url": "https://example.com/source.mp4",
+            "video_url": "https://example.com/lip.mp411__",
             "faces_artifact_path": str(artifact_path),
         }
     )
@@ -319,7 +319,7 @@ def test_full_lip_sync_requires_confirmation_for_multiple_faces(monkeypatch, tmp
     result = KlingLipSync().execute(
         {
             "operation": "full_lip_sync",
-            "video_url": "https://example.com/source.mp4",
+            "video_url": "https://example.com/lip.mp412__",
             "audio_id": "audio-a",
             "faces_artifact_path": str(tmp_path / "faces.json"),
         }
@@ -362,7 +362,7 @@ def test_full_lip_sync_auto_selects_largest_face_and_downloads(monkeypatch, tmp_
 
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
             assert result_key == "videos"
-            return [{"url": "https://example.com/lip.mp4"}]
+            return [{"url": "https://example.com/lip.mp413__"}]
 
         def download(self, url, output_path):
             output_path.write_bytes(b"video")
@@ -375,7 +375,7 @@ def test_full_lip_sync_auto_selects_largest_face_and_downloads(monkeypatch, tmp_
     result = KlingLipSync().execute(
         {
             "operation": "full_lip_sync",
-            "video_url": "https://example.com/source.mp4",
+            "video_url": "https://example.com/lip.mp414__",
             "audio_id": "audio-a",
             "auto_select_face": True,
             "output_path": str(tmp_path / "lip.mp4"),
@@ -426,7 +426,7 @@ def test_advanced_lip_sync_execute_downloads_video(monkeypatch, tmp_path):
             return "lip-task-1"
 
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
-            return [{"video_url": "https://example.com/lip.mp4"}]
+            return [{"video_url": "https://example.com/lip.mp415__"}]
 
         def download(self, url, output_path):
             output_path.write_bytes(b"video")

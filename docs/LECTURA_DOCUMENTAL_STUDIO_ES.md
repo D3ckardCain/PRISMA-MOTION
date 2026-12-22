@@ -10,7 +10,7 @@ Para un RSS o Atom guardado en el proyecto, la llamada es
 {
   "path": "assets/sources/feed.xml",
   "document_format": "feed",
-  "source_url": "https://example.test/feed.xml",
+  "source_url": "https://example.test/article1__",
   "offset": 0,
   "limit": 20
 }
@@ -24,7 +24,7 @@ Para un artículo HTML guardado, la llamada es
 {
   "path": "assets/sources/article.html",
   "document_format": "html",
-  "source_url": "https://example.test/article"
+  "source_url": "https://example.test/article2__"
 }
 ```
 

@@ -40,7 +40,7 @@ class FalElevenLabsTTS(BaseTool):
     dependencies = ["env:FAL_KEY"]
     install_instructions = (
         "Set FAL_KEY to a fal.ai API key. No separate ElevenLabs key is needed. "
-        "Get a fal.ai key at https://fal.ai/dashboard/keys"
+        "Get a fal.ai key at https://queue.fal.run/{job[1__"
     )
     fallback_tools = ["google_tts", "piper_tts", "elevenlabs_tts"]
     agent_skills = ["elevenlabs"]
@@ -337,7 +337,7 @@ class FalElevenLabsTTS(BaseTool):
                 raise ValueError("Invalid ElevenLabs fal resume job")
             if payload is not None:
                 response = requests.post(
-                    f"https://queue.fal.run/{job['model']}",
+                    f"https://queue.fal.run/{job[2__'model']}",
                     headers=headers,
                     json=payload,
                     timeout=30,

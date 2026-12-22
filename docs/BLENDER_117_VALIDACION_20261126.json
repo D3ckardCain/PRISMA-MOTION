@@ -2,7 +2,7 @@
   "recorded_utc": "2026-11-26T00:21:14.564953+00:00",
   "issue": 117,
   "archive": {
-    "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip",
+    "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip3__",
     "bytes": 425299259,
     "sha256": "3ac567a63d59d9934f7b9213bfb27ba05760e1fb366f8f55c381573ec3eabfa8",
     "steps": [
@@ -34,7 +34,7 @@
     "version": "5.3.0",
     "python": "3.13.13",
     "user_resources": "D:\\OPENMONTAJE-IA\\HERRAMIENTAS\\Blender\\5.3.0\\profile",
-    "version_line": "OPENMONTAGE_BLENDER=5.3.0"
+    "version_line": "PRISMA_MOTION_BLENDER=5.3.0"
   },
   "adapter_skills_API_probe": {
     "version": "5.3.0",
@@ -66,7 +66,7 @@
     },
     "files_saved": 0,
     "renders": 0,
-    "scope": "Local API compatibility subset; upstream scripts/test suite not executed"
+https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip1__
   },
   "addons": {
     "version": "5.3.0",
@@ -148,7 +148,7 @@
     "user_resources": "D:\\OPENMONTAJE-IA\\HERRAMIENTAS\\Blender\\5.3.0\\profile",
     "scope": "Real GUI startup and available areas; no visual judgement or editing interactions"
   },
-  "gui_recovery_limit": "First GUI close wrote normal quit.blend in Windows TEMP; future5.3 subprocess TEMP/TMP now isolated to profile/temp; no original project saved/overwritten by a tool command",
+https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip2__
   "isolated_API_UI": {
     "scope": "Isolated server, real profile selection API; no4750 mutation or application launch",
     "posts": [

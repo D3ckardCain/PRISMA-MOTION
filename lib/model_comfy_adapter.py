@@ -177,7 +177,7 @@ def prepare_i2v_image(family,inputs,client,ledger):
         name=source.get('server_image')
         if not isinstance(name,str) or not name:raise ValueError('Falta la imagen del trabajo registrado')
     else:
-        name=client.upload_image(path,'openmontage-'+digest+path.suffix.lower())
+        name=client.upload_image(path,'prisma-motion-'+digest+path.suffix.lower())
         source={'sha256':digest,'project_id':pid,'server_image':name}
     return {**inputs,'server_image':name},source
 

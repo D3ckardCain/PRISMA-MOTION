@@ -6,7 +6,7 @@
 
 ## Método y alcance
 
-Primero se consultó `docs/models/base.json`, inventarios adicionales/documentación de adaptadores y almacenamiento, y rutas guardadas de Studio. El catálogo usa `C:/OPENMONTAJE-IA/…`; la aplicación actual está en `C:/OPENMONTAGE-IA`, nombres distintos. Después se enumeraron por nombre las carpetas DESCARGAS_MODELOS, models de ComfyUI y descargas de D:/E:, Descargas del usuario y cachés HF/Torch en C:. El JSON registra cada raíz; la cuenta Windows se expresa como `%USERPROFILE%`.
+Primero se consultó `docs/models/base.json`, inventarios adicionales/documentación de adaptadores y almacenamiento, y rutas guardadas de Studio. El catálogo usa `C:/OPENMONTAJE-IA/…`; la aplicación actual está en `C:/PRISMA_MOTION`, nombres distintos. Después se enumeraron por nombre las carpetas DESCARGAS_MODELOS, models de ComfyUI y descargas de D:/E:, Descargas del usuario y cachés HF/Torch en C:. El JSON registra cada raíz; la cuenta Windows se expresa como `%USERPROFILE%`.
 
 Se usó enumeración y stat, sin importar runtimes, abrir/deserializar pesos ni inferencia. Consulta remota limitada a JSON de metadatos y textos de licencia/model card; ningún peso o recurso se guardó.87 tamaños del catálogo contrastados con API oficial HF en su revisión fijada. **Nombre+tamaño no prueban identidad SHA256, integridad, revisión real del contenido, compatibilidad ni carga funcional.** Los hashes del JSON son referencias esperadas del catálogo/metadatos, no hashes locales recalculados.
 
@@ -48,11 +48,11 @@ Estas revisiones son la procedencia esperada del catálogo/servidor, **no revisi
 
 | Componente | Fuente/revisión fijada | Licencia / límite |
 |---|---|---|
-| klein4B FP8 | [BFL](https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/tree/5b4408e59397a4a37ccb46afe426d8ed86379441) | Apache-2.0; LICENSE.md contrastado. No9B/dev. |
-| Qwen3_4B split Comfy | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965) | Metadata Apache-2.0; no confundir con layout Qwen3-4B-FP8 Transformers. |
-| VAE split encontrado | [Comfy-Org/flux2-dev](https://huggingface.co/Comfy-Org/flux2-dev/tree/9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7) | Repo declara `other` y enlaza licencia dev; BFL declara autoencoder Apache por recurso. Alcance del split exacto debe quedar documentado antes de redistribución, no heredar licencia del repo completo ni declarar VAE NC sin más. |
-| ACE1.5 turbo/LM/encoder/VAE | [ACE-Step](https://huggingface.co/ACE-Step/Ace-Step1.5/tree/19671f406d603126926c1b7e2adc169acbcade22) | Model card MIT principal; recursos/LoRA externos independientes. No sustituir1.7B por0.6B oXL. |
-| Kokoro82M v1.0 y voces | [hexgrad](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987) | Apache-2.0 declarado; conservar VOICES.md/atribuciones específicas y derechos de referencias separados. |
+| klein4B FP8 | [BFL](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md1__) | Apache-2.0; LICENSE.md contrastado. No9B/dev. |
+| Qwen3_4B split Comfy | [Comfy-Org](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md2__) | Metadata Apache-2.0; no confundir con layout Qwen3-4B-FP8 Transformers. |
+| VAE split encontrado | [Comfy-Org/flux2-dev](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md3__) | Repo declara `other` y enlaza licencia dev; BFL declara autoencoder Apache por recurso. Alcance del split exacto debe quedar documentado antes de redistribución, no heredar licencia del repo completo ni declarar VAE NC sin más. |
+| ACE1.5 turbo/LM/encoder/VAE | [ACE-Step](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md4__) | Model card MIT principal; recursos/LoRA externos independientes. No sustituir1.7B por0.6B oXL. |
+| Kokoro82M v1.0 y voces | [hexgrad](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md5__) | Apache-2.0 declarado; conservar VOICES.md/atribuciones específicas y derechos de referencias separados. |
 
 Hay **dos VAE con el mismo nombre en repos distintos**: split klein oficial Comfy mide336211292bytes y el split dev encontrado336213556. No son intercambiables por nombre/tamaño ni se propone bajar otro VAE. Tampoco se propone el modelo4B BF16 de otra evaluación cuando ya hay4B FP8 catalogado.
 
@@ -64,8 +64,8 @@ Solo quedan dos candidatos documentales pequeños para acompañar la copia exist
 
 | Documento oficial | Versión/revisión | Licencia | Bytes | Destino propuesto, sin crearlo |
 |---|---|---|---:|---|
-| [LICENSE.md klein](https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/5b4408e59397a4a37ccb46afe426d8ed86379441/LICENSE.md) | 4B FP8 /5b4408e59397a4a37ccb46afe426d8ed86379441 | Apache-2.0 | 9584 | E:/OPENMONTAJE-IA/ComfyUI_windows_portable/ComfyUI/models/diffusion_models/flux-klein-4b-LICENSE.md |
-| [VOICES.md Kokoro](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md) | v1.0 /f3ff3571791e39611d31c381e3a41a3af07b4987 | Repo Apache-2.0; avisos individuales aplicables | 7625 | D:/OPENMONTAJE-IA/DESCARGAS_MODELOS/hexgrad--Kokoro-82M/VOICES.md |
+| [LICENSE.md klein](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md6__) | 4B FP8 /5b4408e59397a4a37ccb46afe426d8ed86379441 | Apache-2.0 | 9584 | E:/OPENMONTAJE-IA/ComfyUI_windows_portable/ComfyUI/models/diffusion_models/flux-klein-4b-LICENSE.md |
+| [VOICES.md Kokoro](https://huggingface.co/hexgrad/Kokoro-82M/resolve/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md7__) | v1.0 /f3ff3571791e39611d31c381e3a41a3af07b4987 | Repo Apache-2.0; avisos individuales aplicables | 7625 | D:/OPENMONTAJE-IA/DESCARGAS_MODELOS/hexgrad--Kokoro-82M/VOICES.md |
 
 VOICES.md no existe en la carpeta encontrada; LICENSE klein no existe en el destino propuesto. No se afirma que no pueda existir otra copia documental fuera del alcance. Tamaños de API oficial en revisión fija; total documental17209bytes. Antes de cualquier futura descarga revalidar presencia, destino y necesidad; no activar herramientas de descarga por este informe.
 

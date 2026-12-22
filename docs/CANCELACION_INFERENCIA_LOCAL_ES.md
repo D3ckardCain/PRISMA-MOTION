@@ -43,7 +43,7 @@ normal; solo pueden seguir por su diagnóstico acotado.
 La evidencia de transporte siempre mantiene `server_inference_stopped:not_verified`:
 no contiene un acuse explícito del servidor. La descarga observada se registra aparte.
 No se afirma un instante exacto del último token/kernel ni una garantía universal de
-cancelación por desconexión. El código oficial de [Ollama0.40.17](https://github.com/ollama/ollama/blob/v0.40.17/server/routes.go)
+cancelación por desconexión. El código oficial de [Ollama0.40.17](https://github.com/ollama/ollama/blob/v0.40.17/server/routes.go1__)
 propaga el contexto HTTP a Completion/Chat; eso fundamenta el mecanismo esperado,
 pero no sustituye la observación del backend instalado. `/api/ps` no es un contador
 universal de solicitudes activas. Un cliente externo podría competir fuera de Studio.
@@ -80,7 +80,7 @@ sigue bloqueada por `AGENT_SESSION_UNCERTAIN`; no se repite automáticamente.
 ## Resultado local observado
 
 24-11-2026 UTC, Ollama0.40.17 y Qwen
-`openmontage-qwen3-8b:q4_k_m-local`, digest
+`prisma-motion-qwen3-8b:q4_k_m-local`, digest
 `62baa8d58c698816ef8571a2856edfed6e48372d0af5bbe85d5bb7ae328dbdeb`.
 Se observaron5 fragmentos reales antes de stop. Respuesta al stop≈0.015s; estado
 terminal y descarga consultada≈0.125s después de solicitarlo. Son mediciones de

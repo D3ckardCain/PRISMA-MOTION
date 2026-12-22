@@ -6,7 +6,7 @@ def test_regions_and_sports_are_explicit():
     assert {x['sport'] for x in rows} == {'football','boxing','baseball'}
     assert {'asia','africa','arab','americas','europe'} <= {x['region'] for x in rows}
     assert len({x['id'] for x in rows}) == len(rows)
-    assert all(x['url'].startswith('https://') for x in rows)
+    assert all(x['url'].startswith('https://1__') for x in rows)
 
 
 def test_pending_sources_do_not_claim_statistics_or_coverage():

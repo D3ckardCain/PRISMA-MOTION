@@ -40,7 +40,7 @@ class DashscopeTTS(BaseTool):
     dependencies = []
     install_instructions = (
         "Set DASHSCOPE_API_KEY to your Alibaba Cloud DashScope API key.\n"
-        "  Get one at https://dashscope.aliyun.com/"
+        "  Get one at https://dashscope.aliyuncs.com/api/v1/services/aigc/1__"
     )
     fallback = "piper_tts"
     fallback_tools = [
@@ -133,7 +133,7 @@ class DashscopeTTS(BaseTool):
     ]
 
     ENDPOINT = (
-        "https://dashscope.aliyuncs.com/api/v1/services/aigc/"
+        "https://dashscope.aliyuncs.com/api/v1/services/aigc/2__"
         "multimodal-generation/generation"
     )
 

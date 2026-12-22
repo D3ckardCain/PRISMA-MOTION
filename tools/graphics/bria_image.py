@@ -17,7 +17,7 @@ class BriaImage(SpeechAPI):
     tier = ToolTier.GENERATE
     credential = "BRIA_API_TOKEN"
     dependencies = ["env:BRIA_API_TOKEN"]
-    install_instructions = "Configure BRIA_API_TOKEN from https://platform.bria.ai/."
+    install_instructions = "Configure BRIA_API_TOKEN from https://engine.prod.bria-api.com/v2/image/1__"
     capabilities = ["text_to_image", "image_edit"]
     supports = {"image_edit": True, "multiple_reference_images": True}
     input_schema = {
@@ -133,7 +133,7 @@ class BriaImage(SpeechAPI):
     def generate(self, inputs, key):
         operation, payload = self.build_request(inputs)
         r = requests.post(
-            "https://engine.prod.bria-api.com/v2/image/" + operation,
+            "https://engine.prod.bria-api.com/v2/image/2__" + operation,
             headers={"api_token": key},
             json=payload,
             timeout=180,

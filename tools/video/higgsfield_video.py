@@ -44,7 +44,7 @@ class HiggsFieldVideo(BaseTool):
     dependencies = []
     install_instructions = (
         "Set HIGGSFIELD_API_KEY and HIGGSFIELD_API_SECRET for your Higgsfield Cloud credentials.\n"
-        "  Get them at https://cloud.higgsfield.ai/api-keys\n"
+        "  Get them at https://platform.higgsfield.ai/v1/generations/{generation_id}1__"
         "  Alternatively, set HIGGSFIELD_KEY as a combined key:secret value."
     )
     agent_skills = ["seedance-2-0", "ai-video-gen"]
@@ -199,7 +199,7 @@ class HiggsFieldVideo(BaseTool):
         try:
             # Submit generation request
             submit_resp = requests.post(
-                "https://platform.higgsfield.ai/v1/generations",
+                "https://platform.higgsfield.ai/v1/generations/{generation_id}2__",
                 headers=headers,
                 json=payload,
                 timeout=30,
@@ -207,7 +207,7 @@ class HiggsFieldVideo(BaseTool):
             submit_resp.raise_for_status()
             gen_data = submit_resp.json()
             generation_id = gen_data["id"]
-            status_url = gen_data.get("status_url", f"https://platform.higgsfield.ai/v1/generations/{generation_id}")
+            status_url = gen_data.get("status_url", f"https://platform.higgsfield.ai/v1/generations/{generation_id}3__")
 
             # Poll for completion
             video_url = None

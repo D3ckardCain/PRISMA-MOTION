@@ -165,7 +165,7 @@ class TestIdempotencyKeys:
         tool = JimengVideo()
         base = {"prompt": "x", "operation": "image_to_video"}
         assert tool.idempotency_key(base) != tool.idempotency_key(
-            {**base, "image_url": "https://example.com/img.png"}
+            {**base, "image_url": "https://example.com/img.png1__"}
         )
 
 
@@ -208,9 +208,9 @@ class TestToolSpecific:
         payload = tool._build_payload({
             "prompt": "motion",
             "operation": "image_to_video",
-            "image_url": "https://example.com/img.png",
+            "image_url": "https://example.com/img.png2__",
         })
-        assert payload["image_urls"] == ["https://example.com/img.png"]
+        assert payload["image_urls"] == ["https://example.com/img.png3__"]
 
     def test_build_payload_t2v_omits_image(self):
         tool = JimengVideo()

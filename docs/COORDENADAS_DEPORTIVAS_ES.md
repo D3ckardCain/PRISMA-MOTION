@@ -78,6 +78,6 @@ opcional instalado. El resto de la suite no requiere estas dependencias.
 No se analizan partidos reales ni se crean figuras. No se validan aquí lectores
 de eventos/tracking, modelos tácticos, estadísticas deportivas o render.
 
-Fuentes oficiales: [Kloppy Dimension](https://kloppy.pysport.org/reference/domain/models/pitch/dimension/),
-[sistemas de coordenadas](https://kloppy.pysport.org/user-guide/concepts/coordinates/),
-[MPLSoccer Standardizer](https://mplsoccer.readthedocs.io/en/latest/gallery/pitch_plots/plot_standardize.html).
+Fuentes oficiales: [Kloppy Dimension](https://mplsoccer.readthedocs.io/en/latest/gallery/pitch_plots/plot_standardize.html1__),
+[sistemas de coordenadas](https://mplsoccer.readthedocs.io/en/latest/gallery/pitch_plots/plot_standardize.html2__),
+[MPLSoccer Standardizer](https://mplsoccer.readthedocs.io/en/latest/gallery/pitch_plots/plot_standardize.html3__).

@@ -38,7 +38,7 @@ class IsolatedLibraryOperation(BaseTool):
             if not self.python().is_file():
                 raise ValueError('LIBRARY_RUNTIME_MISSING: falta entorno aislado ' + self.library)
             worker_hash = hashlib.sha256(WORKER.read_bytes()).hexdigest()
-            with tempfile.TemporaryDirectory(prefix='openmontage-library-operation-') as cache:
+            with tempfile.TemporaryDirectory(prefix='prisma-motion-library-operation-') as cache:
                 env = dict(os.environ, MPLBACKEND='Agg', MPLCONFIGDIR=cache, HF_HOME=cache,
                            HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', TORCH_HOME=cache,
                            TF_CPP_MIN_LOG_LEVEL='3', CUDA_VISIBLE_DEVICES='')

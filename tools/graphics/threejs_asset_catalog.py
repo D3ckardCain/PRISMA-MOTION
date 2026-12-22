@@ -29,26 +29,26 @@ from tools.base_tool import (
 CATALOGS: dict[str, dict[str, Any]] = {
     "kenney-nature-kit": {
         "title": "Kenney Nature Kit",
-        "source_url": "https://kenney.nl/assets/nature-kit",
-        "download_url": "https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip",
+        "source_url": "https://creativecommons.org/publicdomain/zero/1.0/1__",
+        "download_url": "https://creativecommons.org/publicdomain/zero/1.0/2__",
         "license": "CC0-1.0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/3__",
         "tags": ["nature", "tree", "rock", "foliage"],
     },
     "kenney-fantasy-town-kit": {
         "title": "Kenney Fantasy Town Kit 2.0",
-        "source_url": "https://kenney.nl/assets/fantasy-town-kit",
-        "download_url": "https://kenney.nl/media/pages/assets/fantasy-town-kit/efe948d309-1754222374/kenney_fantasy-town-kit_2.0.zip",
+        "source_url": "https://creativecommons.org/publicdomain/zero/1.0/4__",
+        "download_url": "https://creativecommons.org/publicdomain/zero/1.0/5__",
         "license": "CC0-1.0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/6__",
         "tags": ["medieval", "village", "building", "wall", "prop"],
     },
     "kenney-survival-kit": {
         "title": "Kenney Survival Kit 2.0",
-        "source_url": "https://kenney.nl/assets/survival-kit",
-        "download_url": "https://kenney.nl/media/pages/assets/survival-kit/4065a8185b-1712149243/kenney_survival-kit.zip",
+        "source_url": "https://creativecommons.org/publicdomain/zero/1.0/7__",
+        "download_url": "https://creativecommons.org/publicdomain/zero/1.0/8__",
         "license": "CC0-1.0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/9__",
         "tags": ["survival", "camp", "nature", "prop"],
     },
 }
@@ -63,7 +63,7 @@ def _sha256(path: Path) -> str:
 
 
 def _download(url: str, destination: Path) -> None:
-    request = urllib.request.Request(url, headers={"User-Agent": "OpenMontage/threejs-asset-catalog"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Prisma Motion/threejs-asset-catalog"})
     with urllib.request.urlopen(request, timeout=120) as response, destination.open("wb") as output:
         shutil.copyfileobj(response, output)
 

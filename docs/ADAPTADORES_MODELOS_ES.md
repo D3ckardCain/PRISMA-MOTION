@@ -131,14 +131,14 @@ usa nodos locales y revisa sus dependencias/servicios antes de aprobar el grafo.
 
 ## Fuentes de implementación
 
-- [Kokoro: modelo](https://github.com/hexgrad/kokoro/blob/main/kokoro/model.py) y [pipeline](https://github.com/hexgrad/kokoro/blob/main/kokoro/pipeline.py).
-- [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base).
-- [Chatterbox multilingual](https://github.com/resemble-ai/chatterbox/blob/master/src/chatterbox/mtl_tts.py).
-- [CosyVoice](https://github.com/FunAudioLLM/CosyVoice).
-- [Qwen3 ForcedAligner](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B).
-- [Parakeet](https://huggingface.co/docs/transformers/model_doc/parakeet).
-- [Grounding DINO](https://huggingface.co/docs/transformers/model_doc/grounding-dino).
-- [Florence-2](https://huggingface.co/microsoft/Florence-2-large-ft).
+- [Kokoro: modelo](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json1__) y [pipeline](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json2__).
+- [Qwen3-TTS](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json3__).
+- [Chatterbox multilingual](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json4__).
+- [CosyVoice](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json5__).
+- [Qwen3 ForcedAligner](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json6__).
+- [Parakeet](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json7__).
+- [Grounding DINO](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json8__).
+- [Florence-2](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json9__).
 
 Los archivos de código propios del modelo se ejecutan solo desde la carpeta
 local ya instalada (`local_files_only=True`); no se obtiene código remoto durante
@@ -208,8 +208,8 @@ no es una medición de esta laptop ni una garantía sobre su RAM, tiempo o calid
 El grafo incluido es texto a video; no se anuncia como implementación I2V todavía.
 
 Fuentes de parámetros y nodos:
-- https://docs.comfy.org/tutorials/video/wan/wan2_2
-- https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json
+- https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json10__
+- https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json11__
 
 Para ejecutar una muestra de producción se sigue el pipeline elegido y sus
 aprobaciones, usando el perfil explícito en assets. Las pruebas automáticas del

@@ -3,8 +3,8 @@ const fs=require('node:fs'),net=require('node:net'),dns=require('node:dns');
 function check(host){
  const name=String(host||'localhost').replace(/^\[|\]$/g,'').toLowerCase();
  const local=['localhost','127.0.0.1','::1'].includes(name);
- if(process.env.OPENMONTAGE_HF_NETWORK_LOG)fs.appendFileSync(process.env.OPENMONTAGE_HF_NETWORK_LOG,JSON.stringify({host:name,allowed:local})+'\n');
- if(!local){const error=Error('Offline HyperFrames profile refused external host: '+name);error.code='OPENMONTAGE_OFFLINE';throw error;}
+ if(process.env.PRISMA_MOTION_HF_NETWORK_LOG)fs.appendFileSync(process.env.PRISMA_MOTION_HF_NETWORK_LOG,JSON.stringify({host:name,allowed:local})+'\n');
+ if(!local){const error=Error('Offline HyperFrames profile refused external host: '+name);error.code='PRISMA_MOTION_OFFLINE';throw error;}
 }
 const connect=net.Socket.prototype.connect;
 net.Socket.prototype.connect=function(...args){

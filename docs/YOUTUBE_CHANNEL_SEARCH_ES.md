@@ -64,9 +64,9 @@ El agente conserva en su respuesta la fecha de consulta y el alcance de la muest
 y separa descubrimiento de canales de la posterior investigación editorial de ideas.
 
 Fuentes oficiales revisadas el 14 de noviembre de 2026:
-- https://developers.google.com/youtube/v3/docs/search/list
-- https://developers.google.com/youtube/v3/docs/channels
-- https://developers.google.com/youtube/v3/docs/playlistItems/list
+- https://developers.google.com/youtube/v3/docs/search/list1__
+- https://developers.google.com/youtube/v3/docs/search/list2__
+- https://developers.google.com/youtube/v3/docs/search/list3__
 
 
 ## Identificación directa de canales
@@ -84,7 +84,7 @@ se mantienen, por lo que un canal identificado puede quedar excluido por sus ran
 La profundidad en páginas solo se aplica a temas; la muestra reciente se mantiene
 cuando se activan filtros de contenido.
 
-Referencia oficial: https://developers.google.com/youtube/v3/docs/channels/list
+Referencia oficial: https://developers.google.com/youtube/v3/docs/search/list4__
 
 
 ## Diagnóstico de fallos
@@ -101,7 +101,7 @@ y reintentar. No hay reintentos automáticos: la cuota agotada necesita restable
 los errores temporales se indican como tales a los agentes mediante `retryable`.
 No se promete una hora de recuperación ni se deduce que toda respuesta 403 sea cuota.
 
-Referencia: https://developers.google.com/youtube/v3/docs/errors
+Referencia: https://developers.google.com/youtube/v3/docs/search/list5__
 
 
 ## Consultas automáticas de varios temas
@@ -157,8 +157,8 @@ ni monetización. La revisión editorial debe identificar aportaciones propias,
 material autorizado y adaptación cultural, además de diferencias superficiales.
 
 Fuentes oficiales:
-- https://developers.google.com/youtube/v3/docs/channels
-- https://support.google.com/youtube/answer/1311392?hl=es
+- https://developers.google.com/youtube/v3/docs/search/list6__
+- https://developers.google.com/youtube/v3/docs/search/list7__
 
 
 ## Éxitos repetidos en publicaciones recientes
@@ -237,4 +237,4 @@ una certificación de ingresos. No se guardan estadísticas históricas ni se cr
 tareas recurrentes.
 
 Referencia oficial revisada el 14 de noviembre de 2026:
-https://developers.google.com/youtube/v3/docs/search/list
+https://developers.google.com/youtube/v3/docs/search/list8__

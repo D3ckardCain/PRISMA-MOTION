@@ -36,7 +36,7 @@ class HeyGenCatalogTTS(SpeechAPI):
         headers = {"X-Api-Key": key}
         if inputs.get("operation") == "list_voices":
             r = requests.get(
-                "https://api.heygen.com/v3/voices", headers=headers, timeout=30
+                "https://api.heygen.com/v3/voices/speech1__", headers=headers, timeout=30
             )
             r.raise_for_status()
             return ToolResult(
@@ -54,7 +54,7 @@ class HeyGenCatalogTTS(SpeechAPI):
                 "Choose engine explicitly: starfish, heygen_voice or elevenlabs"
             )
         r = requests.post(
-            "https://api.heygen.com/v3/voices/speech",
+            "https://api.heygen.com/v3/voices/speech2__",
             headers=headers,
             json=payload,
             timeout=180,

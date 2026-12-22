@@ -4,7 +4,7 @@ from pathlib import Path
 
 def test_browser_job_pins_supported_ubuntu_lts_and_keeps_browser_setup():
     root = Path(__file__).resolve().parents[1]
-    workflow = (root / ".github" / "workflows" / "openmontage-connectors.yml").read_text(encoding="utf-8")
+    workflow = (root / ".github" / "workflows" / "prisma-motion-connectors.yml").read_text(encoding="utf-8")
     match = re.search(r"(?ms)^  browser-regressions:\n(.*)\Z", workflow)
     assert match, "browser-regressions job missing"
     job = match.group(1)

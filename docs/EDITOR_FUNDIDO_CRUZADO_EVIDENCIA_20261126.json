@@ -123,7 +123,7 @@
   "browser_playback": {
     "scope": "Real Studio4767 existing completed export through show montage and play controls; no intercepted API",
     "playback": {
-      "src": "http://127.0.0.1:4767/media/edit-553cb3fdce3b/assets/editor-renders/8992b95851af421eb8d267e8f252d5f9/montage.mp4",
+      "src": "http://127.0.0.1:4767/media/edit-553cb3fdce3b/assets/editor-renders/8992b95851af421eb8d267e8f252d5f9/montage.mp41__",
       "duration": 4,
       "time": 1.149463,
       "width": 640,

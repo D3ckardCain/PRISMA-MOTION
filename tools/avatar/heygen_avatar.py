@@ -20,7 +20,7 @@ from tools.base_tool import (
 )
 from tools.provider_jobs import request_json, download, poll, save_job
 
-BASE = "https://api.heygen.com/v3"
+BASE = "https://api.heygen.com/v31__"
 
 
 class HeyGenAvatar(BaseTool):

@@ -22,10 +22,10 @@ def test_catalog_install_inventories_gltf(tmp_path, monkeypatch):
     fixture_id = "fixture-catalog"
     monkeypatch.setitem(CATALOGS, fixture_id, {
         "title": "Fixture",
-        "source_url": "https://example.test/source",
-        "download_url": "https://example.test/catalog.zip",
+        "source_url": "https://creativecommons.org/publicdomain/zero/1.0/1__",
+        "download_url": "https://creativecommons.org/publicdomain/zero/1.0/2__",
         "license": "CC0-1.0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/3__",
         "tags": ["fixture"],
     })
 

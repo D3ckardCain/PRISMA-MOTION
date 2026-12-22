@@ -68,7 +68,7 @@ class VideoCompose(BaseTool):
     determinism = Determinism.DETERMINISTIC
 
     dependencies = ["cmd:ffmpeg"]
-    install_instructions = "Install FFmpeg: https://ffmpeg.org/download.html"
+    install_instructions = "Install FFmpeg: https://1__"
     agent_skills = ["remotion-best-practices", "remotion", "ffmpeg"]
 
     capabilities = [
@@ -913,7 +913,7 @@ class VideoCompose(BaseTool):
                 return node
             if not isinstance(node, str) or parent_key not in media_keys:
                 return node
-            if node.startswith(("http://", "https://", "data:")):
+            if node.startswith(("https://2__", "https://3__", "data:")):
                 return node
 
             if node.lower().startswith("file://"):
@@ -998,7 +998,7 @@ class VideoCompose(BaseTool):
 
         # Remotion's bundler resolves `remotion` and friends by walking up from the
         # entry file to find node_modules — so the entry must live under
-        # remotion-composer/ at render time. But OpenMontage's project convention is
+        # remotion-composer/ at render time. But Prisma Motion's project convention is
         # repo-root projects/<slug>/, where artifacts/assets/renders/ already live.
         # Resolution: keep the source of truth under projects/<slug>/ and auto-stage
         # a directory junction (Windows) / symlink (Unix) at

@@ -1,12 +1,12 @@
 # EvaluaciÃ³n de Timeline Studio / AI Video Editor #182
 
-Fecha: 2026-11-27. Proyecto fijado: [`MartinDelophy/ai-video-editor@087e2f78dbc0ef2c1843daa82236367cb274b9ff`](https://github.com/MartinDelophy/ai-video-editor/tree/087e2f78dbc0ef2c1843daa82236367cb274b9ff). El nombre del issue no determina otro producto: esta evaluaciÃ³n trata solamente ese repositorio.
+Fecha: 2026-11-27. Proyecto fijado: [`MartinDelophy/ai-video-editor@087e2f78dbc0ef2c1843daa82236367cb274b9ff`](https://github.com/MartinDelophy/ai-video-editor/tree/087e2f78dbc0ef2c1843daa82236367cb274b9ff3__). El nombre del issue no determina otro producto: esta evaluaciÃ³n trata solamente ese repositorio.
 
 ## DecisiÃ³n
 
-No instalarlo ni reemplazar OPENMONTAGE. Es una aplicaciÃ³n/editor alternativo de gran alcance. Algunas interacciones documentadas son referencias concretas para #174 y su WebMCP para coordinaciÃ³n manual/agente, pero OPENMONTAGE ya tiene un editor compartido y un motor de comandos/historial; duplicar su runtime, storage y catÃ¡logos aumentarÃ­a el mantenimiento y duplicarÃ­a modelos.
+No instalarlo ni reemplazar PRISMA_MOTION. Es una aplicaciÃ³n/editor alternativo de gran alcance. Algunas interacciones documentadas son referencias concretas para #174 y su WebMCP para coordinaciÃ³n manual/agente, pero PRISMA_MOTION ya tiene un editor compartido y un motor de comandos/historial; duplicar su runtime, storage y catÃ¡logos aumentarÃ­a el mantenimiento y duplicarÃ­a modelos.
 
-Reutilizar los patrones pequeÃ±os de selecciÃ³n contextual, previews y snapping, controles de curva, export con progreso/cancelaciÃ³n y confirmaciÃ³n/undo en el mismo editor. Para SFX, reutilizar el requisito de bÃºsqueda/preview/inserciÃ³n de #177, condicionado a verificar licencia por archivo. No asumir que todas las capacidades anunciadas estÃ¡n activas en OPENMONTAGE ni que la demo del upstream acredita compatibilidad local.
+https://github.com/MartinDelophy/ai-video-editor/tree/087e2f78dbc0ef2c1843daa82236367cb274b9ff1__
 
 ## VersiÃ³n, requisitos y costo
 
@@ -14,18 +14,18 @@ Reutilizar los patrones pequeÃ±os de selecciÃ³n contextual, previews y snapp
 - El build del repositorio usa numerosos paquetes JS/WASM (FFmpeg, Mediabunny/LibAV, Transformers/ONNX Runtime, MediaPipe, Kokoro, Whisper-related features, etc.). No es una sola dependencia pequeÃ±a. El README dice Node/npm para desarrollar; no presenta una instalaciÃ³n Windows empaquetada verificada aquÃ­. No instalar otro entorno ni copiar estos paquetes a `.venv`/ComfyUI.
 - La ediciÃ³n del navegador usa recursos locales y anuncia export determinista/offline, incluyendo 4K con carga bajo demanda. Aun asÃ­, cada modelo/asset externo tiene que estar disponible localmente; la documentaciÃ³n del proyecto advierte que el cache/descargador puede traer recursos. No iniciar setup/doctor ni inferir que primera apertura funciona sin red.
 - La ediciÃ³n **Anna** es una ediciÃ³n distinta: README dice que guarda proyectos y medios en nube, planifica con metadata del clip sin analizar sus frames/audio y permite cortes simples 1Ã—; no equivale al agente local ni al editor offline.
-- La integraciÃ³n de agente publicada vÃ­a WebMCP es una mejora progresiva, con especificaciÃ³n declarada como borrador de grupo comunitario; solo estÃ¡ disponible en navegadores/hosts compatibles. El repo documenta transacciones, estado, undo y export/cancel real en su editor; eso no acredita que el host de OPENMONTAGE pueda descubrirlo ni que sea compatible con nuestra EDL.
+- La integraciÃ³n de agente publicada vÃ­a WebMCP es una mejora progresiva, con especificaciÃ³n declarada como borrador de grupo comunitario; solo estÃ¡ disponible en navegadores/hosts compatibles. El repo documenta transacciones, estado, undo y export/cancel real en su editor; eso no acredita que el host de PRISMA_MOTION pueda descubrirlo ni que sea compatible con nuestra EDL.
 
 ## Funciones confirmadas en README y cÃ³digo
 
-| FunciÃ³n de referencia | Evidencia upstream revisada | ReutilizaciÃ³n posible / lÃ­mite |
+https://github.com/MartinDelophy/ai-video-editor/tree/087e2f78dbc0ef2c1843daa82236367cb274b9ff2__
 |---|---|---|
 | Scrub y miniaturas | Changelog del README: miniaturas de importaciÃ³n en lotes y menos trabajo durante el arrastre del playhead; `TimelineThumbnails.jsx`. | #174 ya prioriza preview de timeline; medir actualizaciÃ³n por arrastre y nÃºmero de decodes antes de copiar una tÃ©cnica. No trasladar arquitectura React/WebCodecs completa. |
 | Reemplazo de clip | README: seleccionar rango de otra fuente o mover rango conservando duraciÃ³n/velocidad; contextual properties panel. | Ãštil como control de #92/#174 si mantiene explÃ­citos source-in/out y velocidad. Prueba en copia contra contrato actual; no insertar un estado paralelo. |
 | Snap de grupos | README afirma que la guÃ­a ajusta el grupo seleccionado sin alterar el espaciado entre clips. | Criterio de aceptaciÃ³n para ediciÃ³n multiselecciÃ³n: offsets relativos estables, snapping visible, undo/reopen. No duplicar la lÃ³gica ya completada de ripple. |
 | Keyframes/ganancia/fades | `VisualClipKeyframes.jsx`, `TimelineGain.jsx`, `TimelineAudioFades.jsx` implementan marcadores arrastrables, control de ganancia y envolvente editable. | Referencia de interacciÃ³n visual para #174; ya se entregaron curvas/automatizaciÃ³n en ese issue. No inferir equivalencia de render/audio sin comparar la implementaciÃ³n local. |
 | Color y catÃ¡logo SFX | README anuncia RGB parade, ruedas de color, beats editables y biblioteca de 120 SFX. `MODEL_LICENSES.md` advierte que medios, modelos y fuentes no heredan MIT. | Las 120 muestras no se reutilizan hasta catalogar origen/licencia/hash; eso ya corresponde a #177 y no a 120 descargas nuevas. RGB parade solo si falta un scope integrado local, no un widget decorativo. |
-| Agente/WebMCP | `docs/webmcp.md` describe herramientas del proyecto abierto: inspecciÃ³n de timeline/assets, transacciones editables, undo, guardado `.timeline`, export con progreso y cancelaciÃ³n. | PatrÃ³n para hacer inspeccionables las mismas acciones. WebMCP es experimental y no sustituye el puente/API validado de OPENMONTAGE ni debe abrir otro editor/proyecto. |
+| Agente/WebMCP | `docs/webmcp.md` describe herramientas del proyecto abierto: inspecciÃ³n de timeline/assets, transacciones editables, undo, guardado `.timeline`, export con progreso y cancelaciÃ³n. | PatrÃ³n para hacer inspeccionables las mismas acciones. WebMCP es experimental y no sustituye el puente/API validado de PRISMA_MOTION ni debe abrir otro editor/proyecto. |
 
 ## Licencias y uso responsable
 
@@ -40,15 +40,15 @@ Reutilizar los patrones pequeÃ±os de selecciÃ³n contextual, previews y snapp
 1. **#174:** mantener en una sola lÃ­nea de comandos la curva/fades, selecciÃ³n contextual, snap de grupos y export que consume la misma automatizaciÃ³n que preview. Su prueba acepta audio/video/subs sincronizados, persistencia y undo; no repetir renders ya aprobados sin cambio relevante.
 2. **#177:** listado de sonidos con bÃºsqueda, preescucha, atributos y arrastre es un patrÃ³n Ãºtil; importar solo archivos autorizados ya catalogados, sin asumir licencia del kit.
 3. **#92:** controles visibles y contextual inspector deben seguir siendo manualmente editables con el agente detenido; no simular preview ni exponer funciones sin backend.
-4. **Puente:** preferir los comandos/versiones/recibos existentes de OPENMONTAGE. El WebMCP externo depende de la API del navegador; no se adopta por registro visible ni se usa como nuevo endpoint de escritura.
+4. **Puente:** preferir los comandos/versiones/recibos existentes de PRISMA_MOTION. El WebMCP externo depende de la API del navegador; no se adopta por registro visible ni se usa como nuevo endpoint de escritura.
 
 ## Criterios de aceptaciÃ³n si se adapta una interacciÃ³n
 
-- Sobre copia del mismo proyecto OPENMONTAGE: operaciÃ³n manual y agente invocan el mismo comando/revisiÃ³n; un cambio produce una sola transacciÃ³n; undo/redo y guardar/reabrir mantienen resultados.
+- Sobre copia del mismo proyecto PRISMA_MOTION: operaciÃ³n manual y agente invocan el mismo comando/revisiÃ³n; un cambio produce una sola transacciÃ³n; undo/redo y guardar/reabrir mantienen resultados.
 - Para reemplazar/snap: medir source range, duraciÃ³n/velocidad y offsets de clip; no modificar silenciosamente espacios ni sincro de audio, capas, tÃ­tulos o cues.
 - Para controles de ganancia/fade/efecto: el export decodificado debe corresponder a preview y valores guardados; bypass vuelve al material original.
 - Para SFX: recibo del archivo con hash, origen, creador, tÃ©rminos, atribuciÃ³n, duraciÃ³n, canales y licencia comercial; previews no deben llamar servicios externos.
-- CancelaciÃ³n y recuperaciÃ³n se validan en herramientas locales de OPENMONTAGE, no se extrapolan del demo del repositorio externo.
+- CancelaciÃ³n y recuperaciÃ³n se validan en herramientas locales de PRISMA_MOTION, no se extrapolan del demo del repositorio externo.
 
 ## VerificaciÃ³n y lÃ­mites
 

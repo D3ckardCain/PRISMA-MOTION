@@ -30,7 +30,7 @@ def test_blender_doctor_uses_bound_executable_with_simulated_process(tmp_path,mo
     apps.configure('blender',{'executable':str(executable)})
     calls=[]
     def run(command,**kwargs):
-        calls.append(command);return SimpleNamespace(returncode=0,stdout='OPENMONTAGE_BLENDER=fixture',stderr='')
+        calls.append(command);return SimpleNamespace(returncode=0,stdout='PRISMA_MOTION_BLENDER=fixture',stderr='')
     monkeypatch.setattr(blender_world.subprocess,'run',run)
     result=blender_world.BlenderWorld().execute({'operation':'doctor'})
     assert result.success and calls[0][0]==str(executable)

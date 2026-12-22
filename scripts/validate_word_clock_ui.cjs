@@ -23,7 +23,7 @@ const assert=require('assert/strict');
    }
    return route.fulfill({status:404,body:'Not a fixture route'});
   });
-  await page.goto('http://127.0.0.1:4775/studio');
+  await page.goto('http://127.0.0.1:4775/studio1__');
   await page.evaluate(async()=>{
    const {initializeCandidatesUI}=await import('/ui/editor-candidates-ui.js');
    window.commands=0;window.support=true;

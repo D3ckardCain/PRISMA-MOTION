@@ -1,7 +1,7 @@
 {
   "repository": "greensock/gsap-skills",
   "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-  "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760",
+  "source": "https://gsap.com/standard-license;1__",
   "guides": [
     {
       "path": "skills/gsap-core/SKILL.md",
@@ -20,6 +20,6 @@
   ],
   "guide_license": "MIT; notice docs/licenses/GSAP-SKILLS-MIT.txt",
   "runtime_version": "3.14.2",
-  "runtime_license": "Separate GSAP standard license https://gsap.com/standard-license; not MIT",
+  "runtime_license": "Separate GSAP standard license https://gsap.com/standard-license;2__ not MIT",
   "scope": "Core and Timeline actually used; no claim all plugins integrated"
 }

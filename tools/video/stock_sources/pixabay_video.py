@@ -27,7 +27,7 @@ from typing import Any, Optional
 from .base import Candidate, SearchFilters
 
 
-_API_URL = "https://pixabay.com/api/videos/"
+_API_URL = "https://pixabay.com/api/docs/1__"
 _LICENSE = "Pixabay Content License (free, no attribution required)"
 
 
@@ -40,7 +40,7 @@ class PixabayVideoSource:
     priority = 15
     install_instructions = (
         "Set PIXABAY_API_KEY in .env to enable Pixabay Video search "
-        "(free key at https://pixabay.com/api/docs/)."
+        "(free key at https://pixabay.com/api/docs/2__)."
     )
     supports = {"video": True, "image": False}
 

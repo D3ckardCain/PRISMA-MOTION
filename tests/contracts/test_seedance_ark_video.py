@@ -108,7 +108,7 @@ class TestTaskActions:
         assert result.data["task_id"] == "cgt-test-123"
         assert result.data["status"] == "submitted"
         assert captured["url"] == (
-            "https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks"
+            "https://example.com/look.png1__"
         )
         assert captured["headers"]["Authorization"] == "Bearer fake-ark-key"
         assert captured["json"] == {
@@ -132,7 +132,7 @@ class TestTaskActions:
                 {
                     "id": "cgt-test-123",
                     "status": "succeeded",
-                    "content": {"video_url": "https://example.com/result.mp4"},
+                    "content": {"video_url": "https://example.com/look.png2__"},
                     "usage": {"completion_tokens": 250000},
                 }
             )
@@ -190,8 +190,8 @@ class TestTaskActions:
                         "model": "doubao-seedance-2-0-260128",
                         "status": "succeeded",
                         "content": {
-                            "video_url": "https://example.com/result.mp4",
-                            "last_frame_url": "https://example.com/last.png",
+                            "video_url": "https://example.com/look.png3__",
+                            "last_frame_url": "https://example.com/look.png4__",
                         },
                         "duration": 5,
                         "resolution": "720p",
@@ -222,8 +222,8 @@ class TestTaskActions:
         assert result.success is True
         assert output.read_bytes() == b"fake-mp4"
         assert result.data["task_id"] == "cgt-test-123"
-        assert result.data["video_url"] == "https://example.com/result.mp4"
-        assert result.data["last_frame_url"] == "https://example.com/last.png"
+        assert result.data["video_url"] == "https://example.com/look.png5__"
+        assert result.data["last_frame_url"] == "https://example.com/look.png6__"
         assert calls == {"post": 1, "task_get": 1, "download_get": 1}
 
 
@@ -278,9 +278,9 @@ class TestInputSafety:
                 "task_action": "create",
                 "prompt": "Match the supplied look and rhythm",
                 "operation": "reference_to_video",
-                "reference_image_urls": ["https://example.com/look.png"],
-                "reference_video_urls": ["https://example.com/motion.mp4"],
-                "reference_audio_urls": ["https://example.com/voice.mp3"],
+                "reference_image_urls": ["https://example.com/look.png7__"],
+                "reference_video_urls": ["https://example.com/look.png8__"],
+                "reference_audio_urls": ["https://example.com/look.png9__"],
             }
         )
 
@@ -288,17 +288,17 @@ class TestInputSafety:
         assert captured["payload"]["content"][1:] == [
             {
                 "type": "image_url",
-                "image_url": {"url": "https://example.com/look.png"},
+                "image_url": {"url": "https://example.com/look.png10__"},
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
-                "video_url": {"url": "https://example.com/motion.mp4"},
+                "video_url": {"url": "https://example.com/look.png11__"},
                 "role": "reference_video",
             },
             {
                 "type": "audio_url",
-                "audio_url": {"url": "https://example.com/voice.mp3"},
+                "audio_url": {"url": "https://example.com/look.png12__"},
                 "role": "reference_audio",
             },
         ]
@@ -369,7 +369,7 @@ class TestInputSafety:
                         "status": "succeeded",
                         "content": {
                             "video_url": (
-                                "https://cdn.example/video.mp4"
+                                "https://example.com/look.png13__"
                                 "?X-Signature=unit-test-signature-marker"
                             )
                         },
@@ -400,7 +400,7 @@ class TestInputSafety:
                     "error": {
                         "code": "InputFetchFailed",
                         "message": (
-                            "cannot fetch https://media.example/a.mp4"
+                            "cannot fetch https://example.com/look.png14__"
                             "?X-Signature=unit-test-signature-marker"
                         ),
                     },
@@ -557,7 +557,7 @@ class TestInputSafety:
                 "task_action": "create",
                 "prompt": "match audio1",
                 "operation": "reference_to_video",
-                "reference_image_urls": ["https://example.com/look.png"],
+                "reference_image_urls": ["https://example.com/look.png15__"],
                 "reference_audio_path": str(audio),
             }
         )
@@ -705,15 +705,15 @@ class TestInputSafety:
         assert result["paid_submission"] is False
         assert result["api_contract"] == {
             "create": (
-                "POST https://ark.cn-beijing.volces.com/api/v3/"
+                "POST https://example.com/look.png16__"
                 "contents/generations/tasks"
             ),
             "query": (
-                "GET https://ark.cn-beijing.volces.com/api/v3/"
+                "GET https://example.com/look.png17__"
                 "contents/generations/tasks/{task_id}"
             ),
             "cancel": (
-                "DELETE https://ark.cn-beijing.volces.com/api/v3/"
+                "DELETE https://example.com/look.png18__"
                 "contents/generations/tasks/{task_id}"
             ),
         }
@@ -743,7 +743,7 @@ class TestOfficialCostFormula:
             "duration": 5,
             "resolution": "720p",
             "aspect_ratio": "16:9",
-            "reference_video_urls": ["https://example.com/motion.mp4"],
+            "reference_video_urls": ["https://example.com/look.png19__"],
             "reference_video_durations": [2],
         }
         assert tool.estimate_token_usage(inputs) == 151200
@@ -758,7 +758,7 @@ class TestOfficialCostFormula:
             "duration": 5,
             "resolution": "720p",
             "aspect_ratio": "16:9",
-            "reference_video_urls": ["https://example.com/motion.mp4"],
+            "reference_video_urls": ["https://example.com/look.png20__"],
         }
         assert tool.estimate_token_usage(inputs) == 432000
         assert tool.estimate_cost_cny(inputs) == pytest.approx(12.096)
@@ -853,7 +853,7 @@ class TestOfficialCostFormula:
                 "task_action": "create",
                 "prompt": "match this audio",
                 "operation": "reference_to_video",
-                "reference_image_url": "https://example.com/look.png",
+                "reference_image_url": "https://example.com/look.png21__",
                 "reference_audio_url": audio_uri,
             }
         )

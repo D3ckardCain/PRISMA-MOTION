@@ -29,7 +29,7 @@ def stage(source,workspace):
         pass
     folder=workspace/'assets';folder.mkdir(exist_ok=True)
     folder.resolve().relative_to(workspace)
-    cache=workspace/'.openmontage-staging.json'
+    cache=workspace/'.prisma-motion-staging.json'
     if cache.is_symlink():raise ValueError('Registro de staging enlazado; no se modifica')
     data=json.loads(cache.read_text(encoding='utf-8')) if cache.exists() else {'contract':'hf-staging-v1','sources':{}}
     if data.get('contract')!='hf-staging-v1' or not isinstance(data.get('sources'),dict):raise ValueError('Registro de staging no reconocido; no se sobrescribe')

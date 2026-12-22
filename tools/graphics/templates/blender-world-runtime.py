@@ -455,7 +455,7 @@ def main():
     elif args.operation == "render_animation":
         bpy.context.scene.render.filepath = args.output
         bpy.ops.render.render(animation=True)
-    print("OPENMONTAGE_WORLD_REPORT=" + json.dumps(report, sort_keys=True))
+    print("PRISMA_MOTION_WORLD_REPORT=" + json.dumps(report, sort_keys=True))
 
 
 WORLD_SPEC = {}

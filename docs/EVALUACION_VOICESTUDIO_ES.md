@@ -6,7 +6,7 @@ manifiestos0.5.9-beta.9. Sin instalar backend/UI, aceptar licencias ni generar v
 ## Decisión y existente
 
 Gestión de perfiles y narración/doblaje largo merecen contrato neutral, no otra UI
-ni copias de pesos. OPENMONTAGE ya tiene adaptadores Kokoro/Qwen3-TTS, ASR, pruebas
+ni copias de pesos. PRISMA_MOTION ya tiene adaptadores Kokoro/Qwen3-TTS, ASR, pruebas
 de voz, timestamps, audio_mixer y recibos. Voz localizada o un WAV válido no prueban
 identidad, pronunciación española, diarización o doblaje sincronizado aprobados.
 Priorizar perfil de voz versionado, segmentos/lotes y reloj de doblaje sobre esos
@@ -14,17 +14,17 @@ recursos; backend externo solo si añade función medida. Comparar ASR con #68.
 
 ## Fuentes y requisitos
 
-[README](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/README.md),
-[pyproject](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/pyproject.toml):
+[README](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md3__),
+[pyproject](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md4__):
 Python>=3.11, backend FastAPI/MCP, muchos motores con dependencias y rutas específicas;
 default group CUDA y PyTorch cu128 en configuración uv. Windows10/11x64 NVIDIA/CPU
 anunciados, no benchmark aquí; GGUF/Vulkan/ROCm son perfiles distintos y no
 certifican todos los motores. No contaminar .venv o ComfyUI con ese entorno amplio.
-[Catálogo](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/engines/README.md)
+[Catálogo](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md5__)
 distingue MLX Apple Silicon de Qwen3-TTS CUDA adapter, que exige checkpoint local,
 variable y faster-qwen3-tts. Tener pesos Qwen actuales no garantiza ese loader.
 
-[MCP](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/mcp.md)
+[MCP](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md6__)
 está montado en /mcp/ del backend; base_path confina archivos y sin él rechaza paths.
 Consumption tools locales incluyen creación de perfiles: no son todo lectura.
 files/both evita WAV base64 masivo en contexto; conservar namespace de ruta backend
@@ -33,18 +33,18 @@ restringe herramientas, permisos y procesos propios antes de escritura.
 
 ## Licencia, $0 y offline
 
-[LICENSE](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/LICENSE)
-y [NOTICE](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/LICENSE-NOTICE.md):
-app AGPL3-only, permite uso comercial bajo sus obligaciones; no exige Pro por el mero
+[LICENSE](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md7__)
+y [NOTICE](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md8__):
+https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md1__
 uso comercial. Distribución/modificaciones y servicio de versión modificada deben
 respetar fuente/avisos aplicables. OmniVoice code embebido Apache2 separado.
 Pro/Cloud no necesarios ni activados; licencia comercial de app no licencia pesos.
 Default OmniVoice CC-BY-NC advertido; tokenizer tiene términos Boson/Meta propios.
-Los registros upstream reconocen gaps: no dar clearance global a motores por una
+https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md2__
 casilla ni trasladar evidencia entre conversiones/revisiones. Excluir default de
 canales monetizados mientras no se resuelva artefacto/uso exacto; no aceptar términos.
 
-[Descargas](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md)
+[Descargas](https://github.com/debpalash/VoiceStudio/blob/202e2139814897a438541c707668e6ae90c159d2/docs/downloading-models.md9__)
 documenta primer uso con Hub, acelerador segmentado y selección de mirror tras
 fallos de red. MCP generate_speech puede descargar ~2.3GB default: no invocarlo
 como prueba inocua. Offline condicionado a runtime/modelos/tokenizer/fuentes presentes,

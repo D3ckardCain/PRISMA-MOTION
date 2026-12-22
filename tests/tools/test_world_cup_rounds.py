@@ -5,7 +5,7 @@ from tools.graphics.sports_card import render
 
 
 def test_round_metrics_preserve_evidence_and_remain_research_only():
-    evidence = {'source_url': 'https://example.test/event', 'value': 0}
+    evidence = {'source_url': 'https://example.test/event1__', 'value': 0}
     report = {
         'type': 'round_player_research', 'source': 'StatsBomb', 'unresolved': [],
         'scope': {'round': 'final'}, 'export_available': False,

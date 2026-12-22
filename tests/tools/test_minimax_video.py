@@ -38,7 +38,7 @@ def _h3_success_task(task_id="task-h3"):
             "model": "MiniMax-H3",
             "status": "succeeded",
             "error": None,
-            "content": {"url": "https://cdn.example/h3.mp4"},
+            "content": {"url": "https://cdn.example/reference.png1__"},
             "resolution": "2K",
             "duration": 5,
             "usage": {
@@ -96,16 +96,16 @@ def test_minimax_video_region_routing(monkeypatch):
     tool = MiniMaxVideo()
     monkeypatch.delenv("MINIMAX_BASE_URL", raising=False)
     monkeypatch.delenv("MINIMAX_REGION", raising=False)
-    assert tool._base_url() == "https://api.minimax.io"
+    assert tool._base_url() == "https://cdn.example/reference.png2__"
 
     monkeypatch.setenv("MINIMAX_REGION", "global_en")
-    assert tool._base_url() == "https://api.minimax.io"
+    assert tool._base_url() == "https://cdn.example/reference.png3__"
 
     monkeypatch.setenv("MINIMAX_REGION", "cn_zh")
-    assert tool._base_url() == "https://api.minimaxi.com"
+    assert tool._base_url() == "https://cdn.example/reference.png4__"
 
-    monkeypatch.setenv("MINIMAX_BASE_URL", "https://proxy.example.com/")
-    assert tool._base_url() == "https://proxy.example.com"
+    monkeypatch.setenv("MINIMAX_BASE_URL", "https://cdn.example/reference.png5__")
+    assert tool._base_url() == "https://cdn.example/reference.png6__"
 
 
 def test_minimax_h3_text_to_video_v2_contract(monkeypatch, tmp_path):
@@ -140,7 +140,7 @@ def test_minimax_h3_text_to_video_v2_contract(monkeypatch, tmp_path):
     )
 
     assert result.success, result.error
-    assert calls["post_url"] == "https://api.minimax.io/v2/video_generation"
+    assert calls["post_url"] == "https://cdn.example/reference.png7__"
     assert calls["post_headers"]["Authorization"] == "Bearer test-minimax-key"
     assert calls["post_payload"] == {
         "model": "MiniMax-H3",
@@ -152,7 +152,7 @@ def test_minimax_h3_text_to_video_v2_contract(monkeypatch, tmp_path):
         "ratio": "16:9",
     }
     assert (
-        "https://api.minimax.io/v2/query/video_generation/task-h3" in calls["get_urls"]
+        "https://cdn.example/reference.png8__" in calls["get_urls"]
     )
     assert output_path.read_bytes() == b"h3 video bytes"
     assert result.data["api_version"] == "v2"
@@ -188,16 +188,16 @@ def test_minimax_h3_reference_content_and_cn_watermark(monkeypatch, tmp_path):
         {
             "prompt": "Keep the character and camera rhythm consistent",
             "operation": "reference_to_video",
-            "reference_image_urls": ["https://cdn.example/reference.png"],
-            "reference_video_url": "https://cdn.example/reference.mp4",
-            "reference_audio_urls": ["https://cdn.example/reference.wav"],
+            "reference_image_urls": ["https://cdn.example/reference.png9__"],
+            "reference_video_url": "https://cdn.example/reference.png10__",
+            "reference_audio_urls": ["https://cdn.example/reference.png11__"],
             "aigc_watermark": True,
             "output_path": str(tmp_path / "reference.mp4"),
         }
     )
 
     assert result.success, result.error
-    assert calls["url"] == "https://api.minimaxi.com/v2/video_generation"
+    assert calls["url"] == "https://cdn.example/reference.png12__"
     assert calls["payload"]["aigc_watermark"] is True
     assert calls["payload"]["ratio"] == "adaptive"
     assert [
@@ -220,7 +220,7 @@ def test_minimax_h3_validates_frame_and_audio_rules(monkeypatch):
         {
             "prompt": "Transition between these frames",
             "operation": "first_last_frame_to_video",
-            "first_frame_image": "https://cdn.example/first.png",
+            "first_frame_image": "https://cdn.example/reference.png13__",
         }
     )
     assert not missing_last.success
@@ -230,7 +230,7 @@ def test_minimax_h3_validates_frame_and_audio_rules(monkeypatch):
         {
             "prompt": "Follow this rhythm",
             "operation": "reference_to_video",
-            "reference_audio_urls": ["https://cdn.example/reference.wav"],
+            "reference_audio_urls": ["https://cdn.example/reference.png14__"],
         }
     )
     assert not audio_only.success
@@ -246,12 +246,12 @@ def test_minimax_h3_normalizes_selector_duration_and_first_last_frames(monkeypat
         {
             "prompt": "Move smoothly between these frames",
             "operation": "first_last_frame_to_video",
-            "first_frame_image": "https://cdn.example/first.png",
-            "last_frame_image": "https://cdn.example/last.png",
+            "first_frame_image": "https://cdn.example/reference.png15__",
+            "last_frame_image": "https://cdn.example/reference.png16__",
             "duration": "10",
             "aspect_ratio": "9:16",
         },
-        "https://api.minimax.io",
+        "https://cdn.example/reference.png17__",
     )
 
     assert error is None
@@ -267,7 +267,7 @@ def test_minimax_h3_normalizes_selector_duration_and_first_last_frames(monkeypat
             {
                 "duration": "10",
                 "reference_image_urls": [
-                    f"https://cdn.example/{index}.png" for index in range(6)
+                    f"https://cdn.example/reference.png18__" for index in range(6)
                 ],
             }
         )
@@ -303,7 +303,7 @@ def test_minimax_hailuo_text_to_video_v1_contract(monkeypatch, tmp_path):
         if url.endswith("/v1/files/retrieve"):
             return _FakeResponse(
                 json_data={
-                    "file": {"download_url": "https://cdn.example/v1.mp4"},
+                    "file": {"download_url": "https://cdn.example/reference.png19__"},
                     "base_resp": {"status_code": 0},
                 }
             )
@@ -324,7 +324,7 @@ def test_minimax_hailuo_text_to_video_v1_contract(monkeypatch, tmp_path):
     )
 
     assert result.success, result.error
-    assert calls["post_url"] == "https://api.minimax.io/v1/video_generation"
+    assert calls["post_url"] == "https://cdn.example/reference.png20__"
     assert calls["post_payload"] == {
         "model": "MiniMax-Hailuo-2.3",
         "prompt": "A calm product shot",
@@ -332,8 +332,8 @@ def test_minimax_hailuo_text_to_video_v1_contract(monkeypatch, tmp_path):
         "resolution": "1080P",
     }
     get_urls = [url for url, _params in calls["get"]]
-    assert "https://api.minimax.io/v1/query/video_generation" in get_urls
-    assert "https://api.minimax.io/v1/files/retrieve" in get_urls
+    assert "https://cdn.example/reference.png21__" in get_urls
+    assert "https://cdn.example/reference.png22__" in get_urls
     assert output_path.read_bytes() == b"v1 video bytes"
     assert result.data["api_version"] == "v1"
     assert result.data["file_id"] == "file-v1"
@@ -364,7 +364,7 @@ def test_minimax_hailuo_image_to_video_prompt_is_optional(monkeypatch, tmp_path)
         if url.endswith("/v1/files/retrieve"):
             return _FakeResponse(
                 json_data={
-                    "file": {"download_url": "https://cdn.example/v1-image.mp4"},
+                    "file": {"download_url": "https://cdn.example/reference.png23__"},
                     "base_resp": {"status_code": 0},
                 }
             )
@@ -377,7 +377,7 @@ def test_minimax_hailuo_image_to_video_prompt_is_optional(monkeypatch, tmp_path)
         {
             "operation": "image_to_video",
             "model": "I2V-01",
-            "first_frame_image": "https://cdn.example/first.png",
+            "first_frame_image": "https://cdn.example/reference.png24__",
             "output_path": str(tmp_path / "v1-image.mp4"),
         }
     )
@@ -385,7 +385,7 @@ def test_minimax_hailuo_image_to_video_prompt_is_optional(monkeypatch, tmp_path)
     assert result.success, result.error
     assert calls["payload"] == {
         "model": "I2V-01",
-        "first_frame_image": "https://cdn.example/first.png",
+        "first_frame_image": "https://cdn.example/reference.png25__",
     }
 
 
@@ -399,7 +399,7 @@ def test_video_selector_routes_reference_image_to_minimax_h3(monkeypatch, tmp_pa
     monkeypatch.setattr(
         _shared,
         "upload_image_fal",
-        lambda _path: "https://cdn.example/reference.png",
+        lambda _path: "https://cdn.example/reference.png26__",
     )
     calls = {}
 
@@ -437,7 +437,7 @@ def test_video_selector_routes_reference_image_to_minimax_h3(monkeypatch, tmp_pa
     first_frame = calls["payload"]["content"][1]
     assert first_frame == {
         "type": "image_url",
-        "image_url": {"url": "https://cdn.example/reference.png"},
+        "image_url": {"url": "https://cdn.example/reference.png27__"},
         "role": "first_frame",
     }
     assert result.data["selected_tool"] == "minimax_video"

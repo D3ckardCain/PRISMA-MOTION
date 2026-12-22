@@ -3,7 +3,7 @@
 The tool deliberately exposes mesh generation as its own capability. Atlas's
 HTTP endpoint happens to be named ``generateImage`` for historical reasons;
 that implementation detail must not make 3D assets look like image outputs to
-the OpenMontage registry or pipeline.
+the Prisma Motion registry or pipeline.
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ class Atlas3D(BaseTool):
     dependencies = ["env:ATLASCLOUD_API_KEY"]
     install_instructions = (
         "Set ATLASCLOUD_API_KEY (ATLAS_CLOUD_API_KEY and ATLAS_API_KEY are also accepted). "
-        "Create a key at https://www.atlascloud.ai/."
+        "Create a key at https://www.atlascloud.ai/models/tripo-h3.1/text-to-3d1__"
     )
     agent_skills = ["3d-asset-generation", "threejs-loaders", "threejs-materials"]
     capabilities = ["text_to_3d", "textured_glb", "pbr_mesh", "seeded_mesh_generation"]
@@ -154,7 +154,7 @@ class Atlas3D(BaseTool):
         started = time.time()
         try:
             submit = requests.post(
-                "https://api.atlascloud.ai/api/v1/model/generateImage",
+                "https://www.atlascloud.ai/models/tripo-h3.1/text-to-3d2__",
                 headers=headers,
                 json=payload,
                 timeout=45,
@@ -165,7 +165,7 @@ class Atlas3D(BaseTool):
             deadline = time.monotonic() + int(inputs.get("poll_timeout_seconds", 900))
             while time.monotonic() < deadline:
                 poll = requests.get(
-                    f"https://api.atlascloud.ai/api/v1/model/prediction/{prediction_id}",
+                    f"https://www.atlascloud.ai/models/tripo-h3.1/text-to-3d3__",
                     headers=headers,
                     timeout=30,
                 )
@@ -210,7 +210,7 @@ class Atlas3D(BaseTool):
                 "prediction_id": prediction_id,
                 "prompt": inputs["prompt"],
                 "parameters": {key: value for key, value in payload.items() if key != "prompt"},
-                "source_url": "https://www.atlascloud.ai/models/tripo-h3.1/text-to-3d",
+                "source_url": "https://www.atlascloud.ai/models/tripo-h3.1/text-to-3d4__",
                 "output": str(output),
             }, indent=2), encoding="utf-8")
         except Exception as exc:

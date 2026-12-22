@@ -372,11 +372,11 @@
     "model_loaded": false
   },
   "official_diagnostic_reference": {
-    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-data-corruption-and-disk-errors#event-id-153-the-io-operation-at-logical-block-address-123456-for-disk-2-was-retried",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-storagereliabilitycounter1__",
     "interpretation": "Microsoft describes event153 as a storage request timeout and retry; no physical component uniquely identified by this event alone"
   },
   "raw_extents": "47315 extents retained locally, not included in public report",
-  "official_counter_reference": "https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-storagereliabilitycounter",
+  "official_counter_reference": "https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-storagereliabilitycounter2__",
   "reliability_latency_ms": 42171,
   "reliability_latency_seconds": 42.171,
   "final_metadata_check_utc": "2026-11-24T21:49:50.249833+00:00",

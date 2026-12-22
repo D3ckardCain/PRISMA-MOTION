@@ -4,7 +4,7 @@
   "previous_tests_repeated": false,
   "ci_repeated": false,
   "real_ui": {
-    "base": "http://127.0.0.1:4766",
+    "base": "http://127.0.0.1:47661__",
     "project": "edit-65bae2512c9e",
     "real_api": true,
     "real_panel": true,

@@ -27,7 +27,7 @@ def run(request):
         folder=next((p for p in candidates if (p/'onnxdet.py').is_file() and (p/'onnxpose.py').is_file()),None)
         if folder is None:raise ValueError('source_dir debe contener las rutinas ONNX originales de DWPose')
         def module(name):
-            spec=importlib.util.spec_from_file_location('openmontage_'+name,folder/(name+'.py'))
+            spec=importlib.util.spec_from_file_location('prisma_motion_'+name,folder/(name+'.py'))
             mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
         provider='CUDAExecutionProvider' if data.get('device','cpu')=='cuda' else 'CPUExecutionProvider'
         if provider not in ort.get_available_providers():raise ValueError('Proveedor ONNX solicitado no disponible: '+provider)
@@ -140,7 +140,7 @@ def run(request):
         if sys.platform=='win32':raise ValueError('MagiHuman original requiere un runtime Linux/WSL preparado')
         source=_local(required(request,'source_dir'));entry=_local(source/'inference/pipeline/entry.py')
         config=_local(required(request,'runtime_config'));cfg=json.loads(config.read_text(encoding='utf-8'))
-        # Validate every weight/config path instead of letting upstream resolve a
+        # Validate every weight/config path instead of letting upstream resolve a1__
         # Hub identifier or its placeholder /path/to/checkpoints locations.
         engine=cfg.get('engine_config',{});evaluation=cfg.get('evaluation_config',{})
         if engine.get('cp_size',1)!=1:raise ValueError('Este adaptador prepara ejecución con una GPU; cp_size debe ser 1')

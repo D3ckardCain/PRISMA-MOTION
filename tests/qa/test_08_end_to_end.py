@@ -113,9 +113,9 @@ research_brief = {
         "underserved_gaps": ["End-to-end orchestration pipeline", "Cost vs quality tradeoffs"],
     },
     "data_points": [
-        {"claim": "AI video market growing 25% YoY", "source_url": "https://example.com/report", "credibility": "primary_source"},
-        {"claim": "70% of creators want automated editing", "source_url": "https://example.com/survey", "credibility": "primary_source"},
-        {"claim": "Average production time drops 80% with AI", "source_url": "https://example.com/study", "credibility": "secondary_source"},
+        {"claim": "AI video market growing 25% YoY", "source_url": "https://example.com/market1__", "credibility": "primary_source"},
+        {"claim": "70% of creators want automated editing", "source_url": "https://example.com/market2__", "credibility": "primary_source"},
+        {"claim": "Average production time drops 80% with AI", "source_url": "https://example.com/market3__", "credibility": "secondary_source"},
     ],
     "audience_insights": {
         "common_questions": [
@@ -134,11 +134,11 @@ research_brief = {
         {"name": "The Hidden Cost Myth", "hook": "AI video costs pennies, not thousands", "type": "contrarian", "why_now": "Most creators still think AI video is expensive"},
     ],
     "sources": [
-        {"url": "https://example.com/ai-video", "title": "AI Video Production Overview", "used_for": "landscape"},
-        {"url": "https://example.com/ai-tools", "title": "Top AI Video Tools 2026", "used_for": "data_points"},
-        {"url": "https://example.com/workflow", "title": "Automated Video Workflows", "used_for": "angles"},
-        {"url": "https://example.com/creators", "title": "Creator Economy Report", "used_for": "audience_insights"},
-        {"url": "https://example.com/market", "title": "AI Video Market Analysis", "used_for": "landscape"},
+        {"url": "https://example.com/market4__", "title": "AI Video Production Overview", "used_for": "landscape"},
+        {"url": "https://example.com/market5__", "title": "Top AI Video Tools 2026", "used_for": "data_points"},
+        {"url": "https://example.com/market6__", "title": "Automated Video Workflows", "used_for": "angles"},
+        {"url": "https://example.com/market7__", "title": "Creator Economy Report", "used_for": "audience_insights"},
+        {"url": "https://example.com/market8__", "title": "AI Video Market Analysis", "used_for": "landscape"},
     ],
 }
 try:
@@ -252,7 +252,7 @@ SECTIONS = [
     ("s1_hook",    "Hook",    0,  8, "What if creating a professional video took less time than making your morning coffee?"),
     ("s2_setup",   "Setup",   8, 20, "Traditional video production involves scripting, filming, editing, and post-production. It takes days, sometimes weeks."),
     ("s3_build",   "Build",  20, 38, "Now imagine an AI that handles all of that. You type a topic, and it writes the script, generates visuals, creates narration, mixes audio, and delivers a finished video."),
-    ("s4_climax",  "Climax", 38, 50, "This is not science fiction. OpenMontage is an open-source platform that orchestrates AI tools into a complete video pipeline."),
+    ("s4_climax",  "Climax", 38, 50, "This is not science fiction. Prisma Motion is an open-source platform that orchestrates AI tools into a complete video pipeline."),
     ("s5_landing", "Landing", 50, 60, "The future of video creation is open, automated, and available right now. Try it yourself."),
 ]
 
@@ -595,12 +595,12 @@ publish_log = {
             "metadata_used": {
                 "title": "AI Video Production in 60 Seconds",
                 "description": "See how AI orchestrates an entire video production pipeline.",
-                "hashtags": ["#AI", "#VideoProduction", "#OpenMontage"],
+                "hashtags": ["#AI", "#VideoProduction", "#Prisma Motion"],
                 "chapters": [
                     {"time": "0:00", "label": "Hook"},
                     {"time": "0:08", "label": "The Problem"},
                     {"time": "0:20", "label": "The Solution"},
-                    {"time": "0:38", "label": "OpenMontage"},
+                    {"time": "0:38", "label": "Prisma Motion"},
                     {"time": "0:50", "label": "Try It"},
                 ],
             },

@@ -1,6 +1,6 @@
 # HunyuanVideo 1.5 — Prompting Guide
 
-> Source: [Tencent Prompt Handbook](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/assets/HunyuanVideo_1_5_Prompt_Handbook_EN.md)
+> Source: [Tencent Prompt Handbook](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/assets/HunyuanVideo_1_5_Prompt_Handbook_EN.md1__)
 > For universal vocabulary, see: `skills/creative/video-gen-prompting.md`
 
 **Word count:** Hunyuan 1.5 reads well at 80–200 words; doesn't reward 400-word essays.

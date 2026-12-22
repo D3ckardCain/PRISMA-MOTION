@@ -31,8 +31,8 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_SEARCH_URL = "https://www.pond5.com/api/v2/search"
-_PD_SEARCH_URL = "https://www.pond5.com/free"
+_SEARCH_URL = "https://www.pond5.com/stock-footage/{item_id}1__"
+_PD_SEARCH_URL = "https://www.pond5.com/stock-footage/{item_id}2__"
 _LICENSE = "Public domain (CC0 equivalent, Pond5 Public Domain Project)"
 
 # Pond5 public domain items are tagged with specific collection IDs
@@ -75,7 +75,7 @@ class Pond5PublicDomainSource:
 
         import os
         headers: dict[str, str] = {
-            "User-Agent": "OpenMontage/1.0 (stock source adapter)",
+            "User-Agent": "Prisma Motion/1.0 (stock source adapter)",
         }
         api_key = os.environ.get("POND5_API_KEY")
         if api_key:
@@ -136,7 +136,7 @@ class Pond5PublicDomainSource:
             height = int(item.get("h", 0) or item.get("height", 0) or 0)
 
             candidate_kind = "video" if kind != "image" else "image"
-            source_url = f"https://www.pond5.com/stock-footage/{item_id}"
+            source_url = f"https://www.pond5.com/stock-footage/{item_id}3__"
 
             out.append(
                 Candidate(

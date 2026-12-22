@@ -26,10 +26,10 @@ def configured_projects(repo):
 
 
 def projects_directory(repo):
-    override=os.environ.get('OPENMONTAGE_PROJECTS_DIR')
+    override=os.environ.get('PRISMA_MOTION_PROJECTS_DIR')
     if override:
         path=Path(override)
-        if not path.is_absolute():raise ValueError('OPENMONTAGE_PROJECTS_DIR debe ser una ruta absoluta')
+        if not path.is_absolute():raise ValueError('PRISMA_MOTION_PROJECTS_DIR debe ser una ruta absoluta')
         return path
     return configured_projects(repo) or Path(repo)/'projects'
 
@@ -47,7 +47,7 @@ def describe(repo,active):
         'configured_projects_dir':saved,'volumes':volumes,
         'final_outputs_dir':config.get('final_outputs_dir'),
         'final_outputs_available':Path(config['final_outputs_dir']).is_dir() if config.get('final_outputs_dir') else None,
-        'environment_override':bool(os.environ.get('OPENMONTAGE_PROJECTS_DIR')),
+        'environment_override':bool(os.environ.get('PRISMA_MOTION_PROJECTS_DIR')),
         'restart_required':bool(saved and Path(saved).resolve()!=active.resolve()),
         'available':active.is_dir(),'automatic_migration':False,'simultaneous_project_roots':False}
 

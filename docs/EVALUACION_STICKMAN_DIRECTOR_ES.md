@@ -3,7 +3,7 @@
 24-11-2026 UTC. Snapshot `kaomei/stickman-video-director`
 `8394bec0148fa281ea59171d90fddc13afb80c4e`; runtime privado 1.0.0.
 No se instalaron skills ni se ejecutaron init/doctor/render. Las instrucciones
-upstream son objeto de comparación, no autorizaciones de producción.
+https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md1__
 
 ## Decisión: reutilizar planificación, conservar motores
 
@@ -13,7 +13,7 @@ causalidad o emoción pertinente; píxeles cambiantes no prueban actuación úti
 Adoptar un contrato opcional de eventos semánticos, no quince estilos de muestra
 ni un segundo director. No trasladar sus reglas de duración o apariencia a Studio.
 
-OPENMONTAGE ya tiene `pipeline_defs/character-animation.yaml`, herramientas
+PRISMA_MOTION ya tiene `pipeline_defs/character-animation.yaml`, herramientas
 `tools/character/character_animation.py`, schemas character_design/rig_plan/
 pose_library/character_qa_report, Rhubarb y el director con checkpoints. Ink Theater
 y su Ink Puppet ya ofrecen trazos, poses y coreografías de mocap con tiempo seek-safe;
@@ -24,18 +24,18 @@ entre esos artefactos. Un JSON válido no acredita revisión visual/auditiva.
 
 ## Fuentes y requisitos
 
-- [README.en](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/README.en.md) y [SKILL](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/SKILL.md): Model Engine A genera clips con modelos; Code Engine B anima capas y compone localmente. Código local no elimina costos de preparar imágenes, voces o del agente.
-- [package](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/package.json): Node>=20, @napi-rs/canvas0.1.100 y sharp0.35.5; FFmpeg/ffprobe externos. Binarios nativos por plataforma aún no validados en Windows.
-- [runtime](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/references/autopilot-runtime.md): B1–B4 usan manifestv1, B6 despacha a runtime propio y código trusted-code. No existe un único contrato intercambiable con nuestros renderers. Init copia material/proyectos; no es operación inocua de consulta.
-- [semántica B3](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/references/b3-semantic-motion.md): eventos con antes/después, tiempos, capas y propósito; conectores con objeto/ancla. Su validación geométrica explícitamente no acredita significado, oclusión o legibilidad final.
+- [README.en](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md2__) y [SKILL](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md3__): Model Engine A genera clips con modelos; Code Engine B anima capas y compone localmente. Código local no elimina costos de preparar imágenes, voces o del agente.
+- [package](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md4__): Node>=20, @napi-rs/canvas0.1.100 y sharp0.35.5; FFmpeg/ffprobe externos. Binarios nativos por plataforma aún no validados en Windows.
+- [runtime](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md5__): B1–B4 usan manifestv1, B6 despacha a runtime propio y código trusted-code. No existe un único contrato intercambiable con nuestros renderers. Init copia material/proyectos; no es operación inocua de consulta.
+- [semántica B3](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md6__): eventos con antes/después, tiempos, capas y propósito; conectores con objeto/ancla. Su validación geométrica explícitamente no acredita significado, oclusión o legibilidad final.
 
 ## Licencia, costo y offline
 
-[LICENSE](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/LICENSE)
+[LICENSE](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md7__)
 MIT del proyecto con avisos. Recursos, audio, identidades de referencia y fuentes
-requieren cadena propia. El [archivo de licencias de audio](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/docs/audio-license-archive/README.md)
+requieren cadena propia. El [archivo de licencias de audio](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md8__)
 documenta capturas y manifiestos, no una autorización universal sobre cualquier demo.
-El [registro de fuentes](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md)
+El [registro de fuentes](https://github.com/kaomei/stickman-video-director/blob/8394bec0148fa281ea59171d90fddc13afb80c4e/skills/directing-stickman-videos/assets/fonts/README.md9__)
 separa Nunito/Anton/Archivo Black OFL de Arial Rounded Bold propietario no redistribuido.
 Conservar huellas y avisos del asset seleccionado; no copiar muestras como originales.
 

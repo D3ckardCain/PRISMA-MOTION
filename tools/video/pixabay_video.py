@@ -35,7 +35,7 @@ class PixabayVideo(BaseTool):
     dependencies = []
     install_instructions = (
         "Set PIXABAY_API_KEY to your Pixabay API key.\n"
-        "  Get one free at https://pixabay.com/api/docs/"
+        "  Get one free at https://pixabay.com/api/videos/1__"
     )
     agent_skills = []
 
@@ -144,7 +144,7 @@ class PixabayVideo(BaseTool):
 
         try:
             search_response = requests.get(
-                "https://pixabay.com/api/videos/",
+                "https://pixabay.com/api/videos/2__",
                 params=params,
                 timeout=30,
             )

@@ -64,7 +64,7 @@ def _is_longcat_base_model(path: Path) -> bool:
 def _resolve_longcat_base_model(model_root: Path, selected_model: Path) -> tuple[Path, bool]:
     """Find the base model beside Avatar or at an explicit configured path."""
     candidates: list[Path] = []
-    configured = os.environ.get("OPENMONTAGE_LONGCAT_BASE_MODEL")
+    configured = os.environ.get("PRISMA_MOTION_LONGCAT_BASE_MODEL")
     if configured:
         candidates.append(Path(configured))
     candidates.extend(
@@ -275,7 +275,7 @@ class LongCatAvatarPreflight(BaseTool):
     input_schema = {"type": "object", "properties": {"operation": {"type": "string", "enum": ["preflight"], "default": "preflight"}}, "additionalProperties": False}
 
     def diagnose(self) -> dict[str, Any]:
-        model_root = Path(os.environ.get("OPENMONTAGE_LONGCAT_AVATAR_MODELS", str(DEFAULT_MODEL_ROOT)))
+        model_root = Path(os.environ.get("PRISMA_MOTION_LONGCAT_AVATAR_MODELS", str(DEFAULT_MODEL_ROOT)))
         modules, source_dir, model_dir = _native_runtime_modules()
         native = longcat_native_report(
             model_root=model_root, platform_name=sys.platform, modules=modules,

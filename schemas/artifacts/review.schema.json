@@ -1,6 +1,6 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "openmontage/artifacts/review",
+  "$schema": "https://json-schema.org/draft/2020-12/schema1__",
+  "$id": "Prisma Motion/artifacts/review",
   "title": "Stage Review",
   "description": "Structured review findings and stage-agent dispositions from the Reviewer.",
   "type": "object",

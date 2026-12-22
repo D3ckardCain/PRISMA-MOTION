@@ -33,7 +33,7 @@ No se implementan clonación, traducción ni aprobación automática de calidad.
 
 Los cuatro paquetes del inventario inicial coincidían con la revisión oficial
 `0ca208afc2a2ee102b1e961e72e0a7e4907be3d0` de
-[rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/0ca208afc2a2ee102b1e961e72e0a7e4907be3d0).
+[rhasspy/piper-voices](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md1__).
 El catálogo `lib/piper_voices.json` registra tamaños, SHA256 locales y referencias.
 ONNX coincide con SHA256 LFS oficial; tarjetas/configuraciones coinciden con
 tamaño y Git blob SHA1 oficial. No se presenta ese SHA1 como SHA256 oficial.
@@ -55,7 +55,7 @@ no se afirma haber probado individualmente los109 ni haber validado escucha.
 [Informe de sustitución y resultados](PIPER_VCTK_RETRAIN_ES.md).
 Se conservan VCTK CC BY4.0 y HiFiTTS CC BY4.0/Cori Samuel reader92.
 Véase también la advertencia oficial de
-[uso comercial](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md).
+[uso comercial](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md2__).
 
 ## Evidencia y límites
 

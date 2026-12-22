@@ -109,7 +109,7 @@
         }
       ],
       "status": "different_index_content_requires_review",
-      "official_reference": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json"
+      "official_reference": "http://127.0.0.1:47661__"
     },
     {
       "path": "F:\\OPENMONTAJE-IA\\DESCARGAS_MODELOS\\Qwen--Qwen2.5-VL-7B-Instruct\\tokenizer.json",
@@ -209,7 +209,7 @@
       "path": "D:\\OPENMONTAJE-IA\\DESCARGAS_MODELOS\\alibaba-pai--Wan2.2-Fun-A14B-Control-Camera\\configuration.json",
       "bytes": 1121,
       "revision": "da1f119dcf5626b2fa41219ce42ac175752f3892",
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control-Camera/resolve/da1f119dcf5626b2fa41219ce42ac175752f3892/configuration.json",
+      "url": "http://127.0.0.1:47662__",
       "official_git_blob": "f8c46894c46931a3c9c6cc1abd49aa037a0792ec",
       "official_sha256_available": false,
       "sha256": "0459fd62549fa78e18181a0892aed1d60d430c8f4eacc6509a75e2f813476e76",
@@ -226,7 +226,7 @@
       "path": "D:\\OPENMONTAJE-IA\\DESCARGAS_MODELOS\\alibaba-pai--Wan2.2-Fun-A14B-Control-Camera\\README_en.md",
       "bytes": 17401,
       "revision": "da1f119dcf5626b2fa41219ce42ac175752f3892",
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-Control-Camera/resolve/da1f119dcf5626b2fa41219ce42ac175752f3892/README_en.md",
+      "url": "http://127.0.0.1:47663__",
       "official_git_blob": "2b243d1a59497ae73420029f1bbd88ab7224a2b4",
       "official_sha256_available": false,
       "sha256": "0bef774c4a0e7e008376f2ad99412c883ae31a153e2b7912b660d95c57964b62",
@@ -242,9 +242,9 @@
   ],
   "located_references_after_aux_completion": 595,
   "editor174_real_isolated_validation": {
-    "base": "http://127.0.0.1:4766",
+    "base": "http://127.0.0.1:47664__",
     "project": "edit-65bae2512c9e",
-    "isolated_projects": "C:\\OPENMONTAGE-IA\\projects\\qa174-isolated-root",
+    "isolated_projects": "C:\\PRISMA_MOTION\\projects\\qa174-isolated-root",
     "isolated_configuration": true,
     "resident": {
       "status": "available",

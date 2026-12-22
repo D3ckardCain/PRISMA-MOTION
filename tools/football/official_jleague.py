@@ -7,7 +7,7 @@ from tools.base_tool import BaseTool, ResourceProfile, ToolResult, ToolRuntime, 
 from tools.football.uefa import DOM
 from tools.football.uefa_names import normalized
 
-BASE_URL = 'https://www.jleague.jp'
+BASE_URL = 'https://www.jleague.jp1__'
 ROW_CLASS = 'm-ranking-player-list-item'
 
 

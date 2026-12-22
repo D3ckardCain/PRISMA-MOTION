@@ -1,4 +1,4 @@
-"""OpenMontage adapter for the standalone BMTS-Lite rendering engine."""
+"""Prisma Motion adapter for the standalone BMTS-Lite rendering engine."""
 
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ class BgmMontageLite(BaseTool):
 
     dependencies = ["cmd:ffmpeg", "cmd:ffprobe"]
     install_instructions = (
-        "Clone https://github.com/sharbvane/BMTS-Lite, create an isolated Python 3.11 "
+        "Clone https://github.com/sharbvane/BMTS-Lite,1__ create an isolated Python 3.11 "
         "environment, and install its requirements-runtime.txt. Set BGM_MONTAGE_LITE_ROOT "
         "to that checkout and optionally BGM_MONTAGE_LITE_PYTHON to the environment's "
         "interpreter. Install FFmpeg and ffprobe on PATH. See docs/bgm-montage-lite.md."
@@ -112,7 +112,7 @@ class BgmMontageLite(BaseTool):
             },
             "project_dir": {
                 "type": "string",
-                "description": "Optional OpenMontage project root; defaults output to its renders folder.",
+                "description": "Optional Prisma Motion project root; defaults output to its renders folder.",
             },
             "output_path": {
                 "type": "string",
@@ -325,7 +325,7 @@ class BgmMontageLite(BaseTool):
                     or output_duration <= 0
                     or abs(output_duration - float(summary["duration"])) > 0.15
                 ):
-                    raise RuntimeError("BMTS-Lite output failed OpenMontage's independent ffprobe checks.")
+                    raise RuntimeError("BMTS-Lite output failed Prisma Motion's independent ffprobe checks.")
 
                 fps = _fraction(video_stream.get("avg_frame_rate")) or _fraction(
                     video_stream.get("r_frame_rate")
@@ -347,7 +347,7 @@ class BgmMontageLite(BaseTool):
                     "render_time_seconds": round(time.monotonic() - started, 2),
                     "verification_notes": [
                         "BMTS-Lite passed its ffprobe and full FFmpeg decode checks.",
-                        "OpenMontage independently confirmed video/audio streams, dimensions, and duration.",
+                        "Prisma Motion independently confirmed video/audio streams, dimensions, and duration.",
                         "No reference video, API key, semantic asset selection, or agent visual review was used by this tool.",
                     ],
                     "metadata": {

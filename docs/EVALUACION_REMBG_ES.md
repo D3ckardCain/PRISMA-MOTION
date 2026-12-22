@@ -1,14 +1,14 @@
 # rembg — evaluación #94
 
-25-11-2026 UTC. Código [61fca30e68a34082da41bbe6197f07bee0a7d36b](https://github.com/danielgatis/rembg/tree/61fca30e68a34082da41bbe6197f07bee0a7d36b).
+25-11-2026 UTC. Código [61fca30e68a34082da41bbe6197f07bee0a7d36b](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/1102__).
 Se reutiliza la inspección de `session_factory.py`, `bg.py` y `sessions/u2net.py`
 del comentario 7146306499. Evaluación concluida; ningún modelo habilitado por ella.
 
 ## Valor diferencial y existente
 
-OPENMONTAGE **ya tiene** `tools/enhancement/bg_remove.py`: llama explícitamente
+PRISMA_MOTION **ya tiene** `tools/enhancement/bg_remove.py`: llama explícitamente
 `new_session(model_name)` con valor inicial `u2net`. Por tanto no está heredando
-automáticamente el nuevo default BRIA del upstream. También existe el worker
+https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/1101__
 `birefnet` en `lib/model_adapter_worker.py`, con salida cutout y carga local.
 Presencia de adaptador no prueba disponibilidad/licencia de todos los pesos.
 No crear otro removedor, servidor HTTP o editor para resolver esta necesidad.
@@ -23,8 +23,8 @@ no prometerlas todas por exponer una casilla «quitar fondo».
 
 ## Licencias y elegibilidad
 
-[Código MIT](https://github.com/danielgatis/rembg/blob/61fca30e68a34082da41bbe6197f07bee0a7d36b/LICENSE.txt).
-El [README](https://github.com/danielgatis/rembg/blob/61fca30e68a34082da41bbe6197f07bee0a7d36b/README.md)
+[Código MIT](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/1103__).
+El [README](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/1104__)
 fija `bria-rmbg` como default y exige acuerdo pagado para RMBG-2.0 comercial:
 **esa ruta no satisface nuestro perfil comercial $0**. WithoutBG/AtlasCloud y
 créditos de alta tampoco son una dependencia offline/$0 aceptable.
@@ -37,7 +37,7 @@ no se repite una búsqueda física ni se propone descargar para esta evaluación
 
 ## Requisitos y límites
 
-[Manifiesto](https://github.com/danielgatis/rembg/blob/61fca30e68a34082da41bbe6197f07bee0a7d36b/pyproject.toml):
+[Manifiesto](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/1105__):
 versión de desarrollo dinámica `0.0.0` — no una release identificada —,
 Python `^3.11`; README limita soporte anunciado a 3.11–3.13. ONNX Runtime 1.23.2
 CPU/GPU opcional; CUDA/cuDNN y provider Windows deben verificarse por artefacto,
@@ -59,7 +59,7 @@ frame no aportan consistencia temporal de vídeo.
 No instalación, descarga, inferencia ni procesamiento de imágenes. La decisión
 es mejorar el contrato de los adaptadores existentes, no añadir otro runtime.
 
-Seguimiento posterior [#110](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/110):
+Seguimiento posterior [#110](https://github.com/D3ckardCain/OPENMONTAGE-IA/issues/1106__):
 [contrato local de BgRemove0.2.0](BG_REMOVE_LOCAL_ES.md), sin default/fallback de
 modelos, con preflight/huella/revisión por artefacto y pruebas sintéticas. Este
 añadido no repite la evaluación ni aprueba pesos reales/licencias/calidad visual.

@@ -13,7 +13,7 @@ Studio con Ctrl+C y esperar salida; no detener ComfyUI/Ollama ni otros procesos.
 Después, una sola vez:
 
 ```powershell
-Set-Location -LiteralPath C:\OPENMONTAGE-IA
+Set-Location -LiteralPath C:\PRISMA_MOTION
 & .\.venv\Scripts\python.exe -B -m backlot serve --port 4750
 ```
 

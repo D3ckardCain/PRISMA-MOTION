@@ -219,7 +219,7 @@ class PixabayMusic(BaseTool):
         query = inputs["query"]
         slug = re.sub(r"\s+", "-", query.strip().lower())
         slug = urllib.parse.quote(slug, safe="-")
-        search_url = f"https://pixabay.com/music/search/{slug}/"
+        search_url = f"https://pixabay.com/music/1__"
 
         opener = self._build_opener()
 
@@ -258,7 +258,7 @@ class PixabayMusic(BaseTool):
         if not bootstrap_path or bootstrap_path == "":
             return []
 
-        bootstrap_url = f"https://pixabay.com{bootstrap_path}"
+        bootstrap_url = f"https://pixabay.com/music/2__"
 
         req = urllib.request.Request(bootstrap_url)
         req.add_header("User-Agent", self._USER_AGENT)
@@ -330,7 +330,7 @@ class PixabayMusic(BaseTool):
         if audio_url.startswith("//"):
             audio_url = "https:" + audio_url
         elif audio_url.startswith("/"):
-            audio_url = "https://pixabay.com" + audio_url
+            audio_url = "https://pixabay.com/music/3__" + audio_url
 
         # Build output path
         track_title = track.get("title", "pixabay_music")
@@ -345,7 +345,7 @@ class PixabayMusic(BaseTool):
             audio_url,
             headers={
                 "User-Agent": self._USER_AGENT,
-                "Referer": "https://pixabay.com/music/",
+                "Referer": "https://pixabay.com/music/4__",
             },
         )
 

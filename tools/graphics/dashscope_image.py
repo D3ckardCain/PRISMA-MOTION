@@ -40,7 +40,7 @@ class DashscopeImage(BaseTool):
     dependencies = []
     install_instructions = (
         "Set DASHSCOPE_API_KEY to your Alibaba Cloud DashScope API key.\n"
-        "  Get one at https://dashscope.aliyun.com/"
+        "  Get one at https://dashscope.aliyuncs.com/api/v1/services/aigc/1__"
     )
     fallback = "grok_image"
     fallback_tools = ["grok_image", "openai_image", "flux_image", "recraft_image"]
@@ -125,7 +125,7 @@ class DashscopeImage(BaseTool):
     ]
 
     ENDPOINT = (
-        "https://dashscope.aliyuncs.com/api/v1/services/aigc/"
+        "https://dashscope.aliyuncs.com/api/v1/services/aigc/2__"
         "multimodal-generation/generation"
     )
 

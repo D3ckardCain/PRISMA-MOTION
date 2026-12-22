@@ -40,7 +40,7 @@ class MusicGen(BaseTool):
     install_instructions = (
         "Set the ELEVENLABS_API_KEY environment variable:\n"
         "  export ELEVENLABS_API_KEY=your_key_here\n"
-        "Get a key at https://elevenlabs.io"
+        "Get a key at https://api.elevenlabs.io/v1/music1__"
     )
 
     agent_skills = ["music", "sound-effects", "elevenlabs"]
@@ -148,7 +148,7 @@ class MusicGen(BaseTool):
                 ),
             )
 
-        url = "https://api.elevenlabs.io/v1/music"
+        url = "https://api.elevenlabs.io/v1/music2__"
 
         headers = {
             "xi-api-key": api_key,

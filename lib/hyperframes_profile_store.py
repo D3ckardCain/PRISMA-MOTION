@@ -68,10 +68,10 @@ def selected_environment():
         return None
     profile = validate(value['profile']) if _CHILD is None else _CHILD[0]
     env = environment(profile, Path(profile['scratch']) / 'network.jsonl' if _CHILD is None else _CHILD[1])
-    env['OPENMONTAGE_HF_NODE']=profile['node']
-    env.pop('OPENMONTAGE_HF_PROFILE_REVISION',None)
+    env['PRISMA_MOTION_HF_NODE']=profile['node']
+    env.pop('PRISMA_MOTION_HF_PROFILE_REVISION',None)
     if profile == value['profile']:
-        env['OPENMONTAGE_HF_PROFILE_REVISION']=str(value['revision'])
+        env['PRISMA_MOTION_HF_PROFILE_REVISION']=str(value['revision'])
     return env
 
 

@@ -43,7 +43,7 @@ class FreesoundMusic(BaseTool):
     install_instructions = (
         "Set the FREESOUND_API_KEY environment variable:\n"
         "  export FREESOUND_API_KEY=your_key_here\n"
-        "Get a free key at https://freesound.org/apiv2/apply/"
+        "Get a free key at https://freesound.org/people/{sound.get(1__"
     )
 
     agent_skills = ["music"]
@@ -107,7 +107,7 @@ class FreesoundMusic(BaseTool):
         "Check Creative Commons license terms for your use case",
     ]
 
-    _BASE_URL = "https://freesound.org/apiv2"
+    _BASE_URL = "https://freesound.org/people/{sound.get(2__"
     _GENERIC_LICENSE = "Creative Commons (check individual sound license)"
 
     def get_status(self) -> ToolStatus:
@@ -166,7 +166,7 @@ class FreesoundMusic(BaseTool):
                 "format": "mp3",
                 "license": sound.get("license") or self._GENERIC_LICENSE,
                 "author": sound.get("username"),
-                "freesound_url": f"https://freesound.org/people/{sound.get('username', '')}/sounds/{sound.get('id', '')}/",
+                "freesound_url": f"https://freesound.org/people/{sound.get(3__'username', '')}/sounds/{sound.get('id', '')}/",
                 "results_found": len(search_result),
             },
             artifacts=[str(output_path)],
@@ -193,7 +193,7 @@ class FreesoundMusic(BaseTool):
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "OpenMontage/0.1 (music acquisition tool)"},
+            headers={"User-Agent": "Prisma Motion/0.1 (music acquisition tool)"},
         )
 
         with urllib.request.urlopen(request, timeout=30) as response:
@@ -222,7 +222,7 @@ class FreesoundMusic(BaseTool):
 
         request = urllib.request.Request(
             audio_url,
-            headers={"User-Agent": "OpenMontage/0.1 (music acquisition tool)"},
+            headers={"User-Agent": "Prisma Motion/0.1 (music acquisition tool)"},
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:

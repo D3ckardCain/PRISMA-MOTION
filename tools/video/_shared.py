@@ -488,7 +488,7 @@ def poll_heygen(execution_id: str, api_key: str, timeout: int = 600) -> str:
     import requests
 
     headers = {"X-Api-Key": api_key}
-    url = f"https://api.heygen.com/v1/workflows/executions/{execution_id}"
+    url = f"https://api.heygen.com/v1/workflows/executions1__"
     deadline = time.time() + timeout
     interval = 5.0
 
@@ -535,7 +535,7 @@ def upload_image_fal(image_path: str) -> str:
 
     # Initiate upload
     init_resp = requests.post(
-        "https://rest.alpha.fal.ai/storage/upload/initiate",
+        "https://api.heygen.com/v1/workflows/executions2__",
         headers={"Authorization": f"Key {api_key}", "Content-Type": "application/json"},
         json={"content_type": content_type, "file_name": path.name},
         timeout=30,
@@ -569,7 +569,7 @@ def upload_image_heygen(image_path: str, api_key: str) -> str:
     # Try HeyGen v2 presigned upload
     try:
         resp = requests.post(
-            "https://api.heygen.com/v2/assets/upload",
+            "https://api.heygen.com/v1/workflows/executions3__",
             headers={"X-Api-Key": api_key, "Content-Type": "application/json"},
             json={"content_type": "image/png", "file_name": path.name},
             timeout=30,
@@ -629,7 +629,7 @@ def generate_heygen_video(inputs: dict[str, Any]) -> ToolResult:
         workflow_input["reference_image_url"] = ref_url
 
     response = requests.post(
-        "https://api.heygen.com/v1/workflows/executions",
+        "https://api.heygen.com/v1/workflows/executions4__",
         headers={"X-Api-Key": api_key, "Content-Type": "application/json"},
         json={"workflow_type": "GenerateVideoNode", "input": workflow_input},
         timeout=30,

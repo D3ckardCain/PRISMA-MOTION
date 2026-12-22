@@ -150,7 +150,7 @@ EXECUTE_STAGE(stage_name):
            - Re-run REVIEW
 
      If SEND_BACK(target_stage):
-       - Only used when a downstream discovery invalidates upstream work
+       - Only used when a downstream discovery invalidates upstream work1__
        - Re-execute from target_stage forward (artifacts after target are invalidated)
        - Max 1 send-back per stage pair (prevent infinite loops)
 ```

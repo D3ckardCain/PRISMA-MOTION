@@ -1,6 +1,6 @@
 {
   "timestamp": 1795722893.283076,
-  "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json",
+  "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json1__",
   "revision": "7fe95e50c11bd92bdadf94cd51dbec18427f8e0c",
   "acquisition": "Recovered from bounded local shard headers; exact official Git blob identity confirmed; no network download",
   "network_failure": "WinError 10013; no permissions changed",
@@ -114,7 +114,7 @@
   "total_tensor_bytes": 30642008128,
   "weight_bytes_hashed": 0,
   "header_bytes_read": 36992,
-  "old_index_preserved": "C:\\OPENMONTAGE-IA\\.runtime\\qa\\full-downloads\\magihuman-base-index-before-distill.json",
+  "old_index_preserved": "C:\\PRISMA_MOTION\\.runtime\\qa\\full-downloads\\magihuman-base-index-before-distill.json",
   "weights_loaded": false,
   "fragments_modified": 0
 }

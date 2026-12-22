@@ -1,6 +1,6 @@
 # Sora 2 — Prompting Guide
 
-> Source: [OpenAI Sora 2 Cookbook](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide)
+> Source: [OpenAI Sora 2 Cookbook](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide1__)
 > For universal vocabulary, see: `skills/creative/video-gen-prompting.md`
 
 **Word count:** Sora 2 plateaus around 100–250 words. Past 250, additional detail rarely improves output.

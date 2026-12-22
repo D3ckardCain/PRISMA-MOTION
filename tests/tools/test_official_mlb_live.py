@@ -22,7 +22,7 @@ class Feed:
             if self.bad=='bool':split['stat']['homeRuns']=True
             splits=[] if self.bad=='empty' else [split,deepcopy(split)] if self.bad=='multi' else [split]
             data={'stats':[{'type':{'displayName':'season'},'group':{'displayName':params['group']},'splits':splits}]}
-        return deepcopy(data),{'url':'https://statsapi.mlb.com/api/v1/'+path,'retrieved_at':'2026-11-20T00:00:00Z'}
+        return deepcopy(data),{'url':'https://statsapi.mlb.com/api/v1/1__'+path,'retrieved_at':'2026-11-20T00:00:00Z'}
 
 
 def test_discovery_network_and_no_cache():

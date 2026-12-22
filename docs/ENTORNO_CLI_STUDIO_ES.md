@@ -16,7 +16,7 @@ a las herramientas que consultan PATH directamente.
 La preparación comprobó Node.js portable v22.23.5 Windows x64, npm/npx 10.9.9.
 El ZIP original se conserva y su SHA256
 `4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3`
-coincide con el [manifiesto oficial](https://nodejs.org/dist/v22.23.5/SHASUMS256.txt).
+coincide con el [manifiesto oficial](https://nodejs.org/dist/v22.23.5/SHASUMS256.txt1__).
 Se conservó el Node embebido en MSYS de OpenModelica, que no era un runtime
 registrado en Studio. La distribución dedicada no lo reemplaza.
 
@@ -47,6 +47,6 @@ externos de Python y omite pruebas live_api. Para npm se usa
 
 Los scripts manuales tests/qa/test_01–test_08 realizan trabajo al importarse:
 pueden escribir medios y el caso end-to-end limpia resultados de QA anteriores.
-Ahora se omiten de la recolección automática salvo `OPENMONTAGE_MANUAL_QA=1`.
+Ahora se omiten de la recolección automática salvo `PRISMA_MOTION_MANUAL_QA=1`.
 Su ejecución directa con Python se conserva. HyperFrames test_09 mantiene su
 propio opt-in. Así la suite automática no inicia esos flujos por recolectar tests.

@@ -92,13 +92,13 @@ def test_turbo_payloads():
             "prompt": "animate the product",
             "api_family": "turbo",
             "operation": "image_to_video",
-            "reference_image_url": "https://example.com/ref.png",
+            "reference_image_url": "https://example.com/ref.mp41__",
         }
     )
     assert image_request["path"] == "/image-to-video/kling-3.0-turbo"
     assert image_request["payload"]["contents"] == [
         {"type": "prompt", "text": "animate the product"},
-        {"type": "first_frame", "url": "https://example.com/ref.png"},
+        {"type": "first_frame", "url": "https://example.com/ref.mp42__"},
     ]
 
 
@@ -109,7 +109,7 @@ def test_omni_reference_payload():
             "prompt": "match the motion and mood",
             "api_family": "omni",
             "operation": "reference_to_video",
-            "video_list": [{"video_url": "https://example.com/ref.mp4", "refer_type": "base"}],
+            "video_list": [{"video_url": "https://example.com/ref.mp43__", "refer_type": "base"}],
         }
     )
     assert request["path"] == "/v1/videos/omni-video"
@@ -126,11 +126,11 @@ def test_video_omni_payload_supports_multi_refs_elements_and_multi_prompt(tmp_pa
             "prompt": "two-shot brand reveal",
             "api_family": "omni",
             "operation": "reference_to_video",
-            "image_list": [{"image_url": "https://example.com/start.png", "type": "first_frame"}],
+            "image_list": [{"image_url": "https://example.com/ref.mp44__", "type": "first_frame"}],
             "reference_tail_image_path": str(image_path),
             "video_list": [
                 {
-                    "video_url": "https://example.com/motion.mp4",
+                    "video_url": "https://example.com/ref.mp45__",
                     "refer_type": "feature",
                     "keep_original_sound": True,
                 }
@@ -145,14 +145,14 @@ def test_video_omni_payload_supports_multi_refs_elements_and_multi_prompt(tmp_pa
         }
     )
     payload = request["payload"]
-    assert payload["image_list"][0] == {"image_url": "https://example.com/start.png", "type": "first_frame"}
+    assert payload["image_list"][0] == {"image_url": "https://example.com/ref.mp46__", "type": "first_frame"}
     assert payload["image_list"][1] == {
         "image_url": base64.b64encode(b"local-ref").decode("ascii"),
         "type": "end_frame",
     }
     assert payload["video_list"] == [
         {
-            "video_url": "https://example.com/motion.mp4",
+            "video_url": "https://example.com/ref.mp47__",
             "refer_type": "feature",
             "keep_original_sound": "yes",
         }
@@ -201,31 +201,31 @@ def test_video_callback_payloads_and_validation():
             "prompt": "callback classic",
             "api_family": "classic",
             "operation": "text_to_video",
-            "callback_url": "https://example.com/kling/callback",
+            "callback_url": "https://example.com/ref.mp48__",
         }
     )
-    assert classic["payload"]["callback_url"] == "https://example.com/kling/callback"
+    assert classic["payload"]["callback_url"] == "https://example.com/ref.mp49__"
 
     turbo = tool._build_request(
         {
             "prompt": "callback turbo",
             "api_family": "turbo",
             "operation": "text_to_video",
-            "callback_url": "https://example.com/kling/callback",
+            "callback_url": "https://example.com/ref.mp410__",
         }
     )
-    assert turbo["payload"]["options"]["callback_url"] == "https://example.com/kling/callback"
+    assert turbo["payload"]["options"]["callback_url"] == "https://example.com/ref.mp411__"
 
     omni = tool._build_request(
         {
             "prompt": "callback omni",
             "api_family": "omni",
             "operation": "reference_to_video",
-            "video_list": [{"video_url": "https://example.com/ref.mp4"}],
-            "callback_url": "https://example.com/kling/callback",
+            "video_list": [{"video_url": "https://example.com/ref.mp412__"}],
+            "callback_url": "https://example.com/ref.mp413__",
         }
     )
-    assert omni["payload"]["callback_url"] == "https://example.com/kling/callback"
+    assert omni["payload"]["callback_url"] == "https://example.com/ref.mp414__"
 
     try:
         tool._build_request(
@@ -265,7 +265,7 @@ def test_video_model_must_match_api_family():
                 "api_family": "omni",
                 "operation": "reference_to_video",
                 "model_name": "kling-v3",
-                "video_list": [{"video_url": "https://example.com/ref.mp4"}],
+                "video_list": [{"video_url": "https://example.com/ref.mp415__"}],
             }
         )
     except ValueError as exc:
@@ -282,7 +282,7 @@ def test_execute_downloads_video_and_returns_artifact(monkeypatch, tmp_path):
             return "task-1"
 
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
-            return [{"url": "https://example.com/out.mp4"}]
+            return [{"url": "https://example.com/ref.mp416__"}]
 
         def download(self, url, output_path):
             output_path.write_bytes(b"video")
@@ -312,8 +312,8 @@ def test_execute_downloads_all_omni_video_outputs_and_records_metadata(monkeypat
 
         def poll_classic(self, path, task_id, result_key, timeout_seconds, poll_interval):
             return [
-                {"url": "https://example.com/a.mp4"},
-                {"url": "https://example.com/b.mp4"},
+                {"url": "https://example.com/ref.mp417__"},
+                {"url": "https://example.com/ref.mp418__"},
             ]
 
         def download(self, url, output_path):
@@ -332,9 +332,9 @@ def test_execute_downloads_all_omni_video_outputs_and_records_metadata(monkeypat
             "prompt": "omni",
             "api_family": "omni",
             "operation": "reference_to_video",
-            "video_list": [{"video_url": "https://example.com/ref.mp4", "refer_type": "base"}],
+            "video_list": [{"video_url": "https://example.com/ref.mp419__", "refer_type": "base"}],
             "element_list": [789],
-            "callback_url": "https://example.com/callback",
+            "callback_url": "https://example.com/ref.mp420__",
             "include_account_usage": True,
             "output_path": str(tmp_path / "out.mp4"),
         }
@@ -397,7 +397,7 @@ def test_video_cost_estimate_is_not_zero():
             "api_family": "omni",
             "mode": "4k",
             "sound": "on",
-            "video_list": [{"video_url": "https://example.com/ref.mp4"}],
+            "video_list": [{"video_url": "https://example.com/ref.mp421__"}],
             "element_list": [1, 2],
             "multi_prompt": [{"prompt": "a"}, {"prompt": "b"}],
         }

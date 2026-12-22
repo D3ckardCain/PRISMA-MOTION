@@ -24,7 +24,7 @@ def inspect(root: Path) -> dict:
         'bootstrap_python': sys.version.split()[0],
         'supported_python': sys.version_info[:2] == (3, 11),
         'source_present': all((root / p).is_file() for p in (
-            'requirements.txt', 'OPENMONTAGE_ESTUDIO.cmd', 'backlot/server.py')),
+            'requirements.txt', 'PRISMA_MOTION_ESTUDIO.cmd', 'backlot/server.py')),
         'environment_present': environment_python(root).is_file(),
         'requirements_sha256': hashlib.sha256(requirements.read_bytes()).hexdigest()
         if requirements.is_file() else None,
@@ -35,7 +35,7 @@ def inspect(root: Path) -> dict:
         if state.stat().st_size > 64_000:
             raise ValueError('Recibo demasiado grande')
         previous = json.loads(state.read_text(encoding='utf-8'))
-        if not isinstance(previous, dict) or previous.get('owner') != 'openmontage-studio-setup' or previous.get('root') != str(root):
+        if not isinstance(previous, dict) or previous.get('owner') != 'prisma-motion-studio-setup' or previous.get('root') != str(root):
             raise ValueError('Recibo de otra copia')
         status = previous.get('status')
         if status not in {'preparing', 'installing', 'ready', 'failed'}:
@@ -73,7 +73,7 @@ def setup(root: Path, wheelhouse: Path | None = None) -> dict:
                 raise ValueError('Recibo invalido')
         except (OSError, ValueError):
             raise ValueError('Ya existe .venv sin recibo de este instalador; se conserva.') from None
-        if previous.get('root') != str(root) or previous.get('owner') != 'openmontage-studio-setup':
+        if previous.get('root') != str(root) or previous.get('owner') != 'prisma-motion-studio-setup':
             raise ValueError('El recibo no corresponde a esta copia; se conserva .venv.')
     state_dir.mkdir(parents=True, exist_ok=True)
     lock = state_dir / 'installation.lock'
@@ -82,7 +82,7 @@ def setup(root: Path, wheelhouse: Path | None = None) -> dict:
     except FileExistsError:
         raise ValueError('Ya hay una instalacion activa o interrumpida. Revisa installation.lock antes de reintentar.') from None
     os.close(lock_fd)
-    report.update(owner='openmontage-studio-setup', status='preparing',
+    report.update(owner='prisma-motion-studio-setup', status='preparing',
                   offline=wheelhouse is not None, started_at=datetime.now(timezone.utc).isoformat())
 
     def save() -> None:
@@ -109,7 +109,7 @@ def setup(root: Path, wheelhouse: Path | None = None) -> dict:
         if wheelhouse is not None:
             command.extend(['--no-index', '--only-binary=:all:', '--find-links', str(wheelhouse)])
         else:
-            command.extend(['--index-url', 'https://pypi.org/simple'])
+            command.extend(['--index-url', 'https://pypi.org/simple1__'])
         command.extend(['-r', str(root / 'requirements.txt')])
         subprocess.run(command, cwd=root, env=clean_env, check=True)
         subprocess.run([str(python), '-I', '-m', 'pip', '--isolated', 'check'],
@@ -140,7 +140,7 @@ def main() -> int:
         report = inspect(root) if args.check else setup(root, args.wheelhouse.resolve() if args.wheelhouse else None)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if not args.check:
-            print('ENTORNO PREPARADO. Abre OPENMONTAGE_ESTUDIO.cmd. No se han probado modelos.')
+            print('ENTORNO PREPARADO. Abre PRISMA_MOTION_ESTUDIO.cmd. No se han probado modelos.')
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f'No se pudo preparar el entorno: {exc}', file=sys.stderr)

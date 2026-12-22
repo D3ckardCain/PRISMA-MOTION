@@ -8,7 +8,7 @@ API flow: POST /v1/api/image/submit -> poll /v1/api/image/query ->
 download data[].url.
 
 Authentication uses a TokenHub API key obtained from the Tencent Cloud
-TokenHub console (https://console.cloud.tencent.com/tokenhub).
+TokenHub console (https://{_HOST}{_QUERY_PATH}12__).
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ class HunyuanImage(BaseTool):
     dependencies = ["env:TENCENT_TOKENHUB_API_KEY"]
     install_instructions = (
         "Set TENCENT_TOKENHUB_API_KEY to your Tencent Cloud TokenHub API key.\n"
-        "  Get it at https://console.cloud.tencent.com/tokenhub"
+        "  Get it at https://{_HOST}{_QUERY_PATH}13__"
     )
     agent_skills = ["visual-style"]
 
@@ -97,7 +97,7 @@ class HunyuanImage(BaseTool):
                 "items": {"type": "string"},
                 "maxItems": 3,
                 "description": (
-                    "Reference images per upstream Images.N param (max 3). "
+https://{_HOST}{_QUERY_PATH}1__
                     "Each entry is a publicly accessible URL or a local file path "
                     "(auto-encoded to base64 data URI). "
                     "Single image: 50-5000px per side, base64 < 6MB. "
@@ -108,7 +108,7 @@ class HunyuanImage(BaseTool):
                 "type": "string",
                 "default": "1024:1024",
                 "description": (
-                    'Image resolution as "W:H" (colon separator, per upstream '
+https://{_HOST}{_QUERY_PATH}2__
                     "Resolution param). W, H in [512, 2048], product (W*H) <= "
                     '1024x1024 pixels. Examples: "1024:1024", "768:1024", '
                     '"1024:576".'
@@ -128,7 +128,7 @@ class HunyuanImage(BaseTool):
                 "enum": [0, 1],
                 "default": 1,
                 "description": (
-                    "Prompt auto-rewrite toggle per upstream Revise param. "
+https://{_HOST}{_QUERY_PATH}3__
                     "1 = enabled (default, adds ~20s processing), 0 = disabled. "
                     "When disabled, caller should handle prompt rewriting."
                 ),
@@ -138,7 +138,7 @@ class HunyuanImage(BaseTool):
                 "enum": [0, 1],
                 "default": 1,
                 "description": (
-                    "Add 'AI-generated' watermark per upstream LogoAdd param. "
+https://{_HOST}{_QUERY_PATH}4__
                     "1 = add watermark (default), 0 = no watermark. "
                     "Values other than 0 or 1 are treated as 1."
                 ),
@@ -156,7 +156,7 @@ class HunyuanImage(BaseTool):
                     },
                 },
                 "description": (
-                    "Custom watermark settings per upstream LogoParam. "
+https://{_HOST}{_QUERY_PATH}5__
                     "Default: \"图片由 AI 生成\" at bottom-right. "
                     "Note: custom watermarks may not be supported by the engine "
                     "(error: InvalidParameterValue.LogoParamErr)."
@@ -233,7 +233,7 @@ class HunyuanImage(BaseTool):
         Tencent TokenHub credit-based pricing (1 credit = 1.2 RMB ≈ $0.167 USD):
         - hy-image-v3.0: ~0.5 credits/image → ~$0.08
 
-        Source: https://cloud.tencent.com.cn/document/product/1823/130054
+        Source: https://{_HOST}{_QUERY_PATH}14__
         """
         _CREDIT_TO_USD = 1.2 / 7.2  # 1 credit = 1.2 RMB, ~7.2 RMB/USD
         credits = 0.5
@@ -242,7 +242,7 @@ class HunyuanImage(BaseTool):
     def estimate_runtime(self, inputs: dict[str, Any]) -> float:
         """Estimate wall-clock time in seconds.
 
-        Per upstream docs, prompt rewrite (revise=1) adds ~20s. Including
+https://{_HOST}{_QUERY_PATH}6__
         queuing and download, 120s is a safe upper-bound.
         """
         return 120.0
@@ -336,7 +336,7 @@ class HunyuanImage(BaseTool):
     def _build_payload(self, inputs: dict[str, Any]) -> dict[str, Any]:
         """Build the request body for TokenHub image submit.
 
-        TokenHub async endpoints use snake_case versions of the upstream
+https://{_HOST}{_QUERY_PATH}7__
         SubmitTextToImageJob parameter names (e.g. Resolution -> resolution,
         Images -> images).
         """
@@ -344,7 +344,7 @@ class HunyuanImage(BaseTool):
             "prompt": inputs["prompt"],
         }
 
-        # Optional parameters (snake_case of upstream SubmitTextToImageJob params)
+https://{_HOST}{_QUERY_PATH}8__
         if inputs.get("resolution"):
             payload["resolution"] = inputs["resolution"]
         if inputs.get("seed") is not None:
@@ -363,7 +363,7 @@ class HunyuanImage(BaseTool):
             if logo_param:
                 payload["logo_param"] = logo_param
 
-        # Reference images — maps to upstream Images.N
+https://{_HOST}{_QUERY_PATH}9__
         # TokenHub accepts URLs or base64 data URIs in the images array
         image_refs = inputs.get("images")
         if image_refs:
@@ -380,14 +380,14 @@ class HunyuanImage(BaseTool):
         - A data URI (``data:...``) → passed through unchanged
         - A local file path → base64-encoded as a data URI
 
-        Per upstream docs: single image 50-5000px per side, base64 < 6MB.
+https://{_HOST}{_QUERY_PATH}10__
         Formats: jpg/jpeg/png/bmp/tiff/webp.
         """
         import base64
 
         resolved: list[str] = []
         for ref in refs:
-            if ref.startswith("data:") or ref.startswith("http://") or ref.startswith("https://"):
+            if ref.startswith("data:") or ref.startswith("https://{_HOST}{_QUERY_PATH}15__") or ref.startswith("https://{_HOST}{_QUERY_PATH}16__"):
                 resolved.append(ref)
                 continue
 
@@ -396,7 +396,7 @@ class HunyuanImage(BaseTool):
                 raise FileNotFoundError(f"Reference image not found: {ref}")
 
             raw = image_path.read_bytes()
-            max_raw = 6 * 1024 * 1024  # 6MB per upstream limit
+https://{_HOST}{_QUERY_PATH}11__
             if len(raw) > max_raw:
                 raise ValueError(
                     f"Image too large ({len(raw)} bytes). Max ~6MB raw."
@@ -444,7 +444,7 @@ class HunyuanImage(BaseTool):
             "model": model,
             **payload,
         }
-        url = f"https://{_HOST}{_SUBMIT_PATH}"
+        url = f"https://{_HOST}{_QUERY_PATH}17__"
         resp = requests.post(
             url,
             json=body,
@@ -479,7 +479,7 @@ class HunyuanImage(BaseTool):
         """
         import requests
 
-        url = f"https://{_HOST}{_QUERY_PATH}"
+        url = f"https://{_HOST}{_QUERY_PATH}18__"
 
         deadline = time.time() + timeout_seconds
         while time.time() < deadline:

@@ -128,7 +128,7 @@ class TestStatus:
     def test_available_with_key_and_endpoint(self, monkeypatch):
         monkeypatch.setenv("AZURE_SPEECH_KEY", "fake-key")
         monkeypatch.delenv("AZURE_SPEECH_REGION", raising=False)
-        monkeypatch.setenv("AZURE_SPEECH_ENDPOINT", "https://custom.example.com")
+        monkeypatch.setenv("AZURE_SPEECH_ENDPOINT", "https://custom.example.com1__")
         assert AzureSpeechToText().get_status() == ToolStatus.AVAILABLE
 
     def test_key_alone_is_not_enough(self, monkeypatch):

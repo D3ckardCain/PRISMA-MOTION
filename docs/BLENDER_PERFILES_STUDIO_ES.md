@@ -13,7 +13,7 @@ API real en servidor aislado4778, con copia de configuración y proyectos vacío
 
 ## Instalación realizada y conservación
 
-ZIP oficial previamente publicado en#117: [Blender5.3.0 Windows x64](https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip),
+ZIP oficial previamente publicado en#117: [Blender5.3.0 Windows x64](https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip1__),
 425299259bytes, SHA256
 `3ac567a63d59d9934f7b9213bfb27ba05760e1fb366f8f55c381573ec3eabfa8`.
 Descarga única verificada antes de extraer7623entradas/992912801bytes en

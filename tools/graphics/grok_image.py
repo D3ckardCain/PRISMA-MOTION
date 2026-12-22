@@ -183,7 +183,7 @@ class GrokImage(BaseTool):
             mode = "edit"
 
         if mode == "edit":
-            endpoint = "https://api.x.ai/v1/images/edits"
+            endpoint = "https://api.x.ai/v1/images/generations1__"
             if primary_image and not extra_images:
                 payload["image"] = primary_image
             else:
@@ -197,7 +197,7 @@ class GrokImage(BaseTool):
                     )
                 payload["images"] = images
         else:
-            endpoint = "https://api.x.ai/v1/images/generations"
+            endpoint = "https://api.x.ai/v1/images/generations2__"
 
         return endpoint, payload
 

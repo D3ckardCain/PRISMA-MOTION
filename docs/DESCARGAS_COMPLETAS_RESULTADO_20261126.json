@@ -37174,7 +37174,7 @@
         "git_blob": "dedd49b87a9dd85b38fead29639b50374d1cb23c",
         "bytes": 34675325000
       },
-      "url": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/resolve/4438caabbfdd7437bbb0283d86cb200d1b7223ba/high_noise_model/diffusion_pytorch_model.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json1__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37196,7 +37196,7 @@
         "git_blob": "f27d47283c940ef04d99ce66308452498bfea0a6",
         "bytes": 10718471704
       },
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_multi/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json2__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37218,7 +37218,7 @@
         "git_blob": "abc666510fe7b3003eadd66c96754b14a693e2d4",
         "bytes": 10718471704
       },
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json3__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37240,7 +37240,7 @@
         "git_blob": "a710b6b9b700464530eb99069ae5acef159d8dfd",
         "bytes": 10707244312
       },
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json4__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37262,7 +37262,7 @@
         "git_blob": "5eddbc564b6e340e1d22efe03c67cc23e69afad5",
         "bytes": 10640118144
       },
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json5__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37284,7 +37284,7 @@
         "git_blob": "04bf1ff2ed4125ba26a935cf1df55cda3970677e",
         "bytes": 10707244640
       },
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json6__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37306,7 +37306,7 @@
         "git_blob": "aa0c8419ae9a0013a373bbfbafd91b6cfdecf930",
         "bytes": 10665318256
       },
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json7__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37328,7 +37328,7 @@
         "git_blob": "788662472ba114f93ca0752ddaff71413f40921b",
         "bytes": 10048417104
       },
-      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar/resolve/e25e0323d9956e1b03f033828314e7a9214d8fcb/avatar_single/diffusion_pytorch_model-00006-of-00006.safetensors",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json8__",
       "correct_variant_elsewhere": [],
       "download_started": false
     },
@@ -37350,7 +37350,7 @@
         "git_blob": "09d2c7682f035305a65c1a0d040dbec884fc532b",
         "bytes": 27480
       },
-      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json",
+      "url": "https://huggingface.co/GAIR/daVinci-MagiHuman/resolve/7fe95e50c11bd92bdadf94cd51dbec18427f8e0c/base/model.safetensors.index.json9__",
       "correct_variant_elsewhere": [],
       "download_started": false
     }

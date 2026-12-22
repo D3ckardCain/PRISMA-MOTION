@@ -1,4 +1,4 @@
-# OpenMontage - Global Configuration
+# Prisma Motion - Global Configuration
 
 llm:
   provider: ollama            # anthropic | openai | gemini | openrouter | ollama | mistral | minimax

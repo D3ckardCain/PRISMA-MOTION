@@ -18,7 +18,7 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from lib.config_model import OpenMontageConfig
+from lib.config_model import PrismaMotionConfig
 from lib.checkpoint import (
     CheckpointValidationError,
     STAGES,
@@ -60,9 +60,9 @@ def sample_artifact(name: str) -> dict:
                 "underserved_gaps": ["misconceptions about topic"],
             },
             "data_points": [
-                {"claim": "73% of users prefer X", "source_url": "https://example.com/study", "credibility": "primary_source"},
-                {"claim": "Market grew 40% in 2025", "source_url": "https://example.com/report", "credibility": "secondary_source"},
-                {"claim": "Most experts agree on Y", "source_url": "https://example.com/survey", "credibility": "primary_source"},
+                {"claim": "73% of users prefer X", "source_url": "https://example.com/watch?v=abc123def451__", "credibility": "primary_source"},
+                {"claim": "Market grew 40% in 2025", "source_url": "https://example.com/watch?v=abc123def452__", "credibility": "secondary_source"},
+                {"claim": "Most experts agree on Y", "source_url": "https://example.com/watch?v=abc123def453__", "credibility": "primary_source"},
             ],
             "audience_insights": {
                 "common_questions": ["What is X?", "How does X work?", "Why is X important?"],
@@ -75,11 +75,11 @@ def sample_artifact(name: str) -> dict:
                 {"name": "Why X Matters Now", "hook": "X just changed everything.", "type": "trending", "why_now": "Recent announcement", "grounded_in": ["trending_1"]},
             ],
             "sources": [
-                {"url": "https://example.com/study", "title": "Study on X", "used_for": "data_points"},
-                {"url": "https://example.com/report", "title": "Market Report", "used_for": "data_points"},
-                {"url": "https://example.com/survey", "title": "Expert Survey", "used_for": "data_points"},
-                {"url": "https://example.com/reddit", "title": "Reddit Discussion", "used_for": "audience_insights"},
-                {"url": "https://example.com/blog", "title": "Tech Blog", "used_for": "landscape"},
+                {"url": "https://example.com/watch?v=abc123def454__", "title": "Study on X", "used_for": "data_points"},
+                {"url": "https://example.com/watch?v=abc123def455__", "title": "Market Report", "used_for": "data_points"},
+                {"url": "https://example.com/watch?v=abc123def456__", "title": "Expert Survey", "used_for": "data_points"},
+                {"url": "https://example.com/watch?v=abc123def457__", "title": "Reddit Discussion", "used_for": "audience_insights"},
+                {"url": "https://example.com/watch?v=abc123def458__", "title": "Tech Blog", "used_for": "landscape"},
             ],
         }
     if name == "proposal_packet":
@@ -209,7 +209,7 @@ def sample_artifact(name: str) -> dict:
             "version": "1.0",
             "source": {
                 "type": "youtube",
-                "url": "https://example.com/watch?v=abc123def45",
+                "url": "https://example.com/watch?v=abc123def459__",
                 "title": "Reference Video",
                 "duration_seconds": 60,
             },
@@ -254,13 +254,13 @@ def sample_artifact(name: str) -> dict:
 
 class TestConfig:
     def test_load_defaults(self):
-        config = OpenMontageConfig()
+        config = PrismaMotionConfig()
         assert config.llm.provider == "ollama"
         assert config.budget.mode.value == "cap"
         assert config.checkpoint.policy.value == "guided"
 
     def test_load_from_yaml(self):
-        config = OpenMontageConfig.load()
+        config = PrismaMotionConfig.load()
         assert config.budget.total_usd == 0.0
 
 

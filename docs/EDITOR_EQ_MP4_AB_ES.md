@@ -10,7 +10,7 @@ RMS global bypass/procesado: −13,6994/−13,7224 dBFS; en la ventana afectada:
 
 ## Una única escucha humana pendiente
 
-Abrir `C:\OPENMONTAGE-IA\projects\qa174-eq-ab-review\escucha-ab.html`. Alternar A/B en el primer impacto (1,000–1,527 s), manteniendo el mismo volumen. Indicar preferencia A/B y si se oye distorsión o bombeo. A es bypass; B lleva la cadena activa. La página conserva el instante al cambiar. Se comprobó en navegador duración 4 s, cambio en 1,125 s y ausencia de errores; esto no acredita escucha humana. Los MP4 de revisión son enlaces duros locales, sin copias físicas adicionales.
+Abrir `C:\PRISMA_MOTION\projects\qa174-eq-ab-review\escucha-ab.html`. Alternar A/B en el primer impacto (1,000–1,527 s), manteniendo el mismo volumen. Indicar preferencia A/B y si se oye distorsión o bombeo. A es bypass; B lleva la cadena activa. La página conserva el instante al cambiar. Se comprobó en navegador duración 4 s, cambio en 1,125 s y ausencia de errores; esto no acredita escucha humana. Los MP4 de revisión son enlaces duros locales, sin copias físicas adicionales.
 
 ## Activación principal pendiente
 

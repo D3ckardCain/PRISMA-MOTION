@@ -108,7 +108,7 @@ const AnimatedBackground: React.FC<{ theme: ThemeConfig }> = ({ theme }) => {
     linear-gradient(${angle1}deg, ${bg} 0%, ${shiftColor(bg, light ? -0.05 : 0.05)} 40%, ${surface} 70%, ${bg} 100%)
   `;
 
-  // Floating orbs — derived from theme chart colors with low opacity
+  // Floating orbs — derived from theme chart colors with low opacity1__
   const orbColors = theme.chartColors.slice(0, 5);
   const orbOpacity = light ? 0.06 : 0.08;
   const orbs = [

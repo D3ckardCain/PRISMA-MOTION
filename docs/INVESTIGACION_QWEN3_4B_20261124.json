@@ -25,7 +25,7 @@
       "files_seen": 1645
     },
     {
-      "root": "C:/OPENMONTAGE-IA",
+      "root": "C:/PRISMA_MOTION",
       "status": "scanned",
       "files_seen": 15866
     },
@@ -65,7 +65,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders1__"
     },
     {
       "revision": "533c4cbc3d3b89af1743d9466c434e89810391c0",
@@ -74,7 +74,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/533c4cbc3d3b89af1743d9466c434e89810391c0/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders2__"
     },
     {
       "revision": "fd2f934b35eafc5948a8983abc2919289945f8eb",
@@ -83,7 +83,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/fd2f934b35eafc5948a8983abc2919289945f8eb/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders3__"
     },
     {
       "revision": "87cfba3d4b98662fb80f23921bb37bf887c97c58",
@@ -92,7 +92,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/87cfba3d4b98662fb80f23921bb37bf887c97c58/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders4__"
     },
     {
       "revision": "5f526678002e43af5551dadb73ce2e8c91b43afe",
@@ -101,7 +101,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/5f526678002e43af5551dadb73ce2e8c91b43afe/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders5__"
     },
     {
       "revision": "656f889dc12f7abffea742283cad772d4b009371",
@@ -110,7 +110,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/656f889dc12f7abffea742283cad772d4b009371/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders6__"
     },
     {
       "revision": "c6ffb44d9b43b6a635fded0c5723173c4bcca257",
@@ -119,7 +119,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/c6ffb44d9b43b6a635fded0c5723173c4bcca257/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders7__"
     },
     {
       "revision": "a9e4ca87c16db4c4e1a16406a9ddb300ab0ae246",
@@ -128,7 +128,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/a9e4ca87c16db4c4e1a16406a9ddb300ab0ae246/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders8__"
     },
     {
       "revision": "7702295aa65bf7c2aba9200a515f98e991f0097a",
@@ -137,7 +137,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/7702295aa65bf7c2aba9200a515f98e991f0097a/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders9__"
     },
     {
       "revision": "adabe6c3c8bdcc9cb1f27b25729b70924961c223",
@@ -146,7 +146,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/adabe6c3c8bdcc9cb1f27b25729b70924961c223/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders10__"
     },
     {
       "revision": "51aa745306591355469fcbdfce597a499af8ad32",
@@ -155,7 +155,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/51aa745306591355469fcbdfce597a499af8ad32/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders11__"
     },
     {
       "revision": "8556e4d870cda7c53c7942b190bfeea5be9bd411",
@@ -164,7 +164,7 @@
       "file_present": true,
       "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
       "size_bytes": 8044982048,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/8556e4d870cda7c53c7942b190bfeea5be9bd411/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders12__"
     },
     {
       "revision": "1f52fa6a526ff84b01520be049b63f7835fe059f",
@@ -173,11 +173,11 @@
       "file_present": false,
       "sha256": null,
       "size_bytes": null,
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/1f52fa6a526ff84b01520be049b63f7835fe059f/split_files/text_encoders"
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders13__"
     },
     {
       "revision": "fc03b5e88e6066b752f5ff1d584d723d174502e1",
-      "source": "https://huggingface.co/api/models/Comfy-Org/flux2-klein-4B/tree/fc03b5e88e6066b752f5ff1d584d723d174502e1/split_files/text_encoders",
+      "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders14__",
       "status": "path_not_present",
       "http_status": 404
     }
@@ -185,7 +185,7 @@
   "history_returned_commits": 14,
   "official_match_for_historical_local": false,
   "download_preparation": {
-    "url": "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors",
+    "url": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders15__",
     "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
     "size_bytes": 8044982048,
     "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
@@ -207,7 +207,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders16__"
         },
         {
           "revision": "08d04455279082882deaabc8d0d09fc914c071e1",
@@ -216,7 +216,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/08d04455279082882deaabc8d0d09fc914c071e1/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders17__"
         },
         {
           "revision": "c1ae8140c9101bdc569d24510b32615c24827b7f",
@@ -225,7 +225,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/c1ae8140c9101bdc569d24510b32615c24827b7f/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders18__"
         },
         {
           "revision": "d24c4cf2a0cd98a42f23467e27e3d76ee9438b8e",
@@ -234,7 +234,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/d24c4cf2a0cd98a42f23467e27e3d76ee9438b8e/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders19__"
         },
         {
           "revision": "2f862278568d3f0a83167a16e5f11094da6dee72",
@@ -243,7 +243,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/2f862278568d3f0a83167a16e5f11094da6dee72/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders20__"
         },
         {
           "revision": "46a5866e80396fb4f5577a6a8a366013a4fd4096",
@@ -252,7 +252,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/46a5866e80396fb4f5577a6a8a366013a4fd4096/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders21__"
         },
         {
           "revision": "0382f08714102ee87ca4d28f6d87a03d4242671b",
@@ -261,7 +261,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/0382f08714102ee87ca4d28f6d87a03d4242671b/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders22__"
         },
         {
           "revision": "fbd9544aa497fbc5cdfe05999e932d2522106601",
@@ -270,7 +270,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/fbd9544aa497fbc5cdfe05999e932d2522106601/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders23__"
         },
         {
           "revision": "4f1e20c3aeca13aae20e46ff5fee8e37cd1278fc",
@@ -279,7 +279,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/4f1e20c3aeca13aae20e46ff5fee8e37cd1278fc/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders24__"
         },
         {
           "revision": "835382f6b7b1b0df2f3a76845a858f6ae37e559a",
@@ -288,7 +288,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/835382f6b7b1b0df2f3a76845a858f6ae37e559a/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders25__"
         },
         {
           "revision": "93fae7d7f6189cc408fdd7cec36c91447b8506a2",
@@ -297,7 +297,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/93fae7d7f6189cc408fdd7cec36c91447b8506a2/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders26__"
         },
         {
           "revision": "d9885880b38188695c94f656eee9f76b3ea805f3",
@@ -306,7 +306,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/d9885880b38188695c94f656eee9f76b3ea805f3/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders27__"
         },
         {
           "revision": "429cce00bd1829a3dfd6c57c3204772542876215",
@@ -315,23 +315,23 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/429cce00bd1829a3dfd6c57c3204772542876215/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders28__"
         },
         {
           "revision": "4895ae2dfb1431b12904ae792c7ec0a1770b6f55",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/4895ae2dfb1431b12904ae792c7ec0a1770b6f55/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders29__",
           "status": "path_not_present",
           "http_status": 404
         },
         {
           "revision": "d6d4e74bc9c2c29b2e36c840e7fdd47d2e688ad8",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/d6d4e74bc9c2c29b2e36c840e7fdd47d2e688ad8/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders30__",
           "status": "path_not_present",
           "http_status": 404
         },
         {
           "revision": "4e900e57276f2776b07c34b2149c04471063ca22",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image_turbo/tree/4e900e57276f2776b07c34b2149c04471063ca22/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders31__",
           "status": "path_not_present",
           "http_status": 404
         }
@@ -350,7 +350,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/94d47a468ec820d29a5dc09d4642539d76d49542/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders32__"
         },
         {
           "revision": "f2278092b6599e2907bb04cf70789d3fa114ddee",
@@ -359,7 +359,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/f2278092b6599e2907bb04cf70789d3fa114ddee/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders33__"
         },
         {
           "revision": "284fc80470e15ba3b71c87d3f9c0ed3ff9a97367",
@@ -368,7 +368,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/284fc80470e15ba3b71c87d3f9c0ed3ff9a97367/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders34__"
         },
         {
           "revision": "472f253f63a4eacb7fbdb095ab8d482e53672321",
@@ -377,7 +377,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/472f253f63a4eacb7fbdb095ab8d482e53672321/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders35__"
         },
         {
           "revision": "eaf9ea44e47ed9778f02d8c92efdc398b6cccea3",
@@ -386,7 +386,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/eaf9ea44e47ed9778f02d8c92efdc398b6cccea3/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders36__"
         },
         {
           "revision": "cde3bc1844713cf31e8005f85163fda3fc11cf9b",
@@ -395,7 +395,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/cde3bc1844713cf31e8005f85163fda3fc11cf9b/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders37__"
         },
         {
           "revision": "793c2712165203d1ddf07e550a66fc3562c2fbb8",
@@ -404,7 +404,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/793c2712165203d1ddf07e550a66fc3562c2fbb8/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders38__"
         },
         {
           "revision": "938ac53c1457b852fc3361bb47f176b2a2f3341b",
@@ -413,7 +413,7 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/938ac53c1457b852fc3361bb47f176b2a2f3341b/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders39__"
         },
         {
           "revision": "b07c988369999bc63e43df37a7928c5b1ef326e3",
@@ -422,35 +422,35 @@
           "file_present": true,
           "size_bytes": 8044982048,
           "sha256": "6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b07c988369999bc63e43df37a7928c5b1ef326e3/split_files/text_encoders"
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders40__"
         },
         {
           "revision": "b4924d676513e728754668e1813533deabb0c44a",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b4924d676513e728754668e1813533deabb0c44a/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders41__",
           "status": "path_not_present",
           "http_status": 404
         },
         {
           "revision": "b022299fd3c717c0d49e1ffa0cbb26cc82fadf5c",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b022299fd3c717c0d49e1ffa0cbb26cc82fadf5c/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders42__",
           "status": "path_not_present",
           "http_status": 404
         },
         {
           "revision": "5211935d4120bfb5d10fd34bea55e5a495b462ee",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/5211935d4120bfb5d10fd34bea55e5a495b462ee/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders43__",
           "status": "path_not_present",
           "http_status": 404
         },
         {
           "revision": "c4ee66579e9d8bccb42e081f0858732ff4fc0af8",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/c4ee66579e9d8bccb42e081f0858732ff4fc0af8/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders44__",
           "status": "path_not_present",
           "http_status": 404
         },
         {
           "revision": "b8c638cc60a53ae59ee4b207c2347e62fc81cb63",
-          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders",
+          "source": "https://huggingface.co/api/models/Comfy-Org/z_image/tree/b8c638cc60a53ae59ee4b207c2347e62fc81cb63/split_files/text_encoders45__",
           "status": "path_not_present",
           "http_status": 404
         }

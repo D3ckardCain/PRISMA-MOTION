@@ -94,7 +94,7 @@ proceso de diagnóstico: no se añaden al servidor de Studio normal.
 
 ```powershell
 $env:QA_CONSOLE_SIGINT = '1'
-.venv\Scripts\python.exe -B scripts/validate_studio_transport.py probe C:\OPENMONTAGE-IA\.runtime\qa\http-caso-nuevo
+.venv\Scripts\python.exe -B scripts/validate_studio_transport.py probe C:\PRISMA_MOTION\.runtime\qa\http-caso-nuevo
 $probeExitCode = $LASTEXITCODE
 Remove-Item Env:QA_CONSOLE_SIGINT
 exit $probeExitCode
@@ -131,8 +131,8 @@ dependencias o configuración sin identificar la causa. Una recepción parcial
 no demuestra pérdida/corrupción del proyecto guardado.
 
 Fuentes primarias de interpretación:
-[Uvicorn: bucles](https://github.com/Kludex/uvicorn/blob/main/docs/concepts/event-loop.md),
-[Uvicorn: cierre](https://github.com/Kludex/uvicorn/blob/main/docs/server-behavior.md),
-[Microsoft AttachConsole](https://learn.microsoft.com/en-us/windows/console/attachconsole).
+[Uvicorn: bucles](https://learn.microsoft.com/en-us/windows/console/attachconsole1__),
+[Uvicorn: cierre](https://learn.microsoft.com/en-us/windows/console/attachconsole2__),
+[Microsoft AttachConsole](https://learn.microsoft.com/en-us/windows/console/attachconsole3__).
 El código instalado y las pruebas anteriores fijan las versiones y el
 comportamiento realmente observado; la documentación web no sustituye esa prueba.

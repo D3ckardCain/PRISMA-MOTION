@@ -9,9 +9,9 @@ from lib.sports_sources import FOOTBALL_STANDARD_METRICS
 from tools.football.official_premier import NoRedirect
 from tools.football.uefa_names import normalized
 
-LICENSE = 'https://github.com/hudl/open-data/blob/master/LICENSE.pdf'
+LICENSE = 'https://github.com/statsbomb/open-data#terms--conditions1__'
 RESEARCH_METRICS = ('matches_played', 'goals', 'shots')
-BASE = 'https://raw.githubusercontent.com/statsbomb/open-data/master/data/'
+BASE = 'https://github.com/statsbomb/open-data#terms--conditions2__'
 CALENDAR = BASE + 'matches/43/106.json'
 ROUNDS = {
     'group': ('Group Stage', 48), 'round_of_16': ('Round of 16', 8),
@@ -117,7 +117,7 @@ def compare(round, players, read=fetch):
         return {'source': 'StatsBomb', 'type': 'round_player_research', 'scope': scope,
                 'records': records, 'unresolved': unresolved, 'queries': queries,
                 'coverage': 'Partidos, goles y tiros. Incluye prórroga y excluye la tanda de penaltis.',
-                'attribution_url': 'https://github.com/statsbomb/open-data#terms--conditions',
+                'attribution_url': 'https://github.com/statsbomb/open-data#terms--conditions3__',
                 'license_url': LICENSE, 'commercial_use_allowed': False,
                 'export_available': False, 'standard_metrics': list(FOOTBALL_STANDARD_METRICS),
                 'review_metrics': list(RESEARCH_METRICS) if len(records) == 2 else []}

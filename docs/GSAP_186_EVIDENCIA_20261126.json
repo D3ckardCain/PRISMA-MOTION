@@ -32,10 +32,10 @@
     "exact_png_match": true,
     "blocked": [],
     "requests": [
-      "http://127.0.0.1:4780/",
-      "http://127.0.0.1:4780/assets/gsap.min.js",
-      "http://127.0.0.1:4780/",
-      "http://127.0.0.1:4780/assets/gsap.min.js"
+      "http://127.0.0.1:4780/assets/gsap.min.js1__",
+      "http://127.0.0.1:4780/assets/gsap.min.js2__",
+      "http://127.0.0.1:4780/assets/gsap.min.js3__",
+      "http://127.0.0.1:4780/assets/gsap.min.js4__"
     ],
     "errors": []
   },

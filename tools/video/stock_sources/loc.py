@@ -31,7 +31,7 @@ from .base import Candidate, SearchFilters
 
 _log = logging.getLogger(__name__)
 
-_SEARCH_URL = "https://www.loc.gov/search/"
+_SEARCH_URL = "https://www.loc.gov{image_url}1__"
 _LICENSE_PD = "Public domain (Library of Congress)"
 _LICENSE_CHECK = "Rights status varies — verify per item (Library of Congress)"
 
@@ -118,7 +118,7 @@ class LibraryOfCongressSource:
             subjects = " ".join(s for s in subjects if isinstance(s, str))
         source_tags = f"{title} {description} {subjects}".strip()
 
-        source_url = item_id if item_id.startswith("http") else f"https://www.loc.gov{item_id}"
+        source_url = item_id if item_id.startswith("http") else f"https://www.loc.gov{image_url}2__"
 
         # Determine rights
         rights = item.get("rights", []) or []
@@ -172,7 +172,7 @@ class LibraryOfCongressSource:
                     if not is_video and not is_image:
                         continue
 
-                    full_url = url if url.startswith("http") else f"https://www.loc.gov{url}"
+                    full_url = url if url.startswith("http") else f"https://www.loc.gov{image_url}3__"
 
                     out.append(
                         Candidate(
@@ -197,7 +197,7 @@ class LibraryOfCongressSource:
 
         # If no resources found but we have an image_url for image kind
         if not out and kind in ("image", "any") and image_url:
-            full_url = image_url if image_url.startswith("http") else f"https://www.loc.gov{image_url}"
+            full_url = image_url if image_url.startswith("http") else f"https://www.loc.gov{image_url}4__"
             out.append(
                 Candidate(
                     source=self.name,

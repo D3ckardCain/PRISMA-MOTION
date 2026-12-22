@@ -1,7 +1,7 @@
 # Mocap provenance & licensing
 
 All bundled clips derive from the **CMU Graphics Lab Motion Capture Database**
-(http://mocap.cs.cmu.edu), which is **free for all uses, research and commercial**.
+(http://mocap.cs.cmu.edu1__), which is **free for all uses, research and commercial**.
 BVH files are fetched from the `una-dinosauria/cmu-mocap` mirror; `clips.js` /
 `clips/*.json` are 2D derivations produced by `bvh2clip.mjs`. Per-clip source trial
 IDs live in `catalog.json` (e.g. `wave` = CMU 141_16, `shuffle` = CMU 77_29).

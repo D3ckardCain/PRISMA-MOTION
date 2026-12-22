@@ -1,4 +1,4 @@
-# Análisis de referencias dentro de OPENMONTAGE-IA
+# Análisis de referencias dentro de PRISMA_MOTION
 
 El análisis se ejecuta en el ordenador donde corre el Estudio. No necesita
 ChatGPT, una suscripción, claves API ni servicios de pago. El agente recibe los

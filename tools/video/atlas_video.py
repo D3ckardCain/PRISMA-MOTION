@@ -29,7 +29,7 @@ _OPERATIONS = ("text_to_video", "image_to_video", "reference_to_video", "video_e
 
 def _is_remote(entry: str) -> bool:
     lowered = str(entry).strip().lower()
-    return lowered.startswith(("http://", "https://", "data:", "asset://"))
+    return lowered.startswith(("https://1__", "https://2__", "data:", "asset://"))
 
 
 def _media_type(entry: str) -> str:

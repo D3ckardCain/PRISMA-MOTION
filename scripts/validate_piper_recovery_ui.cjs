@@ -27,7 +27,7 @@ const assert=require('assert/strict');
     });
     const source=fs.readFileSync('backlot/ui/editor-piper-ui.js','utf8').replace('export function initializePiperUI','window.initializePiperUI=function');
     async function initialize(){
-      await page.goto('http://127.0.0.1:4779/test');await page.addScriptTag({content:source});
+      await page.goto('http://127.0.0.1:4779/test1__');await page.addScriptTag({content:source});
       await page.evaluate(()=>window.initializePiperUI({host:document.querySelector('main'),getProject:()=> 'qa',getRevision:()=>0,reopen:async()=>{}}));
       await page.locator('summary').click();await page.locator('[data-load]').click();
       await page.waitForFunction(()=>document.querySelector('[data-speaker]').options.length===109);

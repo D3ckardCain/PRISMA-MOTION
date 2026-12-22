@@ -57,8 +57,8 @@ class ComfyUIImage(BaseTool):
     setup_offer = COMFYUI_SETUP_OFFER
     install_instructions = (
         "Start a ComfyUI server and set COMFYUI_SERVER_URL "
-        "(default http://localhost:8188).\n"
-        "See https://github.com/comfyanonymous/ComfyUI for setup.\n"
+        "(default https://github.com/comfyanonymous/ComfyUI1__).\n"
+        "See https://github.com/comfyanonymous/ComfyUI2__ for setup.\n"
         "Running a separate ComfyUI instance for images? Set COMFYUI_IMAGE_SERVER_URL "
         "instead -- it takes priority over COMFYUI_SERVER_URL for this tool only."
     )
@@ -163,7 +163,7 @@ class ComfyUIImage(BaseTool):
             return ToolResult(
                 success=False,
                 error=(
-                    "Custom ComfyUI workflows require output_node so OpenMontage "
+                    "Custom ComfyUI workflows require output_node so Prisma Motion "
                     "knows which ComfyUI node to download artifacts from."
                 ),
             )

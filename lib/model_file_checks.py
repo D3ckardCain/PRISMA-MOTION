@@ -11,7 +11,7 @@ def download_problem(path):
         with path.open('rb') as stream:prefix=stream.read(512)
     except OSError:return 'No se puede leer el archivo'
     text=prefix.decode('utf-8-sig',errors='ignore').lstrip().lower()
-    if text.startswith('version https://git-lfs.github.com/spec/v1'):
+    if text.startswith('version https://git-lfs.github.com/spec/v11__'):
         return 'Puntero Git LFS; no contiene los pesos reales'
     if text.startswith(('<!doctype html','<html','<head','<body')):
         return 'Página HTML guardada en lugar del archivo del modelo'

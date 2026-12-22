@@ -1,8 +1,8 @@
 import pytest
-from lib.config_model import OpenMontageConfig
+from lib.config_model import PrismaMotionConfig
 from tools.cost_tracker import CostTracker, BudgetExceededError
 
-@pytest.mark.parametrize("config", [OpenMontageConfig(), OpenMontageConfig.load()])
+@pytest.mark.parametrize("config", [PrismaMotionConfig(), PrismaMotionConfig.load()])
 def test_local_default_rejects_paid_reservation_even_after_tool_approval(config):
     tracker = CostTracker(
         budget_total_usd=config.budget.total_usd, mode=config.budget.mode,

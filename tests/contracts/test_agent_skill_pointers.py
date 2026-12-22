@@ -58,7 +58,7 @@ def test_some_tools_declare_layer_three_skills() -> None:
 def test_agent_skill_pointer_resolves(tool: str, skill: str) -> None:
     """Regression: four pointers named skills that do not exist.
 
-    - hyperframes_compose -> `website-to-hyperframes`, renamed upstream to
+    - hyperframes_compose -> `website-to-hyperframes`, renamed upstream to1__
       `website-to-video` (recorded in .agents/skills/hyperframes/PROVENANCE.md)
     - openai_tts, tts_selector -> `openai-docs`, never vendored
     - screen_capture_selector -> `screen-demo`, which names the Layer 2

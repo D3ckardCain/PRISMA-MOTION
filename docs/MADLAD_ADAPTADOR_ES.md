@@ -6,7 +6,7 @@ Entradas: `text`, `language` (código exacto del token de destino del tokenizer)
 
 Se usa `local_files_only=True` y `use_safetensors=True`; GGUF no es compatible con este motor. Requiere torch, transformers y sentencepiece. La comprobación de archivos muestra ausencias sin proponer descargar de nuevo todo el modelo.
 
-Fuente de implementación: https://huggingface.co/google/madlad400-3b-mt , revisión fa184c675da0b5c9e1c8694fccd4e12e2d422094. La ficha documenta T5 y el prefijo de idioma. Los tamaños exactos y hashes no se han recogido en este catálogo y se marcan desconocidos; no se puede declarar coincidencia por tamaño con los inventarios.
+Fuente de implementación: https://huggingface.co/google/madlad400-3b-mt1__ , revisión fa184c675da0b5c9e1c8694fccd4e12e2d422094. La ficha documenta T5 y el prefijo de idioma. Los tamaños exactos y hashes no se han recogido en este catálogo y se marcan desconocidos; no se puede declarar coincidencia por tamaño con los inventarios.
 
 La preparación aumenta el catálogo a 47 familias (32 motores nativos). Las pruebas usan objetos simulados: falta probar los pesos reales y evaluar traducción por idioma.
 

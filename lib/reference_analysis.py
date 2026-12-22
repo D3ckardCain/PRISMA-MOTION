@@ -55,7 +55,7 @@ def executable(name):
 
 def portable_roots():
     roots=[studio.REPO_ROOT,*map(Path,studio.settings().get('resource_roots',[]))]
-    if os.name=='nt':roots.extend([Path('C:/OPENMONTAGE-IA'),Path('C:/OPENMONTAJE-IA'),Path('D:/OPENMONTAGE-IA'),Path('D:/OPENMONTAJE-IA'),Path('I:/PESOS/OPENMONTAGE-IA'),Path('I:/PESOS/OPENMONTAJE-IA')])
+    if os.name=='nt':roots.extend([Path('C:/PRISMA_MOTION'),Path('C:/OPENMONTAJE-IA'),Path('D:/PRISMA_MOTION'),Path('D:/OPENMONTAJE-IA'),Path('I:/PESOS/PRISMA_MOTION'),Path('I:/PESOS/OPENMONTAJE-IA')])
     return roots
 
 
@@ -84,7 +84,7 @@ def youtube_url(value):
         if parsed.path=='/watch':identifier=parse_qs(parsed.query).get('v',[''])[0]
         elif parsed.path.startswith('/shorts/'):identifier=parsed.path.split('/')[2]
     if not identifier or not re.fullmatch(r'[A-Za-z0-9_-]{11}',identifier):raise ValueError('Se requiere el enlace de un video, no una lista ni un canal')
-    return 'https://www.youtube.com/watch?v='+identifier
+    return 'https://www.youtube.com/watch?v=1__'+identifier
 
 
 def download_reference(project_id,url,output):

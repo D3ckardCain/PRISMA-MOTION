@@ -8,7 +8,7 @@ from tools.base_tool import BaseTool, ResourceProfile, ToolResult, ToolRuntime, 
 from tools.football.uefa import DOM
 from tools.football.uefa_names import normalized
 
-BASE = 'https://classificacaogeral.com.br/en/jogadores'
+BASE = 'https://classificacaogeral.com.br/en/jogadores1__'
 COMPETITIONS = {
     'brasil': ('brasileirao', 'Brasileirão Série A 2025', 2025),
     'laliga': ('la-liga', 'La Liga 2025/26', '2025-2026'),

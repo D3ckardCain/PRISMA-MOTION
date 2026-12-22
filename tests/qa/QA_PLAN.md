@@ -7,9 +7,9 @@ Run every tool with real API keys, inspect outputs (see images, listen to audio,
 ## Test Scripts (all ready to run)
 
 These are manual scripts with work at module scope. Automatic pytest collection
-skips scripts 01–08 unless `OPENMONTAGE_MANUAL_QA=1` is set. Running each script
+skips scripts 01–08 unless `PRISMA_MOTION_MANUAL_QA=1` is set. Running each script
 directly with Python remains supported. Opting into manual QA does not authorize
-paid providers or replace `OPENMONTAGE_ALLOW_NETWORK`; follow the operator's
+paid providers or replace `PRISMA_MOTION_ALLOW_NETWORK`; follow the operator's
 budget and approval constraints. The separately gated HyperFrames pytest tests
 remain collected normally.
 
@@ -48,7 +48,7 @@ For each output:
 ## Run Order
 
 ```bash
-cd C:/Users/ishan/Documents/OpenMontage
+cd C:/Users/ishan/Documents/Prisma Motion
 
 # Phase 1: Individual tools (can run in parallel)
 python tests/qa/test_01_tts.py

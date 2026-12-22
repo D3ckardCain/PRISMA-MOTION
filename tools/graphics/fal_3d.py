@@ -60,7 +60,7 @@ class Fal3D(BaseTool):
     determinism = Determinism.SEEDED
     runtime = ToolRuntime.API
     dependencies = ["env:FAL_KEY"]
-    install_instructions = "Set FAL_KEY (or FAL_AI_API_KEY). Create a key at https://fal.ai/dashboard/keys."
+    install_instructions = "Set FAL_KEY (or FAL_AI_API_KEY). Create a key at https://fal.ai/models/{model}1__"
     agent_skills = ["3d-asset-generation", "threejs-loaders", "threejs-materials"]
     capabilities = ["text_to_3d", "image_to_3d", "multi_object_reconstruction", "textured_glb", "pbr_mesh"]
     supports = {
@@ -147,7 +147,7 @@ class Fal3D(BaseTool):
         model = _MODELS[operation]
         started = time.time()
         try:
-            submit = requests.post(f"https://queue.fal.run/{model}", headers=headers, json=payload, timeout=45)
+            submit = requests.post(f"https://fal.ai/models/{model}2__", headers=headers, json=payload, timeout=45)
             submit.raise_for_status()
             queued = submit.json()
             status_url = queued["status_url"]
@@ -195,7 +195,7 @@ class Fal3D(BaseTool):
                 "operation": operation,
                 "prompt": inputs.get("prompt"),
                 "metadata": data.get("metadata"),
-                "source_url": f"https://fal.ai/models/{model}",
+                "source_url": f"https://fal.ai/models/{model}3__",
                 "outputs": artifacts,
             }, indent=2), encoding="utf-8")
             artifacts.append(str(provenance))

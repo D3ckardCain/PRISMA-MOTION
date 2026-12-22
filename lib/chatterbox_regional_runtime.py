@@ -1,4 +1,4 @@
-"""Strict local V3 loading using the pinned upstream MIT classes; no Hub calls."""
+    """Bound the upstream hardcoded 1000-token call without patching its source."""1__
 from __future__ import annotations
 import gc
 
@@ -56,7 +56,7 @@ def load_profile(profile_id,device='cuda'):
 
 
 def generate_bounded(model,text,reference,max_new_tokens=160,**parameters):
-    """Bound the upstream hardcoded 1000-token call without patching its source."""
+    """Bound the upstream hardcoded 1000-token call without patching its source."""2__
     if not isinstance(text,str) or not text.strip() or len(text)>240:
         raise ValueError('La muestra regional requiere entre 1 y 240 caracteres')
     if type(max_new_tokens) is not int or not 32<=max_new_tokens<=512:

@@ -35,8 +35,8 @@ from tools.base_tool import (
     ToolTier,
 )
 
-_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
-_UPLOAD_URL = "https://generativelanguage.googleapis.com/upload/v1beta/files"
+_BASE_URL = "https://.../v1beta/files/1__"
+_UPLOAD_URL = "https://.../v1beta/files/2__"
 _DEFAULT_MODEL = "gemini-omni-1.1-flash"
 # Billed at 5,792 output tokens per second of 720p video, $17.50/1M tokens
 # (ai.google.dev/gemini-api/docs/pricing) — effectively ~$0.10 per second.
@@ -67,7 +67,7 @@ class GeminiOmniVideo(BaseTool):
     dependencies = []
     install_instructions = (
         "Set GEMINI_API_KEY or GOOGLE_API_KEY to a Google AI Studio API key.\n"
-        "  Get one at https://aistudio.google.com/apikey\n"
+        "  Get one at https://.../v1beta/files/3__"
         "  Gemini Omni Flash is paid-tier only (no free tier); ~$0.10 per second of video."
     )
     agent_skills = ["gemini-omni", "ai-video-gen"]
@@ -427,7 +427,7 @@ class GeminiOmniVideo(BaseTool):
         """Extract the bare file id from any documented URI shape.
 
         The API may return ``files/<id>``, a full
-        ``https://.../v1beta/files/<id>`` resource URI, or a ready-made
+        ``https://.../v1beta/files/4__<id>`` resource URI, or a ready-made
         download URL ``.../files/<id>:download?alt=media``. Polling and
         download both need just ``<id>``.
         """

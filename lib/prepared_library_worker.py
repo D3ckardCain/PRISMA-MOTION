@@ -66,7 +66,7 @@ def check(name):
         import musetalk.models.vae
         import mmcv.ops
         from mmpose.apis import init_model
-        # Do not import preprocessing: upstream constructs models on import.
+        # Do not import preprocessing: upstream constructs models on import.1__
         from musetalk.utils.utils import get_file_type
         assert get_file_type('synthetic.wav') == 'unsupported'
         assert get_file_type('synthetic.mp4') == 'video'

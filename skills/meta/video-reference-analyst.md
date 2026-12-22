@@ -416,7 +416,7 @@ When the user provides multiple reference URLs:
 Never silently skip analysis steps. If something fails, tell the user what happened
 and what the impact is on the analysis quality.
 
-## OPENMONTAGE-IA: original contribution review before proposal
+## PRISMA_MOTION: original contribution review before proposal
 
 Before proposing a production from any third-party reference, follow
 `docs/PLAN_ORIGINALIDAD_ES.md`. Produce the per-video evidence and decision matrix:

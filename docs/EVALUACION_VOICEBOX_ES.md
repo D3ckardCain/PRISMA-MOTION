@@ -1,7 +1,7 @@
 # #104 — Voicebox
 
 Evaluación documental, 25-11-2026 UTC; comentario7146236065 reutilizado.
-[Fuente fijada](https://github.com/jamiepine/voicebox/tree/8dc2a5bfe0f783edd53f8a346a22dcad9c1fb793),
+[Fuente fijada](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da2__),
 package0.6.0, código MIT. No se instala, genera voz ni activa micrófono/hotkeys.
 
 ## Qué aporta y qué ya existe
@@ -37,16 +37,16 @@ evaluación y no sustituyen revisiones/huellas del inventario previo.
 | HumeAI/tada-3b-ml `713298b823669995b71fdd76ce7826eac90d81da` | Llama3.2; multilingüe incluye español |
 | HumeAI/tada-codec `4413b57a1f223c6f1530a8579c24af4238718c83` | MIT del codec no elimina condiciones del modelo/tokenizer Llama |
 
-Fuentes: [Qwen](https://huggingface.co/Qwen), [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M),
-[ResembleAI](https://huggingface.co/ResembleAI),
-[LuxTTS](https://huggingface.co/YatharthS/LuxTTS), [HumeAI](https://huggingface.co/HumeAI).
+Fuentes: [Qwen](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da3__), [Kokoro](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da4__),
+[ResembleAI](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da5__),
+[LuxTTS](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da6__), [HumeAI](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da7__).
 La licencia declarada no resuelve todos los companions ni derechos de voz de
 referencia. Mirror unsloth de Llama no elimina términos originales.
 
 Las revisiones de la tabla identifican los repositorios completos, no tags
-móviles. Ejemplos directos: [Base fijado](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/tree/fd4b254389122332181a7c3db7f27e918eec64e3),
-[Lux fijado](https://huggingface.co/YatharthS/LuxTTS/tree/527f245a276a0eb42ea103a7a512bcfd771eb9b6),
-[TADA multilingüe fijado](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da).
+móviles. Ejemplos directos: [Base fijado](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da8__),
+[Lux fijado](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da9__),
+[TADA multilingüe fijado](https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da10__).
 
 ## Windows, offline y aceptación
 
@@ -62,7 +62,7 @@ refinado LLM, dictado o nuevas inferencias. No modificar entornos existentes.
 | Qwen Base/CustomVoice/VoiceDesign | Rutas Torch CPU/CUDA documentadas; tamaño0.6B/1.7B no equivale a memoria total ni controles idénticos; no consumo/latencia Windows observados |
 | Kokoro | README anuncia CPU rápido para82M; conservar backend/perfil existentes, no convertir esa descripción en benchmark local |
 | Chatterbox Multilingual/Turbo | Backend y compatibilidad por loader; CPU/GPU no acreditan misma velocidad, V3 regional requiere prueba específica |
-| LuxTTS | README anuncia~1GBVRAM/150x realtime CPU; cifras upstream, no mediciones en este equipo; Whisper de referencia añade dependencias |
+https://huggingface.co/HumeAI/tada-3b-ml/tree/713298b823669995b71fdd76ce7826eac90d81da1__
 | TADA1B/3B | Torch y companions/codec/tokenizer; tamaño3B, contexto largo y GPU no garantizan8GB; elegibilidad Llama y presupuesto de memoria pendientes |
 
 El selector global DirectML/CPU anunciado no demuestra que todos los operadores

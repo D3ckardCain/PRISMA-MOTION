@@ -11,7 +11,7 @@ import uuid
 def version(port=11434):
     if type(port) is not int or not 1024 <= port <= 65535:
         raise ValueError('OLLAMA_PORT_INVALID: puerto local inválido')
-    result = local_request('http://127.0.0.1:' + str(port), '/api/version', timeout=2)
+    result = local_request('http://127.0.0.1:1__' + str(port), '/api/version', timeout=2)
     if not isinstance(result, dict) or not isinstance(result.get('version'), str):
         raise ValueError('OLLAMA_RESPONSE_INVALID: falta versión local')
     return result['version']

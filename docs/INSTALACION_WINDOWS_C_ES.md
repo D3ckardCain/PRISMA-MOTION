@@ -1,7 +1,7 @@
 # Copia actualizada en C:
 
 `scripts/prepare_windows_studio.ps1` prepara el codigo completo de la rama
-`feat/local-agent-research-foundation` en `C:\OPENMONTAGE-IA`. Resuelve el commit
+`feat/local-agent-research-foundation` en `C:\PRISMA_MOTION`. Resuelve el commit
 al iniciar y descarga el ZIP de ese commit, no el de la rama principal antigua.
 Requiere conexion a GitHub y Windows PowerShell 5.1 o PowerShell 7.
 
@@ -15,14 +15,14 @@ Los modelos y aplicaciones de D: o E: permanecen en sus ubicaciones.
 
 Esto prepara solamente codigo: no instala Python, dependencias, modelos ni
 ejecuta inferencia. El siguiente paso es crear `.venv` con Python compatible,
-instalar `requirements.txt` y usar `OPENMONTAGE_ESTUDIO.cmd`. No utilizar ni
+instalar `requirements.txt` y usar `PRISMA_MOTION_ESTUDIO.cmd`. No utilizar ni
 modificar el Python integrado de ComfyUI. Las dependencias requieren conexion
 durante su instalacion; la disponibilidad offline posterior depende de cada
 herramienta y de los recursos locales ya configurados.
 
 Para pruebas sin red se admiten `-ArchivePath` y `-Revision` explicitos.
 `tests/windows/test_prepare_windows_studio.ps1` usa archivos sinteticos en una
-carpeta temporal y nunca escribe en `C:\OPENMONTAGE-IA`.
+carpeta temporal y nunca escribe en `C:\PRISMA_MOTION`.
 
 ## Preparar dependencias en un entorno separado
 
@@ -34,7 +34,7 @@ Instala `requirements.txt` desde PyPI y comprueba dependencias e imports basicos
 del servidor. No inicia el estudio ni modelos, no solicita credenciales y no
 llama APIs de generacion. Los SDK de proveedores que figuran en los requisitos
 no habilitan por si solos el uso de esos servicios. El arranque sigue siendo
-`OPENMONTAGE_ESTUDIO.cmd`; este paso no certifica todas las herramientas.
+`PRISMA_MOTION_ESTUDIO.cmd`; este paso no certifica todas las herramientas.
 
 `PREPARAR_ESTUDIO.cmd --check` solo informa del interprete, codigo, entorno y
 huella de requisitos; no instala ni modifica archivos. Encontrar `.venv` no

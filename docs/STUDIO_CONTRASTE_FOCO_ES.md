@@ -27,9 +27,9 @@ del editor/nav conservan su prioridad. Forced colors usa Highlight del sistema.
 El foco nativo anterior observado **ya era visible** (auto1px claro): se unifica
 el contrato, no se presenta un supuesto fallo general de foco como descubierto.
 
-Referencia de aceptación: [W3C contraste mínimo](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+Referencia de aceptación: [W3C contraste mínimo](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html1__)
 distingue texto normal4.5:1, grande3:1 y componentes inactivos excluidos; los
-umbrales se comparan sin redondear. [Foco visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
+umbrales se comparan sin redondear. [Foco visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html2__)
 requiere un indicador perceptible de teclado. La prueba local de2px no se
 presenta como certificación WCAG completa ni se impone AAA7:1.
 

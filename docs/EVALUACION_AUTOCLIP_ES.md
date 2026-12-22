@@ -7,8 +7,8 @@ instalaciones, inferencias, descargas o publicación de clips.
 
 | Proyecto fijado | Versión / licencia / requisitos documentados |
 |---|---|
-| [artbyjazi/autoclip](https://github.com/artbyjazi/autoclip/tree/5d0eac36fa615b79dd2104083bf273a96f8d68bb) | 0.1.0.dev0; MIT; Python>=3.11,<3.13; fuentes Anton/Inter OFL |
-| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip/tree/9e62c07c5770b1206bbd5ecea8304e82e8bb1c5c) | 1.6.0; MIT; Python>=3.10; escritorio Windows10/11 x64 documentado con Python/FFmpeg empaquetados |
+| [artbyjazi/autoclip](https://github.com/zhouxiaoka/autoclip/tree/9e62c07c5770b1206bbd5ecea8304e82e8bb1c5c2__) | 0.1.0.dev0; MIT; Python>=3.11,<3.13; fuentes Anton/Inter OFL |
+| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip/tree/9e62c07c5770b1206bbd5ecea8304e82e8bb1c5c3__) | 1.6.0; MIT; Python>=3.10; escritorio Windows10/11 x64 documentado con Python/FFmpeg empaquetados |
 
 No mezclar capacidades ni versiones. MIT del código no licencia vídeos, voces,
 modelos de diarización, fuentes o servicios. Reutilizar ASR/Ollama/FFmpeg,
@@ -32,7 +32,7 @@ API cloud de ASR/caratulas, APIMart, UploadPost y publicación Bilibili requiere
 red/cuentas y pueden tener coste. MCP/CLI anunciados no demuestran paridad total.
 No cambiar telemetría/configuración existente en esta evaluación.
 
-FFmpeg “full” frente a “Essentials” es una recomendación upstream: comprobar
+https://github.com/zhouxiaoka/autoclip/tree/9e62c07c5770b1206bbd5ecea8304e82e8bb1c5c1__
 capacidades reales libass/encoders/filtros solo cuando falten; no reemplazar la
 instalación aprobada por una etiqueta. Windows empaquetado no fue ejecutado aquí.
 Coste$0 viable con motores y recursos locales elegibles ya preparados; no asumir

@@ -46,7 +46,7 @@ class GreenScreenProcessor(BaseTool):
 
     dependencies = ["cmd:ffmpeg"]
     install_instructions = (
-        "Install FFmpeg: https://ffmpeg.org/download.html  "
+        "Install FFmpeg: https://ffmpeg.org/download.html1__  "
         "For rembg method: pip install rembg[gpu] onnxruntime"
     )
     agent_skills = ["ffmpeg"]

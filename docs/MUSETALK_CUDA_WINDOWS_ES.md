@@ -5,7 +5,7 @@
 El instalador `scripts/setup_musetalk_cuda_windows.ps1` crea un entorno independiente en:
 
 ```text
-C:\OPENMONTAGE-IA\.runtime\musetalk-cuda-rtx4060\venv
+C:\PRISMA_MOTION\.runtime\musetalk-cuda-rtx4060\venv
 ```
 
 Usa Python 3.11 de 64 bits, PyTorch 2.0.1 con CUDA 11.8, MMCV 2.0.1 y las dependencias fijadas en `requirements/musetalk-cuda-4060.txt`. Comprueba que la GPU sea una RTX 4060 y que el driver NVIDIA sea 522.06 o posterior. No instala el CUDA Toolkit: el runtime CUDA necesario viene dentro de los wheels de PyTorch; sí necesita un controlador NVIDIA compatible.
@@ -14,7 +14,7 @@ No reemplaza `.runtime\musetalk\venv` (CPU), no instala en el Python general ni 
 
 ## Descargas
 
-El inventario local del 30 de noviembre de 2026 ya registra el código MuseTalk fijado en `C:\OPENMONTAGE-IA\.runtime\musetalk\sources\0a89dec45a01`, los 11 archivos de pesos/configuración en:
+El inventario local del 30 de noviembre de 2026 ya registra el código MuseTalk fijado en `C:\PRISMA_MOTION\.runtime\musetalk\sources\0a89dec45a01`, los 11 archivos de pesos/configuración en:
 
 ```text
 D:\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk
@@ -29,7 +29,7 @@ Si los pesos están en otra carpeta, se puede pasar `-ModelsRoot "RUTA"`; no cop
 Después de actualizar la rama desde el directorio del repositorio, ejecutar una sola línea:
 
 ```powershell
-Set-Location C:\OPENMONTAGE-IA; git pull --ff-only origin feat/local-agent-research-foundation; if ($LASTEXITCODE -eq 0) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_musetalk_cuda_windows.ps1 } else { throw 'git pull falló; instalador no ejecutado' }
+Set-Location C:\PRISMA_MOTION; git pull --ff-only origin feat/local-agent-research-foundation; if ($LASTEXITCODE -eq 0) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_musetalk_cuda_windows.ps1 } else { throw 'git pull falló; instalador no ejecutado' }
 ```
 
 El proceso registra el resultado en `.runtime\musetalk-cuda-rtx4060\install.log`, `setup-state.json` y `cuda-compatibility-report.json`.
@@ -40,4 +40,4 @@ El cierre correcto confirma PyTorch/CUDA en la RTX 4060, importa MuseTalk/MMPose
 
 ## Limitaciones de compatibilidad
 
-MuseTalk upstream recomienda Python >=3.10 y CUDA 11.7. El runtime preparado mantiene la serie PyTorch 2.0.1 que ya usa la preparación CPU del proyecto y emplea la rueda oficial CUDA 11.8, más una rueda MMCV Windows fijada para PyTorch 2.0 / Python 3.11. La compatibilidad CUDA real solo queda confirmada cuando el script pasa su smoke test en esta RTX 4060. No se debe reutilizar este pin para la futura RTX 5060 sin revisar y preparar su propio runtime.
+MuseTalk upstream recomienda Python >=3.10 y CUDA 11.7. El runtime preparado mantiene la serie PyTorch 2.0.1 que ya usa la preparación CPU del proyecto y emplea la rueda oficial CUDA 11.8, más una rueda MMCV Windows fijada para PyTorch 2.0 / Python 3.11. La compatibilidad CUDA real solo queda confirmada cuando el script pasa su smoke test en esta RTX 4060. No se debe reutilizar este pin para la futura RTX 5060 sin revisar y preparar su propio runtime.1__

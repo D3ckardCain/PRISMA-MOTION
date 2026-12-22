@@ -139,10 +139,10 @@ def test_workflow_requires_real_api_nodes_and_registered_model(isolated,monkeypa
         name=path.rsplit('/',1)[-1]
         return {name:{'input':{'required':{'unet_name':[[g['1']['inputs']['unet_name']]]}},'output_node':name=='SaveVideo'}}
     monkeypatch.setattr(studio,'local_request',info)
-    validate_graph('wan',g,'2','http://127.0.0.1:8188')
-    with pytest.raises(ValueError,match='familia'):validate_graph('mochi',g,'2','http://127.0.0.1:8188')
+    validate_graph('wan',g,'2','https://git-lfs.github.com/spec/v1\noid1__')
+    with pytest.raises(ValueError,match='familia'):validate_graph('mochi',g,'2','https://git-lfs.github.com/spec/v1\noid2__')
     g['1']['inputs']['unet_name']='unknown.safetensors'
-    with pytest.raises(ValueError):validate_graph('wan',g,'2','http://127.0.0.1:8188')
+    with pytest.raises(ValueError):validate_graph('wan',g,'2','https://git-lfs.github.com/spec/v1\noid3__')
 
 
 def test_comfy_export_and_resume_keep_job_identity(isolated,monkeypatch):
@@ -166,7 +166,7 @@ def test_comfy_export_and_resume_keep_job_identity(isolated,monkeypatch):
 def test_comfy_graph_rejects_declared_paid_api_nodes(isolated,monkeypatch):
     g=graph()
     monkeypatch.setattr(studio,'local_request',lambda server,path,**kw:{path.rsplit('/',1)[-1]:{'api_node':True,'output_node':True}})
-    with pytest.raises(ValueError,match='presupuesto cero'):validate_graph('wan',g,'2','http://127.0.0.1:8188')
+    with pytest.raises(ValueError,match='presupuesto cero'):validate_graph('wan',g,'2','https://git-lfs.github.com/spec/v1\noid4__')
 
 
 def test_native_network_guard_covers_connect_and_connect_ex(monkeypatch):
@@ -208,7 +208,7 @@ def test_corrupt_optional_voice_preserves_other_voices_but_cannot_run(isolated,m
     from tools.models.local_adapters import model_kokoro
     model=fake_model(isolated,'kokoro');adapters.configure('kokoro',{'model_dir':str(model)})
     voices=sorted((model/'voices').glob('*.pt'));voice=voices[0]
-    voice.write_text('version https://git-lfs.github.com/spec/v1\noid sha256:fixture')
+    voice.write_text('version https://git-lfs.github.com/spec/v1\noid5__ sha256:fixture')
     monkeypatch.setattr(adapters,'dependency_probe',lambda *args:{module:True for module in args[1]})
     monkeypatch.setattr(adapters.subprocess,'run',lambda *args,**kwargs:pytest.fail('Invalid voice must not start a process'))
     report=adapters.diagnostics('kokoro')

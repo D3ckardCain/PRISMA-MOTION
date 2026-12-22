@@ -58,7 +58,7 @@ class FakeSession:
 
 
 class HelperFakeClient:
-    def __init__(self, api_key="fake-key", base_url="https://api.example.test"):
+    def __init__(self, api_key="fake-key", base_url="https://example.com/audio.mp31__"):
         self.api_key = api_key
         self.base_url = base_url
         self.calls = []
@@ -116,8 +116,8 @@ def test_default_and_env_base_url(monkeypatch):
     monkeypatch.setenv("KLING_API_KEY", "test-key")
     monkeypatch.delenv("KLING_API_BASE_URL", raising=False)
     assert KlingClient().base_url == DEFAULT_API_BASE_URL
-    monkeypatch.setenv("KLING_API_BASE_URL", "https://api-beijing.klingai.com")
-    assert KlingClient().base_url == "https://api-beijing.klingai.com"
+    monkeypatch.setenv("KLING_API_BASE_URL", "https://example.com/audio.mp32__")
+    assert KlingClient().base_url == "https://example.com/audio.mp33__"
 
 
 def test_business_error_preserves_code_message_request_id(monkeypatch):
@@ -151,7 +151,7 @@ def test_classic_create_and_poll_parse_result_paths(monkeypatch):
                     "code": 0,
                     "data": {
                         "task_status": "succeed",
-                        "task_result": {"videos": [{"url": "https://example.com/out.mp4"}]},
+                        "task_result": {"videos": [{"url": "https://example.com/audio.mp34__"}]},
                     },
                 }
             ),
@@ -161,7 +161,7 @@ def test_classic_create_and_poll_parse_result_paths(monkeypatch):
     task_id = client.create_classic_task("/v1/videos/text2video", {"prompt": "x"})
     outputs = client.poll_classic("/v1/videos/text2video", task_id, "videos")
     assert task_id == "task-1"
-    assert outputs == [{"url": "https://example.com/out.mp4"}]
+    assert outputs == [{"url": "https://example.com/audio.mp35__"}]
 
 
 def test_turbo_create_and_poll_parse_result_paths(monkeypatch):
@@ -176,7 +176,7 @@ def test_turbo_create_and_poll_parse_result_paths(monkeypatch):
                         {
                             "id": "turbo-1",
                             "status": "succeeded",
-                            "outputs": [{"url": "https://example.com/out.mp4"}],
+                            "outputs": [{"url": "https://example.com/audio.mp36__"}],
                         }
                     ],
                 }
@@ -187,7 +187,7 @@ def test_turbo_create_and_poll_parse_result_paths(monkeypatch):
     task_id = client.create_turbo("/text-to-video/kling-3.0-turbo", {"prompt": "x"})
     outputs = client.poll_turbo(task_id)
     assert task_id == "turbo-1"
-    assert outputs == [{"url": "https://example.com/out.mp4"}]
+    assert outputs == [{"url": "https://example.com/audio.mp37__"}]
 
 
 def test_schema_snapshot_contains_phase1_contract_fields():
@@ -223,7 +223,7 @@ def test_optional_live_doc_snapshot_check():
 
     fixture = PROJECT_ROOT / "tests/fixtures/kling_official/schema_snapshot.json"
     expected = json.loads(fixture.read_text())
-    with urllib.request.urlopen("https://kling.ai/document-api/api/video/3-0-turbo/text-to-video", timeout=20) as response:
+    with urllib.request.urlopen("https://example.com/audio.mp38__", timeout=20) as response:
         html = response.read().decode("utf-8", errors="ignore")
     match = re.search(r'<meta name="buildId" content="([^"]+)"', html)
     assert match, "Kling official docs HTML no longer exposes buildId; refresh schema fixture."
@@ -370,7 +370,7 @@ def test_architecture_env_mapping_includes_kling_official():
     assert "`KLING_API_BASE_URL` | kling_official_video, kling_official_image, kling_tts, kling_avatar, kling_lip_sync" in architecture
     assert "Elements and Account" in architecture
     assert "not separate pipeline stages" in architecture
-    assert "Kling Official also adds provider tools only where OpenMontage already has a" in architecture
+    assert "Kling Official also adds provider tools only where Prisma Motion already has a" in architecture
 
 
 def test_ai_video_skill_metadata_and_new_skill_link():
@@ -419,16 +419,16 @@ def test_provider_agent_skills_reference_kling_official():
                 "sound": "on",
                 "negative_prompt": "blur",
                 "cfg_scale": 0.7,
-                "reference_image_url": "https://example.com/first.png",
+                "reference_image_url": "https://example.com/audio.mp39__",
                 "reference_image_path": "/tmp/first.png",
-                "reference_tail_image_url": "https://example.com/tail.png",
+                "reference_tail_image_url": "https://example.com/audio.mp310__",
                 "reference_tail_image_path": "/tmp/tail.png",
-                "reference_image_urls": ["https://example.com/ref.png"],
+                "reference_image_urls": ["https://example.com/audio.mp311__"],
                 "reference_image_paths": ["/tmp/ref.png"],
-                "reference_video_url": "https://example.com/ref.mp4",
-                "video_urls": ["https://example.com/ref-2.mp4"],
-                "image_list": [{"image_url": "https://example.com/list.png"}],
-                "video_list": [{"video_url": "https://example.com/list.mp4"}],
+                "reference_video_url": "https://example.com/audio.mp312__",
+                "video_urls": ["https://example.com/audio.mp313__"],
+                "image_list": [{"image_url": "https://example.com/audio.mp314__"}],
+                "video_list": [{"video_url": "https://example.com/audio.mp315__"}],
                 "element_list": [{"element_id": 123}],
                 "multi_shot": True,
                 "shot_type": "intelligence",
@@ -445,11 +445,11 @@ def test_provider_agent_skills_reference_kling_official():
                 "operation": "omni",
                 "api_family": "omni",
                 "model_name": "kling-image-o1",
-                "image_url": "https://example.com/source.png",
+                "image_url": "https://example.com/audio.mp316__",
                 "image_path": "/tmp/source.png",
-                "image_urls": ["https://example.com/ref.png"],
+                "image_urls": ["https://example.com/audio.mp317__"],
                 "image_paths": ["/tmp/ref.png"],
-                "image_list": [{"image_url": "https://example.com/list.png"}],
+                "image_list": [{"image_url": "https://example.com/audio.mp318__"}],
                 "image_reference": "subject",
                 "image_fidelity": 0.7,
                 "human_fidelity": 0.8,
@@ -465,11 +465,11 @@ def test_provider_agent_skills_reference_kling_official():
         (
             KlingAvatar(),
             {
-                "image_url": "https://example.com/avatar.png",
+                "image_url": "https://example.com/audio.mp319__",
                 "image_path": "/tmp/avatar.png",
                 "audio_id": "audio-a",
                 "sound_file": "inline-audio",
-                "sound_file_url": "https://example.com/audio.mp3",
+                "sound_file_url": "https://example.com/audio.mp320__",
                 "sound_file_path": "/tmp/audio.mp3",
                 "audio_path": "/tmp/audio-alias.mp3",
                 "prompt": "natural presenter motion",
@@ -481,14 +481,14 @@ def test_provider_agent_skills_reference_kling_official():
             {
                 "operation": "full_lip_sync",
                 "video_id": "video-a",
-                "video_url": "https://example.com/video.mp4",
+                "video_url": "https://example.com/audio.mp321__",
                 "session_id": "session-a",
                 "face_id": "face-a",
                 "face_choose": [{"face_id": "face-a", "audio_id": "audio-a"}],
                 "auto_select_face": True,
                 "audio_id": "audio-a",
                 "sound_file": "inline-audio",
-                "sound_file_url": "https://example.com/audio.mp3",
+                "sound_file_url": "https://example.com/audio.mp322__",
                 "sound_file_path": "/tmp/audio.mp3",
                 "audio_path": "/tmp/audio-alias.mp3",
                 "sound_start_time": 100,

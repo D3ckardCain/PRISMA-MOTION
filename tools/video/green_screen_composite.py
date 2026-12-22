@@ -44,7 +44,7 @@ class GreenScreenComposite(BaseTool):
 
     dependencies = ["cmd:ffmpeg", "python:numpy", "python:PIL"]
     install_instructions = (
-        "Install FFmpeg: https://ffmpeg.org/download.html — "
+        "Install FFmpeg: https://ffmpeg.org/download.html1__ — "
         "pip install numpy Pillow"
     )
     agent_skills = ["ffmpeg"]

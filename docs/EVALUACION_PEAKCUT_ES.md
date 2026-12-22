@@ -1,14 +1,14 @@
-# PeakCut frente a OPENMONTAGE: evaluación #44
+# PeakCut frente a PRISMA_MOTION: evaluación #44
 
 Fecha: 24-11-2026 UTC. Revisión documental/estática; sin instalar, importar ni ejecutar
 PeakCut, descargar pesos, capturar directos, inferir o generar medios. Snapshot oficial
 `haziqahmedqasmi/PeakCut@39c32a878648619e981b57af608ba4571a82247f`, también HEAD main
-en la consulta. OPENMONTAGE comparado con `d401390` y los archivos locales correspondientes.
+en la consulta. PRISMA_MOTION comparado con `d401390` y los archivos locales correspondientes.
 No se modifican GitHub Dark, aplicaciones, entornos, configuraciones o PR #2 borrador.
 
 ## Decisión
 
-Reutilizar OPENMONTAGE como sistema principal. Tomar ideas y, si se implementan,
+Reutilizar PRISMA_MOTION como sistema principal. Tomar ideas y, si se implementan,
 funciones pequeñas con atribución: ajuste temporal a frases, layouts ASS y gestión
 de segmentos de directo. No incorporar el servidor PeakCut ni su orquestador completo.
 Prioridad: español original, Ollama ya conectado y ASR multilingüe local existente.
@@ -16,7 +16,7 @@ Una función presente en código no equivale a rendimiento o calidad audiovisual
 
 ## Comparación concreta
 
-| Área | PeakCut revisado | OPENMONTAGE existente | Carencia útil y decisión |
+| Área | PeakCut revisado | PRISMA_MOTION existente | Carencia útil y decisión |
 |---|---|---|---|
 | Momentos | `brain.find_clips`: ventanas solapadas, candidatos puntuados por LLM, ajuste a palabras/frases y descarte de solapamientos; alternativa por volumen declarada | `pipeline_defs/clip-factory.yaml` y sus directores ya piden candidatos, clasificación, contexto suficiente y cortes por frase; `scene_detect`, transcripción y Qwen/Ollama están conectados | Falta un contrato único de candidatos trazables y validación mecánica de límites/solapamientos, con API de revisión. La valoración editorial debe seguir en el agente, no en un orquestador Python nuevo |
 | Subtítulos por palabra | `render.build_ass`: eventos ASS, palabra activa, estilos, medidas de fuente y título | `subtitle_gen` produce SRT/VTT/JSON por palabra y karaoke; `remotion_caption_burn` y CaptionOverlay ya animan palabras | No reconstruir ASR/subtitulador. Evaluar un adaptador ASS/FFmpeg opcional y zonas seguras; resolver disparidad con HyperFrames. SRT con negrita no garantiza el aspecto de un render ASS |
@@ -24,11 +24,11 @@ Una función presente en código no equivale a rendimiento o calidad audiovisual
 | Directos | `live.Session`: yt-dlp resuelve URL; FFmpeg guarda segmentos TS nominales de6s; CSV aporta reloj, retención, reinicios y márgenes de recorte | `video_downloader` ingiere URL bajo límite; no se halló controlador persistente de captura continua con buffer circular en tools/lib revisados | Es la ampliación funcional más diferenciada, después del contrato de clips: captura separada, acotada y cancelable, con índice durable. Descargar un vídeo o resolver un HLS no acredita capturar un directo con recuperación |
 | Cola | Cuentas/creadores, sesiones y publicación | `production_queue`, checkpoints, recibos, parada y recuperación existentes | Reutilizar cola/recibos. No importar otra base de cuentas ni habilitar publicación automática |
 
-Fuentes upstream: [selección](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/brain.py),
-[ASS/layouts](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/render.py),
-[directos](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/live.py),
-[facecam](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/facecam.py).
-La retención upstream borra segmentos viejos y usa procesos propios: adaptar el diseño,
+https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt1__
+[ASS/layouts](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt6__),
+[directos](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt7__),
+[facecam](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt8__).
+https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt2__
 sin copiar borrados sobre rutas existentes ni reutilizar su carpeta de datos.
 
 ## Español, Ollama y ASR: diferencias que impiden adoptar sin adaptación
@@ -43,36 +43,36 @@ sin copiar borrados sobre rutas existentes ni reutilizar su carpeta de datos.
   defecto selecciona Gemini y admite varios proveedores/modelos. No importar ese
   selector. Usar `LocalAgent.chat`, validación local, cancelación y sesiones actuales.
   Volumen solo es una señal heurística, no selección semántica ni promesa de viralidad.
-- OPENMONTAGE tiene `transcriber` con Faster-Whisper, palabras y `language`, pero su
+- PRISMA_MOTION tiene `transcriber` con Faster-Whisper, palabras y `language`, pero su
   carga por nombre puede descargar un modelo ausente. El adaptador preparado
   `model_faster_whisper`/`model_adapter_worker.py` usa rutas locales y
   `local_files_only=True`; priorizarlo. Verificar qué salida expone palabras y pasar
   `es` explícito cuando corresponda; no instalar otro ASR ni asumir que presencia
   del adaptador acredita precisión en español. WhisperX/diarización no son requisito.
 
-Fuentes: [modelos](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/fetch_model.py),
-[idiomas/captions](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/brain.py#L543),
-[proveedores](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/ai.py),
-[configuración](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/studio/config.py).
+Fuentes: [modelos](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt9__),
+[idiomas/captions](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt10__),
+[proveedores](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt11__),
+[configuración](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt12__).
 
 ## Licencias y dependencias
 
-Código PeakCut: [MIT, copyright2026contributors](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/LICENSE).
+https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt3__
 Si se copia/adapta código, conservar licencia y avisos en THIRD_PARTY_NOTICES con
-archivo, commit y cambios. OPENMONTAGE conserva su AGPLv3; no se relicencia el producto
+https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt4__
 completo a MIT. Las fuentes Poppins/Anton/Archivo Black incluyen OFL propios en
-`studio/fonts`; conservarlos si se incorporan fuentes. El texto upstream atribuye
+https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt5__
 los pesos Parakeet/FastConformer a CC-BY-4.0, pero no se auditó cada archivo/model card;
 licencia MIT del servidor no cubre pesos ni contenido capturado. No se necesitan esos
 pesos para la propuesta española. Revisar FFmpeg según build y codecs, y cada paquete
 si se redistribuye; esta evaluación no incorpora binarios o código externo.
 
-[requirements](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt)
+[requirements](https://github.com/haziqahmedqasmi/PeakCut/blob/39c32a878648619e981b57af608ba4571a82247f/requirements.txt13__)
 fija FastAPI0.162.5, httpx0.28.1, NumPy2.2.6, sherpa-onnx2.0.1,
 soundfile0.14.0, SQLAlchemy2.0.57, psycopg/psycopg-binary3.3.9,
 uvicorn0.54.0, yt-dlp2026.10.21 y Pillow11.3.0. README pide Python3.10+ y FFmpeg;
 SQLite local, PostgreSQL/despliegue remoto opcionales. No son dependencias nuevas
-recomendadas para OPENMONTAGE: componentes concretos pueden usar el FFmpeg, yt-dlp,
+recomendadas para PRISMA_MOTION: componentes concretos pueden usar el FFmpeg, yt-dlp,
 ASR y Ollama existentes. Evitar colisión del paquete `studio`; si se evalúa una copia
 ejecutable en el futuro, entorno/proceso separado y API acotada. El comprobador de
 actualizaciones tiene `PEAKCUT_UPDATE_CHECK=0`; no añadir consultas automáticas.

@@ -6,7 +6,7 @@ from tools.football.official_premier import OfficialPremier
 from tools.football.uefa import DOM
 from tools.football.uefa_names import normalized
 
-URL = 'https://www.oceaniafootball.com/ofc-mens-nations-cup-2024/'
+URL = 'https://www.oceaniafootball.com/ofc-mens-nations-cup-2024/1__'
 SCOPE = {'competition': 'ofc_nations_cup', 'season': 2024, 'phase': 'final_tournament', 'category': 'men'}
 STAGES = {'Group A': 3, 'Group B': 6, 'Semi-Finals': 2, '3rd Place Play-off': 1, 'Final': 1}
 TITLE = "OFC Men's Nations Cup 2024"

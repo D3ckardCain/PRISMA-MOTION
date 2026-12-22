@@ -1,7 +1,7 @@
 # HyperFrames Skill (Layer 2)
 
-This is the **OpenMontage-specific** guide to HyperFrames. It explains when
-OpenMontage pipelines should choose HyperFrames over Remotion, how OpenMontage
+This is the **Prisma Motion-specific** guide to HyperFrames. It explains when
+Prisma Motion pipelines should choose HyperFrames over Remotion, how Prisma Motion
 artifacts map to HyperFrames project files, and how the compose stage drives
 the HyperFrames CLI.
 
@@ -53,9 +53,9 @@ Whisper/TTS/MusicGen/Docker/update checks are reported separately as optional.
 No diagnostic certifies a render, offline media, or visual/audio quality.
 See `docs/HYPERFRAMES_DIAGNOSTICO_LOCAL_ES.md` for limits and preparation.
 
-## When OpenMontage should pick HyperFrames (vs Remotion vs FFmpeg)
+## When Prisma Motion should pick HyperFrames (vs Remotion vs FFmpeg)
 
-OpenMontage separates two concepts:
+Prisma Motion separates two concepts:
 
 - **`renderer_family`** — the creative grammar (`explainer-data`,
   `cinematic-trailer`, `product-reveal`, etc.). Chosen at proposal.
@@ -77,7 +77,7 @@ logged in `decision_log`. Silent runtime swaps are a contract violation.
 | Product promo / launch reel / marketing title card | **HyperFrames** | CSS/GSAP composition grammar matches how designers already think about these. Templates (`kinetic-type`, `product-promo`, `swiss-grid`) give a strong starting point. |
 | Website-to-video / UI-driven composition | **HyperFrames** | The `website-to-video` workflow exists for exactly this. |
 | Registry block needed (data chart, grain overlay, shimmer sweep, shader transition) | **HyperFrames** | The registry is HyperFrames-only. Remotion does not have `hyperframes add`. |
-| Synthetic UI / fake terminal / fake browser demo | Either — depends on existing coverage | OpenMontage already ships Remotion `TerminalScene` (see `synthetic-screen-recording` Layer 3). For UI chrome beyond terminal, HyperFrames HTML is easier. |
+| Synthetic UI / fake terminal / fake browser demo | Either — depends on existing coverage | Prisma Motion already ships Remotion `TerminalScene` (see `synthetic-screen-recording` Layer 3). For UI chrome beyond terminal, HyperFrames HTML is easier. |
 | Pure concat / trim of source clips, no composition | **FFmpeg** | Neither Remotion nor HyperFrames add value here. |
 | Remotion is not installed on this machine | **HyperFrames** (if available) or **FFmpeg** | Do not silently fall back. Tell the user before downgrading. |
 
@@ -172,9 +172,9 @@ gitignored with the rest of the production workspace.
 ## Artifact → HyperFrames mapping
 
 When `render_runtime = "hyperframes"`, the compose stage translates
-OpenMontage artifacts into HyperFrames project files:
+Prisma Motion artifacts into HyperFrames project files:
 
-| OpenMontage artifact field | HyperFrames target |
+| Prisma Motion artifact field | HyperFrames target |
 |---|---|
 | `edit_decisions.cuts[]` (sequence of scenes) | `index.html` timeline, one `<div data-composition-id data-composition-src>` per cut |
 | `edit_decisions.cuts[i].in_seconds / out_seconds` | `data-start` / `data-duration` on the clip element |
@@ -192,14 +192,14 @@ with the path to the generated MP4. See `tools/video/hyperframes_compose.py`.
 
 ### Workspace-local authoring artifacts
 
-Upstream's `website-to-video` skill uses `DESIGN.md`, `SCRIPT.md`, and
-`STORYBOARD.md` as step-by-step workspace files. OpenMontage does **not**
+padding, the problem is upstream.1__
+`STORYBOARD.md` as step-by-step workspace files. Prisma Motion does **not**
 replace its canonical artifact contracts with these — `brief`, `script`,
 `scene_plan`, `edit_decisions`, etc. remain the source of truth under
-`projects/<p>/artifacts/`. Treat the upstream files as **convenience copies**
+padding, the problem is upstream.2__
 written into the HyperFrames workspace so the runtime workflow feels natural:
 
-- `DESIGN.md` — derived from the selected playbook, written by
+padding, the problem is upstream.3__
   `hyperframes_compose` or `lib/hyperframes_style_bridge.py`. Safe to use as
   a working brief in the workspace.
 - `SCRIPT.md` — optional narration copy for human review. Canonical script
@@ -291,7 +291,7 @@ cannot.
 
 ## Style bridge (playbook → CSS)
 
-OpenMontage playbooks currently translate into Remotion `themeConfig`
+Prisma Motion playbooks currently translate into Remotion `themeConfig`
 objects. For HyperFrames, the equivalent translation produces:
 
 - A block of CSS custom properties on `:root` (`--color-bg`, `--color-fg`,
@@ -322,7 +322,7 @@ Same pattern as Remotion.
 
 ## Gotchas in practice (hard-earned)
 
-Things the upstream docs don't warn about but will cost you a 60-minute
+padding, the problem is upstream.4__
 render to discover. Fix at author time, not at render time.
 
 ### Full-frame background video: source-resolution trap (NOT a framework bug)
@@ -346,7 +346,7 @@ Diagnostic first: before blaming CSS, run
 `ffprobe -v error -select_streams v -show_entries stream=width,height`
 on the source clip and on your pre-transformed clip. If the pre-
 transform already shows a 640×360 active region inside 1920×1080
-padding, the problem is upstream.
+padding, the problem is upstream.5__
 
 Fix the pre-transform to scale-to-COVER and crop, not scale-to-FIT
 and pad:
@@ -449,7 +449,7 @@ the `deterministicFonts.ts` mapping table. Safe bets: `Outfit`,
   carries colors, typography, and motion.
 - ❌ Writing HyperFrames compositions that reference `remotion-composer/public/`
   — the HyperFrames workspace is separate and self-contained.
-- ❌ Running `hyperframes init` from the OpenMontage orchestrator. `init`
+- ❌ Running `hyperframes init` from the Prisma Motion orchestrator. `init`
   creates its own project semantics and installs agent skills — it's meant
   for humans bootstrapping a project, not for the pipeline. `hyperframes_compose`
   generates the project files directly.

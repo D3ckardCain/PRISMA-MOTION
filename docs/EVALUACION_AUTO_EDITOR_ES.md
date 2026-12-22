@@ -16,24 +16,24 @@ un umbral mecánico sin aprobación editorial.
 
 ## Fuentes, versión y Windows
 
-[README](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/README.md),
-[ae.nimble](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/ae.nimble),
-[instalación](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/docs/src/installing.md):
+[README](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE1__),
+[ae.nimble](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE2__),
+[instalación](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE3__):
 Nim>=2.2.2/nimcrypto0.7.3; binarios Windows oficiales o build mediante WSL,
 cmake/meson/ninja y makeffwin que descarga/compila dependencias. No son solo un
 paquete Python o el ffmpeg.exe actual. Instalar/compilar no necesario para contratos.
 Codecs habilitados/deshabilitados y CPU/GPU dependen del build, no del nombre CLI.
 
-[edit.nim](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/src/edit.nim)
-parsea expresiones de señales; [JSON](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/src/exports/json.nim)
+[edit.nim](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE4__)
+parsea expresiones de señales; [JSON](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE5__)
 tiene versiones1/2/3 y timebase. No tratar JSONv1 chunks con speed99999 como tiempo
-real o contrato actual sin versión. [EDL](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/src/exports/edl.nim)
+real o contrato actual sin versión. [EDL](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE6__)
 limita vídeo/pistas y avisa más de4canales audio; promedia speed para M2: export
 no es round-trip sin pérdidas de efectos/velocidades variables/subtítulos.
 
 ## Licencia, $0 y offline
 
-[LICENSE Unlicense](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE)
+[LICENSE Unlicense](https://github.com/WyattBlue/auto-editor/blob/3841cc93f6196be01eac268bacae16452ff5aeac/LICENSE7__)
 del repositorio, no de todos los artefactos binarios. ae.nimble incluye componentes
 FFmpeg/x264/x265/otros con términos propios; binario/codec exige inventario. App
 gráfica y web tienen assets propietarios según README, no son CLI libre equivalente.

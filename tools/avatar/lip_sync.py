@@ -55,7 +55,7 @@ class LipSync(BaseTool):
     dependencies = ["python:torch", "cmd:ffmpeg"]
     install_instructions = (
         "Option 1: pip install wav2lip (if available)\n"
-        "Option 2: Clone https://github.com/Rudrabha/Wav2Lip and set WAV2LIP_PATH env var\n"
+        "Option 2: Clone https://github.com/Rudrabha/Wav2Lip1__ and set WAV2LIP_PATH env var\n"
         "Requires: PyTorch with CUDA, ffmpeg"
     )
 

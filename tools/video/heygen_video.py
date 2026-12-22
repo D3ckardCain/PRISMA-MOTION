@@ -35,7 +35,7 @@ class HeyGenVideo(BaseTool):
     install_instructions = (
         "Set the HEYGEN_API_KEY environment variable:\n"
         "  set HEYGEN_API_KEY=your_key_here\n"
-        "Get a key at https://app.heygen.com/settings/api"
+        "Get a key at https://app.heygen.com/settings/api1__"
     )
     fallback = "wan_video"
     fallback_tools = ["wan_video", "hunyuan_video", "ltx_video_local", "cogvideo_video", "ltx_video_modal", "image_selector"]

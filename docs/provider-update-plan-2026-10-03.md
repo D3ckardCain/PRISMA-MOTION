@@ -30,16 +30,16 @@ in this research; local LTX-2.5 needs installed weights and an exported workflow
 Qwen needs compatible CUDA/Diffusers and downloaded weights. Gemini Live remains
 the separately scoped streaming/session integration from the original plan.
 
-Contract sources: [fal OpenAPI](https://fal.ai/api/openapi/queue/openapi.json),
-[Atlas model pages](https://www.atlascloud.ai/models),
-[Replicate Wan schema](https://replicate.com/alibaba/wan-3/api/schema),
-[Replicate Nano Banana Pro schema](https://replicate.com/google/nano-banana-pro/api/schema),
-[LTX OpenAPI](https://docs.ltx.io/openapi.json),
-[Ideogram 4.5](https://developer.ideogram.ai/api-reference/images/generate/ideogram-4-5),
-[HeyGen Avatar V](https://developers.heygen.com/avatar-v),
-[Cartesia TTS](https://docs.cartesia.ai/api-reference/tts/bytes),
-[Inworld model IDs](https://docs.inworld.ai/docs/tts/tts-models),
-[Qwen model card](https://huggingface.co/Qwen/Qwen-Image-2.1).
+Contract sources: [fal OpenAPI](https://fal.ai/explore/search2__),
+[Atlas model pages](https://fal.ai/explore/search3__),
+[Replicate Wan schema](https://fal.ai/explore/search4__),
+[Replicate Nano Banana Pro schema](https://fal.ai/explore/search5__),
+[LTX OpenAPI](https://fal.ai/explore/search6__),
+[Ideogram 4.5](https://fal.ai/explore/search7__),
+[HeyGen Avatar V](https://fal.ai/explore/search8__),
+[Cartesia TTS](https://fal.ai/explore/search9__),
+[Inworld model IDs](https://fal.ai/explore/search10__),
+[Qwen model card](https://fal.ai/explore/search11__).
 
 Research window: **3 September–3 October 2026**, with adjacent/older releases separated below. Scope: media generation, editing, narration, music, avatars, and useful local alternatives. General-purpose chat models are outside this provider-update scope.
 
@@ -55,7 +55,7 @@ Baseline: `main` fast-forwarded from `51330d17` to `08e2151f` (123 commits). Reg
 | P1 discovery; gated implementation | **Kling 4.0 + 4.0 Flash** | Late-September announcement; fal page dated September 29 | Kling direct and fal early access; Atlas only after endpoint verification | Plan text/image/reference generation and video editing. Keep variants distinct. Do not expose as generally available until account access and exact request schemas are verified. |
 | P3 / separate product scope | **Gemini 3.8 Live + Live Extended Thinking** | September 15 GA, Gemini changelog | Google Live API | Useful for interactive voice/avatar experiences, but not required for offline video narration. Requires session lifecycle and streaming audio; defer behind batch TTS. |
 
-Sources: [Qwen Image 2.1](https://qwen.ai/blog?id=qwen-image-2.1), [Gemini release notes](https://ai.google.dev/gemini-api/docs/changelog), [Gemini TTS guide](https://ai.google.dev/gemini-api/docs/speech-generation), [Lyria music guide](https://ai.google.dev/gemini-api/docs/music-generation), [Kling official release](https://kling.ai/dev/model-release/kling-4), [fal Kling 4 early-access status](https://fal.ai/kling-4).
+Sources: [Qwen Image 2.1](https://fal.ai/explore/search12__), [Gemini release notes](https://fal.ai/explore/search13__), [Gemini TTS guide](https://fal.ai/explore/search14__), [Lyria music guide](https://fal.ai/explore/search15__), [Kling official release](https://fal.ai/explore/search16__), [fal Kling 4 early-access status](https://fal.ai/explore/search17__).
 
 Kling caveat: fal explicitly says its showcased clips came from Kling, not the fal API. The early-access page is evidence for planning, not proof of working public endpoints. Treat advertised future 4K/HDR/extension features separately from available capabilities.
 
@@ -71,26 +71,26 @@ Kling caveat: fal explicitly says its showcased clips came from Kling, not the f
 
 Primary references:
 
-- [HeyGen developer index](https://developers.heygen.com/llms.txt) — Avatar V is opt-in per look; the index describes Avatar IV as the default v3 engine. [April research post](https://www.heygen.com/research/avatar-v-model) establishes that Avatar V is older than this research window, despite the September-updated launch page.
-- [Eleven v4 release, September 28](https://elevenlabs.io/blog/eleven-v4), [fal v4 schema](https://fal.ai/models/elevenlabs/tts/eleven-v4/api). Do not derive the new endpoint by blindly retaining the old `fal-ai/` prefix.
-- [fal Wan 3](https://fal.ai/wan-3), [Replicate Wan 3](https://replicate.com/alibaba/wan-3), [Atlas Wan 3](https://www.atlascloud.ai/models/wan-3.0). fal publishes `alibaba/wan-3.0/text-to-video`, `/image-to-video`, `/reference-to-video`; Replicate publishes `alibaba/wan-3`. Availability is verified; an original September release date is not established here.
-- [OpenAI Image 2.5 release, September 8](https://openai.com/index/introducing-chatgpt-images-2-5/), [Sunburst model contract](https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst), [Atlas availability](https://www.atlascloud.ai/free-gpt-image-2.5-generator). Exact Atlas route IDs and schemas still need to be captured before implementation.
-- [Ideogram model page](https://ideogram.ai/models/4.5/), [direct API overview](https://developer.ideogram.ai/ideogram-api/api-overview), [fal generation](https://fal.ai/models/ideogram/v4.5), [fal edits](https://fal.ai/models/ideogram/v4.5/edit/api). Model and API availability are confirmed; the precise September 30 release date was found in secondary reporting, not a dated primary announcement.
+- [HeyGen developer index](https://fal.ai/explore/search18__) — Avatar V is opt-in per look; the index describes Avatar IV as the default v3 engine. [April research post](https://fal.ai/explore/search19__) establishes that Avatar V is older than this research window, despite the September-updated launch page.
+- [Eleven v4 release, September 28](https://fal.ai/explore/search20__), [fal v4 schema](https://fal.ai/explore/search21__). Do not derive the new endpoint by blindly retaining the old `fal-ai/` prefix.
+- [fal Wan 3](https://fal.ai/explore/search22__), [Replicate Wan 3](https://fal.ai/explore/search23__), [Atlas Wan 3](https://fal.ai/explore/search24__). fal publishes `alibaba/wan-3.0/text-to-video`, `/image-to-video`, `/reference-to-video`; Replicate publishes `alibaba/wan-3`. Availability is verified; an original September release date is not established here.
+- [OpenAI Image 2.5 release, September 8](https://fal.ai/explore/search25__), [Sunburst model contract](https://fal.ai/explore/search26__), [Atlas availability](https://fal.ai/explore/search27__). Exact Atlas route IDs and schemas still need to be captured before implementation.
+- [Ideogram model page](https://fal.ai/explore/search28__), [direct API overview](https://fal.ai/explore/search29__), [fal generation](https://fal.ai/explore/search30__), [fal edits](https://fal.ai/explore/search31__). Model and API availability are confirmed; the precise September 30 release date was found in secondary reporting, not a dated primary announcement.
 
 ## 3. Important catch-up work outside the strict window
 
-**Google image follow-up:** “Google image pro 3” most likely means **Gemini 3 Pro Image / Nano Banana Pro**. Google's announcement dates to November 20, 2025, so include it as a requested coverage gap rather than a September launch. Current Google docs identify `gemini-3-pro-image`; use the currently documented ID rather than assuming an old preview suffix. [Google announcement](https://blog.google/innovation-and-ai/products/nano-banana-pro/), [current image API guide](https://ai.google.dev/gemini-api/docs/image-generation).
+**Google image follow-up:** “Google image pro 3” most likely means **Gemini 3 Pro Image / Nano Banana Pro**. Google's announcement dates to November 20, 2025, so include it as a requested coverage gap rather than a September launch. Current Google docs identify `gemini-3-pro-image`; use the currently documented ID rather than assuming an old preview suffix. [Google announcement](https://fal.ai/explore/search32__), [current image API guide](https://fal.ai/explore/search33__).
 
-**P1 provider map:** Google direct first (`google_imagen` already has a Gemini backend, but its declared Gemini model is only `gemini-2.5-flash-image` and its request passes a text prompt). Add explicit Pro support, reference-image editing, resolution controls, and per-model validation/pricing. Add Pro generation/edit routes to Atlas's catalog; Nano Banana 2 already being cataloged does not cover Pro. Offer fal and Replicate adapters as additional host coverage: [fal Pro API](https://fal.ai/models/fal-ai/nano-banana-pro/api), [Replicate Pro](https://replicate.com/google/nano-banana-pro), [Atlas model index](https://www.atlascloud.ai/docs/en/openapi-index). Confirm generation/edit parity on each host. Do not conflate Nano Banana Pro with Nano Banana 2, even where old aggregator marketing uses those names interchangeably.
+**P1 provider map:** Google direct first (`google_imagen` already has a Gemini backend, but its declared Gemini model is only `gemini-2.5-flash-image` and its request passes a text prompt). Add explicit Pro support, reference-image editing, resolution controls, and per-model validation/pricing. Add Pro generation/edit routes to Atlas's catalog; Nano Banana 2 already being cataloged does not cover Pro. Offer fal and Replicate adapters as additional host coverage: [fal Pro API](https://fal.ai/explore/search34__), [Replicate Pro](https://fal.ai/explore/search35__), [Atlas model index](https://fal.ai/explore/search36__). Confirm generation/edit parity on each host. Do not conflate Nano Banana Pro with Nano Banana 2, even where old aggregator marketing uses those names interchangeably.
 
 | Priority | Model | Provider | Recommendation |
 |---|---|---|---|
-| P1 | **MiniMax H3 Max** | fal | Add a distinct variant to `minimax_fal_video`; current code targets Hailuo-03 routes. Max is a separate post-trained model, not an alias for base H3. [Announcement dated August 27](https://blog.fal.ai/introducing-h3-max-by-fal/); [exact API route](https://fal.ai/models/minimax/h3-max/text-to-video/api). |
-| P2 | **LTX-2.5 Fast / Pro** | LTX direct; local/ComfyUI after workflow validation | New direct LTX adapter; update local model/runtime contracts separately. Current local/Modal tools expose LTX-2. [Model docs](https://docs.ltx.io/models/ltx-2-5); [September 2 update](https://docs.ltx.io/api-changelog/2026/9/2) adds resolution/frame-rate options, not the initial model release. |
-| P2 | **Cartesia Sonic 3.6** | Cartesia direct | New TTS provider for an additional narration option; measure quality/latency/cost before recommending it over existing voices. [Official blog](https://www.cartesia.ai/ja/blog) has a September listing, but the [original announcement](https://t.co/lYA5Ym6hCX) says August 27. Do not label this a new September model. |
-| P2 discovery | **Inworld TTS-2 / Flash** | Inworld direct | Available and relevant, but no original September launch date verified. Validate API contract and add only if voice quality/language coverage justifies another adapter. [Provider pricing and availability](https://inworld.ai/pricing). |
+| P1 | **MiniMax H3 Max** | fal | Add a distinct variant to `minimax_fal_video`; current code targets Hailuo-03 routes. Max is a separate post-trained model, not an alias for base H3. [Announcement dated August 27](https://fal.ai/explore/search37__); [exact API route](https://fal.ai/explore/search38__). |
+| P2 | **LTX-2.5 Fast / Pro** | LTX direct; local/ComfyUI after workflow validation | New direct LTX adapter; update local model/runtime contracts separately. Current local/Modal tools expose LTX-2. [Model docs](https://fal.ai/explore/search39__); [September 2 update](https://fal.ai/explore/search40__) adds resolution/frame-rate options, not the initial model release. |
+| P2 | **Cartesia Sonic 3.6** | Cartesia direct | New TTS provider for an additional narration option; measure quality/latency/cost before recommending it over existing voices. [Official blog](https://fal.ai/explore/search41__) has a September listing, but the [original announcement](https://fal.ai/explore/search42__) says August 27. Do not label this a new September model. |
+| P2 discovery | **Inworld TTS-2 / Flash** | Inworld direct | Available and relevant, but no original September launch date verified. Validate API contract and add only if voice quality/language coverage justifies another adapter. [Provider pricing and availability](https://fal.ai/explore/search43__). |
 
-Do not count **Seedance 2.5, MiniMax H3, Seedream 5 Pro, Gemini Omni, or Nano Banana 2** as wholly missing: the pulled code already exposes integrations. Audit operation coverage and provider parity instead. Qwen Image 3 and Krea 2 also predate this window; they belong in a later coverage audit, not the September-release list. [Qwen Image 3 announcement](https://qwen.ai/blog?id=qwen-image-3.0), [Krea technical report](https://www.krea.ai/blog/krea-2-technical-report).
+Do not count **Seedance 2.5, MiniMax H3, Seedream 5 Pro, Gemini Omni, or Nano Banana 2** as wholly missing: the pulled code already exposes integrations. Audit operation coverage and provider parity instead. Qwen Image 3 and Krea 2 also predate this window; they belong in a later coverage audit, not the September-release list. [Qwen Image 3 announcement](https://fal.ai/explore/search44__), [Krea technical report](https://fal.ai/explore/search45__).
 
 ## 4. Delivery order and acceptance criteria
 
@@ -102,7 +102,7 @@ Audit `image_selector`, `video_selector`, and `tts_selector` for operation-aware
 
 ### PR 2 — Image upgrades
 
-GPT Image 2.5 direct + Atlas, Gemini 3 Pro Image direct + Atlas, Ideogram direct + fal, then Qwen 2.1 local/workflow validation. Add/edit schemas, alpha-preserving output handling where supported, reference/mask validation, and model-specific cost estimates. Replace OpenAI's generic FLUX skill pointer with applicable provider guidance. Follow with fal/Replicate Pro coverage. fal's [current model index](https://fal.ai/explore/search) also lists Image 2.5 Flare/Sunburst edit routes: include a fal Image 2.5 adapter after capturing each exact generation/edit schema.
+GPT Image 2.5 direct + Atlas, Gemini 3 Pro Image direct + Atlas, Ideogram direct + fal, then Qwen 2.1 local/workflow validation. Add/edit schemas, alpha-preserving output handling where supported, reference/mask validation, and model-specific cost estimates. Replace OpenAI's generic FLUX skill pointer with applicable provider guidance. Follow with fal/Replicate Pro coverage. fal's [current model index](https://fal.ai/explore/search46__) also lists Image 2.5 Flare/Sunburst edit routes: include a fal Image 2.5 adapter after capturing each exact generation/edit schema.
 
 Acceptance: mocked payload tests for every route; a five-step edit sequence checks subject/layout preservation; masked-edit and transparent-output checks; selector retains all conditioning inputs; legacy GPT Image 2 remains usable.
 
@@ -135,11 +135,11 @@ Every integration also updates `docs/PROVIDERS.md`, relevant Layer 2/3 skills, r
 - Public docs verify availability, not that this account is entitled to a model. No paid generation or credential inspection was performed.
 - Before implementing, capture exact route schemas/pricing for Atlas Image 2.5/Wan, direct Eleven v4/Turbo, Ideogram Precise Edit, and HeyGen Avatar V. The HeyGen detailed Markdown page could not be fetched in this pass; its official index was readable.
 - Qwen 2.1 cloud hosting, fal v4 Turbo, and Atlas Kling 4 remain unverified. Do not invent IDs from naming conventions.
-- Compare like-for-like prompts, duration, resolution and native audio. Provider marketing rankings are not independent OpenMontage evaluations.
+- Compare like-for-like prompts, duration, resolution and native audio. Provider marketing rankings are not independent Prisma Motion evaluations.
 - Run targeted adapter/selector tests first. Paid cross-provider samples require a concrete costed test batch; this planning task does not execute one.
 
 ## 6. Pull and local-work preservation
 
 The update initially conflicted with local provider documentation and older untracked Atlas files. A named stash, `codex-before-provider-research-main-update-2026-10-03`, remains intact. Original colliding files also live in `.tmp/provider-update-backup-2026-10-03/`.
 
-Local architecture and Google TTS edits were reapplied. Provider documentation was reconciled with the current upstream catalog, preserving the setup guidance rather than restoring obsolete route claims. Upstream versions of colliding Atlas code/tests/skill remain active; the older local versions are preserved in the backup and stash. No unresolved Git conflicts remain. Other pre-existing work was left in place.
+https://fal.ai/explore/search1__

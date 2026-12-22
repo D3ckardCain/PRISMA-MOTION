@@ -6,9 +6,9 @@
 
 ## Estado de la instancia que está abierta
 
-`GET http://127.0.0.1:4750/api/studio/editor/projects` sigue devolviendo **404**. El listener sigue siendo PID45692, iniciado2026-11-24T03:26:14.5444796Z, igual que en la sesión anterior. La cola informa `worker_active=false` y `local_task_active=false`.
+`GET http://127.0.0.1:4750/api/studio/editor/projects`1__ sigue devolviendo **404**. El listener sigue siendo PID45692, iniciado2026-11-24T03:26:14.5444796Z, igual que en la sesión anterior. La cola informa `worker_active=false` y `local_task_active=false`.
 
-El lanzador `OPENMONTAGE_ESTUDIO.cmd` llama a `backlot studio`; si ya hay un servidor saludable en4750, lo reutiliza y abre su URL. Por tanto, volver a abrir el panel no necesariamente actualiza el proceso que contiene las rutas Python. El código de esta copia sí incluye el router de edición.
+El lanzador `PRISMA_MOTION_ESTUDIO.cmd` llama a `backlot studio`; si ya hay un servidor saludable en4750, lo reutiliza y abre su URL. Por tanto, volver a abrir el panel no necesariamente actualiza el proceso que contiene las rutas Python. El código de esta copia sí incluye el router de edición.
 
 Se intentó un reinicio condicionado **solo al404 y a que no hubiera trabajos activos**. La revisión automática rechazó el comando antes de ejecutarlo: `blocked by policy`, sin más motivo. El proceso original continúa; no se intentó otro mecanismo para eludirlo. Se necesita cerrar realmente ese servidor y arrancar la copia actualizada. No se reinicia un servidor cuya API de edición ya responda correctamente.
 
@@ -26,7 +26,7 @@ SHA256 27eea5e10838e5b05cd87ac5e9ab4ff80aba6aa7311f8c1ab19eb2d4f5e61e5b
 
 Se conserva el archivo original; tamaño, mtime y SHA256 coinciden al terminar todas las fases. Se utilizó una copia de importación en un workspace nuevo bajo `projects/_qa-editor92-real-20261124-a/`, proyecto `edit-45a71ad12712`. No se reutilizan archivos personales fuera de la biblioteca ni se suben los vídeos/fotogramas a GitHub.
 
-La prueba usa `FastAPI TestClient` **en proceso** sobre las rutas reales, con `OPENMONTAGE_PROJECTS_DIR` limitado a ese proceso y al workspace de diagnóstico. No es una petición al servidor4750 antiguo ni una simulación de su respuesta. No se modificaron configuraciones persistentes ni los proyectos anteriores. El renderer y todos los probes/decodificadores son los binarios FFmpeg/FFprobe configurados existentes.
+La prueba usa `FastAPI TestClient` **en proceso** sobre las rutas reales, con `PRISMA_MOTION_PROJECTS_DIR` limitado a ese proceso y al workspace de diagnóstico. No es una petición al servidor4750 antiguo ni una simulación de su respuesta. No se modificaron configuraciones persistentes ni los proyectos anteriores. El renderer y todos los probes/decodificadores son los binarios FFmpeg/FFprobe configurados existentes.
 
 ## Vídeo real
 
@@ -71,10 +71,10 @@ No se declara sincronía semántica con la voz, traducción, karaoke ni selecci�
 Desde la raíz del repositorio, en un workspace **nuevo**, con una fuente autorizada de al menos43s y audio:
 
 ```powershell
-.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --source '<ruta-del-video>' --workspace 'C:\OPENMONTAGE-IA\projects\_qa-editor92-nuevo'
-.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase audio --source '<misma-ruta>' --workspace 'C:\OPENMONTAGE-IA\projects\_qa-editor92-nuevo'
-.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase subtitles --source '<misma-ruta>' --workspace 'C:\OPENMONTAGE-IA\projects\_qa-editor92-nuevo'
-.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase save-preview --source '<misma-ruta>' --workspace 'C:\OPENMONTAGE-IA\projects\_qa-editor92-nuevo'
+.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --source '<ruta-del-video>' --workspace 'C:\PRISMA_MOTION\projects\_qa-editor92-nuevo'
+.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase audio --source '<misma-ruta>' --workspace 'C:\PRISMA_MOTION\projects\_qa-editor92-nuevo'
+.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase subtitles --source '<misma-ruta>' --workspace 'C:\PRISMA_MOTION\projects\_qa-editor92-nuevo'
+.\.venv\Scripts\python.exe -B scripts/validate_studio_editor_media.py --phase save-preview --source '<misma-ruta>' --workspace 'C:\PRISMA_MOTION\projects\_qa-editor92-nuevo'
 ```
 
 El protocolo está acotado a esos fragmentos10–14/40–42s. No arranca/reinicia servidores, no abre ventanas ni llama a modelos. Usa dependencias ya presentes. El comando con medios reales es optativo, no se ejecuta en CI sin un archivo autorizado; los tests sintéticos anteriores mantienen su alcance separado.

@@ -36,7 +36,7 @@ class OpenAITTS(BaseTool):
     install_instructions = (
         "Set the OPENAI_API_KEY environment variable:\n"
         "  export OPENAI_API_KEY=your_key_here\n"
-        "Get a key at https://platform.openai.com/"
+        "Get a key at https://platform.openai.com/1__"
     )
     fallback = "piper_tts"
     fallback_tools = ["piper_tts"]

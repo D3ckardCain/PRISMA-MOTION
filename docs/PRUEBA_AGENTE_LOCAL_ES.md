@@ -8,7 +8,7 @@ Usa el modelo ya seleccionado en Studio y HTTP loopback, verifica modelo local i
 
 Solo se acepta una llamada con nombre y argumentos idénticos a la fixture. Se valida antes del despacho; cualquier desviación termina sin ejecutar herramientas. La conversión nativa usa el FreeCAD registrado, sin GUI/documentos/geometría. La fixture temporal vive en una carpeta UUID propia dentro de projects y se elimina al finalizar; no se borran proyectos existentes. La liberación del modelo se consulta con `/api/ps` y se informa aparte: no se presume de keep_alive.
 
-La respuesta contiene resultado, unidades, digest del manifiesto local, hashes del probe y conversión, fecha UTC, límites de contexto/salida y descarga verificada. La documentación de [chat y herramientas de Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md) define tool_calls, think y keep_alive. No se envían datos reales o privados a un proveedor externo ni se usa alternativa de pago.
+La respuesta contiene resultado, unidades, digest del manifiesto local, hashes del probe y conversión, fecha UTC, límites de contexto/salida y descarga verificada. La documentación de [chat y herramientas de Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md1__) define tool_calls, think y keep_alive. No se envían datos reales o privados a un proveedor externo ni se usa alternativa de pago.
 
 ## Resultado físico observado
 

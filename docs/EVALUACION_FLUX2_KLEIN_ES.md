@@ -1,6 +1,6 @@
 # FLUX.2 klein 4B — evaluación #82
 
-24-11-2026, #3. [Código oficial](https://github.com/black-forest-labs/flux2/tree/50fe5162777813d869182b139e83b10743caef15), paquete0.1.0; README, LICENSE.md, pyproject y utilidades revisados. [Model card 4B fijada](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/e7b7dc27f91deacad38e78976d1f2b499d76a294): solo metadatos y texto, ningún peso.
+24-11-2026, #3. [Código oficial](https://huggingface.co/Qwen/Qwen3-4B-FP8/tree/96b30dc13593a244a5e59e84687309f53c375cfa2__), paquete0.1.0; README, LICENSE.md, pyproject y utilidades revisados. [Model card 4B fijada](https://huggingface.co/Qwen/Qwen3-4B-FP8/tree/96b30dc13593a244a5e59e84687309f53c375cfa3__): solo metadatos y texto, ningún peso.
 
 ## Licencias por recurso
 
@@ -8,9 +8,9 @@ Código y **klein4B/base4B** declarados Apache-2.0; cumplir avisos/modificacione
 
 ## Windows, memoria y offline
 
-Fuente de encoder exacta del código: `src/flux2/text_encoder.py` carga **Qwen/Qwen3-4B-FP8** para4B. [Metadatos oficiales fijados](https://huggingface.co/Qwen/Qwen3-4B-FP8/tree/96b30dc13593a244a5e59e84687309f53c375cfa) declaran Apache-2.0. No equivale sin contraste al artefacto qwen3_4b del catálogo/loader ComfyUI; layout, precisión y tokenizer deben identificarse por archivo antes de elegir ruta. Solo se consultó metadata, sin descargar encoder.
+Fuente de encoder exacta del código: `src/flux2/text_encoder.py` carga **Qwen/Qwen3-4B-FP8** para4B. [Metadatos oficiales fijados](https://huggingface.co/Qwen/Qwen3-4B-FP8/tree/96b30dc13593a244a5e59e84687309f53c375cfa4__) declaran Apache-2.0. No equivale sin contraste al artefacto qwen3_4b del catálogo/loader ComfyUI; layout, precisión y tokenizer deben identificarse por archivo antes de elegir ruta. Solo se consultó metadata, sin descargar encoder.
 
-pyproject admite Python>=3.10,<3.13; upstream probó inferencia en GB200/CUDA12.9/Python3.12, no en nuestra laptop Windows. README dice ~8GB VRAM para4B y model card **~13GB**: discrepancia explícita, sin elegir la cifra conveniente. Se debe medir pipeline completo transformer+encoder+VAE+activaciones, resolución/referencias y offload/RAM; no prometer cabida en RTX4060Laptop8GB/16GBRAM. Espacio de descarga/caché/duplicados y tiempo de offload no medidos. No se instala ni modifica ComfyUI.
+https://huggingface.co/Qwen/Qwen3-4B-FP8/tree/96b30dc13593a244a5e59e84687309f53c375cfa1__
 
 Model card muestra Diffusers desde Git con CPU offload; no ejecutar su actualización. Referencia a soporte ComfyUI no demuestra que la copia instalada tenga loaders compatibles. `from_pretrained` puede descargar recursos; offline requiere todos preparados/localizados y egreso deshabilitado. BFL API/OpenRouter/encoder remoto quedan fuera de costo$0. Con artefactos elegibles locales no exige una API de pago, pero aún no se acredita ejecución en este hardware.
 

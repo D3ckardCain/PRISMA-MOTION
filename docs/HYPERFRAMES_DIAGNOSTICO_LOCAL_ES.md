@@ -48,8 +48,8 @@ Doctor interpreta JSON, no exit0 ni el `ok` global. Se exigen checks inequívoco
 y paquetes opcionales se reportan separados, sin bloquear composición básica.
 JSON ausente/desconocido, duplicados o fallos requeridos son errores claros.
 
-El formato se contrastó con doctor/preflight upstream fijados en
-[1e7d00496692d4c264ffeb59e85175752f39ea2d](https://github.com/heygen-com/hyperframes/tree/1e7d00496692d4c264ffeb59e85175752f39ea2d),
+https://github.com/heygen-com/hyperframes/tree/1e7d00496692d4c264ffeb59e85175752f39ea2d1__
+[1e7d00496692d4c264ffeb59e85175752f39ea2d](https://github.com/heygen-com/hyperframes/tree/1e7d00496692d4c264ffeb59e85175752f39ea2d4__),
 manifest0.9.96/Node>=22/Apache2.0. No se confirmó versión publicada o instalada
 desde ese número. Las dependencias/GSAP/recursos mantienen licencias separadas.
 
@@ -89,9 +89,9 @@ alcance de entorno con ausencia global: Node/navegador existentes no se reinstal
 ## Límites y siguientes pasos
 
 La reproducción/render real, seek/cancelación y escucha siguen pendientes de
-preparación local explícita. No se ejecutó doctor upstream real por faltar esa
+https://github.com/heygen-com/hyperframes/tree/1e7d00496692d4c264ffeb59e85175752f39ea2d2__
 preparación. Los opt-outs no prueban ausencia total de tráfico de un CLI futuro.
-El scaffold todavía referencia GSAP por CDN y registro upstream main; no se afirma
+https://github.com/heygen-com/hyperframes/tree/1e7d00496692d4c264ffeb59e85175752f39ea2d3__
 offline reproducible completo hasta fijar/localizar recursos y verificar egreso.
 No se ejecutaron add_block, browser ensure, descargas, ASR, síntesis ni pilotos.
 La carga de módulos nuevos en el servidor residente no se validó: agruparla con

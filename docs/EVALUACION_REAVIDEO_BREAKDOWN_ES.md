@@ -2,7 +2,7 @@
 
 24-11-2026 UTC. `benjiyaya/ComfyUI-ReaVideoBreakdown`
 `bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f`, pyproject0.2.0/Python>=3.10.
-Solo lectura. No instalar nodos, actualizar/parchear ComfyUI o ejecutar tests upstream.
+https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt1__
 
 ## Decisión y comparación
 
@@ -15,10 +15,10 @@ No clasificador confiable de origen IA/real/3D por made_of o porcentajes del mod
 
 ## Fuentes y arquitectura
 
-[README](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/README.md),
-[nodes.py](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/nodes.py),
-[shots.py](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/rea_clip/shots.py),
-[vlm.py](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/rea_clip/vlm.py):
+[README](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt2__),
+[nodes.py](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt3__),
+[shots.py](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt4__),
+[vlm.py](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt5__):
 Node1 detecta planos CPU/OpenCV y estima movimiento con Lucas–Kanade/RANSAC, luego
 muestrea para VLM nativo clip.tokenize/generate/decode, fallback videos→images.
 Pan px/s/zoom%/s son estimaciones bajo modelo de ajuste, no ground truth de cámara:
@@ -30,7 +30,7 @@ un frame. max_side limita imágenes de entrada al VLM, no el lote original compl
 RAM de decodificación, copias CPU/NumPy ni todo el contexto/VRAM. Métricas necesitan
 coordenadas/resolución/fps/frames/tiempos exactos para comparación reproducible.
 
-[Node2](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/nodes_v3.py)
+[Node2](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt6__)
 usa ComfyAPI V3 y prompt Ref2VA MiniMaxH3 con slots de referencias. Requiere ComfyUI
 reciente compatible, no existe mínimo exacto certificado por esta lectura. Reescribir
 timeline a target_seconds no prueba sincronía ni preservación de intención.
@@ -39,8 +39,8 @@ licencias. No modificar ComfyUI actual para ensayar ese nodo.
 
 ## Licencias, Windows/$0/offline
 
-[MIT](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/LICENSE),
-[requirements](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt)
+[MIT](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt7__),
+[requirements](https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown/blob/bd4ba2ede3f0e7ab088ca5593af780c4afe2a65f/requirements.txt8__)
 NumPy/OpenCV-headless sin pin, torch del host. MIT del nodo no licencia VLM/H3/
 medios ni asegura coinstalar OpenCV sin conflicto. Windows wheels/backend y encoder
 con soporte visual requieren perfil aislado/revisiones/huellas antes de ejecutar.

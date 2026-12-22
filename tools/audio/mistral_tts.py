@@ -11,7 +11,7 @@ class MistralTTS(SpeechAPI):
     provider = "mistral"
     credential = "MISTRAL_API_KEY"
     dependencies = ["env:MISTRAL_API_KEY"]
-    install_instructions = "Configure MISTRAL_API_KEY from https://console.mistral.ai/."
+    install_instructions = "Configure MISTRAL_API_KEY from https://api.mistral.ai/v1/audio/speech1__"
     best_for = ["Voxtral expressive narration with preset or reference voices"]
     input_schema = {
         "type": "object",
@@ -53,7 +53,7 @@ class MistralTTS(SpeechAPI):
                 Path(inputs["reference_audio_path"]).read_bytes()
             ).decode()
         r = requests.post(
-            "https://api.mistral.ai/v1/audio/speech",
+            "https://api.mistral.ai/v1/audio/speech2__",
             headers={"Authorization": f"Bearer {key}"},
             json=payload,
             timeout=180,

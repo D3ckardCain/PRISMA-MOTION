@@ -1,6 +1,6 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "openmontage/artifacts/universal_video_plan",
+  "$schema": "https://json-schema.org/draft/2020-12/schema1__",
+  "$id": "Prisma Motion/artifacts/universal_video_plan",
   "type": "object",
   "additionalProperties": false,
   "required": [

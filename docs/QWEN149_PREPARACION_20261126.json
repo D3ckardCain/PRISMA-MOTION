@@ -339,7 +339,7 @@
           },
           "configuration": {
             "model_dir": "C:\\OPENMONTAJE-IA\\DESCARGAS_MODELOS\\Qwen--Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-            "python_executable": "C:\\OPENMONTAGE-IA\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe"
+            "python_executable": "C:\\PRISMA_MOTION\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe"
           },
           "inference_verified": false,
           "problems": [
@@ -349,7 +349,7 @@
           "suspicious_files": [],
           "missing_files": [],
           "optional_missing_files": [],
-          "python_executable": "C:\\OPENMONTAGE-IA\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe",
+          "python_executable": "C:\\PRISMA_MOTION\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe",
           "required_modules": [
             "torch",
             "qwen_tts",
@@ -421,7 +421,7 @@
           },
           "configuration": {
             "model_dir": "C:\\OPENMONTAJE-IA\\DESCARGAS_MODELOS\\Qwen--Qwen3-TTS-12Hz-1.7B-Base",
-            "python_executable": "C:\\OPENMONTAGE-IA\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe"
+            "python_executable": "C:\\PRISMA_MOTION\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe"
           },
           "inference_verified": false,
           "problems": [
@@ -431,7 +431,7 @@
           "suspicious_files": [],
           "missing_files": [],
           "optional_missing_files": [],
-          "python_executable": "C:\\OPENMONTAGE-IA\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe",
+          "python_executable": "C:\\PRISMA_MOTION\\.runtime\\qwen-tts\\venv\\Scripts\\python.exe",
           "required_modules": [
             "torch",
             "qwen_tts",

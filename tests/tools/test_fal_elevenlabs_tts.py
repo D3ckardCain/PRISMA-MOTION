@@ -73,13 +73,13 @@ def test_execute_submits_once_and_downloads_audio(tmp_path, monkeypatch):
 
     post_response = _response(
         json_data={
-            "status_url": "https://queue.fal.run/status",
-            "response_url": "https://queue.fal.run/result",
+            "status_url": "https://media.example/speech.mp31__",
+            "response_url": "https://media.example/speech.mp32__",
         }
     )
     status_response = _response(json_data={"status": "COMPLETED"})
     result_response = _response(
-        json_data={"audio": {"url": "https://media.example/speech.mp3"}}
+        json_data={"audio": {"url": "https://media.example/speech.mp33__"}}
     )
     audio_response = _response(content=b"fake-mp3")
 

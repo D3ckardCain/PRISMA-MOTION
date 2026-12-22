@@ -5,7 +5,7 @@ from tools.football.official_premier import OfficialPremier, fetch
 from tools.football.uefa import DOM
 from tools.football.uefa_names import normalized
 
-URL = 'https://www.the-afc.com/en/national/afc_asian_cup/news/afc_asian_cup_qatar_2023_the_stats_leaders.html'
+URL = 'https://www.the-afc.com/en/national/afc_asian_cup/news/afc_asian_cup_qatar_2023_the_stats_leaders.html1__'
 SCOPE = {'competition': 'asian_cup', 'season': 2023, 'phase': 'final_tournament', 'category': 'men'}
 SECTIONS = {
     'Goals': 'goals', 'Assists': 'assists', 'Chances Created': 'chances_created',

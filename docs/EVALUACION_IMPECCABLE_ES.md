@@ -21,32 +21,32 @@ No repetir la implementación de esas tareas bajo otro nombre.
 
 ## Fuentes fijadas y requisitos
 
-[README](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/README.md),
-[package](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/package.json):
+[README](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE1__),
+[package](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE2__):
 npx requiere Node>=18.19; desarrollo avisa>=22.18. El motor Rust es binario
 autocontenido, no necesita Node para toda ruta. Existen paquetes opcionales por
 plataforma0.1.27. URL scan usa Chrome/Edge instalado; fuentes JSX/TSX solo reciben
 patrones, reglas de contraste/tamaño requieren información renderizada. HTML local
 puede analizar ciertas imágenes de fondo locales sin navegador; no es toda la UI.
 
-[Shim](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/cli/bin/cli.js)
+[Shim](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE3__)
 puede descargar al primer uso a ~/.impeccable/bin y verifica manifiesto.
-[Checksums](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/skill/scripts/engine-checksums.txt)
+[Checksums](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE4__)
 publica para engine0.1.27/windows-x64.exe
 `ba9627d4552bca5666020624d8e994aea8b8b44c46b995e18b5babad0f431fc8`.
 Es huella declarada oficial, NO comparación de un ejecutable local descargado.
 No se invocó npx ni --help para evitar aprovisionamiento implícito.
 
-[Audit](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/skill/reference/audit.md)
-y [harden](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/skill/reference/harden.md)
+[Audit](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE5__)
+y [harden](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE6__)
 separan teclado, nombres, contraste, responsive, errores y touch. Contrast normal
 4.5:1/grande3:1 no debe convertirse en AAA7:1 indiscriminado. Un viewport emulado
 no prueba toque físico o lector de pantalla. Copia doctrinal de sus instrucciones
-de fin de tarea/hook no forma parte de OPENMONTAGE.
+de fin de tarea/hook no forma parte de PRISMA_MOTION.
 
 ## Licencia, offline y límites operativos
 
-[Apache2.0](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE):
+[Apache2.0](https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/LICENSE7__):
 conservar licencia/avisos y señalar modificaciones al adaptar código sustancial.
 Binarios/dependencias y funciones de cuenta/pro se revisan aparte; no se activan.
 Detector determinista puede ser $0/offline con binario y recursos presentes.

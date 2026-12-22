@@ -6,21 +6,21 @@
 
 | Componente | Revisión observada |
 |---|---|
-| [Código oficial](https://github.com/software-mansion-labs/Reverb-TTS/tree/2c72a7f9e9b7e8c9540d8823c7a8ef8833fd8346) | `2c72a7f9e9b7e8c9540d8823c7a8ef8833fd8346`, pyproject **1.0.1**; README, LICENSE, docs/reference.md, docs/usage.md, tts.py, text.py y audio.py revisados. |
-| [Pesos y presets](https://huggingface.co/software-mansion/Reverb-TTS/tree/72be799c8fb6d56a206d260b425c48bf3bd5943d) | Código fija tag **v1.0.0**, resuelto a `72be799c8fb6d56a206d260b425c48bf3bd5943d`; HEAD observado `d0dd065f2a7147ba6509007409200c802fe720b3`. No confundir versiones de paquete y pesos. Solo se leyeron API de metadatos y model card. |
-| [Codec fijado por código](https://huggingface.co/eustlb/higgs-audio-v2-tokenizer/tree/0e3a9177c2991016b8e5e17d23aa474ee665bef2) | `0e3a9177c2991016b8e5e17d23aa474ee665bef2`; prototipo sin mantenimiento y sin archivo LICENSE propio en su inventario. README remite al repositorio oficial Boson y declara archivos idénticos; no se verificó identidad binaria. |
-| [Codec oficial Boson](https://huggingface.co/bosonai/higgs-audio-v2-tokenizer/tree/815a03f1b57dcb5ae918db415f22cd0c8a6f0f54) | `815a03f1b57dcb5ae918db415f22cd0c8a6f0f54`; metadatos `license: other`, texto BOSON HIGGS AUDIO 2 COMMUNITY LICENSE AGREEMENT leído. |
-| [Verbalis](https://github.com/software-mansion-labs/Verbalis/tree/b14f1b3f96e759326935de12f81b35b87ec57f6a) | `b14f1b3f96e759326935de12f81b35b87ec57f6a`, **0.1.1** en cpp/CMakeLists.txt; MIT, THIRD_PARTY_NOTICES, README y manifiesto revisados. |
+| [Código oficial](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en2__) | `2c72a7f9e9b7e8c9540d8823c7a8ef8833fd8346`, pyproject **1.0.1**; README, LICENSE, docs/reference.md, docs/usage.md, tts.py, text.py y audio.py revisados. |
+| [Pesos y presets](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en3__) | Código fija tag **v1.0.0**, resuelto a `72be799c8fb6d56a206d260b425c48bf3bd5943d`; HEAD observado `d0dd065f2a7147ba6509007409200c802fe720b3`. No confundir versiones de paquete y pesos. Solo se leyeron API de metadatos y model card. |
+| [Codec fijado por código](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en4__) | `0e3a9177c2991016b8e5e17d23aa474ee665bef2`; prototipo sin mantenimiento y sin archivo LICENSE propio en su inventario. README remite al repositorio oficial Boson y declara archivos idénticos; no se verificó identidad binaria. |
+| [Codec oficial Boson](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en5__) | `815a03f1b57dcb5ae918db415f22cd0c8a6f0f54`; metadatos `license: other`, texto BOSON HIGGS AUDIO 2 COMMUNITY LICENSE AGREEMENT leído. |
+| [Verbalis](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en6__) | `b14f1b3f96e759326935de12f81b35b87ec57f6a`, **0.1.1** en cpp/CMakeLists.txt; MIT, THIRD_PARTY_NOTICES, README y manifiesto revisados. |
 
 ## Licencias y elegibilidad
 
-El código Reverb es Apache-2.0: conservar licencia, avisos y modificaciones al distribuir. **Los pesos son CC-BY-NC-4.0 y permanecen bloqueados para producción comercial/monetizada.** El permiso del código no habilita pesos. La condición NC considera finalidad comercial, no solo si se cobra por una llamada. No convertir esta ruta en instalación pendiente automática ni proponer eludirla. [Texto íntegro CC](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en).
+El código Reverb es Apache-2.0: conservar licencia, avisos y modificaciones al distribuir. **Los pesos son CC-BY-NC-4.0 y permanecen bloqueados para producción comercial/monetizada.** El permiso del código no habilita pesos. La condición NC considera finalidad comercial, no solo si se cobra por una llamada. No convertir esta ruta en instalación pendiente automática ni proponer eludirla. [Texto íntegro CC](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en7__).
 
 Los presets son códigos de referencias en `voices/` del repositorio de pesos; no se encontró una licencia comercial separada que elimine NC ni documentación individual suficiente sobre derechos de cada voz. Una referencia propia requiere consentimiento y derechos adecuados; guardarla como códigos no elimina esa obligación.
 
 El codec oficial incorpora términos Meta Llama 3 por referencia, avisos/atribución, política de uso y limitaciones adicionales. Su sección comercial exige licencia ampliada al superar **100.000 usuarios activos anuales**; no es Apache/MIT ni una aprobación comercial general. El alcance exacto de obligaciones incorporadas queda pendiente antes de adoptar/distribuir el artefacto. Cambiar al repositorio oficial tampoco resuelve NC de Reverb. B08 conserva ambas condiciones por separado.
 
-Verbalis MIT es evaluable de forma independiente. Sus avisos incluyen cn2an MIT y Unicode v3 para código; datos de prueba tienen licencias propias (NeMo/WeText Apache-2.0 y corpus Leipzig CC-BY-4.0). No copiar corpus upstream como fixtures sin revisar su origen. No se importó código ni datos.
+https://creativecommons.org/licenses/by-nc/4.0/legalcode.en1__
 
 ## Windows, recursos y offline
 
@@ -34,7 +34,7 @@ Paquete ofrece fp32/fp16/int8/int4; **convierte las variantes al dtype de ejecuc
 
 ## Comparación y carencias útiles
 
-OpenMontage ya tiene adaptadores/selectores de voz, perfiles y elegibilidad E16, ASR y tiempos E04, jobs E05; VoiceStudio #63 y VibeVoice #68 cubren funciones solapadas. No añadir otro selector/UI ni habilitar Reverb.
+Prisma Motion ya tiene adaptadores/selectores de voz, perfiles y elegibilidad E16, ASR y tiempos E04, jobs E05; VoiceStudio #63 y VibeVoice #68 cubren funciones solapadas. No añadir otro selector/UI ni habilitar Reverb.
 
 La aportación diferencial útil es **normalización española trazable antes de voz**, independiente del modelo. Verbalis ofrece `process_with_changes`; Python cuenta puntos de código y TypeScript unidades UTF-16, distinción necesaria para acentos y emoji. Español tiene revisión automatizada declarada, no la misma revisión humana de inglés/polaco: requerirá corpus propio y revisión lingüística.
 

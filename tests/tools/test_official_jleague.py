@@ -354,7 +354,7 @@ def test_expanded_assists_joins_by_official_id_and_reuses_one_response(official_
     assists = official_page.replace(goals_url, assists_url).replace('Top scorers', 'Assists')
     assists = assists.replace('Example One', 'Different Player').replace('Example Two', 'Other Player')
     expanded = '''
-    <link rel="canonical" href="https://www.jleague.jp/stats/j1/player/2025/all/assist/">
+    <link rel="canonical" href="https://www.jleague.jp/stats/leaguecup/player/2025/all/score/1__">
     <title>【公式】2025シーズンのアシスト総数:J1リーグの個人スタッツ</title>
     <a href="/sp/player/200/"><div class="ranking_stats">4 <span>ASSISTS</span></div></a>
     <a href="/sp/player/100/"><div class="ranking_stats_1">5 <span>ASSISTS</span></div></a>
@@ -393,7 +393,7 @@ def test_cup_goals_outside_first_page_use_expanded_scope(official_page, monkeypa
         goals_url: cup.replace(original, goals_url).replace('Example One', 'Other Player'),
         assists_url: cup.replace(original, assists_url).replace('Top scorers', 'Assists'),
         expanded_url: '''
-            <link rel="canonical" href="https://www.jleague.jp/stats/leaguecup/player/2025/all/score/">
+            <link rel="canonical" href="https://www.jleague.jp/stats/leaguecup/player/2025/all/score/2__">
             <title>【公式】2025シーズンの得点ランキング:ルヴァンカップの個人スタッツ</title>
             <a href="/sp/player/100/"><div class="ranking_stats">2 <span>GOALS</span></div></a>
         ''',

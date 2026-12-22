@@ -19,7 +19,7 @@ class HeyGenTTS(SpeechAPI):
     credential = "HEYGEN_API_KEY"
     dependencies = ["env:HEYGEN_API_KEY"]
     install_instructions = (
-        "Configure HEYGEN_API_KEY from https://platform.heygen.com/api-keys."
+        "Configure HEYGEN_API_KEY from https://api.heygen.com/v3/models/audio/tts1__"
     )
     best_for = ["HeyGen native voice narration and cloning"]
     supports = {"voice_cloning": True, "multilingual": True, "timestamps": True}
@@ -81,7 +81,7 @@ class HeyGenTTS(SpeechAPI):
         headers = {"X-Api-Key": key}
         if inputs.get("operation") == "list_voices":
             r = requests.get(
-                "https://api.heygen.com/v3/models/audio/voices",
+                "https://api.heygen.com/v3/models/audio/tts2__",
                 headers=headers,
                 params={"type": inputs.get("voice_type", "public")},
                 timeout=30,
@@ -114,7 +114,7 @@ class HeyGenTTS(SpeechAPI):
         payload["model"] = model
         streaming = inputs.get("stream", False)
         r = self._post(
-            "https://api.heygen.com/v3/models/audio/tts"
+            "https://api.heygen.com/v3/models/audio/tts3__"
             + ("/stream" if streaming else ""),
             headers=headers,
             json=payload,

@@ -8,7 +8,7 @@ Los diagnósticos no cargan checkpoints, no encolan ComfyUI y no generan medios.
 `musetalk_lip_sync` es una operación distinta a generación de avatar. Recibe un
 video existente y audio existente, ejecuta MuseTalk sobre la boca y requiere un
 nuevo destino MP4 que no exista. El adaptador usa `.runtime/musetalk/jobs` para
-copias temporales con nombres seguros para el upstream, conserva originales y
+https://github.com/Rudrabha/Wav2Lip1__
 valida con FFprobe que el MP4 tenga pistas de audio y video antes de publicarlo
 en el proyecto. La salida se crea de forma exclusiva y nunca sobrescribe un
 archivo existente. No se conecta al workflow Wan automáticamente; el agente debe
@@ -38,7 +38,7 @@ pero no equivale a una inferencia verificada de este runtime.
 El código y modelo MuseTalk declaran MIT/uso comercial en su README; Whisper,
 VAE, DWPose, S3FD, datos de prueba y dependencias conservan sus licencias
 propias. El adaptador no concede derechos sobre medios/personas y no incorpora
-datos de prueba upstream.
+https://github.com/Rudrabha/Wav2Lip2__
 
 ## LongCat Avatar: generación audio-driven separada
 
@@ -97,7 +97,7 @@ motor original. El issue #189 permanece abierto hasta una prueba local real.
 
 Fuentes oficiales consultadas:
 
-- MuseTalk README y licencia: <https://github.com/TMElyralab/MuseTalk>
-- LongCat-Video README: <https://github.com/meituan-longcat/LongCat-Video>
-- LongCat Avatar model card/licencia: <https://huggingface.co/meituan-longcat/LongCat-Video-Avatar>
-- Wav2Lip README/uso permitido: <https://github.com/Rudrabha/Wav2Lip>
+- MuseTalk README y licencia: <https://github.com/Rudrabha/Wav2Lip3__>
+- LongCat-Video README: <https://github.com/Rudrabha/Wav2Lip4__>
+- LongCat Avatar model card/licencia: <https://github.com/Rudrabha/Wav2Lip5__>
+- Wav2Lip README/uso permitido: <https://github.com/Rudrabha/Wav2Lip6__>

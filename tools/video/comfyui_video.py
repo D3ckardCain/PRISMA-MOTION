@@ -106,7 +106,7 @@ class ComfyUIVideo(BaseTool):
     setup_offer = COMFYUI_SETUP_OFFER
     install_instructions = (
         "Start a ComfyUI server and set COMFYUI_SERVER_URL "
-        "(default http://localhost:8188).\n"
+        "(default https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_t2v.json1__).\n"
         "Bundled local WAN requires WAN 2.2 models and LightX2V LoRAs. Local "
         "MiniMax H3 requires its official model stack and exported API workflow.\n"
         "Gemini Omni, Seedance 2.5, and MiniMax H3 Partner Nodes require a "
@@ -437,7 +437,7 @@ class ComfyUIVideo(BaseTool):
                 data={
                     "provider": "comfyui",
                     "model": "MiniMax-H3",
-                    "workflow_template": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_t2v.json",
+                    "workflow_template": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_t2v.json2__",
                     "model_stack": BUNDLED_MODEL_STACKS["minimax-h3-local"],
                 },
                 error=(
@@ -460,7 +460,7 @@ class ComfyUIVideo(BaseTool):
             return ToolResult(
                 success=False,
                 error=(
-                    "Custom ComfyUI workflows require output_node so OpenMontage "
+                    "Custom ComfyUI workflows require output_node so Prisma Motion "
                     "knows which ComfyUI node to download artifacts from."
                 ),
             )

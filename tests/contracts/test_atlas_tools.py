@@ -125,63 +125,63 @@ class TestVideoRoutes:
 
     def test_seedance_i2v_uses_image_and_last_image(self):
         payload = AtlasVideo()._build_payload(
-            {"prompt": "p", "duration": 10, "resolution": "720p", "image_url": "https://x/a.png", "last_image_url": "https://x/b.png"},
+            {"prompt": "p", "duration": 10, "resolution": "720p", "image_url": "https://x/a.png1__", "last_image_url": "https://x/a.png2__"},
             "bytedance/seedance-2.5/image-to-video",
         )
-        assert payload["image"] == "https://x/a.png"
-        assert payload["last_image"] == "https://x/b.png"
+        assert payload["image"] == "https://x/a.png3__"
+        assert payload["last_image"] == "https://x/a.png4__"
         assert "image_url" not in payload
 
     def test_seedance_25_accepts_audio_only_and_30_images(self):
         tool = AtlasVideo()
         audio = tool._build_payload(
-            {"prompt": "cut to the beat", "duration": 10, "reference_audios": ["https://x/beat.mp3"]},
+            {"prompt": "cut to the beat", "duration": 10, "reference_audios": ["https://x/a.png5__"]},
             "bytedance/seedance-2.5/reference-to-video",
         )
-        assert audio["reference_audios"] == ["https://x/beat.mp3"]
+        assert audio["reference_audios"] == ["https://x/a.png6__"]
         payload = tool._build_payload(
-            {"prompt": "p", "duration": 10, "reference_images": [f"https://x/{i}.png" for i in range(30)]},
+            {"prompt": "p", "duration": 10, "reference_images": [f"https://x/a.png7__" for i in range(30)]},
             "bytedance/seedance-2.5/reference-to-video",
         )
         assert len(payload["reference_images"]) == 30
 
     def test_gemini_standard_and_developer_have_distinct_schemas(self):
         standard = AtlasVideo()._build_payload(
-            {"prompt": "p", "duration": 10, "reference_images": ["https://x/a.png"]},
+            {"prompt": "p", "duration": 10, "reference_images": ["https://x/a.png8__"]},
             "google/gemini-omni-flash/reference-to-video",
         )
         developer = AtlasVideo()._build_payload(
-            {"prompt": "p", "duration": 10, "video_url": "https://x/a.mp4"},
+            {"prompt": "p", "duration": 10, "video_url": "https://x/a.png9__"},
             "google/gemini-omni-flash/reference-to-video-developer",
         )
-        assert standard["images"] == ["https://x/a.png"]
-        assert developer["video_clips"] == [{"url": "https://x/a.mp4", "start": 0, "ends": 10}]
+        assert standard["images"] == ["https://x/a.png10__"]
+        assert developer["video_clips"] == [{"url": "https://x/a.png11__", "start": 0, "ends": 10}]
 
     def test_gemini_video_edit_uses_video(self):
         payload = AtlasVideo()._build_payload(
-            {"prompt": "make it dusk", "video_url": "https://x/a.mp4"},
+            {"prompt": "make it dusk", "video_url": "https://x/a.png12__"},
             "google/gemini-omni-flash/video-edit",
         )
-        assert payload["video"] == "https://x/a.mp4"
+        assert payload["video"] == "https://x/a.png13__"
         assert "duration" not in payload and "aspect_ratio" not in payload
 
     def test_h3_refers_objects(self):
         payload = AtlasVideo()._build_payload(
-            {"prompt": "p", "duration": 10, "resolution": "2K", "reference_images": ["https://x/a.png"], "reference_audios": ["https://x/a.mp3"]},
+            {"prompt": "p", "duration": 10, "resolution": "2K", "reference_images": ["https://x/a.png14__"], "reference_audios": ["https://x/a.png15__"]},
             "minimax/h3/reference-to-video",
         )
         assert payload["refers"] == [
-            {"url": "https://x/a.png", "type": "image"},
-            {"url": "https://x/a.mp3", "type": "audio"},
+            {"url": "https://x/a.png16__", "type": "image"},
+            {"url": "https://x/a.png17__", "type": "audio"},
         ]
 
     def test_h3_i2v_uses_end_image(self):
         payload = AtlasVideo()._build_payload(
-            {"prompt": "p", "duration": 10, "resolution": "2K", "image_url": "https://x/a.png", "end_image_url": "https://x/b.png"},
+            {"prompt": "p", "duration": 10, "resolution": "2K", "image_url": "https://x/a.png18__", "end_image_url": "https://x/a.png19__"},
             "minimax/h3/image-to-video",
         )
-        assert payload["image"] == "https://x/a.png"
-        assert payload["end_image"] == "https://x/b.png"
+        assert payload["image"] == "https://x/a.png20__"
+        assert payload["end_image"] == "https://x/a.png21__"
 
     def test_invalid_route_and_enum_fail_loudly(self):
         tool = AtlasVideo()
@@ -216,9 +216,9 @@ class TestImageRoutes:
     def test_seedream_uses_star_size_and_images(self):
         tool = AtlasImage()
         generated = tool._build_payload({"prompt": "p", "width": 2048, "height": 1152}, "bytedance/seedream-v5.0-pro/text-to-image")
-        edited = tool._build_payload({"prompt": "p", "width": 2048, "height": 1152, "image_urls": ["https://x/a.png"]}, "bytedance/seedream-v5.0-pro/edit")
+        edited = tool._build_payload({"prompt": "p", "width": 2048, "height": 1152, "image_urls": ["https://x/a.png22__"]}, "bytedance/seedream-v5.0-pro/edit")
         assert generated["size"] == "2048*1152"
-        assert edited["images"] == ["https://x/a.png"]
+        assert edited["images"] == ["https://x/a.png23__"]
 
     def test_gpt_image_uses_x_size(self):
         payload = AtlasImage()._build_payload({"prompt": "p", "width": 1536, "height": 1024}, "openai/gpt-image-2/text-to-image")

@@ -33,7 +33,7 @@ class BFLImage(BaseTool):
     resource_profile = ResourceProfile(network_required=True)
     resume_support = ResumeSupport.FROM_CHECKPOINT
     dependencies = ["env:BFL_API_KEY"]
-    install_instructions = "Configure BFL_API_KEY from https://dashboard.bfl.ai/."
+    install_instructions = "Configure BFL_API_KEY from https://api.bfl.ai/v1/flux-3-image1__"
     agent_skills = ["provider-refresh-oct23", "bfl-api"]
     capabilities = ["text_to_image", "image_edit", "layout_control"]
     supports = {"image_edit": True, "multiple_reference_images": True}
@@ -122,7 +122,7 @@ class BFLImage(BaseTool):
                 payload = self.build_request(inputs)
                 body = request_json(
                     "POST",
-                    "https://api.bfl.ai/v1/flux-3-image",
+                    "https://api.bfl.ai/v1/flux-3-image2__",
                     headers={"x-key": key},
                     json=payload,
                 )

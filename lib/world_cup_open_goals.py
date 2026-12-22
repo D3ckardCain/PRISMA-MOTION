@@ -8,7 +8,7 @@ from lib.world_cup_rounds import ROUNDS
 from tools.football.official_premier import fetch
 from tools.football.uefa_names import normalized
 
-BASE = 'https://raw.githubusercontent.com/openfootball/worldcup/master/2022--qatar/'
+BASE = 'https://raw.githubusercontent.com/openfootball/worldcup/master/2022--qatar/1__'
 LABELS = {'group': 'Grupos', 'round_of_16': 'Octavos', 'quarterfinal': 'Cuartos',
           'semifinal': 'Semifinales', 'third_place': 'Tercer puesto', 'final': 'Final'}
 URLS = {key: BASE + ('cup.txt' if key == 'group' else 'cup_finals.txt') for key in ROUNDS}

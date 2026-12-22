@@ -24,7 +24,7 @@ No se repitió la lectura de8GB. No aparecieron otras rutas candidatas accesible
 Primero se consultaron catálogo, inventario y caché anteriores. Después se buscaron nombres Qwen3_4B, variantes con separadores y extensiones de pesos, además de los nombres blob iguales al SHA256 local/esperado, en:
 
 - `E:/OPENMONTAJE-IA`: incluye DESCARGAS_MODELOS y ambas zonas models/descargas presentes en ese árbol;1645 archivos enumerados.
-- `C:/OPENMONTAGE-IA`:15866 archivos enumerados, excluyendo .git, .venv/venv, node_modules, __pycache__ y python_embeded.
+- `C:/PRISMA_MOTION`:15866 archivos enumerados, excluyendo .git, .venv/venv, node_modules, __pycache__ y python_embeded.
 - `%USERPROFILE%/Downloads`:606 archivos y caché Hugging Face:2 archivos.
 - Las rutas antiguas `C:/OPENMONTAJE-IA`, caché Torch y modelos LM Studio no existen en ese volumen conectado.
 
@@ -36,9 +36,9 @@ Se consultó exclusivamente metadato JSON público de Hugging Face: listas de co
 
 | Repositorio oficial del empaquetado | Head fijado / revisiones devueltas y comprobadas |
 |---|---|
-| [Comfy-Org/flux2-klein-4B](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965) | `5b3abca5c0dc1ecd4eaf3340868d09063fc1c965` /14 |
-| [Comfy-Org/z_image_turbo](https://huggingface.co/Comfy-Org/z_image_turbo/tree/6fc90a3b1b653e935a0d175e260736de25b84df5) | `6fc90a3b1b653e935a0d175e260736de25b84df5` /16 |
-| [Comfy-Org/z_image](https://huggingface.co/Comfy-Org/z_image/tree/94d47a468ec820d29a5dc09d4642539d76d49542) | `94d47a468ec820d29a5dc09d4642539d76d49542` /14 |
+| [Comfy-Org/flux2-klein-4B](https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors1__) | `5b3abca5c0dc1ecd4eaf3340868d09063fc1c965` /14 |
+| [Comfy-Org/z_image_turbo](https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors2__) | `6fc90a3b1b653e935a0d175e260736de25b84df5` /16 |
+| [Comfy-Org/z_image](https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors3__) | `94d47a468ec820d29a5dc09d4642539d76d49542` /14 |
 
 En las **44 revisiones comprobadas**, las entradas donde el archivo existe publican el mismo SHA256 esperado:
 
@@ -57,7 +57,7 @@ No hay copia esperada localizable en los volúmenes accesibles. Plan de una sola
 | Fuente | Comfy-Org/flux2-klein-4B, empaquetado oficial Comfy |
 | Revisión | `5b3abca5c0dc1ecd4eaf3340868d09063fc1c965` |
 | Archivo remoto | `split_files/text_encoders/qwen_3_4b.safetensors` |
-| Enlace fijado | [Descarga oficial en revisión fija](https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors) |
+| Enlace fijado | [Descarga oficial en revisión fija](https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors4__) |
 | Tamaño | **8044982048bytes**, aproximadamente7.492GiB |
 | SHA256 esperado | `6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a` |
 | Licencia declarada en revisión | Apache-2.0; conservar avisos y términos del recurso |

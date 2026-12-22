@@ -14,7 +14,7 @@ de OSGeo4W, sin modificar el entorno del servidor, PATH global o Python de otros
 programas. Descarta variables heredadas de Python, Qt, QGIS, GDAL, PROJ, OSGeo4W,
 Conda y entornos virtuales. Python de QGIS permanece dentro de su distribución.
 
-La apertura usa un perfil `openmontage` en `.backlot/studio/qgis`, separado del
+La apertura usa un perfil `Prisma Motion` en `.backlot/studio/qgis`, separado del
 perfil habitual del usuario, y las opciones `--noplugins` y `--noversioncheck`.
 PROJ_NETWORK=OFF evita descargas automáticas de rejillas. No constituye un bloqueo
 general de red. La entrega de archivos conserva los límites del proyecto y pasa
@@ -66,6 +66,6 @@ El MSI estándar excluye algunas rejillas opcionales de transformación; las
 operaciones que las necesiten requieren obtenerlas y verificarlas por separado.
 Abrir QGIS no acredita automatización cartográfica ni precisión geográfica.
 
-Fuentes oficiales: [instalación y requisitos de distribución](https://qgis.org/resources/installation-guide/),
-[checksum del MSI](https://download.qgis.org/downloads/QGIS-OSGeo4W-3.44.15-2.sha256sum),
-[perfiles y opciones de arranque 3.44](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/qgis_configuration.html).
+Fuentes oficiales: [instalación y requisitos de distribución](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/qgis_configuration.html1__),
+[checksum del MSI](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/qgis_configuration.html2__),
+[perfiles y opciones de arranque 3.44](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/qgis_configuration.html3__).

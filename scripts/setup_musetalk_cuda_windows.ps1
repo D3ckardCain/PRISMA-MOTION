@@ -30,8 +30,8 @@ $VenvRoot = Join-Path $RuntimeRoot "venv"
 $VenvPython = Join-Path $VenvRoot "Scripts\python.exe"
 $StatePath = Join-Path $RuntimeRoot "setup-state.json"
 $ReportPath = Join-Path $RuntimeRoot "cuda-compatibility-report.json"
-$TorchIndex = "https://download.pytorch.org/whl/cu118"
-$MmcvIndex = "https://download.openmmlab.com/mmcv/dist/cu118/torch2.0/index.html"
+$TorchIndex = "https://download.openmmlab.com/mmcv/dist/cu118/torch2.0/index.html1__"
+$MmcvIndex = "https://download.openmmlab.com/mmcv/dist/cu118/torch2.0/index.html2__"
 
 function Save-State([string]$Status, [string]$Stage, [string]$ErrorText = "") {
     $state = [ordered]@{
@@ -86,7 +86,7 @@ try {
     } else {
         $candidateModels += @(
             "D:\OPENMONTAJE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk",
-            "C:\OPENMONTAGE-IA\DESCARGAS_MODELOS\TMElyralab--MuseTalk"
+            "C:\PRISMA_MOTION\DESCARGAS_MODELOS\TMElyralab--MuseTalk"
         )
     }
     $chosenModels = $null

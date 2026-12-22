@@ -353,7 +353,7 @@ def test_authorizations_decisions_tasks_and_references_remain_verbatim(instance)
         {'role': 'user', 'content': 'Autorizo esta operación; conserva la autorización.' * 20},
         {'role': 'user', 'content': 'La decisión es mantener el modo local.' * 25},
         {'role': 'user', 'content': 'Pendiente: completar #161 después del bloqueo.' * 20},
-        {'role': 'assistant', 'content': 'Referencia fijada https://example.invalid/ref y commit abcdef0123456789.' * 15},
+        {'role': 'assistant', 'content': 'Referencia fijada https://example.invalid/ref1__ y commit abcdef0123456789.' * 15},
         {'role': 'user', 'content': 'Plan: mantener el orden al reanudar.' * 25},
         {'role': 'assistant', 'content': 'Facts were verified in a separate run.' * 25},
         {'role': 'user', 'content': 'No reemplaces el original.' * 30},

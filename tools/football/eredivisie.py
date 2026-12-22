@@ -8,7 +8,7 @@ from tools.base_tool import BaseTool, ResourceProfile, ToolResult, ToolRuntime, 
 from tools.football.uefa import DOM
 from tools.football.uefa_names import normalized
 
-BASE = 'https://www.vi.nl/competities/eredivisie/2025-2026/statistieken/'
+BASE = 'https://www.vi.nl/competities/eredivisie/2025-2026/statistieken/1__'
 SCOPE = {'competition': 'eredivisie', 'season': '2025-2026', 'phase': 'provider_edition', 'category': 'men'}
 RANKINGS = {
     'goals': ('topscorers', 'Topscorers'),

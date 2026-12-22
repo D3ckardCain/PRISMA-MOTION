@@ -9,13 +9,13 @@ from lib.model_languages import binding, QWEN
 
 ROOT = Path(__file__).resolve().parents[1]
 def _model_root():
-    configured = os.environ.get('OPENMONTAGE_MODELS_ROOT')
+    configured = os.environ.get('PRISMA_MOTION_MODELS_ROOT')
     if configured:
         return Path(configured)
     candidates = [Path(value) for value in (
-        'I:/PESOS/OPENMONTAGE-IA/DESCARGAS_MODELOS',
+        'I:/PESOS/PRISMA_MOTION/DESCARGAS_MODELOS',
         'I:/PESOS/OPENMONTAJE-IA/DESCARGAS_MODELOS',
-        'C:/OPENMONTAGE-IA/DESCARGAS_MODELOS',
+        'C:/PRISMA_MOTION/DESCARGAS_MODELOS',
         'C:/OPENMONTAJE-IA/DESCARGAS_MODELOS',
     )]
     return next((path for path in candidates if path.is_dir()), candidates[0])

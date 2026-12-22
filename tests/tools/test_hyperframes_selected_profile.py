@@ -39,7 +39,7 @@ def test_selection_persisted_without_parent_env_mutation(profile):
     env=runtime.environment()
     assert env['HYPERFRAMES_PACKAGE_DIR']==value['package_dir']
     assert env['HYPERFRAMES_GSAP_PACKAGE_DIR']==value['gsap_package_dir']
-    assert env['OPENMONTAGE_HF_NODE']==value['node'] and 'media-fixture' in env['PATH']
+    assert env['PRISMA_MOTION_HF_NODE']==value['node'] and 'media-fixture' in env['PATH']
 
 
 def test_guard_node_option_has_portable_path_with_no_backslash_escapes(profile):
@@ -95,7 +95,7 @@ def test_child_bridge_reuses_selection_and_owns_project_log(profile):
     log=Path(value['scratch'])/'project-artifacts/network.jsonl'
     store.use_child_profile(value,log)
     env=runtime.environment()
-    assert env['OPENMONTAGE_HF_NETWORK_LOG']==str(log.resolve())
+    assert env['PRISMA_MOTION_HF_NETWORK_LOG']==str(log.resolve())
     assert runtime.check()['runtime_available']
     assert store.read()['profile']==value
 
@@ -103,7 +103,7 @@ def test_child_bridge_reuses_selection_and_owns_project_log(profile):
 def test_child_override_does_not_inherit_other_profile_proof(profile,monkeypatch):
     value,_=profile;store.save(value,0);store.execute_probe()
     changed={**value,'scratch':str(Path(value['scratch']).parent)}
-    monkeypatch.setenv('OPENMONTAGE_HF_PROFILE_REVISION','1')
+    monkeypatch.setenv('PRISMA_MOTION_HF_PROFILE_REVISION','1')
     store.use_child_profile(changed,Path(value['scratch'])/'child.jsonl')
-    assert 'OPENMONTAGE_HF_PROFILE_REVISION' not in runtime.environment()
+    assert 'PRISMA_MOTION_HF_PROFILE_REVISION' not in runtime.environment()
     assert not runtime.check()['selected_profile_execution_verified']

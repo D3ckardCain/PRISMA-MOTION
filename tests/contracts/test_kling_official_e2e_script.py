@@ -24,7 +24,7 @@ def test_env_status_redacts_secret_values():
     status = script._env_status(
         {
             "KLING_API_KEY": "secret-token",
-            "KLING_API_BASE_URL": "https://api-beijing.klingai.com",
+            "KLING_API_BASE_URL": "https://api-beijing.klingai.com1__",
             "FAL_KEY": "",
         }
     )
@@ -32,7 +32,7 @@ def test_env_status_redacts_secret_values():
     assert status["KLING_API_KEY"]["present"] is True
     assert status["KLING_API_KEY"]["display"] == "<set:12 chars>"
     assert "secret-token" not in repr(status)
-    assert status["KLING_API_BASE_URL"]["display"] == "https://api-beijing.klingai.com"
+    assert status["KLING_API_BASE_URL"]["display"] == "https://api-beijing.klingai.com2__"
     assert status["FAL_KEY"]["present"] is False
 
 

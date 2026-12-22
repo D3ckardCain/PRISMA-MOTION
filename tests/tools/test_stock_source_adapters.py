@@ -71,7 +71,7 @@ def test_wikimedia_kind_and_metadata_helpers():
 
 def test_unsplash_helpers_preserve_query_params():
     assert _orientation_for_unsplash("square") == "squarish"
-    url = _build_download_url("https://images.unsplash.com/photo-123?ixid=abc", 1920)
+    url = _build_download_url("https://images.unsplash.com/photo-123?ixid=abc1__", 1920)
     assert "ixid=abc" in url
     assert "w=1920" in url
     assert "fm=jpg" in url

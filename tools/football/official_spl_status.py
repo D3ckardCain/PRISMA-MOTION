@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from tools.football.uefa import DOM
 from tools.base_tool import BaseTool,ToolResult,ToolTier,ToolRuntime,ToolStability,ResourceProfile
 
-URL='https://www.spl.com.sa/en/stats/players'
+URL='https://www.spl.com.sa/en/stats/players1__'
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -13,7 +13,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch():
-    request=urllib.request.Request(URL,headers={'User-Agent':'OpenMontageSports/0.1','Cache-Control':'no-cache','Pragma':'no-cache'})
+    request=urllib.request.Request(URL,headers={'User-Agent':'PrismaMotionSports/0.1','Cache-Control':'no-cache','Pragma':'no-cache'})
     with urllib.request.build_opener(NoRedirect()).open(request,timeout=25) as response:
         raw=response.read(4_000_001)
         if len(raw)>4_000_000:raise ValueError('Página SPL excesiva')

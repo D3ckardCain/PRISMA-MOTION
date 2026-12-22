@@ -19,25 +19,25 @@
       "repository": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
       "revision": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
       "license": "apache-2.0",
-      "reference": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/tree/29e01c4e8d000f4bcd70751be16fa94bf3d85a18"
+      "reference": "https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd1__"
     },
     {
       "repository": "ResembleAI/Chatterbox-Multilingual-es-es",
       "revision": "7262b364e3222ba9446c9289e7485eadc47ed902",
       "license": "mit",
-      "reference": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es/tree/7262b364e3222ba9446c9289e7485eadc47ed902"
+      "reference": "https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd2__"
     },
     {
       "repository": "ResembleAI/Chatterbox-Multilingual-es-mx-latam",
       "revision": "27e595bf2fe7be0533ca299d9afafcde08b7cca7",
       "license": "mit",
-      "reference": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-mx-latam/tree/27e595bf2fe7be0533ca299d9afafcde08b7cca7"
+      "reference": "https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd3__"
     },
     {
       "repository": "ResembleAI/chatterbox-turbo",
       "revision": "749d1c1a46eb10492095d68fbcf55691ccf137cd",
       "license": "mit",
-      "reference": "https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd"
+      "reference": "https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd4__"
     }
   ],
   "initial_completed_checks": [
@@ -1001,7 +1001,7 @@
       "text": "Esta es una prueba local de voz.",
       "network_allowed": false,
       "reference": {
-        "path": "C:\\OPENMONTAGE-IA\\projects\\edit-qa544-qwen\\assets\\audio\\qwen\\681c005bf9184ba49594d6d398466dfd\\voice.wav",
+        "path": "C:\\PRISMA_MOTION\\projects\\edit-qa544-qwen\\assets\\audio\\qwen\\681c005bf9184ba49594d6d398466dfd\\voice.wav",
         "identity": [
           314632661,
           134545038867707878,
@@ -1063,7 +1063,7 @@
       "inference_seconds": 15.97,
       "allocated_bytes": 3329525248,
       "peak_allocated_bytes": 4337787392,
-      "output": "C:\\OPENMONTAGE-IA\\projects\\qa96-chatterbox-regional\\assets\\audio\\chatterbox-es-mx-latam\\voice.wav",
+      "output": "C:\\PRISMA_MOTION\\projects\\qa96-chatterbox-regional\\assets\\audio\\chatterbox-es-mx-latam\\voice.wav",
       "total_seconds": 33.34,
       "free_bytes_after": 7384072192
     },
@@ -1073,7 +1073,7 @@
       "text": "Esta es una prueba local de voz.",
       "network_allowed": false,
       "reference": {
-        "path": "C:\\OPENMONTAGE-IA\\projects\\edit-qa544-qwen\\assets\\audio\\qwen\\681c005bf9184ba49594d6d398466dfd\\voice.wav",
+        "path": "C:\\PRISMA_MOTION\\projects\\edit-qa544-qwen\\assets\\audio\\qwen\\681c005bf9184ba49594d6d398466dfd\\voice.wav",
         "identity": [
           314632661,
           134545038867707878,
@@ -1135,7 +1135,7 @@
       "inference_seconds": 4.34,
       "allocated_bytes": 3329525248,
       "peak_allocated_bytes": 4337787392,
-      "output": "C:\\OPENMONTAGE-IA\\projects\\qa96-chatterbox-regional\\assets\\audio\\chatterbox-es-es\\voice.wav",
+      "output": "C:\\PRISMA_MOTION\\projects\\qa96-chatterbox-regional\\assets\\audio\\chatterbox-es-es\\voice.wav",
       "total_seconds": 19.59,
       "free_bytes_after": 7384072192
     }
@@ -1231,7 +1231,7 @@
     "language": "en",
     "text": "This is a local voice test.",
     "reference": {
-      "path": "C:\\OPENMONTAGE-IA\\projects\\edit-qa544-qwen\\assets\\audio\\qwen\\681c005bf9184ba49594d6d398466dfd\\voice.wav",
+      "path": "C:\\PRISMA_MOTION\\projects\\edit-qa544-qwen\\assets\\audio\\qwen\\681c005bf9184ba49594d6d398466dfd\\voice.wav",
       "origin": "Existing authorized synthetic VoiceDesign QA, not a real person"
     },
     "max_gen_len": 160,
@@ -1241,7 +1241,7 @@
     "cost_usd": 0,
     "success": false,
     "error": "AssertionError: Audio prompt must be longer than 5 seconds!",
-    "traceback": "Traceback (most recent call last):\n  File \"C:\\OPENMONTAGE-IA\\.runtime\\qa\\chatterbox_turbo_functional.py\", line 46, in <module>\n    wav=model.generate(report['text'],audio_prompt_path=str(reference))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\OPENMONTAGE-IA\\.runtime\\chatterbox\\venv\\Lib\\site-packages\\chatterbox\\tts_turbo.py\", line 286, in generate\n    self.prepare_conditionals(audio_prompt_path, exaggeration=exaggeration, norm_loudness=norm_loudness)\n  File \"C:\\OPENMONTAGE-IA\\.runtime\\chatterbox\\venv\\Lib\\site-packages\\chatterbox\\tts_turbo.py\", line 245, in prepare_conditionals\n    assert len(s3gen_ref_wav) / _sr > 5.0, \"Audio prompt must be longer than 5 seconds!\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Audio prompt must be longer than 5 seconds!\n",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\PRISMA_MOTION\\.runtime\\qa\\chatterbox_turbo_functional.py\", line 46, in <module>\n    wav=model.generate(report['text'],audio_prompt_path=str(reference))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\PRISMA_MOTION\\.runtime\\chatterbox\\venv\\Lib\\site-packages\\chatterbox\\tts_turbo.py\", line 286, in generate\n    self.prepare_conditionals(audio_prompt_path, exaggeration=exaggeration, norm_loudness=norm_loudness)\n  File \"C:\\PRISMA_MOTION\\.runtime\\chatterbox\\venv\\Lib\\site-packages\\chatterbox\\tts_turbo.py\", line 245, in prepare_conditionals\n    assert len(s3gen_ref_wav) / _sr > 5.0, \"Audio prompt must be longer than 5 seconds!\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Audio prompt must be longer than 5 seconds!\n",
     "total_seconds": 6.66,
     "free_bytes_after": 4561305600
   },

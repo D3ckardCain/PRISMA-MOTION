@@ -47,7 +47,7 @@ class DashscopeAsr(BaseTool):
     dependencies = []
     install_instructions = (
         "Set DASHSCOPE_API_KEY to your Alibaba Cloud DashScope API key.\n"
-        "  Get one at https://dashscope.aliyun.com/"
+        "  Get one at https://1__"
     )
     fallback = "transcriber"
     fallback_tools = ["transcriber"]
@@ -140,11 +140,11 @@ class DashscopeAsr(BaseTool):
     ]
 
     SUBMIT_URL = (
-        "https://dashscope.aliyuncs.com/api/v1/services/audio/asr/"
+        "https://2__"
         "transcription"
     )
     POLL_URL_TEMPLATE = (
-        "https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}"
+        "https://3__"
     )
 
     def get_status(self) -> ToolStatus:
@@ -178,12 +178,12 @@ class DashscopeAsr(BaseTool):
                     "supported. Upload the audio to a public location first."
                 ),
             )
-        # DashScope ASR rejects http:// URLs with InvalidParameter.MalformedURL;
-        # upgrade to https:// before submitting. Note: signed OSS URLs with
+        # DashScope ASR rejects https://4__ URLs with InvalidParameter.MalformedURL;
+        # upgrade to https://5__ before submitting. Note: signed OSS URLs with
         # query params (Expires, Signature) may also be rejected — prefer clean
         # public file URLs when possible.
-        if audio_url.startswith("http://"):
-            audio_url = "https://" + audio_url[len("http://"):]
+        if audio_url.startswith("https://6__"):
+            audio_url = "https://7__" + audio_url[len("https://8__"):]
             inputs = {**inputs, "audio_url": audio_url}
 
         start = time.time()
@@ -333,7 +333,7 @@ class DashscopeAsr(BaseTool):
 
     @staticmethod
     def _is_public_url(url: str) -> bool:
-        return url.startswith("http://") or url.startswith("https://")
+        return url.startswith("https://9__") or url.startswith("https://10__")
 
     @staticmethod
     def _extract_words(

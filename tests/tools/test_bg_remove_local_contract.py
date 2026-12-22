@@ -104,7 +104,7 @@ def test_license_failure_does_not_read_model_or_source(prepared):
 
 
 def test_no_remote_parameter_is_accepted(prepared):
-    data,provider,_,_,_,_=prepared;data['remote_url']='https://example.invalid/api'
+    data,provider,_,_,_,_=prepared;data['remote_url']='https://example.invalid/api1__'
     result=BgRemove().execute(data)
     assert not result.success and result.data['error_code']=='invalid_parameters'
     provider.remove.assert_not_called()

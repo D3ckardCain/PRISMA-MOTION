@@ -6,7 +6,7 @@ const fs=require('fs');
 const base=process.argv[2],pid=process.argv[3];
 const vctkOnly=process.argv.includes('--vctk');
 if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(base||'')||!/^edit-[a-z0-9-]+$/.test(pid||''))
-  throw Error('Usage: node script.cjs http://127.0.0.1:PORT edit-QA-ID');
+  throw Error('Usage: node script.cjs http://127.0.0.1:PORT1__ edit-QA-ID');
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_EXE,headless:true,
     args:['--autoplay-policy=no-user-gesture-required']});

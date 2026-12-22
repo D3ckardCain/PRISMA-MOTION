@@ -3042,7 +3042,7 @@
       "title": "Wav2vec2 safetensors",
       "properties": {},
       "widgets_values": [
-        "Alternative to the download node is to use single .safetensors file from:\n\n[https://huggingface.co/Kijai/wav2vec2_safetensors/tree/main](https://huggingface.co/Kijai/wav2vec2_safetensors/tree/main)\n\nThe model goes to `ComfyUI/models/wav2vec2`"
+        "Alternative to the download node is to use single .safetensors file from:\n\n[https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors](https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors1__)\n\nThe model goes to `ComfyUI/models/wav2vec2`"
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -3099,7 +3099,7 @@
       "title": "Wav2vec2 safetensors",
       "properties": {},
       "widgets_values": [
-        "Vocal separator model\n\n[https://huggingface.co/Kijai/MelBandRoFormer_comfy/tree/main](https://huggingface.co/Kijai/MelBandRoFormer_comfy/tree/main)\n\nThe model goes to `ComfyUI/models/diffusion_models`"
+        "Vocal separator model\n\n[https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors](https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors2__)\n\nThe model goes to `ComfyUI/models/diffusion_models`"
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -3883,7 +3883,7 @@
       "title": "Model links",
       "properties": {},
       "widgets_values": [
-        "main model:\n\n[https://huggingface.co/Kijai/LongCat-Video_comfy/tree/main/Avatar](https://huggingface.co/Kijai/LongCat-Video_comfy/tree/main/Avatar)\n\ndistill lora:\n\n[https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors](https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors)\n\nNote that the old distill LoRA is not meant for this model and may have negative effects especially to extension capability"
+        "main model:\n\n[https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors](https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors3__)\n\ndistill lora:\n\n[https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors](https://huggingface.co/Kijai/LongCat-Video_comfy/blob/main/LongCat_distill_lora_alpha64_bf16.safetensors4__)\n\nNote that the old distill LoRA is not meant for this model and may have negative effects especially to extension capability"
       ],
       "color": "#432",
       "bgcolor": "#653"

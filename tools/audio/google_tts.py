@@ -46,7 +46,7 @@ class GoogleTTS(BaseTool):
         "Auth option A — TTS-only API key: set GOOGLE_TTS_API_KEY.\n"
         "  GOOGLE_API_KEY or GEMINI_API_KEY remain supported for broader Google setups.\n"
         "  Google Cloud API key with Text-to-Speech enabled.\n"
-        "  Enable the API at https://console.cloud.google.com/apis/library/texttospeech.googleapis.com\n"
+        "  Enable the API at https://texttospeech.googleapis.com/{api_version}/text:synthesize1__"
         "Auth option B — service account: set GOOGLE_APPLICATION_CREDENTIALS to the\n"
         "  path of a service-account JSON key (needs the 'google-auth' package)."
     )
@@ -283,7 +283,7 @@ class GoogleTTS(BaseTool):
 
         # Chirp 3 HD and Journey voices require the v1beta1 endpoint
         api_version = "v1beta1" if self._needs_beta_api(voice_name) else "v1"
-        url = f"https://texttospeech.googleapis.com/{api_version}/text:synthesize"
+        url = f"https://texttospeech.googleapis.com/{api_version}/text:synthesize2__"
 
         headers = {"Content-Type": "application/json"}
         if bearer_token:

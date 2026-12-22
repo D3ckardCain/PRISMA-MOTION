@@ -27,7 +27,7 @@ ninguna síntesis ni escritura, errores de página0; no representa escucha human
 
 Activación agrupada con el perfil persistente HyperFrames de #132: comprobar
 trabajos activos, conservar estado y detener/arrancar únicamente4750 desde
-`C:\OPENMONTAGE-IA` con `.venv`. Antes de actuar, inspección del servidor:
+`C:\PRISMA_MOTION` con `.venv`. Antes de actuar, inspección del servidor:
 PID138604, cola pausada/vacía, worker y tarea local inactivos;48 archivos de
 estado guardados en copia privada, ningún estado persistente activo.
 Se ejecutó UN reinicio autorizado: PID138604 detenido y Studio iniciado con

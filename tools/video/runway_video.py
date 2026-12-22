@@ -91,7 +91,7 @@ class RunwayVideo(BaseTool):
     dependencies = []
     install_instructions = (
         "Set RUNWAY_API_KEY to your Runway API secret.\n"
-        "  Get one at https://dev.runwayml.com/"
+        "  Get one at https://api.dev.runwayml.com/v1/tasks/{task_id}1__"
     )
     agent_skills = [
         "seedance-2-0",
@@ -392,7 +392,7 @@ class RunwayVideo(BaseTool):
             )
 
         # Choose endpoint based on operation
-        endpoint = f"https://api.dev.runwayml.com/v1/{operation}"
+        endpoint = f"https://api.dev.runwayml.com/v1/tasks/{task_id}2__"
 
         headers = {
             "Authorization": f"Bearer {api_key}",
@@ -416,7 +416,7 @@ class RunwayVideo(BaseTool):
             for _ in range(60):
                 time.sleep(5)
                 poll_response = requests.get(
-                    f"https://api.dev.runwayml.com/v1/tasks/{task_id}",
+                    f"https://api.dev.runwayml.com/v1/tasks/{task_id}3__",
                     headers=headers,
                     timeout=15,
                 )

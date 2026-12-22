@@ -79,7 +79,7 @@ class TestAtlasVideoExecute:
         fake_requests.queues["post"] = [SUBMITTED]
         fake_requests.queues["get"] = [
             FakeResponse({"code": 200, "data": {"status": "processing"}}),
-            completed("https://storage.atlascloud.ai/outputs/clip.mp4"),
+            completed("https://x/i.png1__"),
             FakeResponse(content=b"MP4DATA"),  # download
         ]
 
@@ -106,7 +106,7 @@ class TestAtlasVideoExecute:
         """Atlas documents both `completed` and `succeeded` as terminal success."""
         fake_requests.queues["post"] = [SUBMITTED]
         fake_requests.queues["get"] = [
-            FakeResponse({"code": 200, "data": {"status": "succeeded", "outputs": ["https://x/c.mp4"]}}),
+            FakeResponse({"code": 200, "data": {"status": "succeeded", "outputs": ["https://x/i.png2__"]}}),
             FakeResponse(content=b"MP4"),
         ]
         result = AtlasVideo().execute({"prompt": "p", "output_path": str(tmp_path / "c.mp4")})
@@ -117,11 +117,11 @@ class TestAtlasVideoExecute:
         source.write_bytes(b"PNGDATA")
 
         fake_requests.queues["post"] = [
-            FakeResponse({"data": {"download_url": "https://storage.atlascloud.ai/uploads/frame.png"}}),
+            FakeResponse({"data": {"download_url": "https://x/i.png3__"}}),
             SUBMITTED,
         ]
         fake_requests.queues["get"] = [
-            completed("https://storage.atlascloud.ai/outputs/clip.mp4"),
+            completed("https://x/i.png4__"),
             FakeResponse(content=b"MP4"),
         ]
 
@@ -138,7 +138,7 @@ class TestAtlasVideoExecute:
         assert "files" in upload_call
         # The task suffix must have been rewritten to match the operation.
         assert generate_call["json"]["model"] == "bytedance/seedance-2.5/image-to-video"
-        assert generate_call["json"]["image"] == "https://storage.atlascloud.ai/uploads/frame.png"
+        assert generate_call["json"]["image"] == "https://x/i.png5__"
 
     def test_upload_accepts_bare_url_response_shape(self, fake_requests, tmp_path):
         """Older Atlas docs return {"url": ...} instead of {"data": {"download_url": ...}}."""
@@ -146,10 +146,10 @@ class TestAtlasVideoExecute:
         source.write_bytes(b"PNG")
 
         fake_requests.queues["post"] = [
-            FakeResponse({"url": "https://storage.atlascloud.ai/uploads/legacy.png"}),
+            FakeResponse({"url": "https://x/i.png6__"}),
             SUBMITTED,
         ]
-        fake_requests.queues["get"] = [completed("https://x/c.mp4"), FakeResponse(content=b"MP4")]
+        fake_requests.queues["get"] = [completed("https://x/i.png7__"), FakeResponse(content=b"MP4")]
 
         result = AtlasVideo().execute({
             "prompt": "p",
@@ -171,17 +171,17 @@ class TestReferenceToVideo:
         track.write_bytes(b"MP3")
 
         fake_requests.queues["post"] = [
-            FakeResponse({"data": {"download_url": "https://storage.atlascloud.ai/u/cowgirl.png"}}),
-            FakeResponse({"data": {"download_url": "https://storage.atlascloud.ai/u/beat.mp3"}}),
+            FakeResponse({"data": {"download_url": "https://x/i.png8__"}}),
+            FakeResponse({"data": {"download_url": "https://x/i.png9__"}}),
             SUBMITTED,
         ]
-        fake_requests.queues["get"] = [completed("https://x/c.mp4"), FakeResponse(content=b"MP4")]
+        fake_requests.queues["get"] = [completed("https://x/i.png10__"), FakeResponse(content=b"MP4")]
 
         result = AtlasVideo().execute({
             "prompt": "@image1 raps the vocal in @audio1",
             "model": "bytedance/seedance-2.0/reference-to-video",
             "operation": "reference_to_video",
-            "reference_images": [str(portrait), "https://cdn.example.com/already-hosted.png"],
+            "reference_images": [str(portrait), "https://x/i.png11__"],
             "reference_audios": [str(track)],
             "duration": 15,
             "output_path": str(tmp_path / "out.mp4"),
@@ -191,10 +191,10 @@ class TestReferenceToVideo:
         body = fake_requests.calls["post"][-1]["json"]
         # Local file uploaded, hosted URL untouched, order preserved (@image1 = first).
         assert body["reference_images"] == [
-            "https://storage.atlascloud.ai/u/cowgirl.png",
-            "https://cdn.example.com/already-hosted.png",
+            "https://x/i.png12__",
+            "https://x/i.png13__",
         ]
-        assert body["reference_audios"] == ["https://storage.atlascloud.ai/u/beat.mp3"]
+        assert body["reference_audios"] == ["https://x/i.png14__"]
         assert body["model"] == "bytedance/seedance-2.0/reference-to-video"
         # Only the two local files were uploaded, not the hosted one.
         uploads = [c for c in fake_requests.calls["post"] if c["url"].endswith("/uploadMedia")]
@@ -211,11 +211,11 @@ class TestReferenceToVideo:
 
     def test_reference_image_alone_satisfies_reference_to_video(self, fake_requests, tmp_path):
         fake_requests.queues["post"] = [SUBMITTED]
-        fake_requests.queues["get"] = [completed("https://x/c.mp4"), FakeResponse(content=b"MP4")]
+        fake_requests.queues["get"] = [completed("https://x/i.png15__"), FakeResponse(content=b"MP4")]
         result = AtlasVideo().execute({
             "prompt": "@image1 walks",
             "operation": "reference_to_video",
-            "reference_images": ["https://cdn.example.com/a.png"],
+            "reference_images": ["https://x/i.png16__"],
             "output_path": str(tmp_path / "o.mp4"),
         })
         assert result.success is True, result.error
@@ -225,7 +225,7 @@ class TestReferenceToVideo:
             "prompt": "p",
             "model": "bytedance/seedance-2.0/reference-to-video",
             "operation": "reference_to_video",
-            "reference_images": [f"https://x/{i}.png" for i in range(10)],
+            "reference_images": [f"https://x/i.png17__" for i in range(10)],
             "output_path": str(tmp_path / "o.mp4"),
         })
         assert result.success is False
@@ -239,7 +239,7 @@ class TestAtlasImageExecute:
         out = tmp_path / "img.png"
         fake_requests.queues["post"] = [SUBMITTED]
         fake_requests.queues["get"] = [
-            completed("https://storage.atlascloud.ai/outputs/img.png"),
+            completed("https://x/i.png18__"),
             FakeResponse(content=b"PNGDATA"),
         ]
 
@@ -260,7 +260,7 @@ class TestAtlasImageExecute:
 
     def test_auth_header_is_bearer(self, fake_requests, tmp_path):
         fake_requests.queues["post"] = [SUBMITTED]
-        fake_requests.queues["get"] = [completed("https://x/i.png"), FakeResponse(content=b"P")]
+        fake_requests.queues["get"] = [completed("https://x/i.png19__"), FakeResponse(content=b"P")]
         AtlasImage().execute({"prompt": "p", "output_path": str(tmp_path / "i.png")})
         assert fake_requests.calls["post"][0]["headers"]["Authorization"] == "Bearer test-key"
 

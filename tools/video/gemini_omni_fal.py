@@ -54,7 +54,7 @@ class GeminiOmniFalVideo(BaseTool):
     fallback_tools = ["gemini_omni_video", "runway_video", "veo_video"]
     dependencies = ["env:FAL_KEY"]
     install_instructions = (
-        "Set FAL_KEY (or FAL_AI_API_KEY) from https://fal.ai/dashboard/keys."
+        "Set FAL_KEY (or FAL_AI_API_KEY) from https://queue.fal.run/{endpoint}1__"
     )
     quality_score = 0.85
     input_schema = {
@@ -177,7 +177,7 @@ class GeminiOmniFalVideo(BaseTool):
         started = time.time()
         try:
             submit = requests.post(
-                f"https://queue.fal.run/{endpoint}",
+                f"https://queue.fal.run/{endpoint}2__",
                 headers=headers,
                 json=payload,
                 timeout=30,
