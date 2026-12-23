@@ -1,5 +1,6 @@
 import {
   AbsoluteFill,
+  Audio,
   Img,
   interpolate,
   spring,
@@ -16,6 +17,8 @@ export type ProductRevealProps = {
   tagline: string;
   closer: string;
   accentColor?: string;
+  musicSrc?: string;
+  musicVolume?: number;
 };
 
 export const ProductReveal: React.FC<ProductRevealProps> = ({
@@ -25,6 +28,8 @@ export const ProductReveal: React.FC<ProductRevealProps> = ({
   tagline,
   closer,
   accentColor = "#00D4FF",
+  musicSrc,
+  musicVolume = 0.15,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -110,20 +115,23 @@ export const ProductReveal: React.FC<ProductRevealProps> = ({
         opacity: fadeOut,
       }}
     >
+      {musicSrc ? <Audio src={staticFile(musicSrc)} volume={musicVolume} /> : null}
       {/* Ambient glow behind product */}
-      <div
-        style={{
-          position: "absolute",
-          top: "15%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: 400,
-          height: 400,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${accentColor}${Math.round(glowIntensity * 30).toString(16).padStart(2, "0")} 0%, transparent 70%)`,
-          filter: "blur(50px)",
-        }}
-      />
+      {productImage ? (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              top: "15%",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: 400,
+              height: 400,
+              borderRadius: "50%",
+              background: `radial-gradient(circle, ${accentColor}${Math.round(glowIntensity * 30).toString(16).padStart(2, "0")} 0%, transparent 70%)`,
+              filter: "blur(50px)",
+            }}
+          />
 
       {/* Product image — centered in upper portion */}
       <div
@@ -182,6 +190,8 @@ export const ProductReveal: React.FC<ProductRevealProps> = ({
           />
         </div>
       </div>
+        </>
+      ) : null}
 
       {/* Text content — stacked vertically, centered */}
       <div

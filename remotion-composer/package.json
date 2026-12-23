@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Remotion composition renderer for Prisma Motion animated explainer videos",
   "scripts": {
-    "start": "npx remotion studio",
+    "start": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\start-remotion.ps1",
     "build": "npx remotion render src/index.tsx Explainer out/video.mp4",
     "upgrade": "npx remotion upgrade"
   },

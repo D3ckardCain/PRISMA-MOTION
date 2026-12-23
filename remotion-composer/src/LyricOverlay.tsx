@@ -152,7 +152,7 @@ export const LyricOverlay: React.FC<LyricOverlayProps> = ({
   const { durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <OffthreadVideo src={resolveAsset(videoSrc)} />
+      {videoSrc ? <OffthreadVideo src={resolveAsset(videoSrc)} /> : null}
       {lyrics.map((l, i) => (
         <LyricLine key={i} lyric={l} bottomY={bottomY} />
       ))}

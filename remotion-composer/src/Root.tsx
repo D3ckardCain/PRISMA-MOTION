@@ -222,6 +222,24 @@ export const Root: React.FC = () => {
         }}
       />
       <Composition
+        id="PrecisionMouseReveal"
+        component={ProductReveal}
+        durationInFrames={30 * 8}
+        fps={30}
+        width={1280}
+        height={720}
+        defaultProps={{
+          productImage: "products/precision-mouse.png",
+          productName: "PRECISION MOUSE",
+          price: "WIRED • PRECISION",
+          tagline: "Built for every move.",
+          closer: "Click into control.",
+          accentColor: "#9AD7FF",
+          musicSrc: "audio/signal-ambient.wav",
+          musicVolume: 0.15,
+        } as ProductRevealProps}
+      />
+      <Composition
         id="ProductReveal"
         component={ProductReveal}
         durationInFrames={30 * 8}
@@ -229,7 +247,7 @@ export const Root: React.FC = () => {
         width={1280}
         height={720}
         defaultProps={{
-          productImage: "airnothing/product.png",
+          productImage: "",
           productName: "AirNothing Pro Max Ultra",
           price: "Starting at $999",
           tagline: "Nothing included.",
@@ -245,7 +263,7 @@ export const Root: React.FC = () => {
         width={720}
         height={1280}
         defaultProps={{
-          productImage: "airnothing/product.png",
+          productImage: "",
           productName: "AirNothing Pro Max Ultra",
           price: "Starting at $999",
           tagline: "Nothing included.",
