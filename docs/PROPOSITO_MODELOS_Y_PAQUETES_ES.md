@@ -2,7 +2,9 @@
 
 Reconstrucción desde los manifiestos originales `docs/models/*.json`, notas de inventario y planes, adaptadores de `lib/model_adapters.py`, plantillas de `tools/_comfyui/` y workflows locales. No deduzco el uso solo por nombre ni equiparo pesos parecidos.
 
-Los cuatro manifiestos contienen **49 entradas de grupo** (26 complementarias, 20 base, 1 traducción MADLAD y 2 variantes Qwen TTS 1.7B). `voice-design` aparece también en un manifiesto complementario; cuenta como la misma función, pero la variante 1.7B tiene un paquete/runtime y evidencia separados. El plan lista **110 etiquetas de carpeta**: varias etiquetas son aliases, variantes o paquetes de piezas que forman un solo motor; no son 110 modelos independientes. La lectura física de la raíz de Descargas encontró además una carpeta inmediata llamada `merges.txt` que no figura como paquete en la tabla; queda por identificar como recurso, no se cuenta como modelo.
+Los cuatro manifiestos contienen **49 entradas de grupo** (26 complementarias, 20 base, 1 traducción MADLAD y 2 variantes Qwen TTS 1.7B), con **48 claves distintas** porque `voice-design` aparece en dos manifiestos. La familia sigue siendo la misma, pero la variante 1.7B tiene paquete/runtime y evidencia separados. El plan contiene **110 filas de paquetes/carpetas**. En la raíz física de Descargas hay 111 directorios inmediatos: esas 110 carpetas más `merges.txt`, que no figura como paquete y queda por identificar como recurso.
+
+Las cifras históricas usan unidades distintas: `ADAPTADORES_MODELOS_ES.md` cuenta **46 familias de integración** (31 rutas nativas y 15 ComfyUI); `DESCARGAS_COMPLETAS_CONJUNTOS_20261126.md` informa que **46 de 49 grupos** tenían referencias en alguna candidata local. Ninguna cifra quiere decir que haya 46 modelos funcionales: los grupos de manifiesto, las filas de paquetes y las familias de adaptadores no son conjuntos equivalentes.
 
 ## Inventario de propósito
 
@@ -69,6 +71,31 @@ El código de adaptadores confirma que los paquetes no se descargaron todos para
 - **Audio y habla:** ACE-Step/Stable Audio para música; MOSS y otros paquetes SFX para efectos; Kokoro, Qwen TTS, Chatterbox, CosyVoice y Piper para voz; Faster-Whisper, Parakeet y ASR para transcripción; ForcedAligner para sincronizar palabras; Silero para actividad/silencio; DeepFilter/Resemble para limpieza/separación. No son reemplazos directos: cada variante tiene una tarea.
 - **Comprensión y coordinación:** Qwen3 para guion/decisiones/texto; Qwen-VL y SmolVLM para imagen/vídeo; MiniLM para búsqueda semántica; MADLAD/M2M100 para traducción. Estos apoyan al agente y los metadatos, no renderizan el vídeo.
 - **3D y recursos:** Shap-E, TripoSR/TripoSG y bibliotecas descargadas aportan generación/conversión de geometría o assets para Blender/Remotion; no son checkpoints de vídeo.
+
+## Paquetes que el plan dejó como “revisar función”
+
+El nombre de la categoría en el plan no era la función real. Se cotejaron sus model cards locales y el inventario de cantidad; donde hay cero piezas, la función del modelo no significa que los pesos estén presentes.
+
+| Etiqueta de carpeta | Función documentada | Presencia registrada / relación |
+|---|---|---|
+| `AST-AudioSet` | Clasificación de eventos/escenas acústicas a partir de audio. | Familia Audio Spectrogram Transformer; comparar con el fine-tune MIT de 10 clases antes de tratarlo como copia o sustituto. |
+| `MIT--ast-finetuned-audioset-10-10-0.4593` | Clasificar audio en las clases de AudioSet mediante espectrograma. | Modelo fine-tuned concreto; distinto del checkpoint general hasta comparar revisión/config. |
+| `ggml-org--Qwen3.6-35B-A3B-GGUF` | Candidato multimodal local para preguntas sobre imagen y texto, ejecutable mediante runtime GGUF compatible. | README identifica image-text-to-text; no confundir con Qwen3.5 9B de Ollama ni asumir que Studio lo integra. |
+| `Qwen3-8B-GGUF` / `Qwen--Qwen3-8B` | Modelo de texto local para coordinación, guiones y razonamiento en español. | Los formatos GGUF y Transformers son variantes de distribución, no dos funciones editoriales. Verificar integración y ubicación por separado. |
+| `google--t5gemma-9b-9b-ul2` | Encoder/stack de texto multimodal que requiere MagiHuman según la configuración original. | Dependencia de otro modelo, no una herramienta de usuario aislada; acceso gated y licencia separados. |
+| `laion--clap-htsat-unfused` | Medir correspondencia entre una descripción y audio, útil para buscar/ordenar candidatos de música o efectos. | Modelo de similitud texto-audio; no genera sonido. |
+| `LanguageBind--LanguageBind_Video_V1.5_FT` | Representar vídeo y texto en un espacio semántico común para búsqueda o comparación. | Encoder/análisis, no generador de clips. |
+| `MegaDetector-V6-MIT-Compact` | Detectar animales, personas y vehículos en imágenes para revisar material de fauna/cámara trampa. | El inventario marca cero archivos; objetivo identificado, peso ausente en esa carpeta. |
+| `MemorySlices--Tartan-C-T-TSKH-spring540x960-S` | Flujo óptico SEA-RAFT: estimar desplazamiento de píxeles entre fotogramas. | Componente de análisis/movimiento; no crea vídeo. |
+| `OrbitalLab--mova-hrnet-keypoints-v1` | Detectar 57 puntos de la cancha de fútbol y calibrar homografía entre píxeles y coordenadas reales. | Especializado en análisis táctico/deportivo, no pose humana genérica. |
+| `PekingU--rtdetr_v2_r50vd` | Detectar objetos en fotogramas con RT-DETRv2. | Detector general; complementa RF-DETR SoccerNet y Grounding DINO, no sustituye sus etiquetas/contratos automáticamente. |
+| `ProGamerGov--qwen-360-diffusion` | LoRA para generar imágenes panorámicas equirectangulares 360° usando Qwen Image. | El inventario registra cero pesos; no se puede activar desde el directorio actual. |
+| `Rikorose--DeepFilterNet` | Reducir ruido en voz/audio y conservar componentes de habla. | Mejora de audio, no separación por hablante ni TTS; el inventario requiere localizar el paquete/runtime correcto. |
+| `smartywu--big-lama` | Inpainting para rellenar regiones borradas de una imagen. | Su familia también aparece como `lama` en el adaptador; confirmar qué copia/peso está presente. |
+| `3DAIGC--LAM_audio2exp` | Convierte audio de voz en coeficientes de expresiones faciales ARKit para animar un avatar 3D LAM. | La carpeta contiene dos archivos TAR (assets y modelo streaming), aún empaquetados; precisa extraerlos y preparar su runtime Python 3.10/CUDA antes de probar. |
+| `TMElyralab--MuseTalk` | Sincronización labial en tiempo real mediante inpainting latente de la boca. | Pertenece al grupo de avatar/lip-sync; necesita modelo y runtime compatibles, no solo el peso. |
+
+Otros aliases que aparecen en el inventario se consolidan por propósito en las filas principales: `ACE-Step--Ace-Step1.5`/`ACE-Step-1.5`, las dos etiquetas BGE-M3, los repositorios repetidos de BiRefNet, Kokoro, Depth Anything, LongCat, Qwen TTS y Wan. Mantener sus rutas originales evita confundir copias, variantes o piezas con el mismo nombre.
 
 ## Lectura correcta del estado
 
