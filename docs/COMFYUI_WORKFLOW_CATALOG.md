@@ -107,6 +107,7 @@ Los tres JSON están en `video\ltx25\`. En `DESCARGAS_MODELOS\LTX-2.5` hay trans
 
 - `video\wan22\video_wan2_2_14B_animate.json`: le faltan en la raíz activa componentes de Animate y preprocesamiento. Hay un bundle Animate en `DESCARGAS_MODELOS`, pero requiere mapearlo y comprobar nodos.
 - `video\wan22\video_wan2_2_14B_s2v.json`: requiere checkpoint S2V y `wav2vec2_large_english`; hay un bundle S2V en descargas, todavía no integrado a la ruta activa.
+- **Ruta nativa separada**: `lib/original_model_engines.py` y `lib/model_adapter_worker.py` ya llaman al `generate.py` original de Wan S2V, fijado por hash en `docs/runtime_sources.json`. En I: están los cuatro shards del checkpoint y el paquete `wav2vec2-large-xlsr-53-english`. Esta ruta sigue sin ejecutar una inferencia; no se debe confundir con el JSON Comfy, que pide un repack fp8 y otro encoder.
 - `video\wan22\video_wan2_2_14B_fun_camera.json`, `...fun_control.json` y `...fun_inpaint.json`: requieren los checkpoints Fun correspondientes; existen bundles VACE/Fun en descargas, pero no sus archivos Comfy repaquetados en la raíz activa.
 
 ### Otros workflows experimentales
