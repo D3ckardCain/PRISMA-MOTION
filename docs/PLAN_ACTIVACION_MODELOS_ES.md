@@ -4,6 +4,8 @@ Revisión: 2026-12-23. Base: inventarios de `I:\PESOS\PRISMA_MOTION`, workflows 
 
 ## Regla de cierre por paquete
 
+La finalidad registrada para las familias y las rutas que las conectan con Prisma Motion está consolidada en [`PROPOSITO_MODELOS_Y_PAQUETES_ES.md`](PROPOSITO_MODELOS_Y_PAQUETES_ES.md). Ese documento distingue los 49 grupos de los manifiestos de las 110 etiquetas de carpeta del inventario.
+
 Un paquete solo pasa a **ACTIVO** cuando: (1) se identifica para qué función se descargó; (2) se mapean todos sus componentes y sus carpetas; (3) se instalan o adaptan los nodos requeridos; (4) un workflow mínimo termina sin errores; (5) se inspecciona la salida; (6) se registra la ruta y el resultado. Si ya está instalado pero no probado, su estado es **PENDIENTE DE PRUEBA**, no activo.
 
 ## Orden de trabajo
