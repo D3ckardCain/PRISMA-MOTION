@@ -442,7 +442,7 @@ class CostTracker:
                     "reference-style fallback for unclassified scenes"
                 )
             else:
-                basis = "motion ratio derived from classified scene types"1__
+                basis = "motion ratio derived from classified scene types"
             return round(min(max(ratio, 0.0), 0.95), 2), basis
 
         return self._fallback_motion_ratio(
