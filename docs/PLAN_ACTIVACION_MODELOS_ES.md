@@ -1,6 +1,6 @@
 # Plan maestro de activación de modelos y pesos
 
-Revisión: 2026-12-23. Base: inventarios de `I:\PESOS\PRISMA_MOTION`, workflows organizados en `workflows\comfyui` e informes históricos del proyecto: `DESCARGAS_COMPLETAS_CONJUNTOS_20261126.md`, `ADAPTADORES_MODELOS_ES.md`, informes de Wan/VACE, LongCat, audio y evaluaciones. El histórico reportó 46/49 grupos con referencias presentes en alguna candidata local; eso no prueba que fueran autocontenidos ni funcionales. Este plan trata cada carpeta de descarga como un paquete funcional con varios componentes; los nombres de archivo repetidos no se usan para deduplicar modelos.
+Revisión: 2026-12-24. Base: inventarios de `I:\PESOS\PRISMA_MOTION`, workflows organizados en `workflows\comfyui` e informes históricos del proyecto: `DESCARGAS_COMPLETAS_CONJUNTOS_20261126.md`, `ADAPTADORES_MODELOS_ES.md`, informes de Wan/VACE, LongCat, audio y evaluaciones. El histórico reportó 46/49 grupos con referencias presentes en alguna candidata local; eso no prueba que fueran autocontenidos ni funcionales. Este plan trata cada carpeta de descarga como un paquete funcional con varios componentes; los nombres de archivo repetidos no se usan para deduplicar modelos.
 
 ## Regla de cierre por paquete
 
@@ -17,7 +17,7 @@ Studio permite ideas de hasta 30.000 caracteres y usa contexto de 32.768 tokens.
 ### 0. Base de control — primero
 
 - [x] Preservar inventarios originales de I:.
-- [x] Catalogar los 47 JSON de workflows ComfyUI.
+- [x] Catalogar los 57 JSON de workflows ComfyUI.
 - [x] Crear pruebas API mínimas de Wan TI2V 5B y Wan T2V/I2V/FLF2V 14B. Las cuatro terminaron correctamente.
 - [ ] Convertir el inventario de archivos en manifiesto por paquete: repositorio, función, piezas, origen, destino, dependencias, tamaño, estado y prueba.
 - [ ] Revisar y actualizar `extra_model_paths.yaml` para que cada almacén que deba permanecer fuera de `models` esté visible.
@@ -28,7 +28,7 @@ Studio permite ideas de hasta 30.000 caracteres y usa contexto de 32.768 tokens.
 2. **Wan Animate 2 Distilled**: blueprint oficial `Motion Transfer (Wan Animate 2 Distilled)` y nodo nativo `WanAnimate2ToVideo` detectados. UMT5 y CLIP Vision H ya están activos. El VAE incluido en el paquete SCAIL-2 tiene los mismos 194 tensores y valores que el Wan VAE activo, así que no hace falta duplicarlo; al preparar el flujo se usará `wan_2.1_vae.safetensors`. El único peso pendiente es `wan_animate_2_distill_int8_convrot.safetensors`, que FDM sigue descargando con extensión temporal. No tocarlo hasta que FDM cierre la descarga. El checkpoint BF16 original no carga con `UNETLoader` de ComfyUI.
 3. **Wan 2.2 S2V**: paquete original HF presente (cuatro shards + encoder de audio), y worker nativo del proyecto implementado; configuración/runtime de ese worker aún ausentes. Para ComfyUI, la plantilla pide el repack FP8 `wan2.2_s2v_14B_fp8_scaled.safetensors` y el encoder `wav2vec2_large_english_fp16.safetensors`, que no aparecen en la raíz activa. No renombrar ni duplicar los pesos HF; conseguir los dos archivos repaquetados solo por la ruta FDM indicada en el catálogo, luego prueba S2V Comfy.
 4. **Wan 2.2 VACE/Fun**: `Wan2.2-VACE-Fun-A14B`, `Wan2.2-Fun-A14B-Control` y `Wan2.2-Fun-A14B-Control-Camera`; integrar pesos y controles para camera, control y inpaint. Verificar la diferencia entre nombres del bundle y repack Comfy.
-5. **MiniMax H3**: FL2VA, REF2VA, Qwen3-VL, VAEs de audio/vídeo; luego T2V, I2V, continuación, R2V, referencia múltiple, sustitución de personaje y control. Resolver cada auxiliar por tipo/formato antes de pedir otra descarga.
+5. **MiniMax H3**: FL2VA, REF2VA, Qwen3-VL, VAEs de audio/vídeo. El T2V local ya completó una prueba API con audio presente (640×384, 22 fotogramas, 24 fps, 0,917 s); el grafo compilado está guardado en `workflows/comfyui/video/minimax-h3/minimax-h3-t2v-api-smoke.json`. Continúan pendientes las pruebas de I2V, continuación, R2V, referencia múltiple, sustitución de personaje y control. Resolver cada auxiliar por tipo/formato antes de pedir otra descarga.
 6. **LTX-2.3**: T2V, I2V, FLF2V, IA2V, IC-LoRA e ID-LoRA. Emparejar transformadores, Gemma 3, LoRAs y upscaler presentes; localizar los VAEs/proyección actuales que faltan. No bajar el nombre antiguo del vocoder.
 7. **LTX-2.5**: T2V, I2V y FLF2V. Los paquetes BF16/NVFP4 ya almacenados se revisan para compatibilidad; obtener únicamente los VAEs, encoder/proyección y upscaler que falten para el repack Comfy elegido.
 8. **Hunyuan Video 1.5**: T2V e I2V 480p adaptados y probados por API. Para I2V se usó directamente el checkpoint destilado, sin LoRA adicional. Quedan las plantillas 720p y la decisión de si 720p/1080p justifica descargar los pesos que faltan.
@@ -66,7 +66,7 @@ Studio permite ideas de hasta 30.000 caracteres y usa contexto de 32.768 tokens.
 
 ## Estado confirmado hoy
 
-- **Probado en ComfyUI**: cinco flujos de generación: Wan (TI2V 5B, T2V/I2V/FLF2V 14B) y Qwen Image T2I, con MP4 de prueba y validación visual registrada en `COMFYUI_WORKFLOW_CATALOG.md`.
+- **Probado en ComfyUI**: seis flujos de generación: Wan (TI2V 5B, T2V/I2V/FLF2V 14B), Qwen Image T2I y MiniMax H3 T2V con audio. Salidas y detalles en `COMFYUI_WORKFLOW_CATALOG.md`.
 - **Ollama**: Qwen3.5:9B, Gemma4 y Qwen3 8B Q4 figuran instalados. El proyecto Studio ya los utilizó para interpretar texto; no son modelos de generación audiovisual.
 - **Descargado no significa activado**: los modelos en `DESCARGAS_MODELOS` y los paquetes con componentes auxiliares quedan pendientes hasta completar la prueba de paquete.
 
