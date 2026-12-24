@@ -8,6 +8,10 @@ La finalidad registrada para las familias y las rutas que las conectan con Prism
 
 Un paquete solo pasa a **ACTIVO** cuando: (1) se identifica para qué función se descargó; (2) se mapean todos sus componentes y sus carpetas; (3) se instalan o adaptan los nodos requeridos; (4) un workflow mínimo termina sin errores; (5) se inspecciona la salida; (6) se registra la ruta y el resultado. Si ya está instalado pero no probado, su estado es **PENDIENTE DE PRUEBA**, no activo.
 
+### Studio — límites de Ollama
+
+Studio permite ideas de hasta 30.000 caracteres y usa contexto de 32.768 tokens. Cada interpretación tiene un máximo inicial de 6.144 tokens de salida; la síntesis, 8.192. Si Ollama indica que llegó al límite o devuelve JSON incompleto, Studio reintenta hasta dos veces más, ampliando la salida hasta 12.288 tokens. El límite aplica por igual a Gemma4, Qwen3.5:9B y Qwen3.8B:Q4 según el modelo seleccionado.
+
 ## Orden de trabajo
 
 ### 0. Base de control — primero
@@ -20,7 +24,7 @@ Un paquete solo pasa a **ACTIVO** cuando: (1) se identifica para qué función s
 
 ### 1. Vídeo principal — prioridad inmediata
 
-1. **Wan 2.2 principal**: TI2V 5B; T2V 14B; I2V 14B; FLF2V 14B. Los cuatro smoke tests están correctos. T2V 14B también completó 49 fotogramas a 640×360 (3,06 s, 16 fps); revisar deformación de marcas del balón antes de convertirlo en preset de calidad. Salida y diagnóstico en `COMFYUI_WORKFLOW_CATALOG.md`.
+1. **Wan 2.2 principal**: TI2V 5B; T2V 14B; I2V 14B; FLF2V 14B. Los cuatro smoke tests están correctos. T2V e I2V 14B completaron 49 fotogramas a 640×360 (3,06 s, 16 fps). En la prueba I2V el estadio quedó estable y el balón mantuvo su aspecto general, con pequeñas variaciones de paneles. Las pruebas siguen siendo de funcionamiento, no presets de calidad final. Salida y diagnóstico en `COMFYUI_WORKFLOW_CATALOG.md`.
 2. **Wan 2.2 Animate / Animate 2**: paquete `Wan-AI--Wan2.2-Animate-2-14B`; nodo nativo disponible. La prueba confirmó que el BF16 original no carga con `UNETLoader` de ComfyUI por diferencia de formato. Falta el checkpoint Comfy destilado `wan_animate_2_distill_int8_convrot.safetensors`; encoder UMT5, CLIP Vision H y VAE ya están activos. Mantener el original en Descargas y no duplicarlo ni renombrarlo. Tras obtener el checkpoint Comfy, volver a probar y revisar si hacen falta auxiliares extra.
 3. **Wan 2.2 S2V**: paquete original HF presente (cuatro shards + encoder de audio), y worker nativo del proyecto implementado; configuración/runtime de ese worker aún ausentes. Para ComfyUI, la plantilla pide el repack FP8 `wan2.2_s2v_14B_fp8_scaled.safetensors` y el encoder `wav2vec2_large_english_fp16.safetensors`, que no aparecen en la raíz activa. No renombrar ni duplicar los pesos HF; conseguir los dos archivos repaquetados solo por la ruta FDM indicada en el catálogo, luego prueba S2V Comfy.
 4. **Wan 2.2 VACE/Fun**: `Wan2.2-VACE-Fun-A14B`, `Wan2.2-Fun-A14B-Control` y `Wan2.2-Fun-A14B-Control-Camera`; integrar pesos y controles para camera, control y inpaint. Verificar la diferencia entre nombres del bundle y repack Comfy.
