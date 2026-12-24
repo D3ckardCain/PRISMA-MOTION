@@ -1,6 +1,6 @@
 # Catálogo verificado de workflows ComfyUI
 
-Revisión: 2026-12-23. Se encontraron y ordenaron **54 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y el API 5B de Wan. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
+Revisión: 2026-12-23. Se encontraron y ordenaron **55 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y las adaptaciones API de Hunyuan 1.5 a 480p. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
 
 ## Estructura local
 
@@ -11,7 +11,7 @@ Revisión: 2026-12-23. Se encontraron y ordenaron **54 JSON** en `C:\PRISMA_MOTI
 | `video\ltx23\` | Seis modos LTX-2.3 |
 | `video\ltx25\` | T2V, I2V y FLF2V de LTX-2.5 |
 | `video\minimax-h3\` | H3 local T2V/I2V/R2V y variantes; también un JSON Hailuo API separado |
-| `video\hunyuan15\` | Plantillas oficiales 720p, para adaptar a los pesos 480p instalados |
+| `video\hunyuan15\` | Plantillas oficiales 720p y pruebas adaptadas a los pesos 480p instalados |
 | `video\experimental\` | Mochi, Cosmos, FramePack, LongCat, CogVideoX, Kandinsky y SCAIL-2 |
 | `video\text-to-video\` | Se conserva el workflow local `minimax-h3-t2v-windows.json` |
 
@@ -52,6 +52,10 @@ Estas pruebas verifican los grafos API mínimos y los checkpoints conectados. Lo
 ### Hunyuan Video 1.5 — T2V 480p adaptado
 
 - `video\hunyuan15\hunyuan15-480p-t2v-api-smoke.json` — completó con `success` usando el checkpoint 480p, Qwen VL + ByT5, VAE y LoRA LightX2V ya activos. Salida `prisma_hunyuan15_480p_t2v_smoke_00001_.mp4`, 512×320, 13 fotogramas, 8 fps (1,625 s). Fotograma inspeccionado: balón definido, campo y atardecer coherentes. Esta prueba adapta el pipeline al checkpoint 480p disponible; no usa los pesos 720p/SR pendientes.
+
+### Hunyuan Video 1.5 — I2V 480p adaptado
+
+- `video\hunyuan15\hunyuan15-480p-i2v-api-smoke.json` — ComfyUI 0.44.0 devolvió `success` con el checkpoint I2V destilado 480p, Qwen VL + ByT5, VAE y una imagen inicial. Salida `prisma_hunyuan15_480p_i2v_smoke_00001_.mp4` (512×320, 13 fotogramas, 8 fps; 1,625 s). Se extrajo y revisó el primer fotograma: conserva el estadio y el balón de la imagen de entrada. Se usó el checkpoint I2V destilado directamente, sin LoRA separado; la raíz activa no contiene un LightX2V I2V. Es una prueba técnica corta, no una evaluación de calidad final. Las plantillas oficiales 720p y la etapa SR 1080p siguen pendientes de sus pesos específicos.
 ## Descargados, pero requieren ajustes antes de la prueba
 
 ### LTX-2.3 — workflows descargados, falta adaptar componentes de audio/vídeo
