@@ -65,7 +65,7 @@ Estas pruebas verifican los grafos API mínimos y los checkpoints conectados. Lo
 ### Wan Animate 2 — pendiente del checkpoint Comfy
 
 - `video\wan22\wan-animate2-api-smoke.json` conserva el intento API. El nodo nativo `WanAnimate2ToVideo` existe, pero `wan_animate_2_bf16.safetensors` (peso original descargado) no carga con `UNETLoader`: su estructura no corresponde al formato Comfy y falla la detección de arquitectura. El original quedó en su carpeta de paquete, sin duplicado en `models`.
-- El workflow oficial destilado pide `wan_animate_2_distill_int8_convrot.safetensors`, que no aparece en el inventario local. Hasta incorporarlo no se marca Animate 2 como activado. El encoder UMT5, CLIP Vision H, VAE Wan 2.1 y el nodo nativo sí están disponibles.
+- ComfyUI incluye el blueprint oficial `Motion Transfer (Wan Animate 2 Distilled)`, que pide `wan_animate_2_distill_int8_convrot.safetensors`. El archivo sigue en FDM con extensión `.fdmdownload`; no se toca hasta que FDM termine. `umt5_xxl_fp8_e4m3fn_scaled.safetensors` y `clip_vision_h.safetensors` ya están activos. Comparé los 194 tensores del `Wan2_1_VAE_bf16.safetensors` del paquete SCAIL-2 con el VAE activo `wan_2.1_vae.safetensors`: todos coinciden, por lo que se puede usar el activo sin duplicar el archivo. La prueba queda pendiente del checkpoint destilado.
 ## Descargados, pero requieren ajustes antes de la prueba
 
 ### LTX-2.3 — workflows descargados, falta adaptar componentes de audio/vídeo
