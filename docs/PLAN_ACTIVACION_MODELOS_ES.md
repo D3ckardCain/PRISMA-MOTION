@@ -25,7 +25,7 @@ Un paquete solo pasa a **ACTIVO** cuando: (1) se identifica para qué función s
 5. **MiniMax H3**: FL2VA, REF2VA, Qwen3-VL, VAEs de audio/vídeo; luego T2V, I2V, continuación, R2V, referencia múltiple, sustitución de personaje y control. Resolver cada auxiliar por tipo/formato antes de pedir otra descarga.
 6. **LTX-2.3**: T2V, I2V, FLF2V, IA2V, IC-LoRA e ID-LoRA. Emparejar transformadores, Gemma 3, LoRAs y upscaler presentes; localizar los VAEs/proyección actuales que faltan. No bajar el nombre antiguo del vocoder.
 7. **LTX-2.5**: T2V, I2V y FLF2V. Los paquetes BF16/NVFP4 ya almacenados se revisan para compatibilidad; obtener únicamente los VAEs, encoder/proyección y upscaler que falten para el repack Comfy elegido.
-8. **Hunyuan Video 1.5**: adaptar primero los pesos 480p ya instalados; después decidir si el flujo 720p/1080p justifica las descargas adicionales indicadas en el catálogo.
+8. **Hunyuan Video 1.5**: T2V 480p adaptado y probado; falta adaptar/probar I2V 480p. Después decidir si 720p/1080p justifica descargas adicionales.
 9. **Vídeo experimental guardado**: Mochi T2V ya tiene smoke técnico correcto con sus tres pesos activos; luego medir configuración de calidad. Quedan Cosmos Video2World, FramePack, LongCat TI2V/Avatar, CogVideoX, Kandinsky 5 y SCAIL-2. En cada paquete, instalar wrapper/nodos y probar un ejemplo mínimo; no se marca como activado por tener solo pesos.
 
 ### 2. Imagen
@@ -183,6 +183,7 @@ El CSV fechado 2026-12-21 contiene 110 etiquetas de carpeta para `DescargasModel
 ## Entregable por cada sesión de activación
 
 Actualizar `COMFYUI_WORKFLOW_CATALOG.md` y el manifiesto de modelos con: archivos que estaban, archivos movidos/copied, descargas nuevas con enlace y destino, nodos instalados, comando/API de prueba, estado, salida generada y fallo resuelto. No dejar un paquete en “listo” si la prueba no pasó.
+
 
 
 

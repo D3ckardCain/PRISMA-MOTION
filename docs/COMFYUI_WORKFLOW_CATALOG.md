@@ -1,6 +1,6 @@
 # Catálogo verificado de workflows ComfyUI
 
-Revisión: 2026-12-23. Se encontraron y ordenaron **53 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y el API 5B de Wan. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
+Revisión: 2026-12-23. Se encontraron y ordenaron **54 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y el API 5B de Wan. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
 
 ## Estructura local
 
@@ -49,6 +49,9 @@ Estas pruebas verifican los grafos API mínimos y los checkpoints conectados. Lo
 ### Qwen Image Edit
 
 - `imagen\qwen-image-edit-api-smoke.json` — prueba API completada (`success`) usando el checkpoint de edición, encoder Qwen VL y VAE activos. Entrada `prisma_flf_start.png`; salida `prisma_qwen_image_edit_smoke_00001_.png`, 512×320. El grafo de edición funciona. La prueba de 8 pasos salió áspera. La pasada de 16 pasos repitió el resultado casi sin mejora visible. Una edición inequívoca a 20 pasos/CFG 4 sí cambió el balón a una pelota naranja y el césped a rojo, conservando el estadio; resultado visual confirmado, con artefactos aún presentes. Se guardan ambos grafos de configuración. No falta descargar pesos para esta función.
+### Hunyuan Video 1.5 — T2V 480p adaptado
+
+- `video\hunyuan15\hunyuan15-480p-t2v-api-smoke.json` — completó con `success` usando el checkpoint 480p, Qwen VL + ByT5, VAE y LoRA LightX2V ya activos. Salida `prisma_hunyuan15_480p_t2v_smoke_00001_.mp4`, 512×320, 13 fotogramas, 8 fps (1,625 s). Fotograma inspeccionado: balón definido, campo y atardecer coherentes. Esta prueba adapta el pipeline al checkpoint 480p disponible; no usa los pesos 720p/SR pendientes.
 ## Descargados, pero requieren ajustes antes de la prueba
 
 ### LTX-2.3 — workflows descargados, falta adaptar componentes de audio/vídeo
@@ -140,6 +143,7 @@ El workflow Animate clásico además pide `WanAnimate_relight_lora_fp16.safetens
 No falta descargar ningún JSON de los que acabamos de catalogar. Wan 2.2 principal ya tiene pruebas API de TI2V 5B y T2V/I2V/FLF2V 14B. El siguiente trabajo es seguir con las dependencias de Wan avanzado y adaptar/ejecutar LTX-2.3, MiniMax H3, LTX-2.5 y los modelos de imagen. Algunos pesos de los bundles avanzados están guardados con formato o nombres distintos a los pedidos por ComfyUI. No descargar archivos grandes hasta cerrar ese cruce.
 
 La referencia oficial de Wan confirma los modos T2V, I2V, FLF2V y TI2V y sus archivos base: [Wan 2.2 en ComfyUI](https://docs.comfy.org/tutorials/video/wan/wan2_2). MiniMax tiene una guía separada para workflows locales y API: [MiniMax H3 en ComfyUI](https://docs.comfy.org/tutorials/video/minimax/minimax-h3).
+
 
 
 
