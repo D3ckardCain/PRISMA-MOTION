@@ -337,7 +337,7 @@ class FalElevenLabsTTS(BaseTool):
                 raise ValueError("Invalid ElevenLabs fal resume job")
             if payload is not None:
                 response = requests.post(
-                    f"https://queue.fal.run/{job[2__'model']}",
+                    f"https://queue.fal.run/{job['model']}",
                     headers=headers,
                     json=payload,
                     timeout=30,

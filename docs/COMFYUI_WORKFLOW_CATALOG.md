@@ -99,7 +99,7 @@ Los dos archivos de `video\hunyuan15\` son plantillas oficiales **720p**. Piden 
 
 ### MiniMax H3
 
-Los JSON de `video\minimax-h3\` son válidos, pero las plantillas locales T2V/I2V y otras variantes piden archivos auxiliares que no están en la carpeta activa, como Turbo LoRAs, VAE INT8 o latent upscaler. Sí están los modelos H3 FL2VA/REF2VA, encoder Qwen3-VL y VAEs en FP16/FP32; habrá que adaptar loaders o integrar los componentes compatibles.
+Los JSON de `video\minimax-h3\` son válidos. Se compiló `video\text-to-video\minimax-h3-t2v-windows.json` contra `/object_info` de ComfyUI y se ejecutó el grafo API en `video\minimax-h3\minimax-h3-t2v-api-smoke.json` con los modelos H3 FL2VA INT8, Qwen3-VL NVFP4/AWQ y VAE de vídeo/audio FP16/FP32 ya presentes en I:. La prueba generó `prisma_motion_minimax_h3_t2v_audio_smoke_00001_.mp4`: ComfyUI `success`, 640×384, 24 fps, 22 fotogramas (0,917 s) y audio presente. Confirma el camino T2V local con audio; es una prueba de humo, no un clip de entrega ni una medida de calidad final.
 
 `api_minimax_h3_flf2v.json` usa el nodo `MinimaxHailuo03FirstLastFrameNode`: es una ruta API, no el workflow local de pesos H3. Queda separado para que no se confunda con generación local.
 

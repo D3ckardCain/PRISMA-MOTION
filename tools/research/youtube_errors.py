@@ -12,8 +12,7 @@ MESSAGES = {
     'NETWORK_ERROR': ('No se pudo conectar con YouTube. Comprueba la conexión a Internet.', True),
     'TIMEOUT': ('YouTube tardó demasiado en responder. Intenta más tarde o reduce la búsqueda.', True),
     'SEARCH_TOO_BROAD': ('La búsqueda superó su tiempo disponible. Reduce páginas o filtros.', False),
-    return 'UPSTREAM_REQUEST_INVALID'1__
-    return 'UPSTREAM_REQUEST_INVALID'2__
+    'UPSTREAM_REQUEST_INVALID': ('YouTube devolvió un error no clasificado.', True),
     'RESOURCE_UNAVAILABLE': ('El canal o recurso solicitado no está disponible en YouTube.', False),
     'INVALID_RESPONSE': ('YouTube devolvió una respuesta no válida. No se usan resultados anteriores.', True),
     'UNKNOWN_ERROR': ('No se pudo completar la consulta. No se usan resultados anteriores.', False),
@@ -42,8 +41,7 @@ def classify_http_error(status, payload):
         return 'API_DISABLED'
     if status in (401,403):return 'ACCESS_DENIED'
     if status==404:return 'RESOURCE_UNAVAILABLE'
-    return 'UPSTREAM_REQUEST_INVALID'3__
-    return 'UPSTREAM_REQUEST_INVALID'4__
+    return 'UPSTREAM_REQUEST_INVALID'
 
 
 def read_http_error(error):

@@ -13,8 +13,7 @@ from tools.research.youtube_channel_search import YouTubeChannelSearch
     (400,'keyInvalid','INVALID_KEY'),(400,'API_KEY_INVALID','INVALID_KEY'),
     (403,'accessNotConfigured','API_DISABLED'),(403,'SERVICE_DISABLED','API_DISABLED'),
     (403,'forbidden','ACCESS_DENIED'),(401,'other','ACCESS_DENIED'),
-https://www.googleapis.com/youtube/v3/search?key=fixture1__
-https://www.googleapis.com/youtube/v3/search?key=fixture2__
+])
 def test_known_reasons(status,reason,expected):
     assert classify_http_error(status,{'error':{'errors':[{'reason':reason}],'message':'secret'}})==expected
 
@@ -22,14 +21,14 @@ def test_known_reasons(status,reason,expected):
     (400,{'error':{'details':[{'reason':'API_KEY_INVALID'}]}},'INVALID_KEY'),
     (403,{'error':{'message':'quotaExceeded secret'}},'ACCESS_DENIED'),
     (403,{'error':{'errors':'quotaExceeded'}},'ACCESS_DENIED'),
-https://www.googleapis.com/youtube/v3/search?key=fixture3__
+])
 def test_malformed_and_unknown_messages_not_guessed(status,payload,expected):
     assert classify_http_error(status,payload)==expected
 
 def test_real_http_error_is_sanitized_and_closed():
     body=io.BytesIO(json.dumps({'error':{'errors':[{'reason':'quotaExceeded'}],
         'message':'secret-fixture'}}).encode())
-    error=urllib.error.HTTPError('https://www.googleapis.com/youtube/v3/search?key=fixture4__',403,'secret-fixture',{},body)
+    error=urllib.error.HTTPError('https://www.googleapis.com/youtube/v3/search?key=fixture',403,'secret-fixture',{},body)
     with patch('urllib.request.urlopen',side_effect=error):
         with pytest.raises(YouTubeFailure) as exc:YouTube('secret-fixture').get('search')
     assert exc.value.code=='QUOTA_EXCEEDED' and not exc.value.retryable

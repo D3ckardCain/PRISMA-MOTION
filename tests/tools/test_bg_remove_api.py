@@ -31,7 +31,8 @@ def prepared(monkeypatch, tmp_path):
             @classmethod
             def name(cls):return name
             @classmethod
-https://example.invalid/fixture/model.onnx1__
+            def download_models(cls):
+                return str(weight)
             def __init__(self,model,options,**kwargs):
                 self.path=self.__class__.download_models()
                 self.inner_session=SimpleNamespace(get_providers=lambda:kwargs['providers'])

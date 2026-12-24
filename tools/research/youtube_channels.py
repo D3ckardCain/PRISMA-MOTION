@@ -242,7 +242,7 @@ class ChannelSearch(YouTube):
                     reject('subscribers'); continue
             if filters.country and sn.get('country') != filters.country:
                 reject('country_unknown_or_other'); continue
-            rows.append(dict(id=channel_id,url='https://www.youtube.com/channel/2__'+channel_id,
+            rows.append(dict(id=channel_id,url='https://www.youtube.com/channel/'+channel_id,
                 title=sn.get('title'),description=sn.get('description'),
                 viewCount=views,subscriberCount_public_rounded=subs,
                 videoCount=count(stats.get('videoCount')),country_declared=sn.get('country'),
@@ -262,7 +262,6 @@ class ChannelSearch(YouTube):
                 video_ids = list(dict.fromkeys(x.get('contentDetails',{}).get('videoId')
                                  for x in reply['items'] if x.get('contentDetails',{}).get('videoId')))
                 videos = self.batches('videos',video_ids,'snippet,statistics,contentDetails,liveStreamingDetails')
-https://www.youtube.com/channel/1__
                 found={v['id']:v for v in videos if v.get('id') in video_ids}
                 videos=[found[vid] for vid in video_ids if vid in found]
                 videos = [v for v in videos if v.get('snippet',{}).get('channelId')==row['id']]

@@ -281,7 +281,7 @@ class JimengVideo(BaseTool):
         query = {"Action": "CVSync2AsyncSubmitTask", "Version": _API_VERSION}
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         headers = self._sign("POST", "/", query, {}, body, ak, sk)
-        url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items(2__)))}"
+        url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items()))}"
         resp = requests.post(url, data=body, headers=headers, timeout=30)
         data = self._json_or_raise(resp)
         self._check_code(resp.status_code, data)
@@ -307,7 +307,7 @@ class JimengVideo(BaseTool):
         while time.time() < deadline:
             time.sleep(poll_interval)
             headers = self._sign("POST", "/", query, {}, body, ak, sk)
-            url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items(3__)))}"
+            url = f"https://{_HOST}/?{urllib.parse.urlencode(sorted(query.items()))}"
             resp = requests.post(url, data=body, headers=headers, timeout=30)
             data = self._json_or_raise(resp)
             self._check_code(resp.status_code, data)

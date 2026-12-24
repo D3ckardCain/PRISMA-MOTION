@@ -198,7 +198,7 @@ def render(report, metrics=None):
             elif source == 'MLS':
                 if fact['metric'] not in MLS_METRICS or type(value) is not int or value < 0 or url != MLS_SOURCE_URL:
                     raise ValueError('Cifra o fuente MLS inválida')
-            elif not isinstance(url,str) or not url.startswith('http://www.w3.org/2000/svg1__' if source=='FIFA' else 'http://www.w3.org/2000/svg2__' if source=='UEFA' else 'http://www.w3.org/2000/svg3__' if source=='WBA' else 'http://www.w3.org/2000/svg4__') or not fact.get('retrieved_at'):raise ValueError('Falta procedencia de la cifra')
+            elif not isinstance(url,str) or not url.startswith('https://') or not fact.get('retrieved_at'):raise ValueError('Falta procedencia de la cifra')
             if not fact.get('retrieved_at') or not any(q.get('url')==url and q.get('retrieved_at')==fact['retrieved_at'] for q in queries):raise ValueError('Fuente ajena al expediente')
         if source=='MLS':
             identity=dict(identity,team_name=[{'Description':record['club']}])
@@ -212,7 +212,7 @@ def render(report, metrics=None):
         if len(value)>100:raise ValueError('Texto demasiado largo para la plantilla')
         return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="sans-serif">{escape(value)}</text>'
     evidence = report if metrics is None else dict(report, displayed_metrics=metrics)
-    parts=['<svg xmlns="http://www.w3.org/2000/svg5__" width="1080" height="1350" viewBox="0 0 1080 1350">',
+    parts=['<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">',
            '<metadata>'+escape(json.dumps(evidence,ensure_ascii=False))+'</metadata>',
            '<rect width="1080" height="1350" fill="#0d1117"/>',
            text(54,82,('BÉISBOL · ' if source=='MLB' else 'BOXEO · ' if source=='WBA' else 'FÚTBOL · ')+('COMPARATIVA' if count==2 else 'POSTAL DE RANKING' if source=='WBA' else 'POSTAL DE ESTADÍSTICAS'),30,'#58a6ff'),

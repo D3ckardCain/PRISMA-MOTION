@@ -55,7 +55,7 @@ def gateway(monkeypatch):
 
     def local_request(method, url, **kwargs):
         family = "atlas" if "atlascloud" in url else "ltx"
-        local_url = f"https://owned.example/source.png4__).path}"
+        local_url = f"http://127.0.0.1:{server.server_port}/{family}/source.png"
         return request_json(method, local_url, **kwargs)
 
     try:

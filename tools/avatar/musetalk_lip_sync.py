@@ -39,7 +39,7 @@ CUDA_RUNTIME_PYTHON = CUDA_RUNTIME_ROOT / "venv" / "Scripts" / "python.exe"
 CUDA_RUNTIME_STATE = CUDA_RUNTIME_ROOT / "setup-state.json"
 CUDA_RUNTIME_REPORT = CUDA_RUNTIME_ROOT / "cuda-compatibility-report.json"
 DEFAULT_MODELS = REPO_ROOT / "DESCARGAS_MODELOS" / "TMElyralab--MuseTalk"
-            _ensure_upstream_model_layout(source, models)1__
+MINIMUM_VRAM_MB = 4096  # upstream README reports a Windows test at 4 GB in fp16
 
 
 def _verified_cuda_runtime_python() -> Path | None:
@@ -128,7 +128,7 @@ _DWPOSE_CONFIG = "musetalk/utils/dwpose/rtmpose-l_8xb32-270e_coco-ubody-wholebod
 _DWPOSE_WEIGHTS = "models/dwpose/dw-ll_ucoco_384.pth"
 
 
-            _ensure_upstream_model_layout(source, models)2__
+def _ensure_upstream_model_layout(source_dir: Path, model_dir: Path) -> None:
     """Expose downloaded model files at MuseTalk's expected cwd-relative paths."""
     source_models = source_dir / "models"
     model_files = model_dir / "models"
@@ -292,7 +292,7 @@ def assess_musetalk(
         reasons.append("Memoria GPU disponible desconocida; no se puede validar el requisito local")
     elif gpu["total_mb"] < MINIMUM_VRAM_MB or gpu["free_mb"] < MINIMUM_VRAM_MB:
         reasons.append(
-            _ensure_upstream_model_layout(source, models)3__
+            f"MuseTalk upstream se probó desde 4 GB VRAM en fp16; ahora hay "
             f"{gpu['free_mb']} MiB libres de {gpu['total_mb']} MiB"
         )
 
@@ -308,7 +308,7 @@ def assess_musetalk(
         "cuda_torch": cuda_torch,
         "torch_cuda_build": torch_cuda_build,
         "gpu": gpu,
-            _ensure_upstream_model_layout(source, models)4__
+        "minimum_vram_mb_upstream_test": MINIMUM_VRAM_MB,
         "model_dir": str(model_dir),
         "missing_model_files": missing,
         "ffmpeg": ffmpeg,
@@ -415,7 +415,7 @@ class MuseTalkLipSync(BaseTool):
         work_root = Path(tempfile.mkdtemp(prefix="job-", dir=jobs_root))
         output_created = False
         try:
-            _ensure_upstream_model_layout(source, models)5__
+            _ensure_upstream_model_layout(source, models)
             # under fixed, shell-safe names in the isolated runtime directory.
             staged_video = work_root / ("input-video" + video.suffix.lower())
             staged_audio = work_root / ("driving-audio" + audio.suffix.lower())
@@ -445,7 +445,7 @@ class MuseTalkLipSync(BaseTool):
             ]
             if inputs.get("use_float16", True):
                 args.append("--use_float16")
-            _ensure_upstream_model_layout(source, models)6__
+            _ensure_upstream_model_layout(source, models)
             completed = subprocess.run(
                 args, cwd=source, env=env, capture_output=True, text=True,
                 encoding="utf-8", errors="replace",

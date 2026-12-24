@@ -218,7 +218,6 @@ class GoogleImagen(BaseTool):
         return 0.04 * n
 
     def _resolve_aspect_ratio(self, inputs: dict[str, Any]) -> str:
-https://generativelanguage.googleapis.com/v1beta/models/1__
         if "aspect_ratio" in inputs:
             return inputs["aspect_ratio"]
         if "width" in inputs and "height" in inputs:

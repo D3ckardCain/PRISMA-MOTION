@@ -5,7 +5,7 @@ from tools.graphics.sports_card import render
 
 
 def example():
-    sources=[{'url':f'http://www.w3.org/2000/svg}metadata1__','consultado_utc':'2026-11-20T00:00:00Z'} for n in (0,50)]
+    sources=[{'url':f'https://example.test/search?offset={n}','consultado_utc':'2026-11-20T00:00:00Z'} for n in (0,50)]
     return {'fuente':'UEFA','tipo':'comparativa_jugadores','ready_for_script':True,'competicion':'champions',
             'alcance':{'competitionId':'1','seasonYear':2024,'phase':'TOURNAMENT'},'consultas':sources,
             'registros':[{'id':pid,'nombre':name,'estadisticas':{'goals':value},'fuente_estadisticas':deepcopy(source)}
@@ -14,10 +14,9 @@ def example():
 
 def test_uefa_comparison_uses_exact_row_sources_and_preserves_string_zero():
     root=ET.fromstring(render(example()))
-    texts=[x.text for x in root.findall('{http://www.w3.org/2000/svg}metadata2__')]
-    assert '0' in texts and '8' in texts
-    assert any('UEFA' in text and '2024' in text for text in texts)
-    metadata=root.find('{http://www.w3.org/2000/svg}metadata3__').text
+    metadata=root.find('{http://www.w3.org/2000/svg}metadata').text
+    assert '0' in metadata and '8' in metadata
+    assert 'UEFA' in metadata and '2024' in metadata
     assert 'offset=0' in metadata and 'offset=50' in metadata
 
 
@@ -62,7 +61,7 @@ def test_selected_goal_exports_from_partial_report_without_rewriting_evidence():
         record['estadisticas']['assists'] = None
     original = deepcopy(report)
     root = ET.fromstring(render(report, ['goals']))
-    evidence = json.loads(root.find('{http://www.w3.org/2000/svg}metadata4__').text)
+    evidence = json.loads(root.find('{http://www.w3.org/2000/svg}metadata').text)
     assert evidence['displayed_metrics'] == ['goals']
     assert evidence['original_report'] == original == report
     with pytest.raises(ValueError, match='Cifra ausente'):

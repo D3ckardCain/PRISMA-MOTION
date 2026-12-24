@@ -43,7 +43,7 @@ class FreesoundMusic(BaseTool):
     install_instructions = (
         "Set the FREESOUND_API_KEY environment variable:\n"
         "  export FREESOUND_API_KEY=your_key_here\n"
-        "Get a free key at https://freesound.org/people/{sound.get(1__"
+        "Get a free key at https://freesound.org/apiv2/apply"
     )
 
     agent_skills = ["music"]
@@ -166,7 +166,7 @@ class FreesoundMusic(BaseTool):
                 "format": "mp3",
                 "license": sound.get("license") or self._GENERIC_LICENSE,
                 "author": sound.get("username"),
-                "freesound_url": f"https://freesound.org/people/{sound.get(3__'username', '')}/sounds/{sound.get('id', '')}/",
+                "freesound_url": f"https://freesound.org/people/{sound.get('username', '')}/sounds/{sound.get('id', '')}/",
                 "results_found": len(search_result),
             },
             artifacts=[str(output_path)],
