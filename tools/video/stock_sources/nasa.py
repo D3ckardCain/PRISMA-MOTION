@@ -225,7 +225,7 @@ class NasaSource:
         return Candidate(
             source=self.name,
             source_id=safe_id,
-            source_url=f"https://images.nasa.gov/details/{quote(nasa_id,2__ safe='')}",
+            source_url=f"https://images.nasa.gov/details/{quote(nasa_id, safe='')}",
             download_url=download_url,
             kind=media_type,
             width=width,

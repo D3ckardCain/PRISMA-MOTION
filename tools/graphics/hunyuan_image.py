@@ -97,7 +97,6 @@ class HunyuanImage(BaseTool):
                 "items": {"type": "string"},
                 "maxItems": 3,
                 "description": (
-https://{_HOST}{_QUERY_PATH}1__
                     "Each entry is a publicly accessible URL or a local file path "
                     "(auto-encoded to base64 data URI). "
                     "Single image: 50-5000px per side, base64 < 6MB. "
@@ -108,7 +107,6 @@ https://{_HOST}{_QUERY_PATH}1__
                 "type": "string",
                 "default": "1024:1024",
                 "description": (
-https://{_HOST}{_QUERY_PATH}2__
                     "Resolution param). W, H in [512, 2048], product (W*H) <= "
                     '1024x1024 pixels. Examples: "1024:1024", "768:1024", '
                     '"1024:576".'
@@ -128,7 +126,6 @@ https://{_HOST}{_QUERY_PATH}2__
                 "enum": [0, 1],
                 "default": 1,
                 "description": (
-https://{_HOST}{_QUERY_PATH}3__
                     "1 = enabled (default, adds ~20s processing), 0 = disabled. "
                     "When disabled, caller should handle prompt rewriting."
                 ),
@@ -138,7 +135,6 @@ https://{_HOST}{_QUERY_PATH}3__
                 "enum": [0, 1],
                 "default": 1,
                 "description": (
-https://{_HOST}{_QUERY_PATH}4__
                     "1 = add watermark (default), 0 = no watermark. "
                     "Values other than 0 or 1 are treated as 1."
                 ),
@@ -156,7 +152,6 @@ https://{_HOST}{_QUERY_PATH}4__
                     },
                 },
                 "description": (
-https://{_HOST}{_QUERY_PATH}5__
                     "Default: \"图片由 AI 生成\" at bottom-right. "
                     "Note: custom watermarks may not be supported by the engine "
                     "(error: InvalidParameterValue.LogoParamErr)."
@@ -242,7 +237,6 @@ https://{_HOST}{_QUERY_PATH}5__
     def estimate_runtime(self, inputs: dict[str, Any]) -> float:
         """Estimate wall-clock time in seconds.
 
-https://{_HOST}{_QUERY_PATH}6__
         queuing and download, 120s is a safe upper-bound.
         """
         return 120.0
@@ -336,7 +330,6 @@ https://{_HOST}{_QUERY_PATH}6__
     def _build_payload(self, inputs: dict[str, Any]) -> dict[str, Any]:
         """Build the request body for TokenHub image submit.
 
-https://{_HOST}{_QUERY_PATH}7__
         SubmitTextToImageJob parameter names (e.g. Resolution -> resolution,
         Images -> images).
         """
@@ -344,7 +337,6 @@ https://{_HOST}{_QUERY_PATH}7__
             "prompt": inputs["prompt"],
         }
 
-https://{_HOST}{_QUERY_PATH}8__
         if inputs.get("resolution"):
             payload["resolution"] = inputs["resolution"]
         if inputs.get("seed") is not None:
@@ -363,7 +355,6 @@ https://{_HOST}{_QUERY_PATH}8__
             if logo_param:
                 payload["logo_param"] = logo_param
 
-https://{_HOST}{_QUERY_PATH}9__
         # TokenHub accepts URLs or base64 data URIs in the images array
         image_refs = inputs.get("images")
         if image_refs:
@@ -380,7 +371,6 @@ https://{_HOST}{_QUERY_PATH}9__
         - A data URI (``data:...``) → passed through unchanged
         - A local file path → base64-encoded as a data URI
 
-https://{_HOST}{_QUERY_PATH}10__
         Formats: jpg/jpeg/png/bmp/tiff/webp.
         """
         import base64
@@ -396,7 +386,6 @@ https://{_HOST}{_QUERY_PATH}10__
                 raise FileNotFoundError(f"Reference image not found: {ref}")
 
             raw = image_path.read_bytes()
-https://{_HOST}{_QUERY_PATH}11__
             if len(raw) > max_raw:
                 raise ValueError(
                     f"Image too large ({len(raw)} bytes). Max ~6MB raw."
