@@ -1,6 +1,6 @@
 # Catálogo verificado de workflows ComfyUI
 
-Revisión: 2026-12-23. Se encontraron y ordenaron **56 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y las adaptaciones API de Hunyuan 1.5 a 480p. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
+Revisión: 2026-12-24. Se encontraron y ordenaron **57 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y las adaptaciones API de Hunyuan 1.5 a 480p. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
 
 ## Estructura local
 
