@@ -1,6 +1,6 @@
 # Catálogo verificado de workflows ComfyUI
 
-Revisión: 2026-12-23. Se encontraron y ordenaron **49 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y el API 5B de Wan. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
+Revisión: 2026-12-23. Se encontraron y ordenaron **50 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y el API 5B de Wan. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
 
 ## Estructura local
 
@@ -43,6 +43,9 @@ Estas pruebas verifican los grafos API mínimos y los checkpoints conectados. Lo
 
 - `imagen\qwen-image-t2i-api.json` es la plantilla reutilizable; `imagen\qwen-image-t2i-api-smoke.json` conserva el grafo exacto de prueba. La prueba API completada (`success`) con `qwen_image_fp8_e4m3fn.safetensors`, `qwen_2.5_vl_7b_fp8_scaled.safetensors` y `qwen_image_vae.safetensors`. Salida: `prisma_qwen_image_smoke_00001_.png`, 256×256. El modelo tardó aproximadamente 3 min 37 s en esta configuración de 8 pasos; quedó visualmente comprobado. Es una prueba de humo, no una medición de calidad final.
 
+### Mochi Preview — T2V
+
+- `video\experimental\mochi\mochi-t2v-api-smoke.json` — prueba API completada (`success`) con `mochi_preview_bf16.safetensors`, `t5xxl_fp16.safetensors` y `mochi_vae.safetensors`. Salida `prisma_mochi_smoke_00001_.mp4`, 256×256, 7 fotogramas, 8 fps (0,875 s). El grafo funciona; por sus 4 pasos y tamaño reducido la imagen es solo una comprobación técnica, no una evaluación de calidad.
 ## Descargados, pero requieren ajustes antes de la prueba
 
 ### LTX-2.3 — workflows descargados, falta adaptar componentes de audio/vídeo
@@ -134,6 +137,7 @@ El workflow Animate clásico además pide `WanAnimate_relight_lora_fp16.safetens
 No falta descargar ningún JSON de los que acabamos de catalogar. Wan 2.2 principal ya tiene pruebas API de TI2V 5B y T2V/I2V/FLF2V 14B. El siguiente trabajo es seguir con las dependencias de Wan avanzado y adaptar/ejecutar LTX-2.3, MiniMax H3, LTX-2.5 y los modelos de imagen. Algunos pesos de los bundles avanzados están guardados con formato o nombres distintos a los pedidos por ComfyUI. No descargar archivos grandes hasta cerrar ese cruce.
 
 La referencia oficial de Wan confirma los modos T2V, I2V, FLF2V y TI2V y sus archivos base: [Wan 2.2 en ComfyUI](https://docs.comfy.org/tutorials/video/wan/wan2_2). MiniMax tiene una guía separada para workflows locales y API: [MiniMax H3 en ComfyUI](https://docs.comfy.org/tutorials/video/minimax/minimax-h3).
+
 
 
 
