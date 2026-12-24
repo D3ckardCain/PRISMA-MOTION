@@ -98,11 +98,33 @@ def main() -> None:
         "",
         f"Referencias exactas: **{len(refs)}** — **{active_count}** con nombre presente en modelos activos, **{download_only_count}** solo en Descargas, **{unmatched_count}** sin coincidencia exacta.",
         "",
+        "## Resumen por familia",
+        "",
+        "| Familia | Activos por nombre | Solo en Descargas | Sin coincidencia exacta |",
+        "|---|---:|---:|---:|",
+    ]
+    family_names: dict[str, set[str]] = {}
+    for key, item in refs.items():
+        for workflow in item["workflows"]:
+            parts = workflow.split("\\")
+            family = "\\".join(parts[:2]) if len(parts) > 1 and parts[0] == "video" else parts[0]
+            family_names.setdefault(family, set()).add(key)
+    for family, names in sorted(family_names.items()):
+        active = sum(any(label == "ACTIVO" for label, _ in inventory.get(name, [])) for name in names)
+        download_only = sum(
+            bool(inventory.get(name))
+            and not any(label == "ACTIVO" for label, _ in inventory.get(name, []))
+            for name in names
+        )
+        unmatched = sum(not inventory.get(name) for name in names)
+        lines.append(f"| `{family}` | {active} | {download_only} | {unmatched} |")
+    lines.extend([
+        "",
         f"Raíces cruzadas: `{args.active}` y `{args.downloads}`. Coincidir por nombre no demuestra compatibilidad de arquitectura.",
         "",
         "| Archivo requerido | Estado por nombre | Ubicaciones encontradas | Workflows que lo referencian |",
         "|---|---|---|---|",
-    ]
+    ])
     for key, item in sorted(refs.items()):
         locations = inventory.get(key, [])
         status = (

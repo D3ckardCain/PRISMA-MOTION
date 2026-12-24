@@ -4,6 +4,19 @@ Workflows leídos: **56**. Se recogen valores de nodos (`widgets_values`/`inputs
 
 Referencias exactas: **94** — **43** con nombre presente en modelos activos, **5** solo en Descargas, **46** sin coincidencia exacta.
 
+## Resumen por familia
+
+| Familia | Activos por nombre | Solo en Descargas | Sin coincidencia exacta |
+|---|---:|---:|---:|
+| `imagen` | 5 | 0 | 9 |
+| `video\experimental` | 10 | 5 | 7 |
+| `video\hunyuan15` | 4 | 0 | 4 |
+| `video\ltx23` | 9 | 0 | 0 |
+| `video\ltx25` | 0 | 0 | 6 |
+| `video\minimax-h3` | 4 | 0 | 8 |
+| `video\text-to-video` | 4 | 0 | 1 |
+| `video\wan22` | 15 | 0 | 12 |
+
 Raíces cruzadas: `I:\PESOS\PRISMA_MOTION\ComfyUI\models` y `I:\PESOS\PRISMA_MOTION\DESCARGAS_MODELOS`. Coincidir por nombre no demuestra compatibilidad de arquitectura.
 
 | Archivo requerido | Estado por nombre | Ubicaciones encontradas | Workflows que lo referencian |
