@@ -30,7 +30,7 @@ Un paquete solo pasa a **ACTIVO** cuando: (1) se identifica para qué función s
 
 ### 2. Imagen
 
-1. Qwen Image T2I: prueba de humo correcta con los tres pesos activos; 256×256, 8 pasos. Qwen Image Edit queda pendiente de adaptar y probar.
+1. Qwen Image T2I: prueba de humo correcta con los tres pesos activos; 256×256, 8 pasos. Qwen Image Edit ya terminó un smoke técnico con checkpoint/encoder/VAE activos; necesita revisión del template y pasada de más pasos para evaluar calidad.
 2. Flux.2 Klein T2I y edición base; resolver equivalencias de encoder/VAE por arquitectura, no solo por nombre.
 3. Z-Image Turbo.
 4. ControlNet Union, Redux y adaptadores de imagen que estén en el inventario.
@@ -183,6 +183,7 @@ El CSV fechado 2026-12-21 contiene 110 etiquetas de carpeta para `DescargasModel
 ## Entregable por cada sesión de activación
 
 Actualizar `COMFYUI_WORKFLOW_CATALOG.md` y el manifiesto de modelos con: archivos que estaban, archivos movidos/copied, descargas nuevas con enlace y destino, nodos instalados, comando/API de prueba, estado, salida generada y fallo resuelto. No dejar un paquete en “listo” si la prueba no pasó.
+
 
 
 
