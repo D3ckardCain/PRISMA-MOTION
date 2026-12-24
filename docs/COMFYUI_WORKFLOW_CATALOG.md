@@ -1,6 +1,6 @@
 # Catálogo verificado de workflows ComfyUI
 
-Revisión: 2026-12-23. Se encontraron y ordenaron **55 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y las adaptaciones API de Hunyuan 1.5 a 480p. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
+Revisión: 2026-12-23. Se encontraron y ordenaron **56 JSON** en `C:\PRISMA_MOTION\workflows\comfyui`, incluido el workflow SCAIL-2 copiado desde I: y las adaptaciones API de Hunyuan 1.5 a 480p. Todos pasan el análisis sintáctico JSON. Esto confirma que los archivos están completos y se pueden leer; los estados de ejecución se indican abajo.
 
 ## Estructura local
 
@@ -56,6 +56,11 @@ Estas pruebas verifican los grafos API mínimos y los checkpoints conectados. Lo
 ### Hunyuan Video 1.5 — I2V 480p adaptado
 
 - `video\hunyuan15\hunyuan15-480p-i2v-api-smoke.json` — ComfyUI 0.44.0 devolvió `success` con el checkpoint I2V destilado 480p, Qwen VL + ByT5, VAE y una imagen inicial. Salida `prisma_hunyuan15_480p_i2v_smoke_00001_.mp4` (512×320, 13 fotogramas, 8 fps; 1,625 s). Se extrajo y revisó el primer fotograma: conserva el estadio y el balón de la imagen de entrada. Se usó el checkpoint I2V destilado directamente, sin LoRA separado; la raíz activa no contiene un LightX2V I2V. Es una prueba técnica corta, no una evaluación de calidad final. Las plantillas oficiales 720p y la etapa SR 1080p siguen pendientes de sus pesos específicos.
+
+### Wan Animate 2 — pendiente del checkpoint Comfy
+
+- `video\wan22\wan-animate2-api-smoke.json` conserva el intento API. El nodo nativo `WanAnimate2ToVideo` existe, pero `wan_animate_2_bf16.safetensors` (peso original descargado) no carga con `UNETLoader`: su estructura no corresponde al formato Comfy y falla la detección de arquitectura. El original quedó en su carpeta de paquete, sin duplicado en `models`.
+- El workflow oficial destilado pide `wan_animate_2_distill_int8_convrot.safetensors`, que no aparece en el inventario local. Hasta incorporarlo no se marca Animate 2 como activado. El encoder UMT5, CLIP Vision H, VAE Wan 2.1 y el nodo nativo sí están disponibles.
 ## Descargados, pero requieren ajustes antes de la prueba
 
 ### LTX-2.3 — workflows descargados, falta adaptar componentes de audio/vídeo

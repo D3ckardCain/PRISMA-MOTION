@@ -1,0 +1,209 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "wan_animate_2_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+  },
+  "2": {
+    "inputs": {
+      "device": "cpu",
+      "dtype": "int8",
+      "model": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "WanAnimate2Cache"
+  },
+  "3": {
+    "inputs": {
+      "shift": 5.0,
+      "model": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingSD3"
+  },
+  "4": {
+    "inputs": {
+      "device": "default",
+      "type": "wan",
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "5": {
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "text": "A small soccer ball rolls gently across the grass in a stadium, smooth natural motion."
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "6": {
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "text": "blur, text, watermark, flicker, deformation"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "7": {
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "8": {
+    "inputs": {
+      "image": "prisma_flf_start.png"
+    },
+    "class_type": "LoadImage"
+  },
+  "9": {
+    "inputs": {
+      "file": "kitten_cop.mp4"
+    },
+    "class_type": "LoadVideo"
+  },
+  "10": {
+    "inputs": {
+      "video": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents"
+  },
+  "11": {
+    "inputs": {
+      "clip_name": "clip_vision_h.safetensors"
+    },
+    "class_type": "CLIPVisionLoader"
+  },
+  "12": {
+    "inputs": {
+      "clip_vision": [
+        "11",
+        0
+      ],
+      "crop": "center",
+      "image": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode"
+  },
+  "13": {
+    "inputs": {
+      "positive_pose": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "pose_end_percent": 1.0,
+      "batch_size": 1,
+      "pose_video": [
+        "10",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "reference_image": [
+        "8",
+        0
+      ],
+      "clip_vision_output": [
+        "12",
+        0
+      ],
+      "pose_start_percent": 0.0,
+      "reference_image_strength": 1.0,
+      "height": 256,
+      "video_frame_offset": 0,
+      "pose_strength": 1.0,
+      "length": 5,
+      "width": 256,
+      "vae": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "WanAnimate2ToVideo"
+  },
+  "14": {
+    "inputs": {
+      "denoise": 1.0,
+      "scheduler": "simple",
+      "positive": [
+        "13",
+        0
+      ],
+      "steps": 4,
+      "sampler_name": "euler",
+      "model": [
+        "3",
+        0
+      ],
+      "seed": 287332,
+      "cfg": 1.0,
+      "negative": [
+        "13",
+        1
+      ],
+      "latent_image": [
+        "13",
+        2
+      ]
+    },
+    "class_type": "KSampler"
+  },
+  "15": {
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "16": {
+    "inputs": {
+      "fps": 8,
+      "images": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "CreateVideo"
+  },
+  "17": {
+    "inputs": {
+      "codec": "auto",
+      "filename_prefix": "prisma_wan_animate2_api_smoke",
+      "format": "auto",
+      "video": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "SaveVideo"
+  }
+}
