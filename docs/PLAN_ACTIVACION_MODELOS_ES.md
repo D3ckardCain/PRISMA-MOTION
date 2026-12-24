@@ -30,7 +30,7 @@ Un paquete solo pasa a **ACTIVO** cuando: (1) se identifica para qué función s
 
 ### 2. Imagen
 
-1. Qwen Image T2I y Qwen Image Edit.
+1. Qwen Image T2I: prueba de humo correcta con los tres pesos activos; 256×256, 8 pasos. Qwen Image Edit queda pendiente de adaptar y probar.
 2. Flux.2 Klein T2I y edición base; resolver equivalencias de encoder/VAE por arquitectura, no solo por nombre.
 3. Z-Image Turbo.
 4. ControlNet Union, Redux y adaptadores de imagen que estén en el inventario.
@@ -60,7 +60,7 @@ Un paquete solo pasa a **ACTIVO** cuando: (1) se identifica para qué función s
 
 ## Estado confirmado hoy
 
-- **Probado en ComfyUI**: cuatro flujos Wan (TI2V 5B, T2V/I2V/FLF2V 14B), con MP4 de prueba y validación visual registrada en `COMFYUI_WORKFLOW_CATALOG.md`.
+- **Probado en ComfyUI**: cinco flujos de generación: Wan (TI2V 5B, T2V/I2V/FLF2V 14B) y Qwen Image T2I, con MP4 de prueba y validación visual registrada en `COMFYUI_WORKFLOW_CATALOG.md`.
 - **Ollama**: Qwen3.5:9B, Gemma4 y Qwen3 8B Q4 figuran instalados. El proyecto Studio ya los utilizó para interpretar texto; no son modelos de generación audiovisual.
 - **Descargado no significa activado**: los modelos en `DESCARGAS_MODELOS` y los paquetes con componentes auxiliares quedan pendientes hasta completar la prueba de paquete.
 
@@ -183,4 +183,5 @@ El CSV fechado 2026-12-21 contiene 110 etiquetas de carpeta para `DescargasModel
 ## Entregable por cada sesión de activación
 
 Actualizar `COMFYUI_WORKFLOW_CATALOG.md` y el manifiesto de modelos con: archivos que estaban, archivos movidos/copied, descargas nuevas con enlace y destino, nodos instalados, comando/API de prueba, estado, salida generada y fallo resuelto. No dejar un paquete en “listo” si la prueba no pasó.
+
 
