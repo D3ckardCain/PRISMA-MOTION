@@ -215,7 +215,7 @@ async function saveVideoPlan() {
   const status = document.querySelector('#video-plan-status');
   button.disabled = true;
   button.textContent = 'Preparando máster UHD 4K…';
-  status.textContent = 'ComfyUI está preparando MiniMax H3 y el refinado UHD 4K. La ficha final original no se modifica.';
+  status.textContent = 'ComfyUI prepara MiniMax H3 y amplía el latente a UHD 4K por bloques. La ficha final original no se modifica.';
   const result = document.querySelector('#video-plan-result');
   result.hidden = false;
     result.textContent = 'Enviando la ficha final a MiniMax H3…';
@@ -228,7 +228,7 @@ async function saveVideoPlan() {
     let plans = []; try { plans = JSON.parse(localStorage.getItem(key) || '[]'); } catch { plans = []; }
     const plan = {id:crypto.randomUUID(), prompt_id:queued.prompt_id, group_id:source.group.id, final_id:source.item.id, source_name:source.item.name || source.group.name, profile, workflow_id:workflow.id, workflow_name:workflow.name, created_at:new Date().toISOString(), stage:'queued'};
     plans.unshift(plan); localStorage.setItem(key, JSON.stringify(plans));
-    result.innerHTML = `<b>En cola · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · MiniMax H3 · máster UHD 4K con refinado latente · audio nativo · 24 fps · unos 5,2 s.<br><span class="workflow-state">ComfyUI está generando…</span>`;
+    result.innerHTML = `<b>En cola · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · MiniMax H3 · máster UHD 4K con ampliación latente y decodificación por bloques · audio nativo · 24 fps · unos 5,2 s.<br><span class="workflow-state">ComfyUI está generando…</span>`;
     status.textContent = 'Máster enviado a MiniMax H3. Studio mostrará el avance de cada pase.';
     if (queued.client_id && 'WebSocket' in window) {
       progressSocket = new WebSocket(`ws://127.0.0.1:8188/ws?clientId=${encodeURIComponent(queued.client_id)}`);
@@ -238,15 +238,15 @@ async function saveVideoPlan() {
         if (message.type === 'progress' && data.prompt_id === queued.prompt_id) {
           const step = Math.max(0, Number(data.value) || 0);
           const total = Math.max(1, Number(data.max) || 1);
-          const phase = data.node === '140:125' ? 'Generación H3' : data.node === '147' ? 'Refinado UHD 4K' : 'Procesamiento';
+          const phase = data.node === '140:125' ? 'Generación H3' : data.node === '142' ? 'Ampliación latente UHD 4K' : 'Decodificación por bloques';
           const progress = Math.round(step / total * 100);
           const liveState = result.querySelector('.workflow-state');
           if (liveState) liveState.textContent = `${phase}: paso ${step}/${total} (${progress} %)`;
           status.textContent = `${phase}: paso ${step} de ${total}. La tarea continúa en ComfyUI.`;
-        } else if (message.type === 'executing' && data.prompt_id === queued.prompt_id && data.node === '142') {
+        } else if (message.type === 'executing' && data.prompt_id === queued.prompt_id && ['142', '148'].includes(data.node)) {
           const liveState = result.querySelector('.workflow-state');
-          if (liveState) liveState.textContent = 'Ampliando el latente a UHD 4K…';
-          status.textContent = 'MiniMax H3 está ampliando el vídeo a UHD 4K.';
+          if (liveState) liveState.textContent = data.node === '142' ? 'Ampliando el latente a UHD 4K…' : 'Decodificando el máster por bloques…';
+          status.textContent = data.node === '142' ? 'MiniMax H3 está ampliando el vídeo a UHD 4K.' : 'Se está decodificando el máster UHD por bloques para reducir el uso de VRAM.';
         }
       };
     }

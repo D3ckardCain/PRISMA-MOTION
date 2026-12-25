@@ -30,7 +30,7 @@ VIDEO_WORKFLOWS = [
         "name": "MiniMax H3 · UHD 4K · vídeo con audio",
         "task": "Texto a vídeo",
         "file": "workflows/comfyui/video/minimax-h3/minimax-h3-t2v-uhd-api.json",
-        "format": "MiniMax H3 · máster UHD 4K con refinado latente",
+        "format": "MiniMax H3 · máster UHD 4K con ampliación latente",
         "source": "Workflow local Windows",
         "models": {
             "diffusion_models": ["minimax_h3_fl2va_pruned_int8_convrot.safetensors"],
@@ -374,21 +374,16 @@ class Handler(SimpleHTTPRequestHandler):
                     "142": {"class_type": "MinimaxH3LatentUpscalerNode2D", "inputs": {
                         "latent": ["141", 0],
                         "model_name": "minimax_h3_latent_upscaler_2d_conv_v1_fp16.safetensors",
-                        "mode": {"mode": "target dimensions", "width": target_width, "height": target_height},
+                        "mode": "target dimensions", "mode.width": target_width, "mode.height": target_height,
                         "sharpness": 2, "align": 32,
                         "temporal_chunking": {"temporal_chunking": "chunked", "chunk_frames": 32},
                         "force_unload": True, "device": "cuda", "precision": "fp16",
                     }},
-                    "143": {"class_type": "LTXVConcatAVLatent", "inputs": {"video_latent": ["142", 0], "audio_latent": ["141", 1]}},
-                    "144": {"class_type": "RandomNoise", "inputs": {"noise_seed": 584215}},
-                    "145": {"class_type": "BasicScheduler", "inputs": {"scheduler": "simple", "steps": 40, "denoise": 0.5, "model": ["140:127", 0]}},
-                    "146": {"class_type": "BasicGuider", "inputs": {"model": ["140:127", 0], "conditioning": ["140:131", 0]}},
-                    "147": {"class_type": "SamplerCustomAdvanced", "inputs": {
-                        "noise": ["144", 0], "guider": ["146", 0], "sampler": ["140:123", 0],
-                        "sigmas": ["145", 0], "latent_image": ["143", 0],
+                    "148": {"class_type": "VAEDecodeTiled", "inputs": {
+                        "samples": ["142", 0], "vae": ["140:119", 0],
+                        "tile_size": 512, "overlap": 128, "temporal_size": 32, "temporal_overlap": 8,
                     }},
-                    "148": {"class_type": "VAEDecode", "inputs": {"samples": ["147", 0], "vae": ["140:119", 0]}},
-                    "149": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["147", 0], "vae": ["140:120", 0]}},
+                    "149": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["141", 1], "vae": ["140:120", 0]}},
                 })
                 prompt["140:130"]["inputs"].update({"images": ["148", 0], "audio": ["149", 0]})
                 prompt["92"]["inputs"]["filename_prefix"] = "prisma_motion_studio_uhd4k"
@@ -396,7 +391,7 @@ class Handler(SimpleHTTPRequestHandler):
                 request = Request("http://127.0.0.1:8188/prompt", data=json.dumps({"prompt": prompt, "client_id": client_id}).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
                 with urlopen(request, timeout=30) as response:
                     queued = json.loads(response.read().decode("utf-8"))
-                payload = {"prompt_id": queued.get("prompt_id"), "client_id": client_id, "status": "queued", "profile": profile, "workflow": "minimax-h3-t2v-windows", "render": {"width": target_width, "height": target_height, "frames": 124, "fps": 24, "native_steps": 20, "refine_steps": 20, "upscaler": "MiniMax H3 Latent Upscaler 2D"}}
+                payload = {"prompt_id": queued.get("prompt_id"), "client_id": client_id, "status": "queued", "profile": profile, "workflow": "minimax-h3-t2v-windows", "render": {"width": target_width, "height": target_height, "frames": 124, "fps": 24, "native_steps": 20, "decode": "tiled VAE", "upscaler": "MiniMax H3 Latent Upscaler 2D"}}
                 status = 202
             except (ValueError, OSError, URLError, TimeoutError, json.JSONDecodeError) as exc:
                 payload = {"error": str(exc)}
