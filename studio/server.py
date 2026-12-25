@@ -5,6 +5,7 @@ from urllib.request import Request, urlopen
 import json
 import os
 import sys
+import uuid
 from pathlib import Path
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -391,10 +392,11 @@ class Handler(SimpleHTTPRequestHandler):
                 })
                 prompt["140:130"]["inputs"].update({"images": ["148", 0], "audio": ["149", 0]})
                 prompt["92"]["inputs"]["filename_prefix"] = "prisma_motion_studio_uhd4k"
-                request = Request("http://127.0.0.1:8188/prompt", data=json.dumps({"prompt": prompt, "client_id": "prisma-motion-studio"}).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
+                client_id = f"prisma-studio-{uuid.uuid4().hex}"
+                request = Request("http://127.0.0.1:8188/prompt", data=json.dumps({"prompt": prompt, "client_id": client_id}).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
                 with urlopen(request, timeout=30) as response:
                     queued = json.loads(response.read().decode("utf-8"))
-                payload = {"prompt_id": queued.get("prompt_id"), "status": "queued", "profile": profile, "workflow": "minimax-h3-t2v-windows", "render": {"width": target_width, "height": target_height, "frames": 124, "fps": 24, "native_steps": 20, "refine_steps": 20, "upscaler": "MiniMax H3 Latent Upscaler 2D"}}
+                payload = {"prompt_id": queued.get("prompt_id"), "client_id": client_id, "status": "queued", "profile": profile, "workflow": "minimax-h3-t2v-windows", "render": {"width": target_width, "height": target_height, "frames": 124, "fps": 24, "native_steps": 20, "refine_steps": 20, "upscaler": "MiniMax H3 Latent Upscaler 2D"}}
                 status = 202
             except (ValueError, OSError, URLError, TimeoutError, json.JSONDecodeError) as exc:
                 payload = {"error": str(exc)}

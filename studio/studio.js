@@ -219,6 +219,7 @@ async function saveVideoPlan() {
   const result = document.querySelector('#video-plan-result');
   result.hidden = false;
   result.textContent = 'Enviando el brief y el perfil a ComfyUI…';
+  let progressSocket = null;
   try {
     const response = await fetch('/api/video/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({workflow_id:workflow.id, brief:source.item.creative_brief || source.item.idea || source.group.idea, visual_direction:source.item.visual_direction || '', production_steps:source.item.production_steps || [], profile}), signal:AbortSignal.timeout(30000)});
     const queued = await response.json();
@@ -229,6 +230,26 @@ async function saveVideoPlan() {
     plans.unshift(plan); localStorage.setItem(key, JSON.stringify(plans));
     result.innerHTML = `<b>En cola · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · MiniMax H3 · máster UHD 4K con refinado latente · audio nativo · 24 fps · unos 5,2 s.<br><span class="workflow-state">ComfyUI está generando…</span>`;
     status.textContent = 'Clip de prueba enviado a ComfyUI. Puedes dejar esta página abierta mientras termina.';
+    if (queued.client_id && 'WebSocket' in window) {
+      progressSocket = new WebSocket(`ws://127.0.0.1:8188/ws?clientId=${encodeURIComponent(queued.client_id)}`);
+      progressSocket.onmessage = (event) => {
+        let message; try { message = JSON.parse(event.data); } catch { return; }
+        const data = message.data || {};
+        if (message.type === 'progress' && data.prompt_id === queued.prompt_id) {
+          const step = Math.max(0, Number(data.value) || 0);
+          const total = Math.max(1, Number(data.max) || 1);
+          const phase = data.node === '140:125' ? 'Generación H3' : data.node === '147' ? 'Refinado UHD 4K' : 'Procesamiento';
+          const progress = Math.round(step / total * 100);
+          const liveState = result.querySelector('.workflow-state');
+          if (liveState) liveState.textContent = `${phase}: paso ${step}/${total} (${progress} %)`;
+          status.textContent = `${phase}: paso ${step} de ${total}. La tarea continúa en ComfyUI.`;
+        } else if (message.type === 'executing' && data.prompt_id === queued.prompt_id && data.node === '142') {
+          const liveState = result.querySelector('.workflow-state');
+          if (liveState) liveState.textContent = 'Ampliando el latente a UHD 4K…';
+          status.textContent = 'MiniMax H3 está ampliando el vídeo a UHD 4K.';
+        }
+      };
+    }
     for (let attempt = 0; attempt < 180; attempt++) {
       await new Promise((resolve) => setTimeout(resolve, 5000));
       const check = await fetch(`/api/video/status?prompt_id=${encodeURIComponent(queued.prompt_id)}`, {cache:'no-store'});
@@ -249,6 +270,7 @@ async function saveVideoPlan() {
     status.textContent = error.message || 'No se pudo completar la generación.';
     result.innerHTML = `<b>No se completó el clip</b><br>${escapeText(status.textContent)}`;
   } finally {
+    if (progressSocket && progressSocket.readyState < WebSocket.CLOSING) progressSocket.close();
     button.textContent = 'Generar clip de prueba →';
     updateVideoPlanButton();
   }
