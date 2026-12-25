@@ -170,7 +170,11 @@ function updateVideoPlanButton() {
   const sourceReady = Boolean(document.querySelector('#video-source')?.value);
   const profileReady = Boolean(document.querySelector('#video-platform')?.value);
   const workflow = videoModuleData?.workflows.find((item) => item.id === selectedVideoWorkflowId);
-  document.querySelector('#save-video-plan').disabled = !(sourceReady && profileReady && workflow?.ready_to_test && (workflow.runnable ?? workflow.id === 'wan22-5b-t2v'));
+  const button = document.querySelector('#save-video-plan');
+  const runnable = Boolean(workflow?.ready_to_test && (workflow.runnable ?? workflow.id === 'wan22-5b-t2v'));
+  button.disabled = !(sourceReady && profileReady && runnable);
+  button.title = button.disabled ? `Falta: ${[!sourceReady && 'elegir una síntesis final', !profileReady && 'elegir una red social', !runnable && 'seleccionar el workflow Wan 2.2 5B conectado'].filter(Boolean).join(', ')}.` : '';
+  if (button.disabled) document.querySelector('#video-plan-status').textContent = button.title;
 }
 async function renderVideoModule() {
   const sourceSelect = document.querySelector('#video-source');
@@ -184,6 +188,9 @@ async function renderVideoModule() {
     const response = await fetch('/api/video-module', {cache:'no-store'});
     if (!response.ok) throw new Error('No se pudo leer el catálogo local.');
     videoModuleData = await response.json();
+    if (!videoModuleData.workflows.some((item) => item.id === selectedVideoWorkflowId && item.ready_to_test && (item.runnable ?? item.id === 'wan22-5b-t2v'))) {
+      selectedVideoWorkflowId = videoModuleData.workflows.find((item) => item.ready_to_test && (item.runnable ?? item.id === 'wan22-5b-t2v'))?.id || null;
+    }
     const platform = document.querySelector('#video-platform');
     const previousPlatform = platform.value;
     platform.innerHTML = '<option value="">Selecciona la red social</option>' + videoModuleData.profiles.map((profile) => `<option value="${escapeText(profile.id)}">${escapeText(profile.label)}</option>`).join('');
