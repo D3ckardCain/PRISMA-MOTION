@@ -22,6 +22,8 @@ Studio permite ideas de hasta 30.000 caracteres y usa contexto de 32.768 tokens.
 - [ ] Convertir el inventario de archivos en manifiesto por paquete: repositorio, función, piezas, origen, destino, dependencias, tamaño, estado y prueba.
 - [ ] Revisar y actualizar `extra_model_paths.yaml` para que cada almacén que deba permanecer fuera de `models` esté visible.
 
+**Incidencia CUDA de Studio (24-12-2026):** Ollama 0.40.25 registró el cierre de `llama-server` de Qwen3.5:9B durante el arranque (`CUDA error: shared object initialization failed`, salida `0xc0000409`), que la interfaz mostró como HTTP 500. Se configuró `CUDA_MODULE_LOADING=EAGER` en las variables de usuario y se reinició Ollama. La API volvió a listar los tres modelos. Se completó una fusión sintética de dos fichas en Studio con HTTP 200; la novela del usuario no se modificó ni se volvió a fusionar. Este ajuste puede añadir algo de tiempo y memoria al cargar modelos.
+
 ### 1. Vídeo principal — prioridad inmediata
 
 1. **Wan 2.2 principal**: TI2V 5B; T2V 14B; I2V 14B; FLF2V 14B. Los cuatro smoke tests están correctos. T2V e I2V 14B completaron 49 fotogramas a 640×360 (3,06 s, 16 fps). En la prueba I2V el estadio quedó estable y el balón mantuvo su aspecto general, con pequeñas variaciones de paneles. Las pruebas siguen siendo de funcionamiento, no presets de calidad final. Salida y diagnóstico en `COMFYUI_WORKFLOW_CATALOG.md`.
@@ -68,6 +70,8 @@ Studio permite ideas de hasta 30.000 caracteres y usa contexto de 32.768 tokens.
 
 - **Probado en ComfyUI**: seis flujos de generación: Wan (TI2V 5B, T2V/I2V/FLF2V 14B), Qwen Image T2I y MiniMax H3 T2V con audio. Salidas y detalles en `COMFYUI_WORKFLOW_CATALOG.md`.
 - **Ollama**: Qwen3.5:9B, Gemma4 y Qwen3 8B Q4 figuran instalados. El proyecto Studio ya los utilizó para interpretar texto; no son modelos de generación audiovisual.
+- **Ollama / fusión de fichas**: configuración EAGER aplicada tras registrar el fallo CUDA descrito arriba. La prueba sintética de fusión pasó con Qwen3.5:9B; falta que la persona vuelva a ejecutar la fusión de su proyecto para confirmar ese caso real.
+- **MiniMax H3**: también está presente `minimax_h3_ref2va_pruned_int8_convrot.safetensors` en `I:\PESOS\PRISMA_MOTION\ComfyUI\models\diffusion_models`. El modo R2V sigue pendiente de preparar y probar; la existencia del peso no cuenta como activación.
 - **Descargado no significa activado**: los modelos en `DESCARGAS_MODELOS` y los paquetes con componentes auxiliares quedan pendientes hasta completar la prueba de paquete.
 
 ## Apéndice A — todos los paquetes del inventario de descargas
