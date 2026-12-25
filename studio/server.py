@@ -26,15 +26,16 @@ VIDEO_PROFILE_LABELS = {
 VIDEO_WORKFLOWS = [
     {
         "id": "minimax-h3-t2v-windows",
-        "name": "MiniMax H3 · texto a vídeo con audio",
+        "name": "MiniMax H3 · UHD 4K · vídeo con audio",
         "task": "Texto a vídeo",
-        "file": "workflows/comfyui/video/text-to-video/minimax-h3-t2v-windows.json",
-        "format": "Canvas de ComfyUI",
+        "file": "workflows/comfyui/video/minimax-h3/minimax-h3-t2v-api-smoke.json",
+        "format": "MiniMax H3 · máster UHD 4K con refinado latente",
         "source": "Workflow local Windows",
         "models": {
             "diffusion_models": ["minimax_h3_fl2va_pruned_int8_convrot.safetensors"],
             "text_encoders": ["qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"],
             "vae": ["minimax_h3_video_vae_fp16.safetensors", "minimax_h3_audio_vae_fp32.safetensors"],
+            "latent_upscale_models": ["minimax_h3_latent_upscaler_2d_conv_v1_fp16.safetensors"],
         },
     },
     {
@@ -208,7 +209,7 @@ class Handler(SimpleHTTPRequestHandler):
                 for node_output in (item.get("outputs") or {}).values():
                     for media_key in ("videos", "gifs", "images"):
                         for media in node_output.get(media_key, []):
-                            files.append({"filename": media.get("filename", ""), "subfolder": media.get("subfolder", ""), "type": media.get("type", "output"), "kind": media_key})
+                            files.append({"filename": media.get("filename", ""), "subfolder": media.get("subfolder", ""), "type": media.get("type", "output"), "kind": media_key, "metadata": media.get("metadata", {})})
                 payload = {"status": "error" if status.get("status_str") == "error" else "done" if status.get("completed") else "running", "files": files}
                 if payload["status"] == "error":
                     payload["error"] = next((message[1].get("exception_message", "ComfyUI no completó el workflow.") for message in status.get("messages", []) if message[0] == "execution_error"), "ComfyUI no completó el workflow.")
@@ -225,7 +226,7 @@ class Handler(SimpleHTTPRequestHandler):
             object_info = get_json("http://127.0.0.1:8188/object_info") or {}
             model_inventory = {
                 folder: set(get_json(f"http://127.0.0.1:8188/models/{folder}") or [])
-                for folder in ("diffusion_models", "text_encoders", "vae", "loras")
+                for folder in ("diffusion_models", "text_encoders", "vae", "loras", "latent_upscale_models")
             } if comfy_stats else {}
             workflows = []
             for definition in VIDEO_WORKFLOWS:
@@ -244,6 +245,8 @@ class Handler(SimpleHTTPRequestHandler):
                 else:
                     node_types = [node.get("class_type", "") for node in workflow_data.values() if isinstance(node, dict)]
                     canvas_workflow = False
+                if definition["id"] == "minimax-h3-t2v-windows" and not canvas_workflow:
+                    node_types.extend(("LTXVSeparateAVLatent", "MinimaxH3LatentUpscalerNode2D", "LTXVConcatAVLatent"))
                 node_types = sorted({node for node in node_types if node and node != "MarkdownNote" and not (len(node) == 36 and node.count("-") == 4)})
                 missing_nodes = [node for node in node_types if comfy_stats and node not in object_info]
                 missing_models = [name for folder, names in definition["models"].items() for name in names if comfy_stats and name not in model_inventory.get(folder, set())]
@@ -254,7 +257,7 @@ class Handler(SimpleHTTPRequestHandler):
                     "models_missing": missing_models, "nodes_total": len(node_types), "nodes_missing": missing_nodes,
                     "canvas_workflow": canvas_workflow,
                     "ready_to_test": bool(comfy_stats and file_exists and not missing_models and not missing_nodes),
-                    "runnable": definition["id"] == "wan22-5b-t2v" and not canvas_workflow,
+                    "runnable": definition["id"] == "minimax-h3-t2v-windows" and not canvas_workflow,
                 })
             profile_labels = {
                 "tiktok": ("TikTok", "tiktok"), "instagram_reels": ("Instagram Reels", "instagram_reels"),
@@ -329,23 +332,69 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 length = min(int(self.headers.get("Content-Length", "0")), 100000)
                 data = json.loads(self.rfile.read(length).decode("utf-8"))
-                if data.get("workflow_id") != "wan22-5b-t2v":
-                    raise ValueError("Por ahora solo está conectado el workflow API Wan 2.2 5B probado.")
+                if data.get("workflow_id") != "minimax-h3-t2v-windows":
+                    raise ValueError("Selecciona el workflow MiniMax H3 conectado para generar desde Studio.")
                 brief = str(data.get("brief", "")).strip()
                 if not brief:
                     raise ValueError("La síntesis final no tiene un brief para generar.")
                 profile = data.get("profile") or {}
-                comfy_workflow = Path(PROJECT_ROOT, "workflows", "comfyui", "video", "wan22", "wan22-5b-t2v-api.json")
+                visual_direction = str(data.get("visual_direction", "")).strip()
+                steps = data.get("production_steps", [])
+                if isinstance(steps, list):
+                    step_text = "\n".join(
+                        f"{index + 1}. {item.get('action', '') if isinstance(item, dict) else str(item)}"
+                        for index, item in enumerate(steps)
+                    )
+                else:
+                    step_text = str(steps)
+                ratio = str(profile.get("aspect_ratio", "16:9"))
+                aspect = {"9:16": "vertical 9:16", "1:1": "square 1:1"}.get(ratio, "horizontal 16:9")
+                generation_prompt = (
+                    f"Create one polished, cinematic {aspect} video. Follow this production brief faithfully:\n"
+                    f"{brief}\n\nVisual direction:\n{visual_direction or 'Cinematic natural lighting, clear subject framing, coherent motion.'}\n\n"
+                    f"Ordered action and continuity requirements:\n{step_text or 'Preserve the brief and use one coherent continuous action.'}\n\n"
+                    "Keep the main subject large enough to read clearly, in focus, and visually dominant. Preserve its identity,"
+                    " proportions, surface markings and apparent size unless the brief explicitly changes them. Use realistic materials,"
+                    " stable geometry, deliberate camera composition and smooth physically plausible motion. Make the described movement"
+                    " visibly travel through the frame; do not replace travel with rotation in place or an unexplained camera zoom."
+                    " Avoid cuts unless the brief explicitly asks for them. Do not invent extra story events, subjects, text, logos or watermarks."
+                )
+                comfy_workflow = Path(PROJECT_ROOT, "workflows", "comfyui", "video", "minimax-h3", "minimax-h3-t2v-api-smoke.json")
                 prompt = json.loads(comfy_workflow.read_text(encoding="utf-8"))
-                prompt["4"]["inputs"]["text"] = brief + " Cinematic, coherent motion, preserve character and scene continuity."
-                prompt["5"]["inputs"]["text"] = "blurry, flicker, warped geometry, extra limbs, text, watermark"
-                portrait = str(profile.get("aspect_ratio", "")).startswith("9:16")
-                prompt["7"]["inputs"].update({"width": 320 if portrait else 512, "height": 576 if portrait else 320, "length": 33})
-                prompt["11"]["inputs"]["filename_prefix"] = "prisma_motion_studio_test"
+                prompt["140:131"]["inputs"]["prompt"] = generation_prompt
+                dimensions = {"9:16": (768, 1344), "1:1": (1024, 1024)}
+                width, height = dimensions.get(ratio, (1344, 768))
+                prompt["140:131"]["inputs"].update({"width": width, "height": height, "length": 124})
+                prompt["140:137"]["inputs"]["value"] = 20
+                target_width = 2160 if ratio in ("9:16", "1:1") else 3840
+                target_height = 3840 if ratio == "9:16" else 2160
+                prompt.update({
+                    "141": {"class_type": "LTXVSeparateAVLatent", "inputs": {"av_latent": ["140:125", 0]}},
+                    "142": {"class_type": "MinimaxH3LatentUpscalerNode2D", "inputs": {
+                        "latent": ["141", 0],
+                        "model_name": "minimax_h3_latent_upscaler_2d_conv_v1_fp16.safetensors",
+                        "mode": {"mode": "target dimensions", "width": target_width, "height": target_height},
+                        "sharpness": 2, "align": 32,
+                        "temporal_chunking": {"temporal_chunking": "chunked", "chunk_frames": 32},
+                        "force_unload": True, "device": "cuda", "precision": "fp16",
+                    }},
+                    "143": {"class_type": "LTXVConcatAVLatent", "inputs": {"video_latent": ["142", 0], "audio_latent": ["141", 1]}},
+                    "144": {"class_type": "RandomNoise", "inputs": {"noise_seed": 584215}},
+                    "145": {"class_type": "BasicScheduler", "inputs": {"scheduler": "simple", "steps": 40, "denoise": 0.5, "model": ["140:127", 0]}},
+                    "146": {"class_type": "BasicGuider", "inputs": {"model": ["140:127", 0], "conditioning": ["140:131", 0]}},
+                    "147": {"class_type": "SamplerCustomAdvanced", "inputs": {
+                        "noise": ["144", 0], "guider": ["146", 0], "sampler": ["140:123", 0],
+                        "sigmas": ["145", 0], "latent_image": ["143", 0],
+                    }},
+                    "148": {"class_type": "VAEDecode", "inputs": {"samples": ["147", 0], "vae": ["140:119", 0]}},
+                    "149": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["147", 0], "vae": ["140:120", 0]}},
+                })
+                prompt["140:130"]["inputs"].update({"images": ["148", 0], "audio": ["149", 0]})
+                prompt["92"]["inputs"]["filename_prefix"] = "prisma_motion_studio_uhd4k"
                 request = Request("http://127.0.0.1:8188/prompt", data=json.dumps({"prompt": prompt, "client_id": "prisma-motion-studio"}).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
                 with urlopen(request, timeout=30) as response:
                     queued = json.loads(response.read().decode("utf-8"))
-                payload = {"prompt_id": queued.get("prompt_id"), "status": "queued", "profile": profile, "workflow": "wan22-5b-t2v"}
+                payload = {"prompt_id": queued.get("prompt_id"), "status": "queued", "profile": profile, "workflow": "minimax-h3-t2v-windows", "render": {"width": target_width, "height": target_height, "frames": 124, "fps": 24, "native_steps": 20, "refine_steps": 20, "upscaler": "MiniMax H3 Latent Upscaler 2D"}}
                 status = 202
             except (ValueError, OSError, URLError, TimeoutError, json.JSONDecodeError) as exc:
                 payload = {"error": str(exc)}

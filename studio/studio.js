@@ -146,14 +146,14 @@ function renderVideoWorkflows() {
   const workflows = videoModuleData?.workflows || [];
   if (!workflows.length) { container.innerHTML = '<div class="workflow-loading">No se encontraron workflows de vídeo en el catálogo local.</div>'; updateVideoPlanButton(); return; }
   container.innerHTML = workflows.map((workflow) => {
-    const runnable = workflow.runnable ?? workflow.id === 'wan22-5b-t2v';
+    const runnable = workflow.runnable ?? workflow.id === 'minimax-h3-t2v-windows';
     const badges = [
       `<span class="workflow-badge ${workflow.ready_to_test ? 'ready' : 'pending'}">${workflow.ready_to_test ? 'Dependencias presentes · prueba pendiente' : 'Revisar requisitos'}</span>`,
       `<span class="workflow-badge">${escapeText(workflow.format)}</span>`,
       `<span class="workflow-badge">${workflow.models.length} modelos</span>`,
     ].join('');
     const issues = [...(workflow.models_missing || []).map((name) => `Falta peso: ${name}`), ...(workflow.nodes_missing || []).map((name) => `Falta nodo: ${name}`)];
-    const note = !workflow.file_exists ? 'No se encontró el archivo local.' : issues.length ? issues.join(' · ') : runnable ? 'Conectado: genera un clip corto de prueba desde Studio.' : workflow.canvas_workflow ? 'Plantilla de interfaz: requiere convertir sus nodos a la API antes de automatizarla.' : 'Dependencias presentes; falta conectar y validar el envío desde Studio.';
+    const note = !workflow.file_exists ? 'No se encontró el archivo local.' : issues.length ? issues.join(' · ') : runnable ? 'MiniMax H3 · máster UHD 4K · audio nativo · unos 5,2 s.' : workflow.canvas_workflow ? 'Plantilla de interfaz: requiere convertir sus nodos a la API antes de automatizarla.' : 'Dependencias presentes; falta conectar y validar el envío desde Studio.';
     return `<label class="workflow-choice"><input type="radio" name="video-workflow" value="${escapeText(workflow.id)}" ${selectedVideoWorkflowId === workflow.id ? 'checked' : ''}><span class="workflow-copy"><b>${escapeText(workflow.name)}</b><small>${escapeText(workflow.task)} · ${escapeText(workflow.source)}</small><span class="workflow-badges">${badges}</span><small>${escapeText(note)}</small></span></label>`;
   }).join('');
   updateVideoPlanButton();
@@ -171,9 +171,9 @@ function updateVideoPlanButton() {
   const profileReady = Boolean(document.querySelector('#video-platform')?.value);
   const workflow = videoModuleData?.workflows.find((item) => item.id === selectedVideoWorkflowId);
   const button = document.querySelector('#save-video-plan');
-  const runnable = Boolean(workflow?.ready_to_test && (workflow.runnable ?? workflow.id === 'wan22-5b-t2v'));
+  const runnable = Boolean(workflow?.ready_to_test && (workflow.runnable ?? workflow.id === 'minimax-h3-t2v-windows'));
   button.disabled = !(sourceReady && profileReady && runnable);
-  button.title = button.disabled ? `Falta: ${[!sourceReady && 'elegir una síntesis final', !profileReady && 'elegir una red social', !runnable && 'seleccionar el workflow Wan 2.2 5B conectado'].filter(Boolean).join(', ')}.` : '';
+  button.title = button.disabled ? `Falta: ${[!sourceReady && 'elegir una síntesis final', !profileReady && 'elegir una red social', !runnable && 'seleccionar MiniMax H3 y revisar sus dependencias'].filter(Boolean).join(', ')}.` : '';
   if (button.disabled) document.querySelector('#video-plan-status').textContent = button.title;
 }
 async function renderVideoModule() {
@@ -188,8 +188,8 @@ async function renderVideoModule() {
     const response = await fetch('/api/video-module', {cache:'no-store'});
     if (!response.ok) throw new Error('No se pudo leer el catálogo local.');
     videoModuleData = await response.json();
-    if (!videoModuleData.workflows.some((item) => item.id === selectedVideoWorkflowId && item.ready_to_test && (item.runnable ?? item.id === 'wan22-5b-t2v'))) {
-      selectedVideoWorkflowId = videoModuleData.workflows.find((item) => item.ready_to_test && (item.runnable ?? item.id === 'wan22-5b-t2v'))?.id || null;
+    if (!videoModuleData.workflows.some((item) => item.id === selectedVideoWorkflowId && item.ready_to_test && (item.runnable ?? item.id === 'minimax-h3-t2v-windows'))) {
+      selectedVideoWorkflowId = videoModuleData.workflows.find((item) => item.ready_to_test && (item.runnable ?? item.id === 'minimax-h3-t2v-windows'))?.id || null;
     }
     const platform = document.querySelector('#video-platform');
     const previousPlatform = platform.value;
@@ -220,14 +220,14 @@ async function saveVideoPlan() {
   result.hidden = false;
   result.textContent = 'Enviando el brief y el perfil a ComfyUI…';
   try {
-    const response = await fetch('/api/video/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({workflow_id:workflow.id, brief:source.item.creative_brief || source.item.idea || source.group.idea, profile}), signal:AbortSignal.timeout(30000)});
+    const response = await fetch('/api/video/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({workflow_id:workflow.id, brief:source.item.creative_brief || source.item.idea || source.group.idea, visual_direction:source.item.visual_direction || '', production_steps:source.item.production_steps || [], profile}), signal:AbortSignal.timeout(30000)});
     const queued = await response.json();
     if (!response.ok) throw new Error(queued.error || `ComfyUI respondió HTTP ${response.status}`);
     const key = 'prisma-motion-video-production-plans-v1';
     let plans = []; try { plans = JSON.parse(localStorage.getItem(key) || '[]'); } catch { plans = []; }
     const plan = {id:crypto.randomUUID(), prompt_id:queued.prompt_id, group_id:source.group.id, final_id:source.item.id, source_name:source.item.name || source.group.name, profile, workflow_id:workflow.id, workflow_name:workflow.name, created_at:new Date().toISOString(), stage:'queued'};
     plans.unshift(plan); localStorage.setItem(key, JSON.stringify(plans));
-    result.innerHTML = `<b>En cola · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${profile.width} × ${profile.height} · clip de prueba de 33 fotogramas.<br><span class="workflow-state">ComfyUI está generando…</span>`;
+    result.innerHTML = `<b>En cola · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · MiniMax H3 · máster UHD 4K con refinado latente · audio nativo · 24 fps · unos 5,2 s.<br><span class="workflow-state">ComfyUI está generando…</span>`;
     status.textContent = 'Clip de prueba enviado a ComfyUI. Puedes dejar esta página abierta mientras termina.';
     for (let attempt = 0; attempt < 180; attempt++) {
       await new Promise((resolve) => setTimeout(resolve, 5000));
@@ -237,7 +237,8 @@ async function saveVideoPlan() {
         plan.stage = 'generated'; plan.outputs = state.files; plans[0] = plan; localStorage.setItem(key, JSON.stringify(plans));
         const media = state.files.find((file) => /\.(mp4|mov|mkv|webm|gif)$/i.test(file.filename || ''));
         const link = media ? `http://127.0.0.1:8188/view?filename=${encodeURIComponent(media.filename)}&subfolder=${encodeURIComponent(media.subfolder || '')}&type=${encodeURIComponent(media.type || 'output')}` : '';
-        result.innerHTML = `<b>Clip de prueba generado · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${profile.width} × ${profile.height} · 33 fotogramas${link ? `<br><a href="${link}" target="_blank" rel="noreferrer">Abrir vídeo generado ↗</a>` : ''}`;
+        const meta = media?.metadata || {};
+        result.innerHTML = `<b>Clip de prueba generado · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${meta.width || '?'} × ${meta.height || '?'} · ${meta.frame_count || '?'} fotogramas · ${Number(meta.duration || 0).toFixed(1)} s${link ? `<br><a href="${link}" target="_blank" rel="noreferrer">Abrir vídeo generado ↗</a>` : ''}`;
         status.textContent = 'ComfyUI terminó el clip. La síntesis final original sigue intacta.';
         return;
       }
