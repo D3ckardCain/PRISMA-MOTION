@@ -190,6 +190,36 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=ROOT, **kwargs)
 
     def do_GET(self):
+        if self.path.startswith("/api/video/status?"):
+            from urllib.parse import parse_qs, urlparse
+            prompt_id = parse_qs(urlparse(self.path).query).get("prompt_id", [""])[0]
+            if not prompt_id:
+                self.send_error(400, "Falta prompt_id")
+                return
+            history = get_json(f"http://127.0.0.1:8188/history/{prompt_id}") or {}
+            item = history.get(prompt_id)
+            if not item:
+                queue = get_json("http://127.0.0.1:8188/queue") or {}
+                queued = any(entry[1] == prompt_id for key in ("queue_running", "queue_pending") for entry in queue.get(key, []))
+                payload = {"status": "running" if queued else "waiting", "files": []}
+            else:
+                status = item.get("status", {})
+                files = []
+                for node_output in (item.get("outputs") or {}).values():
+                    for media_key in ("videos", "gifs", "images"):
+                        for media in node_output.get(media_key, []):
+                            files.append({"filename": media.get("filename", ""), "subfolder": media.get("subfolder", ""), "type": media.get("type", "output"), "kind": media_key})
+                payload = {"status": "error" if status.get("status_str") == "error" else "done" if status.get("completed") else "running", "files": files}
+                if payload["status"] == "error":
+                    payload["error"] = next((message[1].get("exception_message", "ComfyUI no completó el workflow.") for message in status.get("messages", []) if message[0] == "execution_error"), "ComfyUI no completó el workflow.")
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if self.path == "/api/video-module":
             comfy_stats = get_json("http://127.0.0.1:8188/system_stats")
             object_info = get_json("http://127.0.0.1:8188/object_info") or {}
@@ -224,6 +254,7 @@ class Handler(SimpleHTTPRequestHandler):
                     "models_missing": missing_models, "nodes_total": len(node_types), "nodes_missing": missing_nodes,
                     "canvas_workflow": canvas_workflow,
                     "ready_to_test": bool(comfy_stats and file_exists and not missing_models and not missing_nodes),
+                    "runnable": definition["id"] == "wan22-5b-t2v" and not canvas_workflow,
                 })
             profile_labels = {
                 "tiktok": ("TikTok", "tiktok"), "instagram_reels": ("Instagram Reels", "instagram_reels"),
@@ -294,6 +325,39 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if self.path == "/api/video/generate":
+            try:
+                length = min(int(self.headers.get("Content-Length", "0")), 100000)
+                data = json.loads(self.rfile.read(length).decode("utf-8"))
+                if data.get("workflow_id") != "wan22-5b-t2v":
+                    raise ValueError("Por ahora solo está conectado el workflow API Wan 2.2 5B probado.")
+                brief = str(data.get("brief", "")).strip()
+                if not brief:
+                    raise ValueError("La síntesis final no tiene un brief para generar.")
+                profile = data.get("profile") or {}
+                comfy_workflow = Path(PROJECT_ROOT, "workflows", "comfyui", "video", "wan22", "wan22-5b-t2v-api.json")
+                prompt = json.loads(comfy_workflow.read_text(encoding="utf-8"))
+                prompt["4"]["inputs"]["text"] = brief + " Cinematic, coherent motion, preserve character and scene continuity."
+                prompt["5"]["inputs"]["text"] = "blurry, flicker, warped geometry, extra limbs, text, watermark"
+                portrait = str(profile.get("aspect_ratio", "")).startswith("9:16")
+                prompt["7"]["inputs"].update({"width": 320 if portrait else 512, "height": 576 if portrait else 320, "length": 33})
+                prompt["11"]["inputs"]["filename_prefix"] = "prisma_motion_studio_test"
+                request = Request("http://127.0.0.1:8188/prompt", data=json.dumps({"prompt": prompt, "client_id": "prisma-motion-studio"}).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
+                with urlopen(request, timeout=30) as response:
+                    queued = json.loads(response.read().decode("utf-8"))
+                payload = {"prompt_id": queued.get("prompt_id"), "status": "queued", "profile": profile, "workflow": "wan22-5b-t2v"}
+                status = 202
+            except (ValueError, OSError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+                payload = {"error": str(exc)}
+                status = 400 if isinstance(exc, ValueError) else 502
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if self.path not in ("/api/interpret", "/api/synthesize"):
             self.send_error(404)
             return

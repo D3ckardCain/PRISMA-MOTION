@@ -146,13 +146,14 @@ function renderVideoWorkflows() {
   const workflows = videoModuleData?.workflows || [];
   if (!workflows.length) { container.innerHTML = '<div class="workflow-loading">No se encontraron workflows de vídeo en el catálogo local.</div>'; updateVideoPlanButton(); return; }
   container.innerHTML = workflows.map((workflow) => {
+    const runnable = workflow.runnable ?? workflow.id === 'wan22-5b-t2v';
     const badges = [
       `<span class="workflow-badge ${workflow.ready_to_test ? 'ready' : 'pending'}">${workflow.ready_to_test ? 'Dependencias presentes · prueba pendiente' : 'Revisar requisitos'}</span>`,
       `<span class="workflow-badge">${escapeText(workflow.format)}</span>`,
       `<span class="workflow-badge">${workflow.models.length} modelos</span>`,
     ].join('');
     const issues = [...(workflow.models_missing || []).map((name) => `Falta peso: ${name}`), ...(workflow.nodes_missing || []).map((name) => `Falta nodo: ${name}`)];
-    const note = !workflow.file_exists ? 'No se encontró el archivo local.' : issues.length ? issues.join(' · ') : workflow.canvas_workflow ? 'Plantilla de interfaz: requiere convertir sus nodos a la API antes de automatizarla.' : 'Plantilla API local: falta mapear entradas y verificar una ejecución real.';
+    const note = !workflow.file_exists ? 'No se encontró el archivo local.' : issues.length ? issues.join(' · ') : runnable ? 'Conectado: genera un clip corto de prueba desde Studio.' : workflow.canvas_workflow ? 'Plantilla de interfaz: requiere convertir sus nodos a la API antes de automatizarla.' : 'Dependencias presentes; falta conectar y validar el envío desde Studio.';
     return `<label class="workflow-choice"><input type="radio" name="video-workflow" value="${escapeText(workflow.id)}" ${selectedVideoWorkflowId === workflow.id ? 'checked' : ''}><span class="workflow-copy"><b>${escapeText(workflow.name)}</b><small>${escapeText(workflow.task)} · ${escapeText(workflow.source)}</small><span class="workflow-badges">${badges}</span><small>${escapeText(note)}</small></span></label>`;
   }).join('');
   updateVideoPlanButton();
@@ -169,7 +170,7 @@ function updateVideoPlanButton() {
   const sourceReady = Boolean(document.querySelector('#video-source')?.value);
   const profileReady = Boolean(document.querySelector('#video-platform')?.value);
   const workflow = videoModuleData?.workflows.find((item) => item.id === selectedVideoWorkflowId);
-  document.querySelector('#save-video-plan').disabled = !(sourceReady && profileReady && workflow?.ready_to_test);
+  document.querySelector('#save-video-plan').disabled = !(sourceReady && profileReady && workflow?.ready_to_test && (workflow.runnable ?? workflow.id === 'wan22-5b-t2v'));
 }
 async function renderVideoModule() {
   const sourceSelect = document.querySelector('#video-source');
@@ -198,19 +199,51 @@ async function renderVideoModule() {
     updateVideoPlanButton();
   }
 }
-function saveVideoPlan() {
+async function saveVideoPlan() {
   const source = productionFinals().find((entry) => entry.ref === document.querySelector('#video-source').value);
   const profile = videoModuleData?.profiles.find((item) => item.id === document.querySelector('#video-platform').value);
   const workflow = videoModuleData?.workflows.find((item) => item.id === selectedVideoWorkflowId);
   if (!source || !profile || !workflow?.ready_to_test) { toast('Elige una síntesis, una red social y un workflow con dependencias presentes.'); return; }
-  const key = 'prisma-motion-video-production-plans-v1';
-  let plans = []; try { plans = JSON.parse(localStorage.getItem(key) || '[]'); } catch { plans = []; }
-  const plan = {id:crypto.randomUUID(), group_id:source.group.id, final_id:source.item.id, source_name:source.item.name || source.group.name, source_brief:source.item.creative_brief || source.item.idea || source.group.idea, profile, workflow_id:workflow.id, workflow_name:workflow.name, created_at:new Date().toISOString(), stage:'preflight'};
-  plans.unshift(plan); localStorage.setItem(key, JSON.stringify(plans));
+  const button = document.querySelector('#save-video-plan');
+  const status = document.querySelector('#video-plan-status');
+  button.disabled = true;
+  button.textContent = 'Enviando a ComfyUI…';
+  status.textContent = 'ComfyUI está preparando el workflow de prueba. La ficha final original no se modifica.';
   const result = document.querySelector('#video-plan-result');
   result.hidden = false;
-  result.innerHTML = `<b>Plan guardado · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${profile.width} × ${profile.height} (${escapeText(profile.aspect_ratio)}) · ${escapeText(workflow.name)}<br>Flujo previsto: ComfyUI genera los clips → Remotion monta y exporta. El envío a ComfyUI y el render desde Studio todavía están pendientes de conectar.`;
-  document.querySelector('#video-plan-status').textContent = 'Plan local guardado. La ficha final original no se modificó.';
+  result.textContent = 'Enviando el brief y el perfil a ComfyUI…';
+  try {
+    const response = await fetch('/api/video/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({workflow_id:workflow.id, brief:source.item.creative_brief || source.item.idea || source.group.idea, profile}), signal:AbortSignal.timeout(30000)});
+    const queued = await response.json();
+    if (!response.ok) throw new Error(queued.error || `ComfyUI respondió HTTP ${response.status}`);
+    const key = 'prisma-motion-video-production-plans-v1';
+    let plans = []; try { plans = JSON.parse(localStorage.getItem(key) || '[]'); } catch { plans = []; }
+    const plan = {id:crypto.randomUUID(), prompt_id:queued.prompt_id, group_id:source.group.id, final_id:source.item.id, source_name:source.item.name || source.group.name, profile, workflow_id:workflow.id, workflow_name:workflow.name, created_at:new Date().toISOString(), stage:'queued'};
+    plans.unshift(plan); localStorage.setItem(key, JSON.stringify(plans));
+    result.innerHTML = `<b>En cola · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${profile.width} × ${profile.height} · clip de prueba de 33 fotogramas.<br><span class="workflow-state">ComfyUI está generando…</span>`;
+    status.textContent = 'Clip de prueba enviado a ComfyUI. Puedes dejar esta página abierta mientras termina.';
+    for (let attempt = 0; attempt < 180; attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      const check = await fetch(`/api/video/status?prompt_id=${encodeURIComponent(queued.prompt_id)}`, {cache:'no-store'});
+      const state = await check.json();
+      if (state.status === 'done') {
+        plan.stage = 'generated'; plan.outputs = state.files; plans[0] = plan; localStorage.setItem(key, JSON.stringify(plans));
+        const media = state.files.find((file) => /\.(mp4|mov|mkv|webm|gif)$/i.test(file.filename || ''));
+        const link = media ? `http://127.0.0.1:8188/view?filename=${encodeURIComponent(media.filename)}&subfolder=${encodeURIComponent(media.subfolder || '')}&type=${encodeURIComponent(media.type || 'output')}` : '';
+        result.innerHTML = `<b>Clip de prueba generado · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${profile.width} × ${profile.height} · 33 fotogramas${link ? `<br><a href="${link}" target="_blank" rel="noreferrer">Abrir vídeo generado ↗</a>` : ''}`;
+        status.textContent = 'ComfyUI terminó el clip. La síntesis final original sigue intacta.';
+        return;
+      }
+      if (state.status === 'error') throw new Error(state.error || 'ComfyUI no pudo completar la generación.');
+    }
+    throw new Error('ComfyUI sigue trabajando. El trabajo continúa en su cola; pulsa Actualizar para revisar el estado.');
+  } catch (error) {
+    status.textContent = error.message || 'No se pudo completar la generación.';
+    result.innerHTML = `<b>No se completó el clip</b><br>${escapeText(status.textContent)}`;
+  } finally {
+    button.textContent = 'Generar clip de prueba →';
+    updateVideoPlanButton();
+  }
 }
 function findRecord(groupId, itemId, isFinal) {
   const group = readProjects().find((item) => item.id === groupId);

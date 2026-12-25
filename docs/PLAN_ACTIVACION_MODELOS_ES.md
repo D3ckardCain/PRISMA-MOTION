@@ -71,7 +71,7 @@ Studio permite ideas de hasta 30.000 caracteres y usa contexto de 32.768 tokens.
 - **Probado en ComfyUI**: seis flujos de generación: Wan (TI2V 5B, T2V/I2V/FLF2V 14B), Qwen Image T2I y MiniMax H3 T2V con audio. Salidas y detalles en `COMFYUI_WORKFLOW_CATALOG.md`.
 - **Ollama**: Qwen3.5:9B, Gemma4 y Qwen3 8B Q4 figuran instalados. El proyecto Studio ya los utilizó para interpretar texto; no son modelos de generación audiovisual.
 - **Ollama / fusión de fichas**: configuración EAGER aplicada tras registrar el fallo CUDA descrito arriba. La prueba sintética de fusión pasó con Qwen3.5:9B; falta que la persona vuelva a ejecutar la fusión de su proyecto para confirmar ese caso real.
-- **MiniMax H3**: también está presente `minimax_h3_ref2va_pruned_int8_convrot.safetensors` en `I:\PESOS\PRISMA_MOTION\ComfyUI\models\diffusion_models`. El modo R2V sigue pendiente de preparar y probar; la existencia del peso no cuenta como activación.
+- **MiniMax H3**: también está presente `minimax_h3_ref2va_pruned_int8_convrot.safetensors` en `I:\PESOS\PRISMA_MOTION\ComfyUI\models\diffusion_models`. R2V ya completó una prueba mínima con una imagen local de referencia (320×192, 22 fotogramas, 0,917 s); está pendiente la inspección visual de la salida. Studio ya tiene un envío inicial de Wan TI2V 5B en ejecución desde su nuevo puente API.
 - **Descargado no significa activado**: los modelos en `DESCARGAS_MODELOS` y los paquetes con componentes auxiliares quedan pendientes hasta completar la prueba de paquete.
 
 ## Apéndice A — todos los paquetes del inventario de descargas

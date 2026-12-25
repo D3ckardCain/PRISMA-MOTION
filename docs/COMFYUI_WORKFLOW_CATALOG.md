@@ -101,6 +101,8 @@ Los dos archivos de `video\hunyuan15\` son plantillas oficiales **720p**. Piden 
 
 Los JSON de `video\minimax-h3\` son válidos. Se compiló `video\text-to-video\minimax-h3-t2v-windows.json` contra `/object_info` de ComfyUI y se ejecutó el grafo API en `video\minimax-h3\minimax-h3-t2v-api-smoke.json` con los modelos H3 FL2VA INT8, Qwen3-VL NVFP4/AWQ y VAE de vídeo/audio FP16/FP32 ya presentes en I:. La prueba generó `prisma_motion_minimax_h3_t2v_audio_smoke_00001_.mp4`: ComfyUI `success`, 640×384, 24 fps, 22 fotogramas (0,917 s) y audio presente. Confirma el camino T2V local con audio; es una prueba de humo, no un clip de entrega ni una medida de calidad final.
 
+**Prueba R2V local:** `video\minimax-h3\video_minimax_h3_r2v.json` usa el modelo `minimax_h3_ref2va_pruned_int8_convrot.safetensors`, disponible en I:. Se preparó `minimax-h3-r2v-api-smoke.json` con `prisma_motion_i2v_reference.png` como imagen de referencia. ComfyUI terminó con `success` y guardó `prisma_motion_minimax_h3_r2v_smoke_00001_.mp4` (320×192, 24 fps, 22 fotogramas, 0,917 s). Queda confirmada la ruta mínima R2V; falta revisión visual antes de marcarla como calidad aceptada.
+
 `api_minimax_h3_flf2v.json` usa el nodo `MinimaxHailuo03FirstLastFrameNode`: es una ruta API, no el workflow local de pesos H3. Queda separado para que no se confunda con generación local.
 
 ### LTX-2.5
