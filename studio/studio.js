@@ -148,7 +148,7 @@ function renderVideoWorkflows() {
   container.innerHTML = workflows.map((workflow) => {
     const runnable = workflow.runnable ?? workflow.id === 'minimax-h3-t2v-windows';
     const badges = [
-      `<span class="workflow-badge ${workflow.ready_to_test ? 'ready' : 'pending'}">${workflow.ready_to_test ? 'Dependencias presentes · prueba pendiente' : 'Revisar requisitos'}</span>`,
+      `<span class="workflow-badge ${workflow.ready_to_test ? 'ready' : 'pending'}">${workflow.ready_to_test ? 'Dependencias presentes · listo para generar' : 'Revisar requisitos'}</span>`,
       `<span class="workflow-badge">${escapeText(workflow.format)}</span>`,
       `<span class="workflow-badge">${workflow.models.length} modelos</span>`,
     ].join('');
@@ -214,11 +214,11 @@ async function saveVideoPlan() {
   const button = document.querySelector('#save-video-plan');
   const status = document.querySelector('#video-plan-status');
   button.disabled = true;
-  button.textContent = 'Enviando a ComfyUI…';
-  status.textContent = 'ComfyUI está preparando el workflow de prueba. La ficha final original no se modifica.';
+  button.textContent = 'Preparando máster UHD 4K…';
+  status.textContent = 'ComfyUI está preparando MiniMax H3 y el refinado UHD 4K. La ficha final original no se modifica.';
   const result = document.querySelector('#video-plan-result');
   result.hidden = false;
-  result.textContent = 'Enviando el brief y el perfil a ComfyUI…';
+    result.textContent = 'Enviando la ficha final a MiniMax H3…';
   let progressSocket = null;
   try {
     const response = await fetch('/api/video/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({workflow_id:workflow.id, brief:source.item.creative_brief || source.item.idea || source.group.idea, visual_direction:source.item.visual_direction || '', production_steps:source.item.production_steps || [], profile}), signal:AbortSignal.timeout(30000)});
@@ -229,7 +229,7 @@ async function saveVideoPlan() {
     const plan = {id:crypto.randomUUID(), prompt_id:queued.prompt_id, group_id:source.group.id, final_id:source.item.id, source_name:source.item.name || source.group.name, profile, workflow_id:workflow.id, workflow_name:workflow.name, created_at:new Date().toISOString(), stage:'queued'};
     plans.unshift(plan); localStorage.setItem(key, JSON.stringify(plans));
     result.innerHTML = `<b>En cola · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · MiniMax H3 · máster UHD 4K con refinado latente · audio nativo · 24 fps · unos 5,2 s.<br><span class="workflow-state">ComfyUI está generando…</span>`;
-    status.textContent = 'Clip de prueba enviado a ComfyUI. Puedes dejar esta página abierta mientras termina.';
+    status.textContent = 'Máster enviado a MiniMax H3. Studio mostrará el avance de cada pase.';
     if (queued.client_id && 'WebSocket' in window) {
       progressSocket = new WebSocket(`ws://127.0.0.1:8188/ws?clientId=${encodeURIComponent(queued.client_id)}`);
       progressSocket.onmessage = (event) => {
@@ -250,7 +250,7 @@ async function saveVideoPlan() {
         }
       };
     }
-    for (let attempt = 0; attempt < 180; attempt++) {
+    for (;;) {
       await new Promise((resolve) => setTimeout(resolve, 5000));
       const check = await fetch(`/api/video/status?prompt_id=${encodeURIComponent(queued.prompt_id)}`, {cache:'no-store'});
       const state = await check.json();
@@ -259,19 +259,18 @@ async function saveVideoPlan() {
         const media = state.files.find((file) => /\.(mp4|mov|mkv|webm|gif)$/i.test(file.filename || ''));
         const link = media ? `http://127.0.0.1:8188/view?filename=${encodeURIComponent(media.filename)}&subfolder=${encodeURIComponent(media.subfolder || '')}&type=${encodeURIComponent(media.type || 'output')}` : '';
         const meta = media?.metadata || {};
-        result.innerHTML = `<b>Clip de prueba generado · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${meta.width || '?'} × ${meta.height || '?'} · ${meta.frame_count || '?'} fotogramas · ${Number(meta.duration || 0).toFixed(1)} s${link ? `<br><a href="${link}" target="_blank" rel="noreferrer">Abrir vídeo generado ↗</a>` : ''}`;
-        status.textContent = 'ComfyUI terminó el clip. La síntesis final original sigue intacta.';
+        result.innerHTML = `<b>Máster generado · ${escapeText(plan.source_name)}</b><br>${escapeText(profile.label)} · ${meta.width || '?'} × ${meta.height || '?'} · ${meta.frame_count || '?'} fotogramas · ${Number(meta.duration || 0).toFixed(1)} s${link ? `<br><a href="${link}" target="_blank" rel="noreferrer">Abrir vídeo generado ↗</a>` : ''}`;
+        status.textContent = 'MiniMax H3 terminó el máster. La síntesis final original sigue intacta.';
         return;
       }
       if (state.status === 'error') throw new Error(state.error || 'ComfyUI no pudo completar la generación.');
     }
-    throw new Error('ComfyUI sigue trabajando. El trabajo continúa en su cola; pulsa Actualizar para revisar el estado.');
   } catch (error) {
     status.textContent = error.message || 'No se pudo completar la generación.';
-    result.innerHTML = `<b>No se completó el clip</b><br>${escapeText(status.textContent)}`;
+    result.innerHTML = `<b>No se completó el máster</b><br>${escapeText(status.textContent)}`;
   } finally {
     if (progressSocket && progressSocket.readyState < WebSocket.CLOSING) progressSocket.close();
-    button.textContent = 'Generar clip de prueba →';
+    button.textContent = 'Generar máster UHD 4K →';
     updateVideoPlanButton();
   }
 }

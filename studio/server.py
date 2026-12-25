@@ -29,7 +29,7 @@ VIDEO_WORKFLOWS = [
         "id": "minimax-h3-t2v-windows",
         "name": "MiniMax H3 · UHD 4K · vídeo con audio",
         "task": "Texto a vídeo",
-        "file": "workflows/comfyui/video/minimax-h3/minimax-h3-t2v-api-smoke.json",
+        "file": "workflows/comfyui/video/minimax-h3/minimax-h3-t2v-uhd-api.json",
         "format": "MiniMax H3 · máster UHD 4K con refinado latente",
         "source": "Workflow local Windows",
         "models": {
@@ -360,7 +360,7 @@ class Handler(SimpleHTTPRequestHandler):
                     " visibly travel through the frame; do not replace travel with rotation in place or an unexplained camera zoom."
                     " Avoid cuts unless the brief explicitly asks for them. Do not invent extra story events, subjects, text, logos or watermarks."
                 )
-                comfy_workflow = Path(PROJECT_ROOT, "workflows", "comfyui", "video", "minimax-h3", "minimax-h3-t2v-api-smoke.json")
+                comfy_workflow = Path(PROJECT_ROOT, "workflows", "comfyui", "video", "minimax-h3", "minimax-h3-t2v-uhd-api.json")
                 prompt = json.loads(comfy_workflow.read_text(encoding="utf-8"))
                 prompt["140:131"]["inputs"]["prompt"] = generation_prompt
                 dimensions = {"9:16": (768, 1344), "1:1": (1024, 1024)}
