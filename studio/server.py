@@ -376,12 +376,12 @@ class Handler(SimpleHTTPRequestHandler):
                         "model_name": "minimax_h3_latent_upscaler_2d_conv_v1_fp16.safetensors",
                         "mode": "target dimensions", "mode.width": target_width, "mode.height": target_height,
                         "sharpness": 2, "align": 32,
-                        "temporal_chunking": {"temporal_chunking": "chunked", "chunk_frames": 32},
+                        "temporal_chunking": {"temporal_chunking": "chunked", "chunk_frames": 8},
                         "force_unload": True, "device": "cuda", "precision": "fp16",
                     }},
                     "148": {"class_type": "VAEDecodeTiled", "inputs": {
                         "samples": ["142", 0], "vae": ["140:119", 0],
-                        "tile_size": 512, "overlap": 128, "temporal_size": 32, "temporal_overlap": 8,
+                        "tile_size": 512, "overlap": 128, "temporal_size": 8, "temporal_overlap": 4,
                     }},
                     "149": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["141", 1], "vae": ["140:120", 0]}},
                 })
